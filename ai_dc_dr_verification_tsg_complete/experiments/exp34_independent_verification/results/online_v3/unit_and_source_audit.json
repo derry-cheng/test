@@ -1,0 +1,21 @@
+{
+  "scheduler_rows": 287173,
+  "duplicate_job_id_rows": 104,
+  "declaration_population": 75326,
+  "scorable_jobs": 72827,
+  "invalid_or_unavailable_labels": 2499,
+  "counter_interpretation": "Counter behavior is consistent with a retained window; the historical DCGM configuration is unavailable and whole-job totals are not directly observed.",
+  "long_job_gpu_rows": 21579,
+  "long_job_counter_equivalent_seconds_quantiles": {
+    "0.1": 3584.841811914326,
+    "0.5": 3596.5057228152505,
+    "0.9": 3611.088114318363,
+    "0.99": 3661.3456592764533
+  },
+  "counter_to_reconstructed_energy_ratio": 0.05871150996778213,
+  "time_limit_unit": "minutes (Slurm integer accounting field)",
+  "runtime_above_minutes_limit_plus_60s": 0,
+  "runtime_above_legacy_seconds_limit_plus_60s": 10307,
+  "gpu_power_nameplate_watts": 300.0,
+  "energy_scope": "GPU-only power-duration reconstruction; excludes CPU, cooling, and facility PUE"
+}

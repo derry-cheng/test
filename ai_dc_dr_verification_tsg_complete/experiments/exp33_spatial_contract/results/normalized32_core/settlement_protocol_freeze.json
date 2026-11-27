@@ -1,0 +1,28 @@
+{
+  "protocol": {
+    "version": "quantity-capped-settlement-v1",
+    "status": "retrospective protocol amendment after the uncapped-payment audit; all original results retained",
+    "procured_quantity": "the unchanged, frozen service_commitment_mwh in each original cell",
+    "price_per_mwh_usd": 10.0,
+    "frozen_reference": "arithmetic mean of the originally saved no-event scenario profiles, fixed before any held-out scoring",
+    "closed_credit": "pointwise minimum of positive frozen-baseline-minus-meter and positive frozen-reference-minus-meter, integrated over the event",
+    "paid_quantity": "minimum of procured quantity and total closed credit",
+    "cell_allocation": "proportional scaling of every closed-credit cell by min(1, procured_quantity / total_closed_credit)",
+    "truth_usage": "actual no-event replay is used exclusively to score credit error and service; it never enters the payment rule",
+    "economic_accounts": "reuse unchanged full-recovery SCED savings and non-electric costs; change the paid quantity only",
+    "original_metrics": "retain all original uncapped false-credit, under-credit, F1, MSE, capacity and deadline outcomes",
+    "strict_admission": "require all original workload, risk and accuracy conditions plus the complete purchased quantity, same-profile N-1 feasibility, positive conservative contract margin and nonnegative operator value",
+    "retention": "left join all frozen planning cells, including terminal infeasible cells omitted by the original incremental CSV flush"
+  },
+  "frozen_utc": "2026-11-27T14:39:18.436743+00:00",
+  "amendment_known_uncapped_results": true,
+  "sources": {
+    "experiments/exp33_spatial_contract/settlement_protocol.json": "67dc6be78162d690a388bb198d33b642c06f656462fff0e70e0cc37aa48b26c0",
+    "experiments/exp33_spatial_contract/settlement_admission.py": "1617f435e725ba8480bcdca2b6e96c0221455c96d5e4bffc27fab2e81d054830",
+    "experiments/exp33_spatial_contract/results/normalized32_core/decisions_frozen.json": "e6e44ef0cbcf61e332596a882494d0628773cdf9be8bdbd166f71ea670f9d79f",
+    "experiments/exp33_spatial_contract/results/normalized32_core/planning_results.csv": "2b4565da7b20e4744e34215e1befa4fd72f2b74ef6b43c524ba58bd495a95a92",
+    "experiments/exp33_spatial_contract/results/normalized32_core/scored_results.csv": "575dc626efe8d3a87950305f9e839ec7747d8928b5a4e5ffed9351331de35b3b",
+    "experiments/exp33_spatial_contract/results/normalized32_core/scenario_network_audit.csv": "7d1d1ca457708e47e1a4848f0ab89a877b23d7e64c96328c5325e1c4601c00b9",
+    "experiments/exp34_independent_verification/results/online_v3/scoring_labels.csv": "b20d5d84ca866d313306132ed38e2a6fc93d008ac498d17b0cd21cae827d7479"
+  }
+}

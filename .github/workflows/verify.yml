@@ -26,10 +26,15 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: ai_dc_dr_verification_tsg_complete/requirements.txt
+      - name: Install PDF inspection dependency
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y poppler-utils
       - run: python -m pip install -r requirements.txt 'pytest>=8,<10'
+      - run: python code/scripts/restore_compact_artifacts.py
       - run: python tests/run_tests.py
-      - run: python -m pytest -q tests
+      - run: python -m pytest -q tests code/tests
       - name: Check source and manuscript artifact
         run: |
           python -m compileall -q code/src
           python -c "from pypdf import PdfReader; p=PdfReader('paper/main.pdf'); assert len(p.pages)<=10, len(p.pages); print('PDF pages:',len(p.pages))"
+      - name: Verify current evidence and manuscript provenance
+        run: python -m aicdr.revision_release --root . --strict

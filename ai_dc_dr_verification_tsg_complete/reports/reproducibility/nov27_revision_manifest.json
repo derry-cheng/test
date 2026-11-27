@@ -1,0 +1,107 @@
+{
+  "revision_date": "2026-11-27",
+  "base_commit": "fe3d480d397b4fd1b02e378787e432b1341d5189",
+  "target_branch": "main",
+  "scientific_scope": "Retrospective corrected-unit workload calibration, exact spatial task contracts, same-profile DC/AC verification; all original metric outcomes retained",
+  "tests": {
+    "passed": 131,
+    "failed": 0,
+    "duration_seconds": 12.05,
+    "roots": [
+      "tests",
+      "code/tests"
+    ],
+    "log": "reports/reproducibility/nov27_pytest.log",
+    "legacy_smoke_suite": "passed earlier in the same revision session"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "matplotlib": "3.10.8",
+      "cvxpy": "1.7.5",
+      "pypdf": "6.21.4",
+      "pytest": "9.2.0"
+    },
+    "cpu_ceiling": 20,
+    "numerical_threads_per_worker": 1,
+    "ac_workers": 2
+  },
+  "experiments": {
+    "exp33": {
+      "declared_cells": 200,
+      "proven_integer_optima": 135,
+      "complete_realized_labels": 116,
+      "strict_realized_contracts": 10,
+      "distinct_strict_day_network_conditions": 1,
+      "additional_empty_quote_certificates": 8,
+      "total_planning_seconds": 120.08,
+      "maximum_planning_seconds": 7.89
+    },
+    "exp34": {
+      "main_evaluation_days": 65,
+      "main_scored_jobs": 31474,
+      "joint_f1": 0.3746033095579085,
+      "state_replay_seconds": 69.26028271699988
+    },
+    "exp35": {
+      "declared_cells": 200,
+      "evaluated_cells": 96,
+      "unavailable_cells": 104,
+      "connected_outages": 37,
+      "seconds": 39.675122673999795
+    },
+    "exp36": {
+      "planned_cells": 5040,
+      "planned_certified": 4480,
+      "realized_cells": 1008,
+      "realized_certified": 896,
+      "available_unknowns": 0,
+      "recourse_limit_violations": 0,
+      "all_four_suite_seconds": 18.5646
+    }
+  },
+  "manuscript": {
+    "pages": 10,
+    "abstract_words": 191,
+    "references": 35,
+    "figures": 4,
+    "tables": 5,
+    "numbered_equations": 26,
+    "review": "anonymous"
+  },
+  "scientific_targets": {
+    "f1_above_0_9_and_below_1": false,
+    "all_original_metrics_dominate_matched_baselines": false,
+    "tsg_acceptance_claimed": false
+  },
+  "files": {
+    "paper/main.pdf": "5d36b86ad332d75576c9bd541e2d794503b5a6ec7b7f7159a339317455101048",
+    "paper/main.tex": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29",
+    "paper/build_manifest.json": "cbe9079e5696db192a7c34d8f39c31b40a95a28ca8402638f9609fff209a1e9e",
+    "paper/figures/revision_artifact_sources.json": "5390d7f1449120c9cdf7ee014713152b4440785e73addba997bc1252a788b428",
+    "reports/review/tsg_resolution.md": "02a7f3715c83c91537b7765a8815c3064e79d955041cfbeb8c095d0ee863a802",
+    "reports/reproducibility/nov27_pytest.log": "900ef7cb682e8331ecb90f9bec69afbcd5b82ca17486c103c1bf9f0fcf113ca5",
+    "reports/reproducibility/nov27_visual_review.md": "01492fb81dc35c7731afda364ab4767308ee7058164494a9b858488f0c162a82",
+    "code/src/aicdr/data.py": "9107c3526c06dddf6043bc4e5c936eb50c7b43d009871573c9c0fffc553d6068",
+    "code/src/aicdr/spatial_contract.py": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+    "code/src/aicdr/calibration_contract.py": "2d7edc60b0c32f77a49f48f1a95f60f78cc5195887e38c4fa8de234d7a419f34",
+    "code/src/aicdr/state_conditioned.py": "2a770f8a7e2d31e1917163427a004a1299ba8c459ea7a1657c92b8a221f3b299",
+    "code/src/aicdr/verification_rebuild.py": "91c44bf0d15958375216ce194fa35617d8594e46c7c5f3d23cb8a4e6d38f2545",
+    "code/src/aicdr/revision_release.py": "d3e77d9f952b1c7af4220d6dad1d6949312c2b7dd9b7a3e93447e8436e1247b9",
+    "code/src/aicdr/audit.py": "d958a62192697c2b327247f46e37feca7496f6fd26127363bbbd598800e3ee5d",
+    "requirements.txt": "b5de93976bd52f38bb95ab29a710ba491c79ad11d45fd1641d317738f4bc293c",
+    "artifacts/compact_results.json": "0b10739245ec4698e49e11c05712bbddadaa9445294f444217c4762c2f8821e2",
+    "code/scripts/restore_compact_artifacts.py": "54b315b7035c8c9fbb8d790df1312de9a1744583e1bae7cc548b97e5f045082f",
+    "code/scripts/run_revision_checks.py": "98b4499eda324847b1772cb59d92bc7c8a69ec38b1049f2e7ce11e57a90ad2c3"
+  },
+  "publication_verification": "The final response reports the observed remote main commit after pushing; this content manifest does not contain a self-referential commit hash.",
+  "whitespace_check": {
+    "scope": "all authored changes",
+    "upstream_exception": "paper/IEEEtran.bst retained byte-identical to official CTAN release including upstream trailing spaces"
+  },
+  "storage": "Large generated CSVs are losslessly gzip-packaged; original paths and byte hashes are restored before audit or direct experiment readers."
+}

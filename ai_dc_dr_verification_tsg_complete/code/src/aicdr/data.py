@@ -18,6 +18,8 @@ from .utils import sha256, write_json
 
 
 CLASS_NAMES = ("realtime_inference", "elastic_inference", "batch_gpu")
+WORKLOAD_SCHEMA_VERSION = "2026-11-slurm-minutes"
+SLURM_TIMELIMIT_UNIT = "minutes"
 
 
 _GPU_REQUEST_PATTERN = re.compile(r"(?:gpu|gres/gpu)([^,;\s]*)", re.IGNORECASE)
@@ -50,19 +52,49 @@ def _declared_runtime_slots(
     interval_s: int,
     unbounded_timelimit_slots: int,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Convert the submitted allocation runtime to finite interval slots."""
+    """Convert a Slurm raw time limit in minutes to finite interval slots.
+
+    Slurm's numeric ``TimelimitRaw`` / database ``timelimit`` is in minutes;
+    scheduler timestamps and ``interval_s`` are in seconds.  The UINT32
+    unlimited sentinels retain a separately declared finite reservation.
+    See https://slurm.schedmd.com/sacct.html (TimelimitRaw).
+    """
     values = np.asarray(timelimit, dtype=float)
-    if not np.isfinite(values).all():
-        raise ValueError("timelimit contains non-finite values")
+    if not np.isfinite(values).all() or np.any(values <= 0):
+        raise ValueError("timelimit must contain finite positive minute values")
+    if not np.isfinite(interval_s) or interval_s <= 0:
+        raise ValueError("interval_s must be positive")
     if int(unbounded_timelimit_slots) <= 0:
         raise ValueError("unbounded_timelimit_slots must be positive")
     unlimited = values >= np.iinfo(np.uint32).max - 1
+    finite_seconds = np.where(unlimited, 0.0, values) * 60.0
     runtime = np.where(
         unlimited,
         int(unbounded_timelimit_slots),
-        np.maximum(1, np.ceil(values / float(interval_s)).astype(np.int64)),
+        np.maximum(1, np.ceil(finite_seconds / float(interval_s)).astype(np.int64)),
     ).astype(np.int64)
     return runtime, unlimited
+
+
+def _require_current_workload_schema(data: Any) -> None:
+    """Keep pre-correction archives out of current experiment inputs."""
+    version = (
+        str(np.asarray(data["preprocessing_schema_version"]).item())
+        if "preprocessing_schema_version" in data else None
+    )
+    unit = (
+        str(np.asarray(data["slurm_timelimit_unit"]).item())
+        if "slurm_timelimit_unit" in data else None
+    )
+    if version != WORKLOAD_SCHEMA_VERSION or unit != SLURM_TIMELIMIT_UNIT:
+        raise ValueError(
+            "Processed workload has legacy or incompatible Slurm time-limit units. "
+            "Use the canonical experiments/exp34_independent_verification/calibrate.py "
+            "and experiments/exp33_spatial_contract/run.py for the revised study. "
+            "To rebuild only the legacy aggregate data stage with minute units, "
+            "run ./run_all.sh --stage data --force-preprocess after restoring "
+            "its raw inputs. Archive-only checks may explicitly set allow_legacy=True."
+        )
 
 
 def _balanced_submission_region_labels(frame: pd.DataFrame, n_regions: int) -> np.ndarray:
@@ -172,10 +204,11 @@ def preprocess_all(root: Path, cfg: dict[str, Any], force: bool, logger: logging
             with np.load(output, allow_pickle=False) as cached:
                 required = {"arrivals_mwh", "observed_counterfactual_mw", "valid_days"}
                 if required <= set(cached.files):
+                    _require_current_workload_schema(cached)
                     logger.info("Processed workload exists and passed archive validation: %s", output)
                     return output
         except (OSError, ValueError, zipfile.BadZipFile):
-            logger.warning("Discarding incomplete processed workload archive: %s", output)
+            logger.warning("Rebuilding incomplete or legacy-unit processed workload archive: %s", output)
 
     for path in [*raw_paths, scheduler_path, dcgm_path, pglib_path]:
         if not path.exists() or path.stat().st_size == 0:
@@ -303,6 +336,8 @@ def preprocess_all(root: Path, cfg: dict[str, Any], force: bool, logger: logging
     with temporary_output.open("wb") as handle:
         np.savez_compressed(
             handle,
+            preprocessing_schema_version=np.asarray(WORKLOAD_SCHEMA_VERSION),
+            slurm_timelimit_unit=np.asarray(SLURM_TIMELIMIT_UNIT),
             arrivals_mwh=arrivals,
             observed_energy_mwh=observed_energy,
             observed_counterfactual_mw=observed_power,
@@ -342,6 +377,12 @@ def preprocess_all(root: Path, cfg: dict[str, Any], force: bool, logger: logging
         "power_calibration": calibration,
         "submission_calibration": submission_calibration,
         "processing": {
+            "schema_version": WORKLOAD_SCHEMA_VERSION,
+            "slurm_timelimit_unit": SLURM_TIMELIMIT_UNIT,
+            "dcgm_energy_semantics": (
+                "retained-window GPU energy counters; this historical aggregate "
+                "pipeline does not reconstruct full-duration task energy"
+            ),
             "interval_seconds": interval_s,
             "regions": n_regions,
             "spatial_mapping": (
@@ -1295,6 +1336,8 @@ def _fit_submission_energy_calibration(
         ),
         "membership_rule_excludes_outcome_filtered_job_ids": True,
         "per_job_fraction_model": {
+            "preprocessing_schema_version": WORKLOAD_SCHEMA_VERSION,
+            "slurm_timelimit_unit": SLURM_TIMELIMIT_UNIT,
             "model_type": "three conditional QuantileRegressor models on log utilization fraction",
             "fit_scope": "chronological submit/end-time calibration jobs only",
             "features": model_features,
@@ -1351,6 +1394,7 @@ def _predict_submission_fractions(
     frame: pd.DataFrame, model_spec: dict[str, Any]
 ) -> dict[str, np.ndarray]:
     """Evaluate serialized conditional quantile models on submit-time fields."""
+    _require_current_workload_schema(model_spec)
     categories = [str(value) for value in model_spec.get("job_type_categories", [""])]
     if not categories:
         categories = [""]
@@ -1368,8 +1412,11 @@ def _predict_submission_fractions(
     return predictions
 
 
-def load_workload(path: Path) -> dict[str, np.ndarray]:
+def load_workload(path: Path, *, allow_legacy: bool = False) -> dict[str, np.ndarray]:
+    """Load current data, with an explicit opt-in for historical archive checks."""
     with np.load(path, allow_pickle=False) as data:
+        if not allow_legacy:
+            _require_current_workload_schema(data)
         return {key: data[key] for key in data.files}
 
 
@@ -1475,16 +1522,11 @@ def load_mit_job_ledger(
     # a finite declared runtime so the counterfactual remains a bounded LP.
     # A measured energy value is never allowed to enlarge either component of
     # the submitted window.
-    timelimit_seconds = jobs["timelimit"].to_numpy(dtype=np.int64)
-    unlimited = timelimit_seconds >= np.iinfo(np.uint32).max - 1
-    declared_runtime_slots = np.where(
-        unlimited,
-        int(unbounded_timelimit_slots),
-        np.maximum(
-            1,
-            np.ceil(timelimit_seconds / float(interval_s)).astype(np.int64),
-        ),
-    ).astype(np.int64)
+    declared_runtime_slots, unlimited = _declared_runtime_slots(
+        jobs["timelimit"].to_numpy(dtype=float),
+        interval_s,
+        unbounded_timelimit_slots,
+    )
     declared_window_slots = declared_runtime_slots + int(submission_buffer_slots)
     required_service_slots = np.ceil(
         (jobs["energy_j"].to_numpy(dtype=float) / 3.6e9)
@@ -1548,6 +1590,8 @@ def load_mit_job_ledger(
     jobs.attrs["joined_jobs_before_horizon_filter"] = joined_jobs_before_horizon_filter
     jobs.attrs["joined_jobs_after_horizon_filter"] = int(len(jobs))
     jobs.attrs["deadline_mode"] = deadline_mode
+    jobs.attrs["slurm_timelimit_unit"] = SLURM_TIMELIMIT_UNIT
+    jobs.attrs["preprocessing_schema_version"] = WORKLOAD_SCHEMA_VERSION
     jobs.attrs["unbounded_timelimit_slots"] = int(unbounded_timelimit_slots)
     jobs.attrs["submission_buffer_slots"] = int(submission_buffer_slots)
     jobs.attrs["declared_per_gpu_power_cap_mw"] = float(declared_per_gpu_power_cap_mw)
@@ -1753,6 +1797,8 @@ def load_mit_submission_ledger(
         "runtimes; execution telemetry is joined only after the decision"
     )
     scheduler.attrs["deadline_mode"] = "submit_time_declaration"
+    scheduler.attrs["slurm_timelimit_unit"] = SLURM_TIMELIMIT_UNIT
+    scheduler.attrs["preprocessing_schema_version"] = WORKLOAD_SCHEMA_VERSION
     scheduler.attrs["declared_service_fraction"] = float(declared_service_fraction)
     scheduler.attrs["declared_fraction_source"] = fraction_source
     scheduler.attrs["declared_fraction_model_version"] = (

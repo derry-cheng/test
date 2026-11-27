@@ -1,0 +1,136 @@
+{
+  "generator": {
+    "path": "paper/figures/build_revision_results.py",
+    "sha256": "3fec421d6cd61675368137c33ea966c700e0a891543dfc4311302f85aa42555c"
+  },
+  "artifacts": [
+    {
+      "path": "paper/tables/verification.tex",
+      "sha256": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410",
+      "sources": [
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+          "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+        }
+      ],
+      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
+      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+    },
+    {
+      "path": "paper/figures/fig_verification_frontier.pdf",
+      "sha256": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+      "sources": [
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+          "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+        }
+      ],
+      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
+      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+    },
+    {
+      "path": "paper/figures/fig_verification_frontier.png",
+      "sha256": "ca2b624e2390a9aa58d909f394b6e01f67ecd84f8087528bd4f366f31a8baba7",
+      "sources": [
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+          "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+        }
+      ],
+      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
+      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+    },
+    {
+      "path": "paper/tables/execution.tex",
+      "sha256": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706",
+      "sources": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+          "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+        }
+      ],
+      "selection": "closing_joint; all five methods and six day-network cells retained",
+      "units": "counts and seconds"
+    },
+    {
+      "path": "paper/figures/fig_contract_execution.pdf",
+      "sha256": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+      "sources": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+          "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+          "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974"
+        }
+      ],
+      "selection": "closing_joint nominal day114; exact same admitted plan for full profile and cash ledger",
+      "units": "benchmark MW with K=10000; USD; x-axis hours from gate"
+    },
+    {
+      "path": "paper/figures/fig_contract_execution.png",
+      "sha256": "ab291f8728f9673a822d5c9273718070893b6352ac0b9ef99cc7fd7c6de72376",
+      "sources": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+          "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+          "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974"
+        }
+      ],
+      "selection": "closing_joint nominal day114; exact same admitted plan for full profile and cash ledger",
+      "units": "benchmark MW with K=10000; USD; x-axis hours from gate"
+    },
+    {
+      "path": "paper/tables/network.tex",
+      "sha256": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157",
+      "sources": [
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+          "sha256": "7f96be293847d73ba3839601958c7ad4f101ca2473906f2e6ef80608a9919dd5"
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/summary.csv",
+          "sha256": "2adc4fcf64afcc2c67b81dd63bbdd973311bd007b1856aceec57d095ddfe72d4"
+        }
+      ],
+      "selection": "all estimators, scenarios, roles, connected outages; missing parents retained",
+      "units": "complete-domain certified counts and apparent loading ratio"
+    },
+    {
+      "path": "paper/tables/integrity.tex",
+      "sha256": "5833b7d6289234d43450593f7a846aa5638138754e82e962912f99558d0e2af5",
+      "sources": [
+        {
+          "path": "experiments/exp34_independent_verification/results/paired_v3/declaration_attack_audit.csv",
+          "sha256": "d24537da290e191ab927927f0a949e9fb553216cd3a746842da9de1a3d952b6f"
+        }
+      ],
+      "selection": "all eight fixed-work post-issuance changes",
+      "units": "unchecked extra credit MWh converted to native kWh"
+    }
+  ],
+  "data_table_source": {
+    "path": "experiments/exp34_independent_verification/results/online_v3/unit_and_source_audit.json",
+    "sha256": "a4283544cf55b18b8dffdde0683223d0c2e1327022e523af86a9b8938cec9236"
+  },
+  "framework_diagram_source": {
+    "path": "paper/figures/build_contract_diagrams.mjs",
+    "sha256": "246339dbdfa1b4260ffdb360e42dd8a122ea8e1401d4d89d4211d07750457e82"
+  }
+}

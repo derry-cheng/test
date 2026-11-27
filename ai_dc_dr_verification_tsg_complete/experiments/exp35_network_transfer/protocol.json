@@ -1,0 +1,15 @@
+{
+  "version": "rts24-same-profile-transfer-v1",
+  "scope": "Retrospective network transfer of all frozen Exp33 realized profiles; no task, model, budget, or event selection is performed here.",
+  "network": "PYPOWER case24_ieee_rts with native cost curves and all connected finite single-line outages",
+  "site_bus_internal_indices": [2, 7, 14, 20],
+  "background_scenarios": [
+    {"name": "event_080_recovery_050", "event": 0.8, "recovery": 0.5},
+    {"name": "event_090_recovery_075", "event": 0.9, "recovery": 0.75}
+  ],
+  "branch_rating_factors": {"nominal": 1.0, "congested": 0.7},
+  "payment_per_mwh_usd": 10.0,
+  "power_conversion": "Reuse the complete saved benchmark MW profile without any fitting or rescaling; original synchronized-copy factor remains 10000.",
+  "retention": "All 100 original cells times both background scenarios. Missing labels, missing executable plans, infeasible dispatch, and numerical unknowns remain explicit outcomes.",
+  "cpu_threads": 1
+}

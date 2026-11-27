@@ -1,0 +1,45 @@
+{
+  "frozen_at_utc": "2026-11-27T14:32:03.631181+00:00",
+  "scope": "retrospective state-conditioned comparison on the identical paired_v3 scoring outcomes; no new holdout claim",
+  "fixed_outcome_file_sha256": "4bad87449c22859423a35b38a7655a7797cc8c7f30b38b5761ad611d4d9f1d4e",
+  "observations": "At the gate, all methods receive the same current active/pending/completed status, active-job elapsed time and simulated instantaneous GPU power. The power observation follows the explicit constant-power replay assumption and is not a new raw pre-event DCGM measurement.",
+  "forbidden_features": "future completion time, realized remaining duration, future meter, or paired no-event future trajectory",
+  "running_forecast": "Conditional service-survival curve fitted only from jobs completed before the weekly gate; current observed power multiplies the curve. The real future running trajectory is never subtracted.",
+  "pending_forecast": "Conditional E[P/G * occupancy_k | submission metadata], with8 future15-minute bins. ExtraTrees leaf averages preserve nonnegative nonincreasing power curves.",
+  "history_window_days": 14,
+  "update_period_days": 7,
+  "pending_resource_rule": "All methods share the authenticated GPU/time-limit reservation envelope. Active jobs reserve remaining declared runtime, bounded by event horizon; unlimited jobs reserve the whole event. Pending jobs use the same authorized upper envelopes for the fixed FCFS reference forecast.",
+  "event_slots": [
+    64,
+    72
+  ],
+  "capacity_per_region": 224,
+  "conditional_curve_trees": 64,
+  "max_depth": 16,
+  "min_samples_leaf": 10,
+  "max_features": 0.8,
+  "validation_days": [
+    40,
+    56
+  ],
+  "validation_label_cutoff_day": 56,
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "extension_days": [
+    121,
+    125
+  ],
+  "risk_factors": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "primary_factor": 0.75,
+  "tail_level": 0.9,
+  "zero_anchor": "Statistical conservative credit-reference option; it is not a completed-work dispatch witness. Positive operational service is evaluated separately in Exp33.",
+  "F1": "continuous energy overlap; double-zero denominator is undefined and reported separately",
+  "uncertainty": "2000 paired7-day moving-block bootstrap replicates; iid-day sensitivity retained",
+  "no_evaluation_selection": "Model/horizon/event population/risk factors frozen before v4 outcomes; no refit to evaluation scores"
+}

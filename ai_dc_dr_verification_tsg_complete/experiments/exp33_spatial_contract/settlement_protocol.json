@@ -1,0 +1,15 @@
+{
+  "version": "quantity-capped-settlement-v1",
+  "status": "retrospective protocol amendment after the uncapped-payment audit; all original results retained",
+  "procured_quantity": "the unchanged, frozen service_commitment_mwh in each original cell",
+  "price_per_mwh_usd": 10.0,
+  "frozen_reference": "arithmetic mean of the originally saved no-event scenario profiles, fixed before any held-out scoring",
+  "closed_credit": "pointwise minimum of positive frozen-baseline-minus-meter and positive frozen-reference-minus-meter, integrated over the event",
+  "paid_quantity": "minimum of procured quantity and total closed credit",
+  "cell_allocation": "proportional scaling of every closed-credit cell by min(1, procured_quantity / total_closed_credit)",
+  "truth_usage": "actual no-event replay is used exclusively to score credit error and service; it never enters the payment rule",
+  "economic_accounts": "reuse unchanged full-recovery SCED savings and non-electric costs; change the paid quantity only",
+  "original_metrics": "retain all original uncapped false-credit, under-credit, F1, MSE, capacity and deadline outcomes",
+  "strict_admission": "require all original workload, risk and accuracy conditions plus the complete purchased quantity, same-profile N-1 feasibility, positive conservative contract margin and nonnegative operator value",
+  "retention": "left join all frozen planning cells, including terminal infeasible cells omitted by the original incremental CSV flush"
+}

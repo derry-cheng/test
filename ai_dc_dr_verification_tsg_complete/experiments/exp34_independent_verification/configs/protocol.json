@@ -1,0 +1,38 @@
+{
+  "frozen_at_utc": "2026-11-27T14:04:13.606855+00:00",
+  "settings": {
+    "origin_seconds": 21193772.0,
+    "slot_seconds": 900,
+    "train_days": 40,
+    "calibration_inner_days": 28,
+    "validation_days": 16,
+    "horizon_days": 126,
+    "gpu_nameplate_watts": 300.0,
+    "queue_allowance_slots": 24,
+    "random_seed": 34017,
+    "max_iter": 160,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40
+  },
+  "sources": {
+    "data/raw/mit_supercloud/scheduler_data.csv": "80c0b5bbe1c99b3920aa088bbc583fab01379d948c3ad7bcfa9ce524b0e9c092",
+    "data/raw/mit_supercloud/dcgm_verified_full.csv": "1b0a31722ef297745d9741ec0e68eeda8e40e2e3838fefaf61f1cac792c509c4"
+  },
+  "scope": "Retrospective revised protocol on previously inspected public source data; no prospective untouched holdout claim.",
+  "partition": "0-39 train (completed before cutoff); 40-55 model validation; 56-120 retrospective evaluation; 121-124 trace extension; day125 incomplete and excluded from daily replay",
+  "selection": "all valid GPU submissions, independent of telemetry availability; scoring population and attrition are reported separately",
+  "models": [
+    "historical",
+    "declaration_ridge",
+    "physical"
+  ],
+  "same_information": "job ID, user ID, submission time, declared GPUs/time limit/CPU/memory, partition, constraints, job type; no actual start/end, allocation, state, utilization, or outcome features",
+  "model_selection": "fixed hyperparameters, no evaluation-based tuning; both learned models retained",
+  "references": {
+    "time_unit": "https://slurm.schedmd.com/sacct.html",
+    "counter_retention": "https://docs.nvidia.com/datacenter/dcgm/latest/reference/command-line-reference/dcgmi/dcgmi-stats.html",
+    "source": "https://github.com/lbaolin/HPCA22_SuperCloud",
+    "v100_nameplate": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet-letter-fnl-web.pdf"
+  }
+}

@@ -1,0 +1,1 @@
+These notes describe the pre-November unit and execution reconstruction. They are historical records only. Current mathematics is in paper/sections; current evidence and review status are in reports/review/tsg_resolution.md. Experiments 1–32 retain their original versioned results and must not be cited as results of the corrected-unit model.

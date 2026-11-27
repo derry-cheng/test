@@ -25,3 +25,24 @@ data/raw/**/*.csv
 # Atomic figure writers may leave a temporary file after an interrupted run.
 **/.[!.]*.tmp
 **/*.tmp.npz
+
+# Reproducible local rendering and experiment progress logs.
+paper/figures/*.pptx.inspect.ndjson
+paper/figures/*.layout.json
+experiments/**/*.log
+
+# Immutable large generated CSVs are tracked losslessly as gzip archives.
+experiments/exp34_independent_verification/results/final/calibrated_job_manifest.csv
+experiments/exp34_independent_verification/results/final/ridge_job_manifest.csv
+experiments/exp34_independent_verification/results/final/scoring_labels.csv
+experiments/exp34_independent_verification/results/online_v2/calibrated_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v2/declaration_ridge_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v2/extra_trees_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v2/physical_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v2/scoring_labels.csv
+experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v3/declaration_ridge_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v3/extra_trees_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v3/physical_job_manifest.csv
+experiments/exp34_independent_verification/results/online_v3/scoring_labels.csv
+experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv

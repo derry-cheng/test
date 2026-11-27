@@ -1,45 +1,74 @@
-# Archive and repository status
+# Current revision and historical archives
 
-The uploaded `ai_dc_dr_verification_tsg_complete.tar(1).gz` stream was
-truncated and cannot by itself reproduce the study (`gzip: unexpected end of
-file`). The workspace has been completed with verified public source manifests
-and processed arrays; the large raw inputs are intentionally omitted from the
-working tree. It contains the source code, processed arrays, all 30 experiment directories,
-audit reports, tests, manuscript sources, editable figures, and generated
-results.
+## Current scientific record
 
-The expected raw-data sizes and SHA-256 hashes are retained in
-`data/processed/data_manifest.json`; the checked-in manifests and processed
-arrays match those hashes. The
-complete positive-energy scheduler--DCGM join contains 71,128 jobs, while the
-common 121-day tensor window used by Experiments 1--13 contains 68,662. The
-remaining 2,466 jobs are retained by the full-horizon Experiments 14 and 16.
-The repository should also be treated as
-a trace-driven benchmark, not as evidence from a co-located utility event. The
-network placement and workload-to-power scaling are declared scenario
-parameters, and the manuscript states this identification boundary explicitly.
-Experiment 19 stores 13,198,247 job--slot service variables over all 75,326
-scheduler submissions; the exact policy enumerates 7,306,622 admissible
-contiguous starts, while 71,128 execution matches are opened only for
-post-event scoring. Experiment 21 separates the fixed-nameplate deployable scale from its
-capacity-proportional stress profile; Experiment 22 replays the exact indexed
-job witness through N--1 settlement on the predeclared public PYPOWER RTS-24
-case after a zero-residual job-to-network aggregation check. Experiment 23
-adds a structurally distinct controlled event replay with a separate
-tariff-bearing LP and predeclared service floor, and
-Experiment 24 evaluates every finite non-islanding RTS-24 outage for frozen
-profiles. Experiment 25 validates the submit-time declaration boundary and
-binding-capacity stress cohort without using execution telemetry in the
-counterfactual. Experiment 27 adds the declaration-only runtime-complete
-common witness, its typed job/aggregation/GPU/capacity certificate, and the
-RTS-24 settlement replay; Experiment 28 audits the held-out risk tail, and
-Experiment 29 independently enumerates executable starts and reports target
-residuals. The
-tracked
-PGLib IEEE-118 file supports the separate cross-network/AC panels.
+Experiments 33–36 form the current revision. They use corrected integer-minute
+Slurm declarations, an explicit GPU-power reconstruction, information-timed
+forecasts, fixed execution plans, and complete-domain network audits. Exp34's
+main state-conditioned comparison covers 65 evaluation days. Exp33 retains
+200 scheduling cells, 135 feasible integer optima, ten strict realized
+admissions, and eight separate quote-domain certificates. Exp35 retains 200
+RTS-24 transfer cells with 96 evaluable inputs. Exp36's corrective AC layers
+certify 4,480/5,040 planned cells and 896/1,008 realized cells. Remaining entries
+have unavailable parent trajectories, with zero remaining numerical unknowns
+or converged limit violations in those layers.
 
-The large raw inputs remain outside the Git working tree because they exceed
-GitHub's ordinary per-file limit. Their public URLs, hashes, licenses, and the
-checked-in transport reconstruction procedure are part of the publication
-package. The locked processed tensor and compressed experiment checkpoints are
-stored directly so tests do not depend on an LFS smudge step.
+These results apply to their declared protocols. Current release checks keep
+scientific outcomes separate from code, data, and documentation integrity.
+No repository-wide assertion of universal baseline superiority or complete
+admission is made.
+
+## Historical aggregate study
+
+Experiments 1–32, their processed arrays, old audits, earlier review files, and
+the `run_all.py` orchestration remain available for reconstruction and
+diagnosis. Their original numerical values are historical. Old runtime
+witnesses and derived tables may contain the pre-correction Slurm unit
+interpretation and the earlier treatment of retained DCGM energy counters as
+full-job labels. They must not be silently pooled with Exp33–36.
+
+The normal `load_workload` path requires the current preprocessing schema and
+`slurm_timelimit_unit` marker. Missing or incompatible markers are rejected by
+default. Explicit archive-only checks can use the Python keyword
+`allow_legacy=True`. The historical `--stage data --force-preprocess` command
+can rebuild the aggregate data stage with minute units once its raw inputs
+are restored; that action does not replace the independent current manifests.
+
+Old fixed audit counts, compiled page counts, and full-chain certificate
+descriptions remain attributable to their own releases. They are not current
+release or manuscript acceptance criteria.
+
+## Retained revision diagnostics
+
+Exp34's static calibration and `online_v2` are retained. The latter's
+window-selection diagnostic included 176 labels completing after its cutoff;
+`online_v3` corrects that availability boundary. `paired_v3` and `state_v4`
+preserve identical paired scoring outcomes and expose the effect of allowed
+gate observations. The zero-reference component and its under-credit remain
+visible.
+
+Exp33 retains zero-closing-allowance protocols, the new declared 60-second
+closing contracts, core and Joint event estimates, and fixed/population-
+normalized replication. The procurement cap is a separate retrospective
+amendment. Original uncapped errors and economic ledgers remain in the index.
+An independent left join to the immutable planning inventory restores terminal
+infeasible rows omitted by the first incremental scorer; its original files
+and hashes remain unchanged.
+
+Exp35's incomplete-domain attempt is diagnostic; the current table restores
+all 200 declared cells. Exp36 preserves its initial dtype diagnostic and
+native-setpoint voltage results before the fixed-active-power reactive
+correction. No missing or failed parent is removed from the contingency
+denominator.
+
+## Raw data and rebuilding
+
+Large source CSVs are outside Git. Public origins, hashes, field semantics, and
+availability records accompany the current manifests; see `DATA.md` and
+Exp34's protocol. Compact forecasts, task decisions, accounting results, and
+network witnesses remain in the repository. The current source-based workflow
+does not depend on a historical archive upload.
+
+Use the current audit in `README.md` to verify saved evidence, and the explicit
+runner inventory in `experiments/README.md` for a separate reconstruction.
+The historical `--stage all` interface does not orchestrate Exp33–36.

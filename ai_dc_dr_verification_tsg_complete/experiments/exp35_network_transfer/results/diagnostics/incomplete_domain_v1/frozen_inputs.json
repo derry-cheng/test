@@ -1,0 +1,89 @@
+{
+  "frozen_at_utc": "2026-11-27T14:25:45.646848+00:00",
+  "protocol": {
+    "version": "rts24-same-profile-transfer-v1",
+    "scope": "Retrospective network transfer of all frozen Exp33 realized profiles; no task, model, budget, or event selection is performed here.",
+    "network": "PYPOWER case24_ieee_rts with native cost curves and all connected finite single-line outages",
+    "site_bus_internal_indices": [
+      2,
+      7,
+      14,
+      20
+    ],
+    "background_scenarios": [
+      {
+        "name": "event_080_recovery_050",
+        "event": 0.8,
+        "recovery": 0.5
+      },
+      {
+        "name": "event_090_recovery_075",
+        "event": 0.9,
+        "recovery": 0.75
+      }
+    ],
+    "branch_rating_factors": {
+      "nominal": 1.0,
+      "congested": 0.7
+    },
+    "payment_per_mwh_usd": 10.0,
+    "power_conversion": "Reuse the complete saved benchmark MW profile without any fitting or rescaling; original synchronized-copy factor remains 10000.",
+    "retention": "All 100 original cells times both background scenarios. Missing labels, missing executable plans, infeasible dispatch, and numerical unknowns remain explicit outcomes.",
+    "cpu_threads": 1
+  },
+  "source_scoring_manifest_sha256": "978b3c73d12d28a790906828d235bac3bab1975a3688c552c5a3c52dd22edca7",
+  "source_scored_results_sha256": "2ab04318d3651eb3fda3f6734c9ea8de507eb9c6007c683085f9d48eb1ee3e1e",
+  "profile_hashes": {
+    "day114_congested_service0.1_risk1_joint_spatial_risk_realized.npz": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+    "day114_congested_service0.1_risk1_mean_risk_only_realized.npz": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+    "day114_congested_service0.1_risk1_relax_then_project_realized.npz": "beb4dfab97dc69d1dfe4b6e35cce62b0623653f58dabfc1c2d00ba632244d728",
+    "day114_congested_service0.1_risk1_spatial_cost_realized.npz": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+    "day114_congested_service0.1_risk1_tail_risk_only_realized.npz": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+    "day114_nominal_service0.1_risk1_joint_spatial_risk_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day114_nominal_service0.1_risk1_mean_risk_only_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day114_nominal_service0.1_risk1_relax_then_project_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day114_nominal_service0.1_risk1_spatial_cost_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day114_nominal_service0.1_risk1_tail_risk_only_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day114_nominal_service0.1_risk1_temporal_risk_realized.npz": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+    "day122_nominal_service0.1_risk0.25_joint_spatial_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk0.25_relax_then_project_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk0.25_spatial_cost_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk0.25_temporal_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk1_joint_spatial_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk1_relax_then_project_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk1_spatial_cost_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.1_risk1_temporal_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.25_risk1_joint_spatial_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.25_risk1_relax_then_project_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.25_risk1_spatial_cost_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day122_nominal_service0.25_risk1_temporal_risk_realized.npz": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+    "day61_congested_service0.1_risk1_joint_spatial_risk_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_congested_service0.1_risk1_mean_risk_only_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_congested_service0.1_risk1_relax_then_project_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_congested_service0.1_risk1_spatial_cost_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_congested_service0.1_risk1_tail_risk_only_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_congested_service0.1_risk1_temporal_risk_realized.npz": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+    "day61_nominal_service0.1_risk1_joint_spatial_risk_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day61_nominal_service0.1_risk1_mean_risk_only_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day61_nominal_service0.1_risk1_relax_then_project_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day61_nominal_service0.1_risk1_spatial_cost_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day61_nominal_service0.1_risk1_tail_risk_only_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day61_nominal_service0.1_risk1_temporal_risk_realized.npz": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+    "day88_congested_service0.1_risk0.25_spatial_cost_realized.npz": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+    "day88_congested_service0.1_risk1_joint_spatial_risk_realized.npz": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+    "day88_congested_service0.1_risk1_mean_risk_only_realized.npz": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+    "day88_congested_service0.1_risk1_relax_then_project_realized.npz": "022b75fe65154dc1fe584a7b3460c4585306d7515bb33ad0cba5c5e050d68be0",
+    "day88_congested_service0.1_risk1_spatial_cost_realized.npz": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+    "day88_congested_service0.1_risk1_tail_risk_only_realized.npz": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+    "day88_nominal_service0.1_risk0.25_spatial_cost_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+    "day88_nominal_service0.1_risk1_joint_spatial_risk_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+    "day88_nominal_service0.1_risk1_mean_risk_only_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+    "day88_nominal_service0.1_risk1_relax_then_project_realized.npz": "2401b524a644737bf026ab873d37df32cdc41e9f0da984d37ba41a59bd63f961",
+    "day88_nominal_service0.1_risk1_spatial_cost_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+    "day88_nominal_service0.1_risk1_tail_risk_only_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+    "day88_nominal_service0.1_risk1_temporal_risk_realized.npz": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8"
+  },
+  "implementation_sha256": "159efe21dd3814b40f68623953085968d6cf182b4171f0d3fa0ccef836f5472c",
+  "network_implementation_sha256": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+  "cells": 192
+}

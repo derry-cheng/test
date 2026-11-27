@@ -1,0 +1,310 @@
+\section{Proposed Methodology}\label{sec:method}
+
+\subsection{Overall contract framework}
+
+Figure~\ref{fig:framework} connects three decisions: committing a calibrated
+workload baseline, selecting its executable response, and admitting payment
+after network and meter checks. The central design requirement is identity
+of the returned task schedule across these stages. A profile that passes a
+risk calculation cannot be replaced by a separately optimized profile for
+execution or valuation. Carry-in jobs retain their accepted start and site;
+pending jobs receive one destination and one continuous execution block.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0_framework.pdf}
+\caption{Contract framework. The committed task population and calibrated
+uncertainty enter one spatial execution problem. Risk and grid value are
+recomputed on its returned task blocks. A closed meter activates payment.}
+\label{fig:framework}
+\end{figure*}
+
+The accepted workload record contains an issuer identity and task-level
+resource entitlements. A canonical digest using the Secure Hash Algorithm
+256 (SHA-256) binds its contents at commitment
+\cite{nist2015fips1804}. The operator checks a submitted claim against the
+issuer's record before running the estimator. This separates record
+integrity from the resource authority that defines admissible work. The
+statistical model uses a whitelist of commitment-time metadata and past
+completed-task labels. Scoring reads an independent execution ledger only
+after the plan has been saved.
+
+The optimization objective contains electricity, queueing, and transfer
+costs. Risk, service, and security are constraints with physical units.
+This makes the service contract inspectable: reducing cost cannot silently
+relax its required response or exchange false credit for a smaller objective.
+The final program is a mixed-integer linear program (MILP), followed by
+independent reconstruction of its selected blocks and full-cycle dispatch.
+Linear programs (LPs) provide network evaluation. The fractional-task
+control relaxes task assignments while retaining exact binary risk rows.
+Standard convex and mixed-integer modeling principles are used throughout
+\cite{boyd2004convex}.
+
+\subsection{Calibrated baselines and original false-credit control}
+
+\input{sections/state_calibration}
+
+For a fixed event cell, write $a=\widehat b_{dt}$,
+$b=b^{0,\omega}_{dt}$, and $x=p^\omega_{dt}(z)$. The nested positive
+parts reduce exactly to
+\begin{equation}
+ \begin{aligned}
+ f(a,b,x)&=\left[a-\max(b,x)\right]_+\\
+ &=\begin{cases}
+  0,&a\leq b,\\
+  \min\{a-b,[a-x]_+\},&a>b.
+ \end{cases}
+ \end{aligned}
+ \label{eq:exactloss}
+\end{equation}
+Equation~(\ref{eq:exactloss}) is a capped positive part in the decision
+$x$. For $a>b$, the implementation introduces $v=[a-x]_+$ and
+$f=\min\{a-b,v\}$ with two binary disjunctions. Bounds on $x$ follow
+from the sum of admitted task powers, giving finite, data-derived
+linearization constants. These rows enforce equality even when risk is
+absent from the objective. Consequently, the direct false-credit
+constraints apply to the scenario event profile selected by the MILP.
+
+With $S=|\Omega|$, scenario losses
+$F_\omega(z)=\Delta t\sum_{d,t\in\mathcal E}f_{dt}^\omega(z)$ satisfy
+\begin{align}
+ S^{-1}\sum_\omega F_\omega(z)&\leq B_{\rm mean},
+ \label{eq:meanrisk}\\
+ F_\omega(z)-\nu-u_\omega&\leq0,\quad u_\omega\geq0,
+ \nonumber\\
+ \nu+k^{-1}\sum_\omega u_\omega&\leq B_{\rm tail}.
+ \label{eq:tailrisk}
+\end{align}
+The budgets and $k$ in (\ref{eq:meanrisk})--(\ref{eq:tailrisk}) are fixed
+before the scoring ledger is opened. Mean-only and tail-only controls
+remove the corresponding rows while retaining the workload, objective,
+positive service, and all other constraints.
+
+The baseline also retains an exact MSE admission
+condition. For the common event-cell set $\mathcal A=\mathcal D\times\mathcal E$,
+\begin{equation}
+ \frac{1}{S|\mathcal A|}\sum_{\omega,(d,t)\in\mathcal A}
+ (\widehat b_{dt}-b^{0,\omega}_{dt})^2\leq B_{\rm acc}.
+ \label{eq:accuracy}
+\end{equation}
+The budget is a fixed neighborhood of the validation-selected forecast's
+MSE on the same reference and power scale. Since the baseline is frozen,
+(\ref{eq:accuracy}) is checked before contract admission; changing the
+event schedule cannot improve its baseline accuracy. The closed-ledger
+evaluation repeats this exact calculation with the independently realized
+no-event reference.
+
+A complementary calibration certificate explains the relation between
+baseline error and credit risk. Define
+$A_h=\Delta t\sum_{\mathcal E_h}[\widehat b-b^0]_+$. Then
+\begin{equation}
+ F_h(\widehat b,m;b^0)\leq A_h\quad\text{for every matched meter }m.
+ \label{eq:transport}
+\end{equation}
+The pointwise inequality
+$[[a-c]_+-[b-c]_+]_+\leq[a-b]_+$ proves
+(\ref{eq:transport}) after summation. Monotonicity transfers the bound to
+the sum and to the top-$k$ mean of daily losses. Thus a calibrated bound on
+positive baseline error has a precise consequence for payment risk.
+The direct MILP rows can be tighter because they also use the planned
+event profile. Baseline error, uncapped credit, payable credit, and
+delivered response remain separate evaluation quantities.
+
+\subsection{Joint destination and continuous-runtime optimization}
+
+Spatial flexibility requires a destination decision in the executable
+model. Let $\ell_{jd}$ denote transfer duration from $s_j$ to $d$, and
+$U_j$ denote the accepted allocation reservation, with
+$R_j^\omega\leq U_j$ for every scenario. The admissible starts are
+$\Theta_{jd}=\{\theta\in\mathbb Z:\theta\geq\max(t_c,r_j)+\ell_{jd},
+\theta+U_j\leq d_j\}$. Binary $z_{jd\theta}$ selects a destination
+and a start. Assignment and scenario power are
+\begin{align}
+ \sum_{d\in\mathcal D_j}\sum_{\theta\in\Theta_{jd}}z_{jd\theta}&=1,
+ \quad z_{jd\theta}\in\{0,1\},\label{eq:assignment}\\
+ p_{dt}^\omega(z)&=p_{dt}^{\rm carry,\omega}
+ +\sum_{j,\theta}\bar w_j^\omega
+ \mathbf1\{\theta\leq t<\theta+R_j^\omega\}z_{jd\theta}.
+ \label{eq:profile}
+\end{align}
+The carry-in term includes fixed tasks and any separately declared fixed
+load. Equation~(\ref{eq:profile}) contains each task once and preserves its
+scenario energy. In particular, summing (\ref{eq:profile}) over the full
+horizon gives $\Delta t\sum_{d,t}(p_{dt}^\omega-p_{dt}^{\rm carry,\omega})
+=\sum_jE_j^\omega$. Every scenario uses the same destination and start.
+
+GPU capacity reserves each task through its accepted resource-release limit:
+\begin{equation}
+ a_{dt}^{\rm carry}+\sum_{j,\theta}a_j
+ \mathbf1\{\theta\leq t<\theta+U_j\}z_{jd\theta}
+ \leq\bar A_{dt}.
+ \label{eq:gpucap}
+\end{equation}
+Equation~(\ref{eq:gpucap}) protects the full allocated interval.
+Electrical limits additionally impose
+$p_{dt}^\omega(z)\leq\bar P_{dt}$ for all $\omega,d,t$. A migration
+occupies its source--destination link before execution begins. If
+$h_{ejd\theta t}$ is the data amount assigned to link $e$ in interval $t$,
+then
+\begin{equation}
+ \sum_{j,d,\theta}h_{ejd\theta t}z_{jd\theta}\leq\bar H_{et}.
+ \label{eq:bandwidth}
+\end{equation}
+The coefficients in (\ref{eq:bandwidth}) and the transfer delay in
+$\Theta_{jd}$ use the same transmission interval. Figure~\ref{fig:detail}
+illustrates how the choice of site and start changes event consumption
+while retaining a continuous service block.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_method_detail.pdf}
+\caption{Destination-and-start decision for one task. The selected task
+moves from site A to site B, completes its transfer before execution, and
+runs continuously through recovery. All risk and network checks use these
+same occupied intervals.}
+\label{fig:detail}
+\end{figure}
+
+Let $c_{jd\theta}$ be the expected electricity cost plus the declared
+queueing and transfer charges for a block. The full scheduling program is
+\begin{equation}
+ \begin{aligned}
+  \min_z\quad&\sum_{j,d,\theta}c_{jd\theta}z_{jd\theta}\\
+  \mathrm{s.t.}\quad&\text{(\ref{eq:meanrisk})--(\ref{eq:tailrisk}),
+     (\ref{eq:assignment})--(\ref{eq:bandwidth})},\\
+  &Q^\omega(z)\geq Q_{\min}>0,\quad\omega\in\Omega,\\
+  &\mathbf Np^\omega(z)\leq n,\quad\omega\in\Omega.
+ \end{aligned}
+ \label{eq:jointprogram}
+\end{equation}
+Here $\mathbf Np\leq n$ represents the declared affine preventive
+network policy, including the outage rows that policy supports. General
+economic redispatch is checked on the saved profile in the following
+stage. The objective coefficients are derived from energy and resource
+occupation, consistent with workload flexibility models
+\cite{cao2022flexibility,cao2024nonwire}. They contain no post-hoc
+target-following price or correction to the selected start times.
+
+For any realized resource occupancy within $L_j+\tau_j^{\rm close}$
+seconds, the same assignment retains its reservation and completion deadline.
+The closed-ledger check tests this seconds-level bound independently of
+interval rounding.
+Power and credit guarantees use the explicitly declared scenario domain.
+The returned schedule is reconstructed from the binary assignments.
+Independent checks evaluate completion, transfer timing, every occupied
+capacity row, energy conservation, service, and original false credit.
+Optimality is recorded with the solver's termination status and bound gap.
+An independent exhaustive enumeration supplies an implementation check on
+small coupled instances. For identical constraints and objective,
+fixed-site scheduling is a subset of (\ref{eq:jointprogram}); hence its
+global optimum cannot have lower cost than the spatial optimum. This
+set-inclusion result links the value of spatial flexibility to equal
+service and risk requirements.
+
+A service-capacity bound can screen a request before optimization. For the
+all-site product $\mathcal D_{\rm part}=\mathcal D$ used in the benchmark,
+consider an event beginning at the commitment gate with length $L_{\mathcal E}$;
+suppose its no-event pending tasks start at the gate. Set
+$\theta_j^{\max}=d_j-U_j-t_c$. Ignoring capacity, transfer, and network
+restrictions gives every task its latest start, so
+\begin{equation}
+ \begin{aligned}
+ \max_z\min_\omega Q^\omega(z)&\leq\min_\omega \overline Q^\omega,\\
+ \overline Q^\omega&=\Delta t\sum_j\bar w_j^\omega
+ \bigl[\min(R_j^\omega,L_{\mathcal E})\\[-2pt]
+ &\hspace{24pt}-\min\{R_j^\omega,[L_{\mathcal E}-\theta_j^{\max}]_+\}\bigr].
+ \end{aligned}
+ \label{eq:capacitybound}
+\end{equation}
+Event overlap decreases monotonically with start time, proving
+(\ref{eq:capacitybound}). A request exceeding this bound is outside the
+workload's service domain regardless of the network solver. Likewise,
+failure of the fixed-baseline condition (\ref{eq:accuracy}) makes the
+contract domain empty for every proposed service quantity.
+
+\subsection{Complete-cycle security and meter-backed settlement}
+
+The grid stage reads the reconstructed $p^\omega(z)$ without rescheduling
+tasks. The signed difference in (\ref{eq:netvalue}) accounts for event
+relief, destination load, and recovery. With a baseline nodal subgradient
+$\lambda_t^0\in\partial V_{N-1}(l_t^0)$, space--time remuneration is
+\begin{equation}
+ \Pi^{\rm ST}=\Delta t\sum_{t\in\mathcal W}
+ (\lambda_t^0)^\top\mathbf M(b_t^0-p_t(z)).
+ \label{eq:spacetime}
+\end{equation}
+Equation~(\ref{eq:spacetime}) is the established virtual-link accounting structure
+\cite{zhang2020virtuallinks,zhang2022remunerating}. Convexity gives
+$\Pi^{\rm ST}\geq\Delta V$, with equality when the compared demands
+share a supporting dispatch subgradient. Exact dispatch value therefore
+remains the grid-value benchmark when congestion changes the marginal
+regime.
+
+For each admitted scenario, the baseline dispatch must be feasible. A
+feasible event dispatch $g_t^\omega$ satisfying
+\begin{equation}
+ \begin{aligned}
+ \Delta t\sum_{t\in\mathcal W}\sum_i C_i(g_{it}^\omega)
+ &\leq C_0^\omega-V_{\min}^\omega,\\
+ C_0^\omega&=\Delta t\sum_{t\in\mathcal W}V_{N-1}(l_t^{0,\omega}).
+ \end{aligned}
+ \label{eq:valueadmission}
+\end{equation}
+certifies $\Delta V^\omega\geq V_{\min}^\omega$: optimal event dispatch
+cost is bounded above by the feasible dispatch cost on the left of
+(\ref{eq:valueadmission}). The implementation uses this as an admission
+check on the returned task schedule. Its domain contains every predeclared
+connected outage; any numerical unknown remains in the denominator.
+The same load mapping is used for an alternating-current (AC) audit when
+voltage and reactive-power information are available. For each declared
+snapshot and outage, nonreference generator active powers remain at the
+preventive DC dispatch. Voltage setpoints and reactive outputs can adjust
+within their native bounds; the reference generator balances losses within
+its original active-power bounds. An independently verified AC feasible
+point certifies that snapshot. The workload schedule remains fixed.
+
+Before commitment, set the contract ceiling to the mean calibrated
+no-event profile, $b^{\rm con}=S^{-1}\sum_\omega b^{0,\omega}$.
+After the event meter closes, intersect this ceiling with submitted credit
+and cap total payable energy at the procured quantity $Q^{\rm con}$:
+\begin{equation}
+ \begin{aligned}
+ q_{dt}^{\rm int}&=\min\{[\widehat b_{dt}-p^{\rm met}_{dt}]_+,
+                         [b^{\rm con}_{dt}-p^{\rm met}_{dt}]_+\},\\
+ \alpha&=\min\left\{1,\frac{Q^{\rm con}}
+                   {\Delta t\sum_{d,t\in\mathcal E}q_{dt}^{\rm int}}\right\},
+ \qquad q_{dt}^{\rm pay}=\alpha q_{dt}^{\rm int}.
+ \end{aligned}
+ \label{eq:payable}
+\end{equation}
+For a zero denominator, set $\alpha=0$. A fully procured contract requires
+$\Delta t\sum q^{\rm pay}=Q^{\rm con}$ as well as
+$Q^\omega\geq Q_{\min}$; these quantities address different contract checks.
+The response-energy component is
+$\Pi^{\rm en}=r^{\rm en}\Delta t\sum_{d,t\in\mathcal E}q_{dt}^{\rm pay}$,
+where $r^{\rm en}$ is in USD/MWh. Signed network value and this energy
+component retain distinct ledger entries. Reducing submitted credit by
+(\ref{eq:payable}) preserves the bound in (\ref{eq:transport}); positive
+delivery is established separately by (\ref{eq:delivery}). This ties
+physical service to the settlement boundary used in demand-response
+contracts \cite{satchidanandan2023twostage,chen2021incentive}.
+
+Let $C^{\rm res}$ contain queueing and transfer costs, and let
+$\Delta C^{\rm bill}$ be the operator's electricity-bill saving over
+$\mathcal W$. Social surplus, payer balance, and operator surplus are
+$\Delta V-C^{\rm res}$, $\Delta V-\Pi^{\rm en}$, and
+$\Pi^{\rm en}+\Delta C^{\rm bill}-C^{\rm res}$, respectively.
+The implemented admission rule requires positive conservative margin
+$\Delta V-C^{\rm res}-\Pi^{\rm en}$ and nonnegative operator surplus
+in every scenario and in the realized ledger. Generation cost and the
+retail electricity bill retain their separate accounting roles.
+
+The accepted service record supplies a limited but exact integrity
+property. A claim that changes an authenticated field is rejected before
+optimization. After task identities are matched, all estimator and solver
+inputs are retrieved from the issuer-owned record. Changes to excluded
+request fields then leave the model inputs, constraints, and payment ceiling
+unchanged under deterministic tie-breaking.
+For the same closed meter, (\ref{eq:payable}) then gives the same payment.
+This property depends on an independently issued entitlement; its empirical
+test varies requests while holding the completed workload fixed.

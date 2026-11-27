@@ -1,0 +1,2992 @@
+{
+  "schema_version": "nov27-current-revision-v1",
+  "created_at_utc": "2026-11-27T15:30:18.268272+00:00",
+  "root": "/workspace/scratch/f179474edcde/test/ai_dc_dr_verification_tsg_complete",
+  "scope": "Current Exp33--36 evidence and recursively included manuscript only; legacy448-check audit is not counted.",
+  "read_only_actions": "No training, experiment solves, pytest execution, LaTeX compilation, or source mutation.",
+  "evidence_code_integrity_pass": true,
+  "manuscript_integrity_pass": true,
+  "scientific_performance_targets_met": false,
+  "publication_acceptance_assessed": false,
+  "checks": [
+    {
+      "id": "exp33.complete_cells",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": 200,
+      "expected": 200
+    },
+    {
+      "id": "exp33.unique_global_cells",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": 200,
+      "expected": 200
+    },
+    {
+      "id": "exp33.metadata_columns",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "exp33.union_scope",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": "union of distinct retrospective protocols; paired comparisons must remain within the same suite/cohort/regime/request",
+      "expected": "Distinct protocols retain their paired-comparison domains"
+    },
+    {
+      "id": "exp33.union_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf",
+      "expected": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+    },
+    {
+      "id": "exp33.feasible_optimal_denominator",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "feasible": 135,
+        "optimal": 135,
+        "largest_gap": 1.326985821447938e-14,
+        "infeasible": 65
+      },
+      "expected": "135 feasible proven optima and 65 infeasible cells; numerical gaps <=1e-12"
+    },
+    {
+      "id": "exp33.input_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/closed_contract_results.csv",
+          "expected": "44321bb143ff9500d34392da8499aaad4257001c325e7ab55298c593df32fc4d",
+          "actual": "44321bb143ff9500d34392da8499aaad4257001c325e7ab55298c593df32fc4d",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/scale/closed_contract_results.csv",
+          "expected": "f379fb9916f5474a0eaf6d6a98f882d5e276d53ff1fb11c298e74b562069838f",
+          "actual": "f379fb9916f5474a0eaf6d6a98f882d5e276d53ff1fb11c298e74b562069838f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/strict_closed_contract_results.csv",
+          "expected": "d0457529ae908aa8018a5e0810afbdd70744d3e02ae7c5461e80cc2888b95971",
+          "actual": "d0457529ae908aa8018a5e0810afbdd70744d3e02ae7c5461e80cc2888b95971",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/strict_closed_contract_results.csv",
+          "expected": "f64fbd729a0f93875cacacb06f4257fe93bf4b7a5a0622b921921a25c3031378",
+          "actual": "f64fbd729a0f93875cacacb06f4257fe93bf4b7a5a0622b921921a25c3031378",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/normalized32_core/strict_closed_contract_results.csv",
+          "expected": "6f1c5a9a1ca281ccb6a4f7fa6615beee62e22dc68d6ec8fd056fddea509f9898",
+          "actual": "6f1c5a9a1ca281ccb6a4f7fa6615beee62e22dc68d6ec8fd056fddea509f9898",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/normalized32_joint/strict_closed_contract_results.csv",
+          "expected": "1fab45c37f8226e616cd5164a5419a94c9f5038afa45d0e3b078f76ae3f35792",
+          "actual": "1fab45c37f8226e616cd5164a5419a94c9f5038afa45d0e3b078f76ae3f35792",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/normalized64_core/strict_closed_contract_results.csv",
+          "expected": "8e603fd3e28459cd5337c9ce9425b2c57e8161f3a449e0a5c36eb061d7442c09",
+          "actual": "8e603fd3e28459cd5337c9ce9425b2c57e8161f3a449e0a5c36eb061d7442c09",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/normalized64_joint/strict_closed_contract_results.csv",
+          "expected": "ecdd3ace39275bee2f8c64c3ca48417c35abced7b70b26dec01ad2266b409ba9",
+          "actual": "ecdd3ace39275bee2f8c64c3ca48417c35abced7b70b26dec01ad2266b409ba9",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp33.recorded_denominators",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "complete_labels": 116,
+        "strict_realized_admissions": 10
+      },
+      "expected": {
+        "complete_labels": 116,
+        "strict_realized_admissions": 10
+      }
+    },
+    {
+      "id": "exp33.frozen_source_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/curve_interface.json",
+          "expected": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "actual": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/closing_protocol.json",
+          "expected": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "actual": "21336cd25b21df982a5bf383d446a87980408d974a0e09c55cf10a895cf85812",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_variant.py",
+          "expected": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "actual": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+          "expected": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "actual": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+          "expected": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "actual": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+          "expected": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "actual": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/protocol.json",
+          "expected": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "actual": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/scale_protocol.json",
+          "expected": "a5663aa344e866cde788619749b2c3f834b00608e78c8d313beb667d292ba770",
+          "actual": "a5663aa344e866cde788619749b2c3f834b00608e78c8d313beb667d292ba770",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run_scale.py",
+          "expected": "24b0f66578c0c18a065b4425f260995e35740eaf86afe565ed58148fced9d5ee",
+          "actual": "24b0f66578c0c18a065b4425f260995e35740eaf86afe565ed58148fced9d5ee",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/run.py",
+          "expected": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "actual": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/spatial_contract.py",
+          "expected": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "actual": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp33.fixed_accuracy_domain_certificate",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "cells": 8,
+        "mse_exceeds_fixed_budget": 8,
+        "oracle_calls": 0
+      },
+      "expected": "Eight retained joint-reference cells; fixed MSE excludes every service quote"
+    },
+    {
+      "id": "exp34.current_code_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "code/src/aicdr/calibration_contract.py",
+          "expected": "2d7edc60b0c32f77a49f48f1a95f60f78cc5195887e38c4fa8de234d7a419f34",
+          "actual": "2d7edc60b0c32f77a49f48f1a95f60f78cc5195887e38c4fa8de234d7a419f34",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/verification_rebuild.py",
+          "expected": "91c44bf0d15958375216ce194fa35617d8594e46c7c5f3d23cb8a4e6d38f2545",
+          "actual": "91c44bf0d15958375216ce194fa35617d8594e46c7c5f3d23cb8a4e6d38f2545",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/state_conditioned.py",
+          "expected": "2a770f8a7e2d31e1917163427a004a1299ba8c459ea7a1657c92b8a221f3b299",
+          "actual": "2a770f8a7e2d31e1917163427a004a1299ba8c459ea7a1657c92b8a221f3b299",
+          "matches": true
+        },
+        {
+          "path": "code/tests/test_verification_rebuild.py",
+          "expected": "f1aba94500d22c49bee14565d19a3beaf440224198a8b31dc0303ffde8c07289",
+          "actual": "f1aba94500d22c49bee14565d19a3beaf440224198a8b31dc0303ffde8c07289",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/calibrate.py",
+          "expected": "924f7934bc60b727db8a1cf9141ca7ed39f2121a0ba72436161c1292c6e2234b",
+          "actual": "924f7934bc60b727db8a1cf9141ca7ed39f2121a0ba72436161c1292c6e2234b",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/online_calibration.py",
+          "expected": "2f0d3f966d551eaefe60104e8b48284b445bd3ca2df16cf3f468b243fc1eb200",
+          "actual": "2f0d3f966d551eaefe60104e8b48284b445bd3ca2df16cf3f468b243fc1eb200",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/paired_replay.py",
+          "expected": "925df0c49b9fe10718b01603e39e1f306c67f11f99c0270a9c35b6576517c1de",
+          "actual": "925df0c49b9fe10718b01603e39e1f306c67f11f99c0270a9c35b6576517c1de",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/state_conditioned_replay.py",
+          "expected": "a5049e4a0132094beba850228bea64dc7230513def1d4e01faef24b0f104995e",
+          "actual": "a5049e4a0132094beba850228bea64dc7230513def1d4e01faef24b0f104995e",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp34.manuscript_snapshot_hash",
+      "category": "manuscript",
+      "status": "warning",
+      "required": false,
+      "observed": [
+        {
+          "path": "paper/sections/state_calibration.tex",
+          "expected": "d4ba7987584da7ba38f270d862d142ac2af3205fe0331ea6821510e4de083485",
+          "actual": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf",
+          "matches": false
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp34.protocol_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp34_independent_verification/configs/environment.json",
+          "expected": "ce233f77f954d768e692e7f86659e3ef4c996d3db20bba36a6790aa7c9fbe119",
+          "actual": "ce233f77f954d768e692e7f86659e3ef4c996d3db20bba36a6790aa7c9fbe119",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/online_v2.json",
+          "expected": "844eadbc7c919d7904289f4c6b10ee0a4be9e71b9b73c1576b011cf973622d4f",
+          "actual": "844eadbc7c919d7904289f4c6b10ee0a4be9e71b9b73c1576b011cf973622d4f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/online_v3.json",
+          "expected": "d3061fd53fa6995f1cd18a75d68177c690702fa7f0ac2afa9c3ff15aa7767874",
+          "actual": "d3061fd53fa6995f1cd18a75d68177c690702fa7f0ac2afa9c3ff15aa7767874",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/paired_v3.json",
+          "expected": "80aa709c6bbfa78a675653806836cfb05b4acda1a305e6f57371737b1f06630c",
+          "actual": "80aa709c6bbfa78a675653806836cfb05b4acda1a305e6f57371737b1f06630c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/paired_v3_metric_amendment.json",
+          "expected": "f8a7217ac117bd3e75cfcefdb1d9c06da68c2f5385c5225fe715ea8d2ba9d99e",
+          "actual": "f8a7217ac117bd3e75cfcefdb1d9c06da68c2f5385c5225fe715ea8d2ba9d99e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/protocol.json",
+          "expected": "9d0815d36bf489a8b5ecb1da49c3578a23ae06f031558058439928a9bf692b24",
+          "actual": "9d0815d36bf489a8b5ecb1da49c3578a23ae06f031558058439928a9bf692b24",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/configs/state_v4.json",
+          "expected": "5121aecc56e305bda770e14f676dcb7a9d8e4df046f106a68fa11c73ee7ff020",
+          "actual": "5121aecc56e305bda770e14f676dcb7a9d8e4df046f106a68fa11c73ee7ff020",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp34.common_source_clock",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": 21193772.0,
+      "expected": "One source-relative origin for all update gates"
+    },
+    {
+      "id": "exp34.causal_label_availability",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "online_fits": 57,
+        "state_fits": 13,
+        "late_online": 0,
+        "late_state": 0,
+        "late_validation": 0,
+        "validation_jobs": 6413
+      },
+      "expected": "All fitting/selection labels completed by their gate"
+    },
+    {
+      "id": "exp34.curve_interface_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+          "expected": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "actual": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/state_v4/calibration_pending_job_curves.csv",
+          "expected": "69ef938f8d0e1c23e57a6d0d95cd82cf44de46f1a532f5802b393096d22ac033",
+          "actual": "69ef938f8d0e1c23e57a6d0d95cd82cf44de46f1a532f5802b393096d22ac033",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp34.same_65_days",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "ConditionalWorkCurve": 65,
+        "DeclarationRidgeState": 65,
+        "ExtraTreesState": 65,
+        "HistoricalState": 65,
+        "Joint_0.5": 65,
+        "Joint_0.75": 65,
+        "Joint_1.0": 65,
+        "MeterPersistence": 65,
+        "PhysicalHGBState": 65,
+        "SingleProjection": 65,
+        "TotalOnly_0.5": 65,
+        "TotalOnly_0.75": 65,
+        "TotalOnly_1.0": 65
+      },
+      "expected": 65
+    },
+    {
+      "id": "exp34.pooled_f1_definition",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "exp34.identical_paired_outcomes",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "id": "exp34.block_interval_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "moving_block_7_primary": 40,
+        "iid_day_sensitivity": 40
+      },
+      "expected": null
+    },
+    {
+      "id": "exp34.saved_dedicated_tests",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "count": 15,
+        "passed": true
+      },
+      "expected": "15 passing dedicated tests at matching source hashes"
+    },
+    {
+      "id": "science.f1_target",
+      "category": "science",
+      "status": "fail",
+      "required": true,
+      "observed": 0.3746033095579085,
+      "expected": "0.9 < pooled F1 < 1"
+    },
+    {
+      "id": "science.all_metric_dominance",
+      "category": "science",
+      "status": "fail",
+      "required": true,
+      "observed": {
+        "nrmse": false,
+        "mean_false_credit_mwh": false,
+        "tail90_false_credit_mwh": false,
+        "mean_under_credit_mwh": false,
+        "f1": false
+      },
+      "expected": "Primary Joint policy at least as good as all matched baselines in each original metric"
+    },
+    {
+      "id": "exp35.complete_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "cells": 200,
+        "evaluated": 96,
+        "statuses": {
+          "evaluated": 96,
+          "no_executable_profile": 66,
+          "incomplete_scoring_labels": 38
+        }
+      },
+      "expected": {
+        "cells": 200,
+        "evaluated": 96
+      }
+    },
+    {
+      "id": "exp35.unique_cells",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "id": "exp35.result_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "674c7d6f65978404948ffccc08718caee27fae60cc6b4bc16d7d0960d96c4475",
+      "expected": "674c7d6f65978404948ffccc08718caee27fae60cc6b4bc16d7d0960d96c4475"
+    },
+    {
+      "id": "exp35.source_profiles",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_congested_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "actual": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_congested_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "actual": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_congested_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "beb4dfab97dc69d1dfe4b6e35cce62b0623653f58dabfc1c2d00ba632244d728",
+          "actual": "beb4dfab97dc69d1dfe4b6e35cce62b0623653f58dabfc1c2d00ba632244d728",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_congested_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "actual": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_congested_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "actual": "a216b45efaa7c06be2bdf13011d20dc007fb1f9a92332dbd635750d93dc63e47",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day114_nominal_service0.1_risk1_temporal_risk_realized.npz",
+          "expected": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "actual": "6668191c2f49bef70d6e8b71c6b85d0303be945a44bd8ce892ca23cc5a546f5e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk0.25_joint_spatial_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk0.25_relax_then_project_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk0.25_spatial_cost_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk0.25_temporal_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.1_risk1_temporal_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.25_risk1_joint_spatial_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.25_risk1_relax_then_project_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.25_risk1_spatial_cost_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day122_nominal_service0.25_risk1_temporal_risk_realized.npz",
+          "expected": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "actual": "ae39e7b5ac4482f4000293aa6fbc7e48c83df43609e332b51ec8fe76b4cc10be",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_congested_service0.1_risk1_temporal_risk_realized.npz",
+          "expected": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "actual": "eec9eb69df6819d6832a0e7721286bcb5063fc1e8ad09595f4e54d0fd6424f42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day61_nominal_service0.1_risk1_temporal_risk_realized.npz",
+          "expected": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "actual": "215061d4114b9b2d5846ae850d8b47da52085ab45c10787d382b9a6363b977a2",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk0.25_spatial_cost_realized.npz",
+          "expected": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "actual": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "actual": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "actual": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "022b75fe65154dc1fe584a7b3460c4585306d7515bb33ad0cba5c5e050d68be0",
+          "actual": "022b75fe65154dc1fe584a7b3460c4585306d7515bb33ad0cba5c5e050d68be0",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "actual": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_congested_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "actual": "060bcbca59513b3d3ff485cceb2efab9290a022dee2a38829119e1579819d57e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk0.25_spatial_cost_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_joint_spatial_risk_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_mean_risk_only_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_relax_then_project_realized.npz",
+          "expected": "2401b524a644737bf026ab873d37df32cdc41e9f0da984d37ba41a59bd63f961",
+          "actual": "2401b524a644737bf026ab873d37df32cdc41e9f0da984d37ba41a59bd63f961",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_spatial_cost_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_tail_risk_only_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/trajectories/day88_nominal_service0.1_risk1_temporal_risk_realized.npz",
+          "expected": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "actual": "36f930f879ce7b4f26060632b86f79ffa2cedd60ad39d7790241236d950d59b8",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp35.source_ledgers",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/scoring_manifest.json",
+          "expected": "978b3c73d12d28a790906828d235bac3bab1975a3688c552c5a3c52dd22edca7",
+          "actual": "978b3c73d12d28a790906828d235bac3bab1975a3688c552c5a3c52dd22edca7",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/scored_results.csv",
+          "expected": "2ab04318d3651eb3fda3f6734c9ea8de507eb9c6007c683085f9d48eb1ee3e1e",
+          "actual": "2ab04318d3651eb3fda3f6734c9ea8de507eb9c6007c683085f9d48eb1ee3e1e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/final/planning_results.csv",
+          "expected": "9695d552e43498ec73ea28ce2560fb4a171c5c0359ee2bcc4dfb52827d3658e6",
+          "actual": "9695d552e43498ec73ea28ce2560fb4a171c5c0359ee2bcc4dfb52827d3658e6",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp35.connected_outage_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        37.0
+      ],
+      "expected": [
+        37
+      ]
+    },
+    {
+      "id": "exp36.planned.fixed_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "rows": 5040,
+        "unique": 5040,
+        "domain_rows": 5040,
+        "parents": 36
+      },
+      "expected": {
+        "rows": 5040,
+        "parents": 36
+      }
+    },
+    {
+      "id": "exp36.planned.outcome_denominator",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 4160,
+        "limit_violation": 320,
+        "unknown": 0,
+        "unavailable": 560,
+        "total": 5040
+      },
+      "expected": 5040
+    },
+    {
+      "id": "exp36.planned.row_outcomes",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 4160,
+        "converged_limit_violation": 320,
+        "numerical_unknown": 0,
+        "unavailable": 560
+      },
+      "expected": "One exhaustive outcome per declared cell and agreement with summary"
+    },
+    {
+      "id": "exp36.planned.output_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/results/planned/ac_cell_results.csv",
+          "expected": "1ea85eb971d21280b97df2a91df56785deb54ab94bad40b3689963160c7391bf",
+          "actual": "1ea85eb971d21280b97df2a91df56785deb54ab94bad40b3689963160c7391bf",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/unique_case_results.csv",
+          "expected": "aaae63959a875f788a019cc46c9920585363958310f270d82ccb98e50a658fff",
+          "actual": "aaae63959a875f788a019cc46c9920585363958310f270d82ccb98e50a658fff",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/solver_attempts.csv",
+          "expected": "b0c0ae38b5c87200d25b32cf9b8f3e719e3c08707d8f738d82afbcee41bd8f14",
+          "actual": "b0c0ae38b5c87200d25b32cf9b8f3e719e3c08707d8f738d82afbcee41bd8f14",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/summary.csv",
+          "expected": "3995b72b6cedae7dc1de84882fb90eae55842ed61ff44aadd43952dcfdbc3c47",
+          "actual": "3995b72b6cedae7dc1de84882fb90eae55842ed61ff44aadd43952dcfdbc3c47",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.planned.input_freeze_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "80fbf38de5cedf97bd770bfcb7e763770efb62c3255a9c5128515f6bc9a45882",
+      "expected": "80fbf38de5cedf97bd770bfcb7e763770efb62c3255a9c5128515f6bc9a45882"
+    },
+    {
+      "id": "exp36.planned.source_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/protocol.json",
+          "expected": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+          "actual": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/run.py",
+          "expected": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "actual": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/optimization.py",
+          "expected": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+          "actual": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/ac_common_domain.py",
+          "expected": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+          "actual": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "vendor/pypower/runpf.py",
+          "expected": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+          "actual": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/planning_results.csv",
+          "expected": "a6c951cc7cf2e5166980ba48eb56a0decd533bbecf3b2689ca5ddd2912d7f8ad",
+          "actual": "a6c951cc7cf2e5166980ba48eb56a0decd533bbecf3b2689ca5ddd2912d7f8ad",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json",
+          "expected": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+          "actual": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/decisions_frozen.json",
+          "expected": "b7b4fc30f2c1f15fc0a5617b71df3f9773533b566177cc02462552f400c6e579",
+          "actual": "b7b4fc30f2c1f15fc0a5617b71df3f9773533b566177cc02462552f400c6e579",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_joint_spatial_risk.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_spatial_cost.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_temporal_risk.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_joint_spatial_risk.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_spatial_cost.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_temporal_risk.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_joint_spatial_risk.npz",
+          "expected": "b4b560dbc9524690cad0828c194064b55b3a83a0052966f03897d0312bda67bb",
+          "actual": "b4b560dbc9524690cad0828c194064b55b3a83a0052966f03897d0312bda67bb",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_spatial_cost.npz",
+          "expected": "cb4ae46b27934bfe67887df1833f1da9131856e402a76e8728ceafa1a132cd2c",
+          "actual": "cb4ae46b27934bfe67887df1833f1da9131856e402a76e8728ceafa1a132cd2c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_joint_spatial_risk.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_spatial_cost.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_temporal_risk.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_joint_spatial_risk.npz",
+          "expected": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "actual": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_spatial_cost.npz",
+          "expected": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "actual": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/planning_results.csv",
+          "expected": "347872f1738e5cde77285fa2153e7d85fc916a337f46d92f3d1d9de346bcf73c",
+          "actual": "347872f1738e5cde77285fa2153e7d85fc916a337f46d92f3d1d9de346bcf73c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json",
+          "expected": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+          "actual": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/decisions_frozen.json",
+          "expected": "c65977ddca4ac03893a52990cc4bd02ee35f78133fd5384ef4ccb378d43ef1ed",
+          "actual": "c65977ddca4ac03893a52990cc4bd02ee35f78133fd5384ef4ccb378d43ef1ed",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_joint_spatial_risk.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_spatial_cost.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_temporal_risk.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_joint_spatial_risk.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_spatial_cost.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_temporal_risk.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_joint_spatial_risk.npz",
+          "expected": "2f30f68d11d951d5c216408adff7402b362606dabcbef7cef40b430b2c628aa3",
+          "actual": "2f30f68d11d951d5c216408adff7402b362606dabcbef7cef40b430b2c628aa3",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_spatial_cost.npz",
+          "expected": "f1d4f32f13fc20691da64312cfa8fb57604bb29271bd7f930f87f88f686b4693",
+          "actual": "f1d4f32f13fc20691da64312cfa8fb57604bb29271bd7f930f87f88f686b4693",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk.npz",
+          "expected": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "actual": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_spatial_cost.npz",
+          "expected": "340060fb43721ea8aab80058ddfd9c80a1a921abf3fe6950d04a40518a93e79d",
+          "actual": "340060fb43721ea8aab80058ddfd9c80a1a921abf3fe6950d04a40518a93e79d",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_temporal_risk.npz",
+          "expected": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "actual": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_joint_spatial_risk.npz",
+          "expected": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "actual": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_spatial_cost.npz",
+          "expected": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "actual": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.realized.fixed_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "rows": 1008,
+        "unique": 1008,
+        "domain_rows": 1008,
+        "parents": 36
+      },
+      "expected": {
+        "rows": 1008,
+        "parents": 36
+      }
+    },
+    {
+      "id": "exp36.realized.outcome_denominator",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 832,
+        "limit_violation": 64,
+        "unknown": 0,
+        "unavailable": 112,
+        "total": 1008
+      },
+      "expected": 1008
+    },
+    {
+      "id": "exp36.realized.row_outcomes",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 832,
+        "converged_limit_violation": 64,
+        "numerical_unknown": 0,
+        "unavailable": 112
+      },
+      "expected": "One exhaustive outcome per declared cell and agreement with summary"
+    },
+    {
+      "id": "exp36.realized.output_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/results/realized/ac_cell_results.csv",
+          "expected": "b97023cbf2f6417ef78e5aa5ba3c9d8fe753efa6de1c88b6679d5d2056b1e958",
+          "actual": "b97023cbf2f6417ef78e5aa5ba3c9d8fe753efa6de1c88b6679d5d2056b1e958",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/unique_case_results.csv",
+          "expected": "41768f4236a4f4f581c1272c4f638852111255e0e73b1f9949700394450b6fc1",
+          "actual": "41768f4236a4f4f581c1272c4f638852111255e0e73b1f9949700394450b6fc1",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/solver_attempts.csv",
+          "expected": "91bbe1786f49989bc1c4866e9fd5a9dfbcd2343adcd8f17540c3f47a48119960",
+          "actual": "91bbe1786f49989bc1c4866e9fd5a9dfbcd2343adcd8f17540c3f47a48119960",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/summary.csv",
+          "expected": "eea9ae29b0c36fdc325eac98a3f8a8ed8cffc005c23c2638ca9236cc22d3d867",
+          "actual": "eea9ae29b0c36fdc325eac98a3f8a8ed8cffc005c23c2638ca9236cc22d3d867",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.realized.input_freeze_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "6fc7171f5608bbf3f771f706355f0b6892ccd004f9fdd60e81676c85299b7cc9",
+      "expected": "6fc7171f5608bbf3f771f706355f0b6892ccd004f9fdd60e81676c85299b7cc9"
+    },
+    {
+      "id": "exp36.realized.source_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/protocol.json",
+          "expected": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+          "actual": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/run.py",
+          "expected": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "actual": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/optimization.py",
+          "expected": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+          "actual": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+          "matches": true
+        },
+        {
+          "path": "code/src/aicdr/ac_common_domain.py",
+          "expected": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+          "actual": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/network.py",
+          "expected": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "actual": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+          "matches": true
+        },
+        {
+          "path": "vendor/pypower/runpf.py",
+          "expected": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+          "actual": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/planning_results.csv",
+          "expected": "a6c951cc7cf2e5166980ba48eb56a0decd533bbecf3b2689ca5ddd2912d7f8ad",
+          "actual": "a6c951cc7cf2e5166980ba48eb56a0decd533bbecf3b2689ca5ddd2912d7f8ad",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json",
+          "expected": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+          "actual": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/decisions_frozen.json",
+          "expected": "b7b4fc30f2c1f15fc0a5617b71df3f9773533b566177cc02462552f400c6e579",
+          "actual": "b7b4fc30f2c1f15fc0a5617b71df3f9773533b566177cc02462552f400c6e579",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/scored_results.csv",
+          "expected": "6bae2e48079c579b38c788066121393d2f37af16b089249c2193f422a45a250f",
+          "actual": "6bae2e48079c579b38c788066121393d2f37af16b089249c2193f422a45a250f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/scoring_manifest.json",
+          "expected": "a49bf0efd611bec397955c3633b8bd4f00bbd1aa8c2ae5a088c63caf9f224f48",
+          "actual": "a49bf0efd611bec397955c3633b8bd4f00bbd1aa8c2ae5a088c63caf9f224f48",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_joint_spatial_risk.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_joint_spatial_risk_realized.npz",
+          "expected": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "actual": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_spatial_cost.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_spatial_cost_realized.npz",
+          "expected": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "actual": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_temporal_risk.npz",
+          "expected": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "actual": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_temporal_risk_realized.npz",
+          "expected": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "actual": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_joint_spatial_risk.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_realized.npz",
+          "expected": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "actual": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_spatial_cost.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_spatial_cost_realized.npz",
+          "expected": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "actual": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_temporal_risk.npz",
+          "expected": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "actual": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_temporal_risk_realized.npz",
+          "expected": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "actual": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_joint_spatial_risk.npz",
+          "expected": "b4b560dbc9524690cad0828c194064b55b3a83a0052966f03897d0312bda67bb",
+          "actual": "b4b560dbc9524690cad0828c194064b55b3a83a0052966f03897d0312bda67bb",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_joint_spatial_risk_realized.npz",
+          "expected": "3e4af7beb5b5569e0c75da89b47ddb62beb578616c456e7557e26b43b23bc7fe",
+          "actual": "3e4af7beb5b5569e0c75da89b47ddb62beb578616c456e7557e26b43b23bc7fe",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_spatial_cost.npz",
+          "expected": "cb4ae46b27934bfe67887df1833f1da9131856e402a76e8728ceafa1a132cd2c",
+          "actual": "cb4ae46b27934bfe67887df1833f1da9131856e402a76e8728ceafa1a132cd2c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_spatial_cost_realized.npz",
+          "expected": "6f46f92441cbb2ef9c93fec2d895b7d08e171ccf3a24d42f903aa5e43891db9e",
+          "actual": "6f46f92441cbb2ef9c93fec2d895b7d08e171ccf3a24d42f903aa5e43891db9e",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_joint_spatial_risk.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_realized.npz",
+          "expected": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "actual": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_spatial_cost.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_spatial_cost_realized.npz",
+          "expected": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "actual": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_temporal_risk.npz",
+          "expected": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "actual": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_temporal_risk_realized.npz",
+          "expected": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "actual": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_joint_spatial_risk.npz",
+          "expected": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "actual": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_joint_spatial_risk_realized.npz",
+          "expected": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+          "actual": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_spatial_cost.npz",
+          "expected": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "actual": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_spatial_cost_realized.npz",
+          "expected": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+          "actual": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+          "expected": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "actual": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost_realized.npz",
+          "expected": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "actual": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk.npz",
+          "expected": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "actual": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_realized.npz",
+          "expected": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "actual": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/planning_results.csv",
+          "expected": "347872f1738e5cde77285fa2153e7d85fc916a337f46d92f3d1d9de346bcf73c",
+          "actual": "347872f1738e5cde77285fa2153e7d85fc916a337f46d92f3d1d9de346bcf73c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json",
+          "expected": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+          "actual": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/decisions_frozen.json",
+          "expected": "c65977ddca4ac03893a52990cc4bd02ee35f78133fd5384ef4ccb378d43ef1ed",
+          "actual": "c65977ddca4ac03893a52990cc4bd02ee35f78133fd5384ef4ccb378d43ef1ed",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/scored_results.csv",
+          "expected": "d8803af86b181131c8ac95ce70ebd52c044527cb6b561f91ded6b1c2f5df4e19",
+          "actual": "d8803af86b181131c8ac95ce70ebd52c044527cb6b561f91ded6b1c2f5df4e19",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/scoring_manifest.json",
+          "expected": "7f23ade138c2c1b906a02040b89732247ac3b2ea41c78c877db1ba701758d51b",
+          "actual": "7f23ade138c2c1b906a02040b89732247ac3b2ea41c78c877db1ba701758d51b",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_joint_spatial_risk.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_joint_spatial_risk_realized.npz",
+          "expected": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "actual": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_spatial_cost.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_spatial_cost_realized.npz",
+          "expected": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "actual": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_temporal_risk.npz",
+          "expected": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "actual": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_temporal_risk_realized.npz",
+          "expected": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "actual": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_joint_spatial_risk.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_joint_spatial_risk_realized.npz",
+          "expected": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "actual": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_spatial_cost.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_spatial_cost_realized.npz",
+          "expected": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "actual": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_temporal_risk.npz",
+          "expected": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "actual": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_temporal_risk_realized.npz",
+          "expected": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "actual": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_joint_spatial_risk.npz",
+          "expected": "2f30f68d11d951d5c216408adff7402b362606dabcbef7cef40b430b2c628aa3",
+          "actual": "2f30f68d11d951d5c216408adff7402b362606dabcbef7cef40b430b2c628aa3",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_realized.npz",
+          "expected": "2b304ac0281d02b7165afbf6a4e5981408da75ed7d5da718fb48e8f36452abf0",
+          "actual": "2b304ac0281d02b7165afbf6a4e5981408da75ed7d5da718fb48e8f36452abf0",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_spatial_cost.npz",
+          "expected": "f1d4f32f13fc20691da64312cfa8fb57604bb29271bd7f930f87f88f686b4693",
+          "actual": "f1d4f32f13fc20691da64312cfa8fb57604bb29271bd7f930f87f88f686b4693",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_spatial_cost_realized.npz",
+          "expected": "f7f326134ee5a8de4b356bfd527aaefada43a9a40c864027a33a1f6781bbd044",
+          "actual": "f7f326134ee5a8de4b356bfd527aaefada43a9a40c864027a33a1f6781bbd044",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk.npz",
+          "expected": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "actual": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_realized.npz",
+          "expected": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+          "actual": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_spatial_cost.npz",
+          "expected": "340060fb43721ea8aab80058ddfd9c80a1a921abf3fe6950d04a40518a93e79d",
+          "actual": "340060fb43721ea8aab80058ddfd9c80a1a921abf3fe6950d04a40518a93e79d",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_spatial_cost_realized.npz",
+          "expected": "10950d245af8a296e5bde6413d2eacf9d454c232f125751b0d238947aab57772",
+          "actual": "10950d245af8a296e5bde6413d2eacf9d454c232f125751b0d238947aab57772",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_temporal_risk.npz",
+          "expected": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "actual": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_temporal_risk_realized.npz",
+          "expected": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+          "actual": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_joint_spatial_risk.npz",
+          "expected": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "actual": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_realized.npz",
+          "expected": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+          "actual": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_spatial_cost.npz",
+          "expected": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "actual": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_spatial_cost_realized.npz",
+          "expected": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+          "actual": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+          "expected": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "actual": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost_realized.npz",
+          "expected": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "actual": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk.npz",
+          "expected": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "actual": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_realized.npz",
+          "expected": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "actual": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.planned_reactive.fixed_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "rows": 5040,
+        "unique": 5040,
+        "domain_rows": 5040,
+        "parents": 36
+      },
+      "expected": {
+        "rows": 5040,
+        "parents": 36
+      }
+    },
+    {
+      "id": "exp36.planned_reactive.outcome_denominator",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 4480,
+        "limit_violation": 0,
+        "unknown": 0,
+        "unavailable": 560,
+        "total": 5040
+      },
+      "expected": 5040
+    },
+    {
+      "id": "exp36.planned_reactive.row_outcomes",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 4480,
+        "converged_limit_violation": 0,
+        "numerical_unknown": 0,
+        "unavailable": 560
+      },
+      "expected": "One exhaustive outcome per declared cell and agreement with summary"
+    },
+    {
+      "id": "exp36.planned_reactive.output_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/unique_case_results.csv",
+          "expected": "01c145ceaf620ff131836655756c84dad31af3b41a8cfe14593006b7bfe9b0c3",
+          "actual": "01c145ceaf620ff131836655756c84dad31af3b41a8cfe14593006b7bfe9b0c3",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/ac_cell_results.csv",
+          "expected": "7b503de67da3ca0ee1a04f46d542e415b58293047a4ba453e7784604e6e0aeee",
+          "actual": "7b503de67da3ca0ee1a04f46d542e415b58293047a4ba453e7784604e6e0aeee",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+          "expected": "7f96be293847d73ba3839601958c7ad4f101ca2473906f2e6ef80608a9919dd5",
+          "actual": "7f96be293847d73ba3839601958c7ad4f101ca2473906f2e6ef80608a9919dd5",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/solver_attempts.csv",
+          "expected": "47ed48a93089ca7380d4bdebba8ce0c74c77873712761429f5882fd4a1eeddc6",
+          "actual": "47ed48a93089ca7380d4bdebba8ce0c74c77873712761429f5882fd4a1eeddc6",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned_reactive/reactive_witnesses.npz",
+          "expected": "85676261fdb111f49e82f53df1539be2525c572e2fd22e6aeedb18cad47bc292",
+          "actual": "85676261fdb111f49e82f53df1539be2525c572e2fd22e6aeedb18cad47bc292",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.planned_reactive.input_freeze_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "7334225f137f7a338ff548c1dd1061ce7dfc0c00b5ff3d7a531e9b446a6a29b0",
+      "expected": "7334225f137f7a338ff548c1dd1061ce7dfc0c00b5ff3d7a531e9b446a6a29b0"
+    },
+    {
+      "id": "exp36.planned_reactive.source_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/reactive_protocol.json",
+          "expected": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+          "actual": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/reactive_recourse.py",
+          "expected": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+          "actual": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/run.py",
+          "expected": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "actual": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/input_freeze.json",
+          "expected": "80fbf38de5cedf97bd770bfcb7e763770efb62c3255a9c5128515f6bc9a45882",
+          "actual": "80fbf38de5cedf97bd770bfcb7e763770efb62c3255a9c5128515f6bc9a45882",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/unique_case_results.csv",
+          "expected": "aaae63959a875f788a019cc46c9920585363958310f270d82ccb98e50a658fff",
+          "actual": "aaae63959a875f788a019cc46c9920585363958310f270d82ccb98e50a658fff",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/ac_cell_results.csv",
+          "expected": "1ea85eb971d21280b97df2a91df56785deb54ab94bad40b3689963160c7391bf",
+          "actual": "1ea85eb971d21280b97df2a91df56785deb54ab94bad40b3689963160c7391bf",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/planned/frozen_electrical_inputs.npz",
+          "expected": "2120653d8aa12123ddc64800b8b14330b3c0a98977f369cc68781e0abef51524",
+          "actual": "2120653d8aa12123ddc64800b8b14330b3c0a98977f369cc68781e0abef51524",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.realized_reactive.fixed_domain",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "rows": 1008,
+        "unique": 1008,
+        "domain_rows": 1008,
+        "parents": 36
+      },
+      "expected": {
+        "rows": 1008,
+        "parents": 36
+      }
+    },
+    {
+      "id": "exp36.realized_reactive.outcome_denominator",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 896,
+        "limit_violation": 0,
+        "unknown": 0,
+        "unavailable": 112,
+        "total": 1008
+      },
+      "expected": 1008
+    },
+    {
+      "id": "exp36.realized_reactive.row_outcomes",
+      "category": "evidence",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "certified": 896,
+        "converged_limit_violation": 0,
+        "numerical_unknown": 0,
+        "unavailable": 112
+      },
+      "expected": "One exhaustive outcome per declared cell and agreement with summary"
+    },
+    {
+      "id": "exp36.realized_reactive.output_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/unique_case_results.csv",
+          "expected": "26178a2ab5408e35116ff2014398962d835954e083490d55fbf150123a8b9b05",
+          "actual": "26178a2ab5408e35116ff2014398962d835954e083490d55fbf150123a8b9b05",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/ac_cell_results.csv",
+          "expected": "d371330f645a9b49d1b5ab6dde3229e6b79108fb3f4726b260640cc4d3ad26ec",
+          "actual": "d371330f645a9b49d1b5ab6dde3229e6b79108fb3f4726b260640cc4d3ad26ec",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/summary.csv",
+          "expected": "2adc4fcf64afcc2c67b81dd63bbdd973311bd007b1856aceec57d095ddfe72d4",
+          "actual": "2adc4fcf64afcc2c67b81dd63bbdd973311bd007b1856aceec57d095ddfe72d4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/solver_attempts.csv",
+          "expected": "9b012f6ebc38cd03471a75769ae73adcbb8f45e31b46529785698a49437be359",
+          "actual": "9b012f6ebc38cd03471a75769ae73adcbb8f45e31b46529785698a49437be359",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized_reactive/reactive_witnesses.npz",
+          "expected": "b95d9e4c0ec60726be8b27864f74416bc60cd0f770730122da92ab1bb8570812",
+          "actual": "b95d9e4c0ec60726be8b27864f74416bc60cd0f770730122da92ab1bb8570812",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "exp36.realized_reactive.input_freeze_hash",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": "9eefd9e77a69a268ee624cc2d02d88e47d62704a7a842a1ed655f34bd068efed",
+      "expected": "9eefd9e77a69a268ee624cc2d02d88e47d62704a7a842a1ed655f34bd068efed"
+    },
+    {
+      "id": "exp36.realized_reactive.source_hashes",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "experiments/exp36_current_ac/reactive_protocol.json",
+          "expected": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+          "actual": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/reactive_recourse.py",
+          "expected": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+          "actual": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/run.py",
+          "expected": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "actual": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/input_freeze.json",
+          "expected": "6fc7171f5608bbf3f771f706355f0b6892ccd004f9fdd60e81676c85299b7cc9",
+          "actual": "6fc7171f5608bbf3f771f706355f0b6892ccd004f9fdd60e81676c85299b7cc9",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/unique_case_results.csv",
+          "expected": "41768f4236a4f4f581c1272c4f638852111255e0e73b1f9949700394450b6fc1",
+          "actual": "41768f4236a4f4f581c1272c4f638852111255e0e73b1f9949700394450b6fc1",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/ac_cell_results.csv",
+          "expected": "b97023cbf2f6417ef78e5aa5ba3c9d8fe753efa6de1c88b6679d5d2056b1e958",
+          "actual": "b97023cbf2f6417ef78e5aa5ba3c9d8fe753efa6de1c88b6679d5d2056b1e958",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp36_current_ac/results/realized/frozen_electrical_inputs.npz",
+          "expected": "37a324c62233ca32d15b52711eca1adabfc249f6258938485445855035b7438e",
+          "actual": "37a324c62233ca32d15b52711eca1adabfc249f6258938485445855035b7438e",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "paper.recursive_inputs",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        "paper/main.tex",
+        "paper/sections/system_model.tex",
+        "paper/sections/methodology.tex",
+        "paper/sections/state_calibration.tex",
+        "paper/sections/experiments.tex",
+        "paper/tables/verification.tex",
+        "paper/tables/execution.tex",
+        "paper/tables/network.tex",
+        "paper/tables/integrity.tex"
+      ],
+      "expected": null
+    },
+    {
+      "id": "paper.unique_labels",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {},
+      "expected": {}
+    },
+    {
+      "id": "paper.resolved_references",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "paper.cited_equations_figures_tables",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "paper.figure_captions_labels",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "count": 4,
+        "missing": []
+      },
+      "expected": null
+    },
+    {
+      "id": "paper.table_captions_labels",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "count": 5,
+        "missing": []
+      },
+      "expected": null
+    },
+    {
+      "id": "paper.table_count",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": 5,
+      "expected": "at most5"
+    },
+    {
+      "id": "paper.citation_count",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": 35,
+      "expected": "30--35 unique cited works"
+    },
+    {
+      "id": "paper.citations_exist",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "id": "paper.abstract_words",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": 191,
+      "expected": "150--200"
+    },
+    {
+      "id": "paper.pdf_page_limit",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "pages": 10,
+        "error": null
+      },
+      "expected": "at most10"
+    },
+    {
+      "id": "paper.figure_assets_exist",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "assets": [
+          "paper/figures/fig0_framework.pdf",
+          "paper/figures/fig_method_detail.pdf",
+          "paper/figures/fig_verification_frontier.pdf",
+          "paper/figures/fig_contract_execution.pdf"
+        ],
+        "missing": []
+      },
+      "expected": null
+    },
+    {
+      "id": "paper.pdf_current_to_inputs",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "method": "content-addressed build manifest",
+        "pdf_matches": true,
+        "inputs": [
+          {
+            "path": "paper/IEEEtran.bst",
+            "expected": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+            "actual": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+            "matches": true
+          },
+          {
+            "path": "paper/IEEEtran.cls",
+            "expected": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+            "actual": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+            "matches": true
+          },
+          {
+            "path": "paper/build.sh",
+            "expected": "73cd8cf91ac9ab5ce6f6a0418c82a6119e42f94c445b0c39840ee3548292ef65",
+            "actual": "73cd8cf91ac9ab5ce6f6a0418c82a6119e42f94c445b0c39840ee3548292ef65",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig0_framework.pdf",
+            "expected": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78",
+            "actual": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_contract_execution.pdf",
+            "expected": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+            "actual": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_method_detail.pdf",
+            "expected": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49",
+            "actual": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_verification_frontier.pdf",
+            "expected": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+            "actual": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+            "matches": true
+          },
+          {
+            "path": "paper/main.tex",
+            "expected": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29",
+            "actual": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29",
+            "matches": true
+          },
+          {
+            "path": "paper/record_build.py",
+            "expected": "88c3934b10311142dddb2b7f2f12e151888a6eec9de14a55c16edf2e2d31dbcf",
+            "actual": "88c3934b10311142dddb2b7f2f12e151888a6eec9de14a55c16edf2e2d31dbcf",
+            "matches": true
+          },
+          {
+            "path": "paper/references.bib",
+            "expected": "38a510be77f0b0f9ba1a41a5ebcb0c025e9f854f399f120751d124e00b760b20",
+            "actual": "38a510be77f0b0f9ba1a41a5ebcb0c025e9f854f399f120751d124e00b760b20",
+            "matches": true
+          },
+          {
+            "path": "paper/sections/experiments.tex",
+            "expected": "ee662640b0ea66a3ec5d720943dd23d20990060a63cd9b6f6fa08bccd1b91f25",
+            "actual": "ee662640b0ea66a3ec5d720943dd23d20990060a63cd9b6f6fa08bccd1b91f25",
+            "matches": true
+          },
+          {
+            "path": "paper/sections/methodology.tex",
+            "expected": "40bb67a9e7c260317039b38a01d0c44ab073759691af902c15d3d15c2b829659",
+            "actual": "40bb67a9e7c260317039b38a01d0c44ab073759691af902c15d3d15c2b829659",
+            "matches": true
+          },
+          {
+            "path": "paper/sections/state_calibration.tex",
+            "expected": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf",
+            "actual": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf",
+            "matches": true
+          },
+          {
+            "path": "paper/sections/system_model.tex",
+            "expected": "4112a046c5425dce6ee276cfada2a52c04549d21fd4b4f09c2b65d802afe97f4",
+            "actual": "4112a046c5425dce6ee276cfada2a52c04549d21fd4b4f09c2b65d802afe97f4",
+            "matches": true
+          },
+          {
+            "path": "paper/tables/execution.tex",
+            "expected": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706",
+            "actual": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706",
+            "matches": true
+          },
+          {
+            "path": "paper/tables/integrity.tex",
+            "expected": "5833b7d6289234d43450593f7a846aa5638138754e82e962912f99558d0e2af5",
+            "actual": "5833b7d6289234d43450593f7a846aa5638138754e82e962912f99558d0e2af5",
+            "matches": true
+          },
+          {
+            "path": "paper/tables/network.tex",
+            "expected": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157",
+            "actual": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157",
+            "matches": true
+          },
+          {
+            "path": "paper/tables/verification.tex",
+            "expected": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410",
+            "actual": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410",
+            "matches": true
+          }
+        ],
+        "unregistered": [],
+        "toolchain": {
+          "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+          "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+          "class": "IEEEtran journal 10pt"
+        }
+      },
+      "expected": "PDF and all declared/required build inputs match their frozen hashes"
+    },
+    {
+      "id": "paper.pdf_current_to_figures",
+      "category": "manuscript",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "method": "content-addressed build manifest",
+        "figures": [
+          {
+            "path": "paper/figures/fig0_framework.pdf",
+            "expected": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78",
+            "actual": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_contract_execution.pdf",
+            "expected": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+            "actual": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_method_detail.pdf",
+            "expected": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49",
+            "actual": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49",
+            "matches": true
+          },
+          {
+            "path": "paper/figures/fig_verification_frontier.pdf",
+            "expected": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+            "actual": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+            "matches": true
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "paper.verification_table_numbers",
+      "category": "provenance",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "rows": 9,
+        "source": "state_v4/summary_metrics.csv",
+        "scale": "MWh/day multiplied by1000"
+      },
+      "expected": "Nine specified method rows rounded to3 decimals"
+    },
+    {
+      "id": "paper.artifact_generators_and_unit_source",
+      "category": "provenance",
+      "status": "pass",
+      "required": true,
+      "observed": [
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "expected": "3fec421d6cd61675368137c33ea966c700e0a891543dfc4311302f85aa42555c",
+          "actual": "3fec421d6cd61675368137c33ea966c700e0a891543dfc4311302f85aa42555c",
+          "matches": true
+        },
+        {
+          "path": "experiments/exp34_independent_verification/results/online_v3/unit_and_source_audit.json",
+          "expected": "a4283544cf55b18b8dffdde0683223d0c2e1327022e523af86a9b8938cec9236",
+          "actual": "a4283544cf55b18b8dffdde0683223d0c2e1327022e523af86a9b8938cec9236",
+          "matches": true
+        },
+        {
+          "path": "paper/figures/build_contract_diagrams.mjs",
+          "expected": "246339dbdfa1b4260ffdb360e42dd8a122ea8e1401d4d89d4211d07750457e82",
+          "actual": "246339dbdfa1b4260ffdb360e42dd8a122ea8e1401d4d89d4211d07750457e82",
+          "matches": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "paper.generated_artifact_provenance",
+      "category": "provenance",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "artifacts": [
+          {
+            "path": "paper/tables/verification.tex",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/figures/fig_verification_frontier.pdf",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/figures/fig_verification_frontier.png",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/tables/execution.tex",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/figures/fig_contract_execution.pdf",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/figures/fig_contract_execution.png",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/tables/network.tex",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+                "matches": true
+              },
+              {
+                "path": "experiments/exp36_current_ac/results/realized_reactive/summary.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          },
+          {
+            "path": "paper/tables/integrity.tex",
+            "artifact_matches": true,
+            "sources": [
+              {
+                "path": "experiments/exp34_independent_verification/results/paired_v3/declaration_attack_audit.csv",
+                "matches": true
+              }
+            ],
+            "sources_match": true
+          }
+        ],
+        "unregistered": []
+      },
+      "expected": null
+    },
+    {
+      "id": "tests.explicit_discovery_roots",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "files": {
+          "tests": 14,
+          "code/tests": 1
+        },
+        "command": "PYTHONPATH=code/src:vendor python -m pytest -q tests code/tests"
+      },
+      "expected": "Both project test directories; exclude vendored tests"
+    },
+    {
+      "id": "tests.saved_regression_result",
+      "category": "code",
+      "status": "pass",
+      "required": true,
+      "observed": {
+        "summary": [
+          "131",
+          "1 warning",
+          "12.05"
+        ],
+        "failures": [],
+        "scope": "Saved execution log; this audit does not execute tests again"
+      },
+      "expected": "Passing explicit project test suite"
+    }
+  ],
+  "checked_file_sha256": {
+    "experiments/exp33_spatial_contract/results/all_contract_cells.csv": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf",
+    "experiments/exp33_spatial_contract/results/evidence_manifest.json": "9e5e3375b5c83e3bcd64bb0daffbce30c39ade77ba1e5249b1b2d5d6db908a5f",
+    "experiments/exp34_independent_verification/results/reproducibility_audit.json": "cf9760b045c29d20785d4c8c7065282d12506b54a91eaeb8db77b7ee231d9993",
+    "experiments/exp34_independent_verification/results/online_v3/fit_availability_audit.csv": "4626dbd6526af316a2a355736cdf66c76595e8ebe66203a7ed0b5717cd28bf70",
+    "experiments/exp34_independent_verification/results/state_v4/fit_availability_audit.csv": "e478b1efb1467453e1a43b9901490666a78b27eeaf71b4f833c3338931648dad",
+    "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+    "experiments/exp34_independent_verification/results/state_v4/curve_interface.json": "0dd5134012468b4b762d24794d4d597ab6d99c21d2b50809e8ed1b348ff65cc4",
+    "experiments/exp34_independent_verification/results/state_v4/daily_metrics.csv": "8b6caac31f79a76e68537e3402eb4a42da415b346049b9cc2f062691ab2d827f",
+    "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c",
+    "experiments/exp34_independent_verification/results/state_v4/run.json": "9ce4b1c9d520d341db97af9cc1489cf716d1dbd9d0e43a79a2e3eaa2c23aae6a",
+    "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2",
+    "experiments/exp35_network_transfer/results/final/transfer_results.csv": "674c7d6f65978404948ffccc08718caee27fae60cc6b4bc16d7d0960d96c4475",
+    "experiments/exp35_network_transfer/results/final/summary.json": "8a4508cae9b842d6f1cbec5463c8235519f2039f85f3c2aa17bf6b6cea33c8ab",
+    "experiments/exp35_network_transfer/results/final/frozen_inputs.json": "b5c27fbad39a0ad8923ccaaace1ec1e50d0f2d91ce82234da3acd9bbbd757b17",
+    "paper/main.tex": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29",
+    "paper/sections/system_model.tex": "4112a046c5425dce6ee276cfada2a52c04549d21fd4b4f09c2b65d802afe97f4",
+    "paper/sections/methodology.tex": "40bb67a9e7c260317039b38a01d0c44ab073759691af902c15d3d15c2b829659",
+    "paper/sections/state_calibration.tex": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf",
+    "paper/sections/experiments.tex": "ee662640b0ea66a3ec5d720943dd23d20990060a63cd9b6f6fa08bccd1b91f25",
+    "paper/tables/verification.tex": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410",
+    "paper/tables/execution.tex": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706",
+    "paper/tables/network.tex": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157",
+    "paper/tables/integrity.tex": "5833b7d6289234d43450593f7a846aa5638138754e82e962912f99558d0e2af5",
+    "paper/references.bib": "38a510be77f0b0f9ba1a41a5ebcb0c025e9f854f399f120751d124e00b760b20",
+    "paper/build_manifest.json": "cbe9079e5696db192a7c34d8f39c31b40a95a28ca8402638f9609fff209a1e9e",
+    "paper/main.pdf": "5d36b86ad332d75576c9bd541e2d794503b5a6ec7b7f7159a339317455101048",
+    "reports/reproducibility/nov27_pytest.log": "900ef7cb682e8331ecb90f9bec69afbcd5b82ca17486c103c1bf9f0fcf113ca5"
+  },
+  "auditor_sha256": "d3e77d9f952b1c7af4220d6dad1d6949312c2b7dd9b7a3e93447e8436e1247b9",
+  "warning": "Passing integrity checks does not establish scientific dominance, prospective generalization, or journal acceptance."
+}

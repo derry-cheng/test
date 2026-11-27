@@ -1,0 +1,90 @@
+{
+  "built_utc": "2026-11-27T15:29:58.777292+00:00",
+  "pdf": {
+    "path": "paper/main.pdf",
+    "sha256": "5d36b86ad332d75576c9bd541e2d794503b5a6ec7b7f7159a339317455101048",
+    "pages": 10
+  },
+  "inputs": [
+    {
+      "path": "paper/IEEEtran.bst",
+      "sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f"
+    },
+    {
+      "path": "paper/IEEEtran.cls",
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7"
+    },
+    {
+      "path": "paper/build.sh",
+      "sha256": "73cd8cf91ac9ab5ce6f6a0418c82a6119e42f94c445b0c39840ee3548292ef65"
+    },
+    {
+      "path": "paper/figures/fig0_framework.pdf",
+      "sha256": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78"
+    },
+    {
+      "path": "paper/figures/fig_contract_execution.pdf",
+      "sha256": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203"
+    },
+    {
+      "path": "paper/figures/fig_method_detail.pdf",
+      "sha256": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49"
+    },
+    {
+      "path": "paper/figures/fig_verification_frontier.pdf",
+      "sha256": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48"
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29"
+    },
+    {
+      "path": "paper/record_build.py",
+      "sha256": "88c3934b10311142dddb2b7f2f12e151888a6eec9de14a55c16edf2e2d31dbcf"
+    },
+    {
+      "path": "paper/references.bib",
+      "sha256": "38a510be77f0b0f9ba1a41a5ebcb0c025e9f854f399f120751d124e00b760b20"
+    },
+    {
+      "path": "paper/sections/experiments.tex",
+      "sha256": "ee662640b0ea66a3ec5d720943dd23d20990060a63cd9b6f6fa08bccd1b91f25"
+    },
+    {
+      "path": "paper/sections/methodology.tex",
+      "sha256": "40bb67a9e7c260317039b38a01d0c44ab073759691af902c15d3d15c2b829659"
+    },
+    {
+      "path": "paper/sections/state_calibration.tex",
+      "sha256": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf"
+    },
+    {
+      "path": "paper/sections/system_model.tex",
+      "sha256": "4112a046c5425dce6ee276cfada2a52c04549d21fd4b4f09c2b65d802afe97f4"
+    },
+    {
+      "path": "paper/tables/execution.tex",
+      "sha256": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706"
+    },
+    {
+      "path": "paper/tables/integrity.tex",
+      "sha256": "5833b7d6289234d43450593f7a846aa5638138754e82e962912f99558d0e2af5"
+    },
+    {
+      "path": "paper/tables/network.tex",
+      "sha256": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157"
+    },
+    {
+      "path": "paper/tables/verification.tex",
+      "sha256": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410"
+    }
+  ],
+  "toolchain": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+    "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+    "class": "IEEEtran journal 10pt"
+  },
+  "abstract_words": 191,
+  "unique_citations": 35,
+  "visual_review": "See reports/reproducibility/nov27_visual_review.md for the separate rendered-page inspection."
+}

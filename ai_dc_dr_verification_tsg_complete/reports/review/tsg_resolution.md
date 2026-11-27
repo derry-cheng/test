@@ -1,49 +1,116 @@
-# TSG revision record — 14 October 2026
+# TSG 实质重构与逐项验收报告
 
-Baseline: `f98b6bee487df1f9a650b4a9d6787659c1db6473` in `derry-cheng/test`. This record uses the October 14 review numbering. The earlier numbering is archived under `archive/tsg_resolution_pre_oct14.md`.
+**修订日期：2026-11-27。** 本报告沿用仓库 10 月 14 日审稿记录的 C1–C5、M1–M5 编号，同时纳入本轮发现的时间单位、GPU 能量边界、独立评分、采购量和交流潮流问题。当前正文的证据来自实验 33–36；实验 1–32 保留为历史材料。历史审核的 448 项检查和旧交流潮流面板不作为本轮验收结果。
 
-## C1 — Risk-to-execution composition
+## 一、验收结论与完成范围
 
-Implemented residual-to-total-risk, top-m-tail and RMSE bounds, direct postexecution acceptance, a separate payable-credit intersection certificate, and a binary-start model jointly enforcing unchanged runtime, fixed power, all-slot capacity, total/tail scenario risk and exact lattice MSE. An independent exhaustive 80-start fixture agrees with the optimizer. Experiment 31 shows that the archived 75,326-job bridge does not satisfy the transported budgets; the result is retained. Experiment 32 demonstrates the integrated constraints on 64-job cohorts, including a minimum-MSE phase-I optimization when exact matching is infeasible. The mathematical interface is repaired, but a congested full-population execution claim remains unverified. A payment cap is not relabeled as execution accuracy.
+本轮完成了方法代码、因果信息接口、200 个调度单元、独立信用评分、跨网络核验和新交流潮流面板，并重写 IEEE 双栏论文。**C1 的同计划组合接口、C4 的单位与资源约束、C5 的新轨迹交流核验已获得实质修复；C2 的增量尾部优势和全部指标领先仍未达到要求。** C3 的输入权限与独立参考已通过实现核验，外部业务真实性仍依赖发行者和现场计量条件。
 
-## C2 — Incremental tail-risk value
+原始验收目标继续保留：主方法应有可验证的领域贡献，信用指标应有充分竞争力，各项结果应使用公平共同域。当前联合方法主评估 pooled F1 为 **0.374603**，同信息 mean-only 为 **0.394771**，计量持续基线为 **0.480472**。这些数值决定了本稿仍需继续提升科学竞争力；工程验收通过不能替代 TSG 接收判断。
 
-Replaced the conservative triangle accuracy neighborhood with the exact convex MSE row and separated hard constraints from objective penalties. The original hard rows are independently shown inactive by removing them with the same objective. The new validation-defined midpoint tail constraint binds with positive dual value. Against the matched exact-MSE total-only control, retrospective locked false-credit mean/tail improve from 0.564553/1.943670 to 0.540289/1.860547 MWh; nRMSE/F1 improve from 0.948715/0.505982 to 0.945146/0.511344. The paired tail interval [-0.18180, 0.00608] includes zero. Improvement over every archived comparator is not supported. The fit is explicitly retrospective, with validation weights and hashes frozen before its new scoring pass; it is not new external validation. A days 115–120 extension would violate the unchanged 512-slot full-future-support eligibility rule and was not mislabeled as a matched holdout.
+| 意见 | 已完成的实质修改 | 当前证据判断 |
+|---|---|---|
+| C1 风险—执行组合 | 原始双正部损失精确整数化；统一状态曲线、目的地、开始时刻、资源、风险、精度和结算 | 同计划条件与正值合同存在性已验证，广泛可行性仍有限 |
+| C2 增量尾部价值 | 状态条件多时段预测；同信息基线；均值/尾部消融；块 bootstrap；预算前沿 | 均值虚增信用改善，尾部优势和全指标领先未建立 |
+| C3 同门前信息与独立参考 | 完成时间门控；独立真实工作回放；未来后缀不变性；发行者 canonicalization | 已验证规定信息域和发行后修改，现场反事实仍属研究边界 |
+| C4 运行时长与耦合容量 | Slurm 分钟修正；完整资源预留；空间迁移和带宽；秒级收尾；32/64 任务上界 | 单位和约束已修复，较大规模的现有合同域仍为空 |
+| C5 AC 分母与数值结果 | 当前轨迹重新做 AC；固定非参考 Pg；原界内 Q/V 调节；完整分母 | 全部有轨迹快照获认证，逐时经济性仍使用 DC 模型 |
+| M1 篇幅与格式 | 原 IEEEtran 10pt 模板；191 词摘要；35 篇引用；完整编译 | 10 页，发布审计和最终 PDF 视觉检查记录单独保存 |
+| M2 可视化 | 两张原生可编辑 PPTX；统一衬线字体；两张结果图；五表 | 图表均有正文引用，结果图表由权威数据自动生成 |
+| M3 章节组织 | 建模、整体方法、三个技术模块、设置与贡献对应实验、结论 | 清理正文中的路径、历史修补解释、重复草案 |
+| M4 单位、聚合和版本 | GPU-only 重构；native/benchmark 分离；原始与应付信用分别保留 | 新源、协议、轨迹和图表均有哈希来源；旧缓存默认拒绝 |
+| M5 原创性与相关工作 | 对照空间灵活性、风险定价和可执行性文献；明确新增接口 | 贡献集中到电力合同问题，实证优越性仍待 C2 支撑 |
 
-## C3 — Matched event-gate evidence
+## 二、C1：统一风险、真实执行和采购结算
 
-Added 910 rows covering 13 methods on the same 70 validation/locked days, slot 62 ledger, participants, modeled reference/response, service floor and scoring rule. No future arrivals or current execution telemetry enter fitting. Shared information arrays are independently rehashed. Joint, total-only, tail-only and unconstrained fits coincide with the selected single projection: this protocol does not show incremental risk-module advantage. The 3-MWh modeled payable floor is a construction property, not measured reliability. Real causal utility-event and closed-meter deployment evidence still require suitable data; no observational trace is presented as an intervention.
+原流程的核心缺口是：风险、可执行调度与电网价值可能来自不同功率对象。新模型将任务目的地和连续开始块作为同一组整数变量，统一生成每个转换场景下的事件与恢复轨迹。固定任务人口、任务能量、全部占用时段、链路传输、带宽、GPU 容量、电气容量与预防性网络约束同时进入检查。所有评估读取保存后的任务块，避免单独重优化一个更有利的计量或网络轨迹。
 
-## C4 — Runtime-consistent coupled capacity
+设提交基线为 \(a\)，无事件参考为 \(b\)，事件功率为 \(x\)。原始虚增信用逐点满足
 
-Added 24 finite all-slot coupled cases with the same 64-job cohorts,32 pending and 32 running jobs, unchanged power/runtime/deadlines and predeclared capacity levels. All 24 solve to zero gap, spanning 19–99% achieved peak utilization. The joint exact-MSE/risk diagnostic retains all 12 cells: four of six exact-match contracts are feasible; two are proven infeasible, with six minimum-MSE phase-I solves establishing the attainable errors. The scientific inference remains finite-cohort feasibility, not full-scale congested performance. An actual backend bug in combined LP/MILP execution was repaired using explicit one-thread initialization and an unchanged-model retry; failed infrastructure attempts remain under intermediate records, and the final combined run is verified.
+\[
+ [[a-x]_+-[b-x]_+]_+=[a-\max(b,x)]_+.
+\]
 
-## C5 — AC denominator and numerical outcomes
+程序对两个分段拐点使用精确二元析取，并由已接受功率上界给定有限线性化常数。均值与 top-k 尾部预算作用于这个原始损失。MSE 是冻结基线相对无事件参考的精度门，明确独立于事件调度变量；调度无法通过改变事件功率修复事前基线精度。
 
-Removed every method-dependent outcome exclusion. The primary domain contains all 10,332 topology-connected cells for both methods:9,642 certified,690 numerical unknowns, zero converged limit violations. Unknown is not physical infeasibility or certified feasibility. The repair retained 9,576 checksum-bound original certificates and freshly solved 756 cells, including matched controls. IEEE30 outages 29/31 now retain all 36 proposed and 36 reference cells; reference has 30 certified and 6 unknown, rather than deleting all 36. Native screening is only a subgroup. A resumed finalization verifies the same complete domain; Exp 9 provenance refresh leaves all 34 input arrays and their three NPZ byte hashes unchanged. This protocol issue is fixed; blanket all-cell AC certification is not claimed.
+最新统一版本把同一八时段条件功率曲线用于风险与 MSE 检查，并保留完整工作量和恢复约束。60 个核心统一实验中，两个估计器各有 28/30 个整数可行结果，分别有 5/30 个完整严格合同通过。**这十行均来自 day 114、nominal 这一工况在五种调度方法和两个估计器下的重复比较。** 它们验证了组合条件可以同时成立，并未形成十个独立运行工况的证据。
 
-## M1 — Format
+合同支付使用冻结的提交基线、场景均值参考、闭合事件表计和原采购量。逐点交集信用再按统一比例封顶到采购量，独立真实无事件参考只用于评分。三个阶段的完整结果均保存为 uncapped、frozen intersection、procured cap；原始 F、under-credit、F1 不被封顶指标覆盖。合同同时要求全部场景服务、精度、风险、正采购量、网络可行、正保守净值和运营方非负收益，事后再逐项核验。
 
-Restored standard IEEE reference/table typography, a 182-word abstract,32 cited references and 10 compiled pages. Page count is achieved through restructuring and prose reduction, not the previous 6.3pt bibliography. All labels/references pass the release audit.
+严格通过的联合合同采购 0.461483 benchmark MWh，实际 signed response 为 2.789898 benchmark MWh，对应原生 **0.000278990 MWh**。完整恢复发电节约为 19.947772 USD，资源成本为 9.800000 USD，封顶付款为 4.614830 USD，保守合同净值为 **5.532941 USD**，运营方净值为 **14.762602 USD**。同一场景的 core 与 joint 原始 F1 分别为 0.916649 和 0.680148，原始虚增信用分别为 0.160517 和 0.007482 benchmark MWh。
 
-## M2 — Figures
+主要证据：[全量合同表](../../experiments/exp33_spatial_contract/results/all_contract_cells.csv)、[严格通过合同](../../experiments/exp33_spatial_contract/results/strict_admitted_contract_metrics.csv)、[三阶段结算表](../../experiments/exp33_spatial_contract/results/settlement_three_stage_cells.csv)、[独立数值重构](exp33_independent_numeric_audit.json)。
 
-Rebuilt both diagrams as editable draw.io/SVG plus vector PDF, with final-size 8.5pt body labels and no identified text/arrow collisions. Main result charts now display the exact-MSE risk comparison and coupled capacity evidence at readable size. The settlement table is unscaled 8pt. Final PDF pages are rendered and visually checked.
+## 三、C2：新增状态模型取得改善，增量优势仍未闭合
 
-## M3 — Organization
+预测重构从非抢占任务的实际结构出发。已运行任务的功率和存活状态在门前可见，剩余寿命需要条件化；待执行任务的功率与持续时间相关，需要直接估计每个时段的占用功率。新模型用多输出树对历史完整工作轨迹求条件平均，保留非负、单调和设备功率边界，并通过共享合法参考开始时刻维持逐任务与聚合参考的一致性。均值/尾部权重使用已完成的 validation 标签拟合，后续评价沿用相同真实工作和响应数组。
 
-Separated model definitions, proposed risk/execution/settlement methods, experimental settings and contribution-led results. Archived superseded design notes with explicit current-source pointers. Experiment identifiers remain reproducibility references rather than the narrative structure.
+在相同 65 天、相同 31,474 个可评分任务上，submission-only 联合版本到状态条件联合版本的变化如下。
 
-## M4 — Units, aggregation and result versions
+| 指标 | Submission-only | 状态条件 Joint | 变化 |
+|---|---:|---:|---:|
+| nRMSE | 0.851173 | 0.220749 | 降低约 74.1% |
+| 平均虚增信用，kWh/day | 5.139 | 0.573 | 降低约 88.9% |
+| Pooled credit F1 | 0.152761 | 0.374603 | 增加 0.221842 |
 
-Corrected the time-step factor and system-before-floor settlement aggregation to match implementation; signed value and positive cash presentation stay separate. Added saved-ledger unit/netting regressions. Unified method aliases and source-derived rounding; rebuilt Exp 28 from the actual unchanged daily source because its previous checksum was stale. The original Exp 9 manifest discrepancy was provenance wording only; legitimate resume revalidation refreshed its record while preserving all physical profile bytes.
+这组改进来自信息结构与预测方法的真实变化，评分目标逐元素一致。完整同信息比较则要求更严：Joint 相对 Mean-only 的平均虚增信用减少 0.039 kWh/day，七日移动块 95% 区间为 [−0.078, −0.006]；尾部变化为 +0.019 kWh/day，区间 [−0.241, 0.221]；漏计信用增加 0.034 kWh/day；F1 下降 0.020168，区间 [−0.049701, −0.011044]。新候选矩阵秩为 6，消除了原先候选结构重合的问题，仍未产生全面领先。
 
-## M5 — Originality and references
+![验证预算前沿与配对区间](../../paper/figures/fig_verification_frontier.png)
 
-Reworked the closest-work comparison around workload commitment, risk/execution compatibility and signed network value, rather than presenting LP/CVaR/Shapley primitives as inventions. Corrected the Extra Trees citation and first-use expansions. The integrated formulation and independently tested admission conditions strengthen the technical contribution; top-journal acceptance or universal superiority cannot be certified by an engineering audit.
+执行侧另有明确消融证据。拥塞 day 88 的共同预算为均值 0.842026 MWh、尾部 1.318764 MWh。Cost-only 的规划均值/尾部为 0.866172/1.487541；Mean-only 为 0.830991/1.443565；Joint 为 0.813863/1.306992。尾部约束确实改变计划，并付出 3.311713 USD 目标成本。该工况仍未通过全部实际服务与经济条件，因此该消融用于解释约束机制，完整合同表继续保留它的真实验收状态。
 
-## Verification and publication status
+下一项科学判断应集中在可预测的工作量状态和信用覆盖之间的关系。当前原始响应规模小、待执行工作不确定性大，额外保守约束会压低实际信用覆盖。继续在相同标签上反复调参会削弱独立性。若再开发候选模型，应另冻结开发/确认区间，针对有效工作与能源关联取得独立信息后再做同信息比较；现有论文不能将 C2 标为完成。
 
-The full deterministic suite passes 96 tests; the release audit passes 448/448 checks. The original smoke suite is also retained. The targeted command/provenance manifest is `reports/reproducibility/oct14_revision_manifest.json`; historical all-stage manifests are not rewritten as a fresh full rerun. The compact working project is approximately 127 MB and Git history 299 MB, below 4 GB. Maximum concurrent compute allocation was 20 CPU cores; AC reconstruction used at most 8 one-thread workers.
+主要证据：[主指标](../../experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv)、[配对区间](../../experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv)、[风险约束效应](../../experiments/exp33_spatial_contract/results/risk_constraint_effects.csv)、[状态模型审计](state_v4_observation_audit.json)。
 
-The current local revision is verified. This report records local scientific and software checks; remote commit and CI verification are reported separately after publication. C1–C4 now have explicit implementations and targeted evidence, but the remaining scientific boundaries above prevent declaring all claims fully established or the paper guaranteed TSG-ready.
+## 四、C3 与 C4：信息边界、物理单位和可执行范围
+
+当前源数据包含 75,326 个声明，72,827 个具有完整且物理可接受的 GPU 标签。Slurm 数值时间上限采用分钟；旧秒解释造成 60 倍误差。新的 schema 门会拒绝不兼容的处理缓存和转换系数，旧结果留在历史目录和 Git 版本中。DCGM counter 与记录平均功率相除，在长任务上的中位等效时长为 3,596.5 秒，counter 合计仅为功率乘 scheduler 时长重构的 5.871%。因此本稿明确使用 **GPU-only、常平均功率重构**，CPU、冷却和设施整体能耗没有被当成已测事实。
+
+初始训练使用 32,235 个已完成任务，validation 权重只使用 day 56 前已完成的 6,413 个标签，所有模型每周在相同历史窗口更新。统计回放把完整 source-day cohort 声明在合成准入时钟上，再用原提交偏移形成已声明 release；门前 active 功率是常功率假设下模拟的传感器前缀。预测没有读取未来完成时间，独立 suffix-invariance 检查已通过。正文明确写出这种已知 cohort 假设，区分它与真实业务的在线未知到达过程。
+
+发行者审计验证的是发行后的记录修改。Runtime×2、GPU×2 在不检查时分别增加 9.097、5.474 native kWh 信用；规范记录比对会拒绝这些输入。额外能量预测字段曾可带来 1.499 kWh 增量，canonicalization 后所有模型输入均由发行者副本提供，已接受请求的额外授权收益为零。该实现解决了 API/记录完整性问题；业务任务是否真实存在仍由独立发行者提供，不把哈希当成经济真实性证明。
+
+新空间模型接受完整资源占用区间。执行限额与收尾资源释放分别建模：新 benchmark 使用 60 秒收尾量，历史 MIT 配置未知。资源预留按原始分钟限额加这 60 秒再向上取整，事后另查原始秒级上限，避免利用 15 分钟取整掩盖秒级超限。正文中的资源截止期包含这一公开条款。完整配对能量守恒误差上界为 1.31×10⁻¹⁵ MWh。
+
+32/64 任务扩展还进行了独立容量证明。事件起点在门时刻，最迟开始为 \(\theta_j^{\max}=d_j-U_j-t_c\)。忽略网络、容量和传输后，各任务同时取最迟开始可得原问题服务的上界。
+
+| 任务数 | 固定采购请求，benchmark MWh | 最严格场景服务上界，MWh | Joint 固定 MSE / 原预算，MW² |
+|---|---:|---:|---:|
+| 32 | 0.416358 | 0.147103 | 1.933159 / 0.186004 |
+| 64 | 0.425535 | 0.125576 | 2.015522 / 0.070330 |
+
+请求高于这个放松后的物理上界，且 MSE 与调度及报价量无关。8 个规模×网络×方法报价单元因此得到精确空域证书，最大可行报价留为空值并说明原因。更长的求解时间无法解决这种合同域冲突。75,326 是声明数据集规模；本轮具有空间整数决策的原生核心 cohort 为 5–8 个任务，32/64 扩展不被写成成功的规模验证。
+
+主要证据：[单位审计](unit_audit.md)、[独立回放报告](../../experiments/exp34_independent_verification/RESULTS.md)、[容量上界](../../experiments/exp33_spatial_contract/results/service_capacity_upper_bound.csv)、[报价空域证书](../../experiments/exp33_spatial_contract/results/capacity_quote/quote_domain_certificates.csv)。
+
+## 五、C5：当前轨迹的网络核验和完整分母
+
+原 100 个决策在 RTS-24 上独立转移到两个背景工况，共保留 200 个网络单元。其中 96 个有完整可执行且可评分轨迹，全部满足 37 个连接有限单支路停运下的完整恢复 DC 检查；104 个保留无可用轨迹状态。全部映射直接读取冻结轨迹，没有重新选择开始时刻、重新标定功率或改变网络人口倍数。
+
+新的九节点 AC 面板使用最新状态条件轨迹，覆盖两个估计器、三种方法、两种网络工况、baseline/event 两角色、事件峰和恢复峰、完整连接停运集合。原生电压设定下的潮流结果与原界内 Q/V recourse 分开保存。Recourse 将非参考机组 Pg 精确固定在原预防性 DC 出力上，允许电压和无功在原始上下界内调节，参考机组仅在原有界内平衡网损。
+
+| 检查层 | 全量分母 | 认证 | 收敛越限 | 数值未知 | 无父轨迹 |
+|---|---:|---:|---:|---:|---:|
+| 规划，原生 Vg | 5,040 | 4,160 | 320 | 0 | 560 |
+| 规划，原界内 Q/V | 5,040 | **4,480** | **0** | **0** | 560 |
+| Realized，原生 Vg | 1,008 | 832 | 64 | 0 | 112 |
+| Realized，原界内 Q/V | 1,008 | **896** | **0** | **0** | 112 |
+
+最大非参考 Pg 偏差为 1.42×10⁻¹⁴ MW，最大节点平衡残差为 1.53×10⁻⁷ MVA，最大线路视在负载率为 0.9982106。1,078 个冻结电气输入和 84 个新增 AC witness 经过独立复核，负荷、原始 P/Q/V 界、线路参数与两种角色均保持一致。可行见证覆盖所声明峰值快照；全恢复期逐时经济量仍由 DC 调度计算。AC 非线性求解仅用于验证可行性，全文不把它的收敛写成全局最优。
+
+初次适配发现 PYPOWER 原生整数 generator 数组会截断 Pg/Qg，已将正式输入转为 float64，保留该诊断及失败残差记录。四个正式 AC suite 总耗时 18.565 秒，最多两个单线程 worker。
+
+主要证据：[RTS-24 全量表](../../experiments/exp35_network_transfer/results/final/transfer_results.csv)、[AC 最终结果](../../experiments/exp36_current_ac/FINAL_RESULTS.md)、[AC 独立核验](../../experiments/exp36_current_ac/results/independent_verification.json)。
+
+## 六、M1–M5、工程发布与后续判断
+
+正文保留 IEEEtran journal 10pt 模板，重新组织为引言、系统建模、整体框架及三个方法模块、实验设置与四个结果子节、结论。引言贡献对应电力合同中的基线信用、可执行服务和完整周期网络价值。摘要为 191 词，35 篇引用，最终 PDF 为 10 页。所有公式、图表都有正文引用，图表描述与对应 CSV 的筛选域、单位和精度统一。历史方法笔记已移入归档，正文删除文件路径、实验进度、修补解释和工程流水账。
+
+![统一工作量合同框架](../../paper/figures/fig0_framework.png)
+
+两张方法图使用原生 PPTX 图形和文字，提供 PPTX、矢量 PDF 及 PNG；字体和模块颜色统一。实验图由标准绘图库生成，图表来源通过 `paper/figures/revision_artifact_sources.json` 记录输入、生成器和输出哈希。参考文献保留官方 IEEEtran 样式，不通过缩小正文或参考文献字体满足页数。
+
+项目继续区分 `code/`、`experiments/`、`results/`、`reports/`、`paper/`，原始大 CSV 不加入 Git。超过 10 MiB 的生成 CSV 以无损 gzip 归档和双哈希清单保存，校验脚本自动还原原路径与逐字节内容。旧结果只作为可追溯历史，当前主入口和源单位规则已更新。新发布检查将 evidence/code integrity、manuscript integrity 与 scientific performance targets 分别报告。测试结果、源码哈希、尺寸、论文视觉验收和远程发布状态在 `reports/reproducibility/` 单独记录。
+
+当前可推进的是本轮真实工作成果的复现与同行审阅。若以严苛 TSG 接收标准判断，C2 和更广泛的真实合同有效性仍是主要科学障碍；本报告保留它们，防止已完成的程序修复掩盖尚未成立的研究结论。

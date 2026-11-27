@@ -1,0 +1,53 @@
+{
+  "frozen_at_utc": "2026-11-27T14:18:44.724860+00:00",
+  "source": "online_v3 validation-selected forecasts",
+  "scope": "GPU-only semi-synthetic paired replay, retrospective public data; no observed utility-event causal truth",
+  "known_cohort": "Each source-day cohort is predeclared at a synthetic gate. Original within-day submission offsets define fixed release times. Source predictions were made before source outcomes; the replay controls only admission scheduling.",
+  "paired_policy": "The same nonpreemptive FIFO scheduler, job IDs, requested GPUs, fixed reconstructed durations, and mean powers are used in both arms. Event arm pauses new starts during slots64-71; running jobs continue. Full work is completed in both arms.",
+  "capacity_gpus_per_region": 224,
+  "regions": 4,
+  "geography": "Four hash-assigned synthetic pools, each224 GPUs; no claim of observed geographical transfers",
+  "event_slots": [
+    64,
+    72
+  ],
+  "slots_per_day": 96,
+  "slot_seconds": 900,
+  "calibration_days": [
+    40,
+    56
+  ],
+  "calibration_label_cutoff_day": 56,
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "extension_days": [
+    121,
+    125
+  ],
+  "risk_tail_level": 0.9,
+  "risk_budget_factors": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "primary_risk_factor": 0.75,
+  "risk_budget_rule": "Mean and empirical CVaR budgets equal the stated factor times the MSE-pool validation risk; all factors retained. These are calibration policies, not claims of future probability coverage.",
+  "baselines": [
+    "Historical",
+    "DeclarationRidge",
+    "ExtraTrees",
+    "PhysicalHGB",
+    "SingleProjection",
+    "TotalOnly",
+    "Joint"
+  ],
+  "F1": "continuous energy overlap:2*sum(min(paid,true))/(sum(paid)+sum(true)); no classification threshold",
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "paired day",
+    "seed": 34017
+  },
+  "selection": "Only frozen validation predictions and completed validation outcomes fit risk weights; all evaluation days and every baseline are retained."
+}

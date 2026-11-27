@@ -1,0 +1,170 @@
+{
+  "protocol": {
+    "version": "spatial-contract-scale-v1",
+    "scope": "retrospective public-trace-driven admission experiment with frozen counterfactual replay",
+    "days": [
+      61,
+      88,
+      114
+    ],
+    "gate_slot_of_day": 64,
+    "pending_lookback_slots": 24,
+    "maximum_declared_runtime_slots": 96,
+    "jobs_per_origin_site": 2,
+    "cohort_rule": "equally spaced order statistics within each origin, sorted by submission time and job ID; declaration-only eligibility",
+    "validation_days": [
+      40,
+      55
+    ],
+    "validation_budget_mean": "ratio of summed positive baseline error to summed estimated baseline energy under the identical frozen no-event policy",
+    "validation_budget_tail": "90th percentile of per-cohort positive baseline error divided by estimated baseline energy",
+    "scenario_quantiles": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "scenario_weights": "uniform finite stress scenarios; no probabilistic coverage claim",
+    "event_duration_slots": 8,
+    "service_fractions": [
+      0.1
+    ],
+    "frontier_days": [],
+    "frontier_additional_service_fractions": [
+      0.25
+    ],
+    "risk_frontier_days": [],
+    "risk_frontier_budget_multipliers": [
+      0.25
+    ],
+    "accuracy_budget": "1.10 times the validation selected-forecast pooled MSE on the identical four-site event window, with no test-dependent scaling",
+    "accuracy_admission": "exact finite-scenario mean MSE of the frozen baseline against its independent no-event references",
+    "regimes": [
+      {
+        "name": "nominal",
+        "branch_rating_factor": 1.0,
+        "gpu_capacity_factor": 1.5
+      },
+      {
+        "name": "congested",
+        "branch_rating_factor": 0.7,
+        "gpu_capacity_factor": 1.0
+      }
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk"
+    ],
+    "risk_ablation_days": [],
+    "risk_ablation_methods": [
+      "mean_risk_only",
+      "tail_risk_only"
+    ],
+    "benchmark_replication_factor": 10000,
+    "benchmark_scope": "synchronized copies of the selected task cohort; all native MWh are reported separately",
+    "network": "PYPOWER case9; base-case plus all finite non-islanding line outages",
+    "network_site_bus_internal_indices": [
+      4,
+      5,
+      7,
+      8
+    ],
+    "network_background_load_event_factor": 0.8,
+    "network_background_load_recovery_factor": 0.5,
+    "network_admission": "fixed headroom-proportional affine dispatch rows in the scheduling MILP",
+    "network_valuation": "independent optimal all-outage SCED over every event and recovery slot, with no workload reoptimization",
+    "transfer_delay_slots": [
+      [
+        0,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "transfer_mib_per_gpu": 4096,
+    "link_mib_per_slot": 8192,
+    "waiting_cost_per_native_gpu_slot_usd": 2e-05,
+    "migration_cost_per_mib_usd": 5e-07,
+    "payment_per_mwh_usd": 10.0,
+    "risk_tail_level": 0.75,
+    "solver_time_limit_seconds": 60,
+    "solver_threads": 1,
+    "score_rule": "load held-out telemetry only after every planned schedule and the decision manifest have been saved and hashed",
+    "retention_rule": "retain every predeclared cell, infeasible status, missing-label count, adverse metric and solver timeout",
+    "scale_extension": {
+      "version": "spatial-contract-scale-v1",
+      "base_protocol": "protocol.json",
+      "days": [
+        61,
+        88,
+        114
+      ],
+      "jobs_per_origin_sizes": [
+        8,
+        16
+      ],
+      "methods": [
+        "joint_spatial_risk",
+        "temporal_risk"
+      ],
+      "service_fraction": 0.1,
+      "risk_budget_multiplier": 1.0,
+      "cohort_shortfall_rule": "retain every eligible real task when a site has fewer than the requested count; report actual task count, never substitute measured-label-selected tasks",
+      "calibration_rule": "recompute validation reference error budgets using each requested cohort size and the identical eligibility policy",
+      "all_other_settings": "identical to the frozen 100-cell base protocol",
+      "solver_time_limit_seconds": 60,
+      "solver_threads": 1,
+      "cells": 24
+    }
+  },
+  "budgets_by_requested_size": {
+    "8": {
+      "mean_rate": 0.5538819348686499,
+      "tail_rate": 0.826083859843851,
+      "accuracy_anchor_validation_mse_native_mw2": 1.4756361790405872e-07,
+      "accuracy_budget_benchmark_mw2": 16.23199796944646,
+      "source": "frozen validation no-event positive-error profiles",
+      "valid_cohorts": 11
+    },
+    "16": {
+      "mean_rate": 0.4120701754323329,
+      "tail_rate": 0.610747240738279,
+      "accuracy_anchor_validation_mse_native_mw2": 6.872601109478602e-08,
+      "accuracy_budget_benchmark_mw2": 7.559861220426463,
+      "source": "frozen validation no-event positive-error profiles",
+      "valid_cohorts": 10
+    }
+  },
+  "frozen_utc": "2026-11-27T14:24:52.129260+00:00",
+  "heldout_labels_read": false,
+  "sources": {
+    "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4",
+    "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc",
+    "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+    "experiments/exp33_spatial_contract/protocol.json": "41534ac16ca47eacfd2322ec21961594eeedaf4d665d39071b62020b586cb986",
+    "experiments/exp33_spatial_contract/scale_protocol.json": "a5663aa344e866cde788619749b2c3f834b00608e78c8d313beb667d292ba770",
+    "experiments/exp33_spatial_contract/run_scale.py": "24b0f66578c0c18a065b4425f260995e35740eaf86afe565ed58148fced9d5ee",
+    "experiments/exp33_spatial_contract/run.py": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+    "experiments/exp33_spatial_contract/network.py": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+    "code/src/aicdr/spatial_contract.py": "7961105b08519444648df8ae1fa0e5cf41adefbba6f1d48ba6a8238741b0d728"
+  }
+}

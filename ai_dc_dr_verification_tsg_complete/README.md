@@ -1,135 +1,136 @@
-# AI-DC Demand-Response Verification
+# AI Data-Center Demand-Response Verification
 
-This repository contains the reproducible source, locked experiment manifests, and IEEE TSG manuscript for the AI data-center demand-response verification study. The implementation separates three evidence chains: submit-time job constraints, independent measured execution traces, and AC network validation.
+This repository contains a retrospective public-trace study of demand-response
+verification, executable GPU-task contracts, and power-system validation.
+**Experiments 33–36 are the current evidence chain. Experiments 1–32 are
+historical records.** The current revision corrects Slurm runtime units and
+the interpretation of retained-window DCGM counters, rebuilds the forecasting
+comparison, and checks saved execution profiles through settlement and network
+validation.
+
+## Current evidence
+
+| Stage | Current evidence | Scope and denominator |
+|---|---|---|
+| [Exp34: independent verification](experiments/exp34_independent_verification/README.md) | State-conditioned work curves, matched-information baselines, declaration validation, and independent paired replay | 16 validation days, **65 main evaluation days**, and a separate four-day retrospective extension; primary results are under `results/state_v4/` |
+| [Exp33: spatial contracts](experiments/exp33_spatial_contract/README.md) | Exact destination/start MILP, original false-credit risk, MSE admission, resource reservations, and full-recovery settlement | **200 retained scheduling cells; 135 feasible integer optima; 10 strict realized admissions**; eight additional exact quote-domain infeasibility certificates |
+| [Exp35: network transfer](experiments/exp35_network_transfer/README.md) | Same saved realized profiles revalued on RTS-24, without rescheduling | **200 declared transfer cells** from the original 100-cell Exp33 protocol and two background patterns; **96 evaluable**, with 104 unavailable cells retained |
+| [Exp36: current AC audit](experiments/exp36_current_ac/protocol.json) | Fixed non-reference active dispatch, explicit loss balancing, and constrained reactive correction | Planned: **4,480/5,040 certified**, 560 unavailable parent trajectories; realized: **896/1,008 certified**, 112 unavailable; zero remaining numerical unknowns or limit violations in the corrective layers |
+
+The scheduling cells include repeated cohorts, estimators, requests, and
+network conditions; they are not 200 independent observation days. Exp33's ten
+strict realized admissions satisfy the declared workload, risk, accuracy,
+quantity, seconds-level runtime, N−1 DC, and complete-recovery economic
+conditions. Exp36 adds a separately scoped AC check. Missing parent
+trajectories remain in the network denominators.
+
+The current comparisons do not establish universal superiority over every
+baseline or F1 above 0.9 across the evaluation population. Detailed findings
+and review-item status are recorded in
+[`reports/review/tsg_resolution.md`](reports/review/tsg_resolution.md),
+[`Exp34/RESULTS.md`](experiments/exp34_independent_verification/RESULTS.md), and
+[`Exp33/reports/reconstruction_findings.md`](experiments/exp33_spatial_contract/reports/reconstruction_findings.md).
+
+## Verify the checked-in revision
+
+Run from this directory. Prepare a Python environment with:
+
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt pytest
+```
+
+The current release audit reads saved evidence and writes the revision audit;
+it does not train models or rerun experiments:
+
+```bash
+PYTHONPATH=code/src:vendor .venv/bin/python -m aicdr.revision_release --root .
+```
+
+The combined check runs both maintained test directories and then the current
+release audit with a single numerical thread:
+
+```bash
+.venv/bin/python code/scripts/run_revision_checks.py
+```
+
+Current audit outputs are
+`reports/reproducibility/nov27_revision_audit.json` and the corresponding
+Markdown report. Code/data/documentation integrity and scientific outcomes
+have distinct status fields. No fixed historical check count or PDF page
+count is used as a release certificate.
+
+## Reconstruct experiments
+
+The current reconstruction has separate runner interfaces. Its dependency
+order and actual commands are listed in
+[`experiments/README.md`](experiments/README.md). Exp34 creates the corrected
+manifests and state-conditioned curves; Exp33 freezes decisions before
+independent scoring; Exp35 and Exp36 consume saved profiles. Use a separate
+reconstruction workspace and fresh generated-output locations, retaining the
+committed protocols and hashes. Several drivers intentionally reject changes
+to an existing frozen run.
+
+The MIT source files must be restored and hash-verified before calibration.
+The existing download utility also supports the older BurstGPT inputs:
+
+```bash
+.venv/bin/python code/scripts/download_public_inputs.py
+```
+
+See [`DATA.md`](DATA.md) for runtime units, reconstructed telemetry, temporal
+availability, and native-versus-benchmark power scales.
 
 ## Repository layout
 
-`code/src/aicdr/` contains the data, optimization, experiment, audit, and plotting modules. `code/scripts/` contains small reproducibility utilities, including the manifest-checked public-input downloader. Each directory under `experiments/` owns its runner, protocol README, and final results; stages that require long execution or publication figures additionally retain `results/intermediate/` checkpoints or a `figures/` subdirectory. `configs/default.yaml` is the single frozen configuration entry point. `paper/` contains the LaTeX source, figures, and supporting formulation notes; `reports/` contains review/revision records; `results/` indexes final experiment outputs. The large BurstGPT and MIT SuperCloud releases are kept outside version control; the small public PGLib IEEE-118 case is retained under `data/raw/pglib/` for network reproducibility. All configured paths and provenance requirements are recorded in `data/processed/data_manifest.json`.
+Core implementation is in `code/src/aicdr/`; checks and input utilities are in
+`code/scripts/`. Each current experiment owns its protocol, driver, frozen
+inputs, results, and diagnostics. `results/` is a cross-experiment index;
+`reports/` contains review and reproducibility records; `paper/` contains
+LaTeX, figures, and the compiled manuscript. Tests are in `tests/` and
+`code/tests/`. [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) maps the
+authoritative artifacts.
 
-## Current evidence and revision
+Large raw CSVs are excluded from Git. Compact manifests, forecasts, decision
+witnesses, and results remain with the source. Region assignment, task
+replication, admission gates, and transmission networks are declared
+benchmark components. The public inputs contain no observed utility
+intervention, actual cross-site migrations, or facility-wide electricity
+measurements.
 
-The archived seven-profile contract and its original results remain unchanged.
-Experiment 31 adds an exact-convex MSE neighborhood, independently checked
-conic certificates, validation-defined active-tail constraints, and explicit
-risk/accuracy transport checks on runtime-complete execution. Experiment 32
-uses matched event-gate scoring and an all-slot binary-start capacity model
-with unchanged runtime, power and deadline semantics. The new development is
-retrospective: it is not advertised as a previously unseen external validation.
+## Historical pipeline
 
-The preventive AC panel now preserves a common topology-connected contingency
-domain. Numerical unknowns and converged constraint violations are retained
-separately from certified cells. A method's failure cannot remove a contingency
-from the denominator. The independent DC panel retains its complete finite
-non-islanding RTS24 domain.
+`run_all.py`, `run_all.sh`, `configs/default.yaml`, and Experiments 1–32 retain
+the older aggregate-study interfaces. Their commands remain available for
+historical reconstruction:
 
-For current scientific boundaries, exact values, and the ten review items, see
-[`reports/review/tsg_resolution.md`](reports/review/tsg_resolution.md).
-Source hashes and actual rerun commands are recorded separately from historical
-all-stage execution.
-
-## Reproduction
-
-From this directory, create an environment and install the minimum runtime
-dependencies:
-
-```text
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-PYTHONPATH=code/src:vendor .venv/bin/python run_all.py --config configs/default.yaml --stage audit
-```
-
-The large public input CSVs remain outside version control. Restore them from
-their declared endpoints and verify their byte counts and hashes before a full
-preprocessing run:
-
-```text
-python code/scripts/download_public_inputs.py
-```
-
-After restoring the raw files named in `configs/default.yaml`, the complete
-entry point is:
-
-```text
+```bash
+PYTHONPATH=code/src:vendor python run_all.py --config configs/default.yaml --stage audit
+./run_all.sh --stage data --force-preprocess
 ./run_all.sh --stage all --force-preprocess
 ```
 
-Every long experiment writes an intermediate checkpoint and can be resumed;
-standalone stages write under `artifacts/stage_runs/` and do not overwrite the
-canonical all-stage manifest. The deterministic regression suite is run with
-`PYTHONPATH=code/src:vendor python tests/run_tests.py`.
-The entry points clamp BLAS/HiGHS numerical backends to one thread per worker;
-configured worker pools are checked against the 20-core ceiling.
+These commands do not regenerate Exp33–36. The normal workload loader rejects
+caches lacking the corrected schema and minute-unit marker. Explicit
+archive-only code can request `load_workload(..., allow_legacy=True)`; that
+opt-in does not promote historical quantities to current evidence. Rebuilding
+the older aggregate stage requires its raw inputs and does not reproduce the
+new telemetry semantics. See [`ARCHIVE_STATUS.md`](ARCHIVE_STATUS.md).
 
-The full data pipeline requires the raw files named in `configs/default.yaml`. Job-level counterfactual optimization fails closed if any declared job requires more service slots than its submit-time window; the indexed witness is an exact contiguous fixed-rate start-time model with one selected start per submitted job. The preventive AC panel uses six predeclared day/slot snapshots, all 3/6/9% penetrations, and records every topology-connected finite outage result in a schema-versioned checkpoint before finalization; native numerical unknowns remain in the common primary denominator and are separately identified. Experiment 22 validates the typed job-to-region-to-bus coupling before network settlement, Experiment 23 supplies an independently parameterized declaration-only replay with a distinct predeclared tariff and no future-arrival or execution-telemetry input, and Experiment 24 evaluates all 37 finite non-islanding RTS-24 outages in every frozen-profile cell. The independent trace-meter replay is runnable once the processed workload and Exp2 committed profiles are present:
+## Lossless storage of large generated results
 
-```text
-PYTHONPATH=code/src:vendor .venv/bin/python experiments/exp20_trace_meter_replay/run.py
+Generated CSVs larger than 10 MiB are tracked as deterministic gzip archives.
+`artifacts/compact_results.json` records the compressed and original hashes,
+byte counts, and exact destination paths. Restore them before standalone
+experiments or the read-only release audit:
+
+```bash
+python code/scripts/restore_compact_artifacts.py
 ```
 
-For manuscript compilation, run LaTeX from `paper/` so the experiment figures resolve relative to the source file. The generated PDF is checked for page count, unresolved references, and figure readability before release.
-
-## Data and audit scope
-
-The complete scheduler population contains 75,326 submissions and the
-post-event scheduler--DCGM join contains 71,128 positive-energy jobs. The
-common 121-day tensor window retains 68,662 jobs for the locked statistical
-panels; the remaining jobs are retained by the complete ledger stages. Source
-row counts, hashes, joins, temporal coverage, calibration, scaling, and all
-split rules are recorded in `data/processed/data_manifest.json` and
-`data/processed/data_flow_audit.csv`. The large workload and telemetry inputs
-are intentionally excluded from version control; the tracked PGLib case is a
-public network benchmark with no private telemetry. Public traces do not expose facility geography, so the
-four-region placement and trace-to-power conversion are declared benchmark
-scenarios; all 24 region-to-bus permutations plus two predeclared concentration
-controls are evaluated in Experiment 11. That panel fixes the PGLib native-load
-multiplier at 0.75 before scoring: all 26 assignments, three penetrations, and
-54 locked days are feasible for all four profiles, yielding 16,848 retained
-counterfactual rows.
-
-The submit-time calibration label join contains 71,141 positive scheduler/DCGM records; the full execution replay contains 71,128 after applying valid measured start/end intervals. The 13-record difference is label-only and cannot enter the counterfactual or locked eligibility sets.
-
-Calibration labels require a matched positive DCGM energy measurement, but that
-label join is confined to the conversion fit. Within the matched labels, the
-first 40 complete days train the model, the next 16 complete days form the
-frozen calibration-validation window, and the remaining 41,154 records are
-locked for generalization auditing; no positive-energy filter, immutable-ID
-modulo rule, or locked-day outcome selects the Exp19 submission population.
-
-The compiled paper is `paper/main.pdf`. Supporting formulation, source
-boundaries, implementation alignment, and the revision matrix are kept beside
-the LaTeX source. Experiments 1--32 each own a protocol README and final
-results; long-running stages add checkpoints and visualization-producing
-stages add figures. Experiment 29 independently enumerates the admissible
-contiguous start policy for every submitted job and reports both exact policy
-objective residuals and the remaining aggregate target-tracking residual. The
-audit module checks the expected output inventory and numerical certificates.
-The current release audit and regression-suite counts are recorded in
-`reports/reproducibility/oct14_revision_manifest.json` before the ten-page
-manuscript is archived.
-Experiment 30 audits active-window carry-in scaling, decision-time lineage,
-declaration-only network replay, and the closed-meter payment gate.
-Experiment 21 reports both the
-capacity-proportional homogeneous scale and the fixed-nameplate scale; it does
-not treat a scaled witness as a second re-optimised LP. Experiment 22 retains
-the aggregate indexed coupling certificate and checks typed zero residuals
-before dispatch. Experiment 27 then forms the runtime-complete declaration
-witness, exports a typed baseline/counterfactual coupling certificate, and
-reuses its digest for the common RTS-24 N--1 valuation and settlement replay.
-The digest covers both indexed service vectors, their contiguous start blocks,
-and the regional profiles; Experiment 26 reconstructs and re-hashes those
-arrays before accepting the lineage.
-Experiment 28 audits the held-out total-plus-CVaR tail against both
-total-budget-only and CVaR-only ablations on ratio and absolute-MWh scales.
-Experiment 24 independently freezes its profiles and
-evaluates all 37 finite RTS-24 DC N--1 outages per cell. Native AC screening
-is a separately reported subgroup and never removes cells from the current
-common-domain AC denominator. The
-larger IEEE-118/PGLib case is reserved for the separate cross-network and AC
-panels. Experiment 26 is a cached-only end-to-end lineage certificate: it
-recomputes indexed coupling residuals, verifies the common witness and
-settlement hashes, and records the explicit role separation before the release
-audit.
-
-## Reproducibility boundaries
-
-The region labels in the processed traces are feature-stratified scenario labels; they do not claim physical data-center geography. Declaration arrivals and regions are fixed before the execution trace is opened. Event-response panels that use an LP-generated intervention are labelled mechanism-isolation analyses. Decision-time and trace-meter panels score predictions against an independently observed execution tensor and do not attach utility-event labels to that observational target. The Exp27 network ledger is a declaration replay; payment activation is gated on a closed meter and audited separately by Exp30.
+The helper verifies every original byte hash and refuses to overwrite an
+existing modified result. `code/scripts/run_revision_checks.py` and CI perform
+this step automatically. Scientific source code, frozen input identities,
+original metrics and result denominators are unchanged by this storage step.
+The uncompressed copies stay outside Git; the tracked compressed files retain
+the complete results, including earlier diagnostic versions.

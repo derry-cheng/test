@@ -1,0 +1,295 @@
+\section{Experimental Evaluation}\label{sec:experiments}
+
+\subsection{Data, comparisons, and evaluation protocol}
+
+The workload source is the Massachusetts Institute of Technology (MIT)
+Supercloud release used in \cite{li2022aienabling}. It provides scheduler
+records and NVIDIA Data Center GPU Manager (DCGM) statistics.
+All 75,326 GPU submissions within the declared window enter the input
+inventory; 72,827 have complete, physically admissible power and duration
+labels. The declaration population is selected before label availability
+is checked. Table~\ref{tab:data} summarizes the physical boundary.
+The numerical Slurm time limit is converted from minutes
+\cite{slurm2026sacct}. Requested GPU counts remain separate from the
+post-completion device count used to assess label completeness.
+
+\begin{table}[!h]
+\centering
+\caption{Workload population and physical accounting boundary.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+GPU task declarations & 75,326\\
+Scorable complete task records & 72,827\\
+Initial completed-task fitting labels & 32,235\\
+Interval duration & 15 min\\
+Accepted runtime-limit unit & min\\
+Conservative V100 power bound & 300 W/GPU\\
+Counter / reconstructed aggregate energy & 5.87\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For GPU records with executions longer than two hours, counter energy
+divided by average power has median 3,596.5 seconds. This matches the
+retained-sample accounting mechanism documented for DCGM
+\cite{nvidia2026dcgm}; the historical collection configuration is
+unavailable. Accordingly, the replay uses
+\begin{equation}
+ E_j^{\rm rec}=\frac{\bar P_j^{\rm DCGM}
+ (t_j^{\rm end}-t_j^{\rm start})}{3.6\times10^9}\quad\mathrm{MWh},
+ \label{eq:reconstructed}
+\end{equation}
+where power is in watts and time in seconds.
+Equation~(\ref{eq:reconstructed}) assumes that recorded mean GPU power
+applies throughout the scheduler duration. Its aggregate is 17.03 times
+the retained counter energy. The power bound uses the largest listed
+V100 variant \cite{nvidia2018v100}. CPU and cooling demand are outside
+these labels. Completion denotes preservation of the reconstructed
+processing requirement; application accuracy is unavailable.
+
+Chronological fitting starts with days 0--39. Days 40--55 select the
+history window and calibration settings, using only 6,413 validation
+labels completed before day 56. Days 56--120 provide 65 main evaluation
+days; days 121--124 form a four-day extension. Weekly updates use completed
+jobs from candidate windows of 14, 28, or 40 days; validation selects
+14 days. Every predictor receives the same 42,083 task identities,
+update times, and available information. All settings are saved before
+the corresponding scoring pass. The study is a retrospective evaluation
+of an inspected public release.
+
+Matched estimators include declaration-feature ridge regression
+\cite{hoerl1970ridge} and extremely randomized trees
+\cite{geurts2006extratrees}. Further comparators are a physically bounded
+gradient-boosted energy/duration model \cite{friedman2001gradient},
+historical references, and gate-meter persistence.
+Each receives the same simulated gate state.
+The conditional workload curves in (\ref{eq:conditionalwork}) enter both
+the unconstrained pool and its mean-only or joint-risk variants.
+The primary statistical risk multiplier is 0.75; 0.5 and 1 assess the
+budget frontier. Pending-job curves from the same fitted estimator are
+passed to the execution experiment.
+
+Prediction metrics are mean absolute error (MAE), root-mean-square
+error (RMSE), and RMSE divided by mean reference power (nRMSE).
+Credit metrics follow (\ref{eq:falsecredit})--(\ref{eq:f1}). Statistical
+tails average the worst seven of 65 days, using $\gamma=0.9$.
+The execution contract has five uniformly weighted conversion scenarios
+and $\gamma=0.75$, giving a two-scenario tail. These scenarios are a finite
+stress set. Exploratory 95\% paired intervals use 2,000 seven-day moving-block
+bootstrap samples \cite{kunsch1989bootstrap}; unadjusted intervals and an
+independent-day sensitivity are retained with their declared comparison.
+
+Coupled scheduling uses the nine-bus network, all six connected finite
+line outages, four site locations, and nominal or 70\% branch ratings.
+Transfer delay is one or two intervals, transfer volume is 4 GiB/GPU,
+and directed-link capacity is 8 GiB per interval. Queue allowance is six
+hours. The unified contract specifies 60 seconds for resource closing
+and separately checks the unrounded seconds bound. Slurm can retain
+resources through termination and epilog processing
+\cite{slurm2026config}; the 60-second value is a benchmark contract parameter.
+The trace does not identify its historical closing configuration.
+The procured quantity is 10\% of the smallest scenario's participating-site
+event energy, priced at 10 USD/MWh. Both reference estimators share the
+same core-curve risk budgets and an accuracy budget of 1.10 times its
+validation MSE.
+
+The public trace has no site geography. Origins, eligible destinations,
+transfer volumes, and population replication are common benchmark
+parameters. A factor $K=10{,}000$ maps native task power to the network
+experiment, representing synchronized copies; it also scales energy,
+resource costs, and transfers consistently. The scheduling cohorts
+contain 5--8 distinct tasks. Additional 32/64-task cohorts use
+$K=80{,}000/|\mathcal J|$ to hold the replicated population fixed.
+Cross-network evaluation uses the IEEE Reliability Test System with
+24 buses (RTS-24) \cite{grigg1999rts}; the historical archive also contains
+Power Grid Library (PGLib) cases \cite{babaeinejadsarookolaee2021pglib}.
+HiGHS solves the sparse scheduling models \cite{huangfu2018highs} with
+one solver thread and a 60-second limit. AC checks use two single-thread
+workers. The total concurrent allocation stays below 20 CPUs.
+
+\subsection{Calibration and independent credit verification}
+
+This experiment evaluates whether observable workload state improves
+credit verification while preserving a common physical reference.
+Independent no-event and event executions use identical task identities
+and realized requirements under first-come, first-served scheduling.
+Each complete source-day cohort is declared at a synthetic admission gate;
+its original within-day submission offsets become known release times.
+The event therefore acts on a committed cohort, including its later releases.
+The event pauses new starts from 16:00 to 18:00, with 224 GPUs per pool.
+Carry-in tasks continue, and deferred tasks complete during recovery.
+Whole-workload energy differs by at most $1.31\times10^{-15}$ MWh between
+paired executions. Gate power is emulated under the constant-mean-power
+reconstruction. A suffix-invariance check changes future completion labels
+while holding this observed prefix fixed; the predictor remains unchanged.
+
+\input{tables/verification}
+
+Table~\ref{tab:verification} compares all methods on the same 65 days
+and 31,474 scorable jobs.
+Relative to the submission-only joint pool, conditioning on gate state
+reduces nRMSE from 0.851 to 0.221 and mean false credit from 5.139 to
+0.573 kWh/day, an 88.9\% reduction. Pooled credit $F_1$ increases from
+0.153 to 0.375. The no-event and event scoring arrays are identical in
+these two runs. Active-work state therefore resolves substantial
+counterfactual error without changing the delivered-response target.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_verification_frontier.pdf}
+\caption{Matched verification frontier and paired uncertainty. (a) Labels
+show validation-risk multipliers; the two pooled forecasts coincide at 1.
+(b) Joint minus mean-only differences at multiplier 0.75, with seven-day
+moving-block 95\% intervals. All credit quantities retain the original
+uncapped definition.}
+\label{fig:verification}
+\end{figure*}
+
+The equal-information comparison in Fig.~\ref{fig:verification} identifies
+which risk benefit is incremental. At multiplier 0.75, the joint pool
+reduces mean false credit by 0.039 kWh/day relative to mean-only fitting;
+the paired interval is $[-0.078,-0.006]$ kWh/day. Its tail difference is
+0.019 kWh/day with interval $[-0.241,0.221]$. The corresponding under-credit
+increase is 0.034 kWh/day, and pooled $F_1$ decreases by 0.020 with interval
+$[-0.050,-0.011]$. Meter persistence has the largest $F_1$, whereas the
+conditional workload curve has the smallest mean and tail false credit
+among the primary table rows. These outcomes locate the joint pool on a
+risk--credit tradeoff. Its zero-reference weight is 6.32\%; this weight
+reduces credited volume and remains visible in the under-credit metric.
+The four-day extension gives joint-pool nRMSE 0.834 and $F_1=0.104$ under
+the unchanged rule, quantifying sensitivity to the later task population.
+
+\subsection{Positive service under coupled spatial execution}
+
+The execution experiment tests the simultaneous constraints in
+(\ref{eq:jointprogram}) using the same return schedule for every check.
+The complete panel retains 200 cases: 100 original scheduling and
+budget-frontier cases, 24 fixed-replication scale cases, 60 unified
+state-conditioned cases, and 16 population-normalized scale cases.
+The unified panel crosses days 61, 88, and 114, two network regimes,
+five scheduling methods, and core or joint reference curves. Controls
+fix destinations, remove both risk rows, or retain only one risk row.
+The original panel additionally includes fractional-task relaxation
+followed by a separately checked integer projection.
+
+\input{tables/execution}
+
+Across all 200 cases, 135 have feasible integer solutions, each with a
+proved optimum and a reported gap below $1.4\times10^{-14}$.
+Total optimization time is 120.08 seconds,
+with a maximum of 7.89 seconds. Independent reconstruction of the original
+67 executable trajectories gives at most $1.42\times10^{-14}$ MWh
+energy residual and $1.14\times10^{-13}$ risk/objective residual.
+The unified joint-reference comparison in Table~\ref{tab:execution}
+returns positive-service executable schedules in six of six spatial cases,
+compared with four of six fixed-site cases. In the two additional congested
+cases, migration supplies destination capacity while the original full
+runtime reservation remains enforced.
+
+The risk ablation has a distinct operational effect. On congested day 88,
+cost-only scheduling gives mean/tail false credit of 0.866/1.488 MWh.
+Mean-only control gives 0.831/1.444 MWh under budgets 0.842/1.319 MWh.
+The joint program reaches 0.814/1.307 MWh, satisfying both limits, with
+an objective increase of 3.312 USD relative to cost-only execution.
+Tail-only and joint control coincide in this cell. On nominal day 88,
+the tail row reduces the same quantities from 0.822/1.367 to
+0.792/1.293 MWh for 1.504 USD. Other cases can share the cost-optimal plan
+when their risk limits are inactive. Full admission additionally applies
+accuracy, procurement, realized service, and economic conditions; both
+reference variants admit five of their 30 method--case combinations,
+all on nominal day 114.
+
+The capacity screen in (\ref{eq:capacitybound}) explains the larger-cohort
+domain independently of optimization time. For 32 and 64 tasks, the
+requested benchmark energies are 0.416 and 0.426 MWh, while the smallest
+scenario upper bounds are 0.147 and 0.126 MWh. The joint-reference MSEs
+are 1.933 and 2.016 MW$^2$, above fixed budgets 0.186 and 0.070 MW$^2$.
+Consequently, all eight joint/fixed-site, size, and network combinations
+have empty admissible quotation domains under the unchanged accuracy
+condition. The complete panel distinguishes service-capacity evidence
+from the size of the prediction dataset.
+
+\subsection{Signed network value and contract admission}
+
+This experiment values the saved profiles over event and recovery,
+using (\ref{eq:netvalue}) before the procurement rule (\ref{eq:payable}).
+The admitted nominal day-114 contract provides a concrete complete-chain
+example in Fig.~\ref{fig:execution}. Its procured quantity is 0.461483
+benchmark MWh and its realized signed service is 2.789898 benchmark MWh,
+corresponding to 0.000278990 native MWh. Every selected task completes
+within its accepted seconds-level occupancy limit. Both reference
+variants select the same physical plan, with original $F_1$ values
+0.917 for the core curve and 0.680 for the joint pool.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_contract_execution.pdf}
+\caption{Admitted nominal day-114 contract. (a) The same complete task
+trajectories determine event delivery and recovery. (b) Full-cycle
+generation savings, resource costs, and contracted payment determine the
+positive margin. The power scale is $K=10{,}000$ synchronized native copies.}
+\label{fig:execution}
+\end{figure}
+
+Event-only generation savings are 56.230 USD; full recovery reduces them
+to 19.948 USD. Non-electric resource costs are 9.800 USD. Procurement
+capping pays 4.615 USD for the frozen quantity, leaving a conservative
+margin of 5.533 USD and operator surplus of 14.763 USD. Before procurement
+capping, the joint reference would pay 14.891 USD; the complete ledger
+retains all three credit stages. The cap changes the purchased volume,
+while original false credit, under-credit, and $F_1$ remain reported.
+Across the complete 200-case panel, 50 contracts pass all planning-scenario
+checks and 10 also pass independent realized execution and settlement.
+The repeated positive examples share one day/network condition across
+methods and estimators; the table preserves those denominators.
+
+Cross-network transfer retains the original 100 decisions under two
+RTS-24 background-load regimes, giving 200 declared cells. Of these,
+96 have executable profiles and complete labels. All 96 satisfy the
+37 connected finite N--1 outages over their complete recovery horizon;
+104 cells retain an unavailable-profile status. These profiles are
+mapped without another workload optimization or power refit.
+
+\input{tables/network}
+
+The separate AC audit uses the unified state-conditioned trajectories,
+with event-peak and recovery-peak snapshots, no-event/event roles, intact
+operation and six outages, five planning scenarios, and realized replay.
+Table~\ref{tab:ac} includes both reference estimators. With bounded reactive-power and voltage
+recourse, all 4,480 available planning cells and 896 realized cells have
+feasible AC witnesses within native generator, voltage, and apparent-power
+limits. Complete denominators are 5,040 and 1,008; the remaining cells
+inherit unavailable fixed-site schedules. No available cell remains
+numerically unknown. The maximum branch-loading ratio is 0.99821,
+maximum nonreference active-power change is $1.42\times10^{-14}$ MW,
+and maximum nodal-balance residual is $1.53\times10^{-7}$ MVA.
+These witnesses establish the declared snapshot feasibility with reactive
+recourse; the full-horizon economic ledger uses preventive DC dispatch.
+
+\subsection{Integrity under fixed-work declaration changes}
+
+The integrity experiment holds the completed task population, independent
+issuer record, and closed meter fixed. It changes requested runtime,
+resource counts, queue allowance, release time, and task identity, then
+injects extra prediction fields. Table~\ref{tab:integrity} reports both
+the unchecked credit increase and the validation outcome. Doubling
+runtime or GPU requests increases unchecked credit by 9.097 and
+5.474 kWh, respectively. The issuer comparison rejects both requests
+before forecasting or optimization. An injected doubled energy prediction
+would add 1.499 kWh; retrieval of canonical issuer values removes this
+advantage. No accepted request gains additional authorized credit.
+
+\input{tables/integrity}
+
+The result tests the integrity property in Section~\ref{sec:method} at a
+fixed workload and meter. Cryptographic consistency protects the issued
+record, while canonical retrieval also protects derived model inputs.
+Upstream entitlement issuance supplies the task's business authority;
+the experiment covers post-issuance modifications. The frozen input and
+trajectory hashes allow the statistical, scheduling, and network checks
+to verify that they evaluated the same accepted workload.

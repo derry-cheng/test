@@ -1,163 +1,158 @@
-# Data Provenance and Processing
+# Data provenance, units, and evidence roles
 
-## Inputs
+## Current source reconstruction
 
-1. **[BurstGPT](https://github.com/HPMLL/BurstGPT)**: two no-failure request traces. All valid rows are processed; request
-   timestamps and token counts define 15-minute inference arrivals. Conversation
-   requests are treated as non-deferrable real-time inference and other API requests
-   as short-deadline elastic inference.
-2. **[MIT SuperCloud scheduler + DCGM](https://dcc.mit.edu/data/)**: scheduler jobs are one-to-one joined to DCGM
-   measurements by immutable job ID. Measured joules are allocated to 15-minute
-   intervals in exact proportion to temporal overlap. No average-power proxy replaces
-   a job when measured energy is available. Because the two releases use independent
- relative clocks, a precommitted scheduler-clock origin is fixed before any execution
- join; execution timestamps do not define the causal arrival origin or membership.
-The complete positive-energy join contains 71,128 jobs. For the common 121-day
-tensor used by Experiments 1--13, 68,662 jobs with valid intervals
-in the common horizon are retained; 2,466 jobs outside that horizon remain in the
-full-horizon job-level witness of Experiments 14 and 16. The two counts are not
-alternative versions of the same sample and are reported separately in the
-manifest and data-flow audit.
-3. **Public transmission benchmarks**: IEEE RTS 24-bus, IEEE 39-bus, PGLib
-   IEEE 118-bus, and IEEE 300-bus cases retain their buses, online generators,
-   branches, published thermal ratings, and generation costs. No branch rating is
-   reduced to manufacture congestion.
+The current Exp33–36 chain uses the public MIT SuperCloud HPCA scheduler and
+GPU telemetry release. The source authors' repository is
+[HPCA22_SuperCloud](https://github.com/lbaolin/HPCA22_SuperCloud). The restored
+inputs used by the current calibration driver are:
 
-## Transformations
+| Input | Local path | SHA-256 |
+|---|---|---|
+| Scheduler | `data/raw/mit_supercloud/scheduler_data.csv` | `80c0b5bbe1c99b3920aa088bbc583fab01379d948c3ad7bcfa9ce524b0e9c092` |
+| DCGM | `data/raw/mit_supercloud/dcgm_verified_full.csv` | `1b0a31722ef297745d9741ec0e68eeda8e40e2e3838fefaf61f1cac792c509c4` |
 
-The public traces provide temporal demand rather than a common hyperscale facility
-measurement. BurstGPT token volume and measured GPU energy are therefore separately
-scaled so their empirical 99th-percentile aggregate powers equal the declared
-scenario targets in `configs/default.yaml`. The original observations, ordering,
-burstiness, job durations, energy, and class mix are preserved. Four regions are
-assigned by a deterministic feature-stratified round-robin rule over workload
-class, GPU count, runtime, submission time, and energy; identifiers only break
-exact ties. Neither dataset provides usable multi-site geography, so the labels
-are declared scenario factors and all 24 region-to-bus permutations plus two
-predeclared concentration controls are audited.
+The corrected manifest retains 75,326 eligible GPU declarations. Measurement
+quality and coverage yield 72,827 scorable jobs and 2,499 unavailable or invalid
+labels. Later telemetry quality does not select the submission manifest.
+Detailed joins, counter diagnostics, fields, and assumptions are recorded in
+Exp34's `unit_and_source_audit.json` files and protocol README.
 
-The exact hashes, row counts, empirical quantiles, inferred scale factors, missing
-trace days, valid evaluation days, and calibration-validation/locked DCGM diagnostics are
-generated into `data/processed/data_manifest.json` by the data stage.
-The accompanying `data/processed/data_flow_audit.csv` provides a row-level
-source-to-join-to-split accounting table, including the disjoint calibration
-training, calibration-validation, and locked partitions and the final valid-slot count.
-The calibration split is chronological: scheduler/DCGM observations whose
-submit and execution times fall in the first 40 complete days train the
-conversion model; the next 16 complete days are calibration-validation; and
-the remaining matched records are locked evaluation observations. The
-calibration-validation measured-to-predicted energy ratio has 1st, 10th, 50th,
-90th, and 99th percentiles 0.582671, 0.687118, 0.969849, 1.349061, and
-5.320913. Experiment 9 embeds these five values in the same payment-certificate
-program; they form a declared finite empirical uncertainty set, not a tuned
-continuous distribution or a replacement for the measured scoring trace. The
-locked partition is a generalization audit and is never used for scaling or
-selection. A matched positive DCGM measurement supplies the calibration label,
-whereas chronological submit/end timestamps determine split membership; no
-such label filter defines the full Exp19 submission population.
+### Slurm runtime limits
 
-Experiment 19 uses a separate job-indexed counterfactual. Slurm `timelimit` is
-an allocation run-time declaration, not a submission-to-completion deadline.
-Finite declarations are converted to 15-minute runtime slots and combined with
-a precommitted 96-slot queue allowance; the unlimited sentinel is mapped to a
-precommitted 128-slot runtime before the same allowance is added. A fixed 0.001
-MW/GPU nameplate provides the per-slot service bound. The observed scheduler
-completion interval is retained only for the independent native replay and
-never defines the counterfactual deadline or power cap. The indexed model
-stores 13,198,247 job--slot service variables and enumerates 7,306,622
-admissible contiguous starts. Experiment 19 uses the
-calibrated central entitlement with an analytically determined remainder in its
-final occupied interval; Experiment 27 freezes those starts and certifies the
-runtime-complete GPU-nameplate upper block and the central-energy realization
-on the same blocks. Experiment 25 solves the same declaration-bound start-time
-model with a binding regional capacity row; no arbitrary pausing or post-event
-completion time is substituted for the executable witness.
+The raw `timelimit`/TimelimitRaw declaration is interpreted in **minutes**.
+Conversion to seconds precedes conversion to 15-minute resource intervals.
+Allocation runtime and submission-to-completion deadline have separate roles:
+the latter includes an explicitly declared queue allowance. Unlimited
+sentinels remain identifiable; they are excluded from Exp33's finite firm
+cohorts rather than assigned an outcome-derived runtime.
 
+Exp33 retains the original zero-closing-allowance results. Its later contract
+explicitly adds a 60-second benchmark shutdown allowance and computes
 
-The training-only submit-time energy-label join contains 71,141 positive scheduler/DCGM
-records because it requires valid scheduler submit/end, runtime, and GPU fields but
-not a valid measured execution interval; the full execution replay applies that
-additional interval filter and therefore contains 71,128 jobs. The 13-record
-label-only difference cannot enter any counterfactual or locked eligibility set.
+\[
+U_j^{\mathrm{alloc}}=\left\lceil\frac{60L_j+60}{900}\right\rceil,
+\]
 
-Experiment 23 adds a structurally distinct controlled event: after the same
-slot-62 submission gate, an independently parameterized exact LP applies a
-predeclared event tariff and a 3-MWh service floor without receiving any
-verifier target, risk envelope, or locked outcome. It is a mechanism-isolation
-certificate, not a field treatment estimate.
+using the raw minute limit \(L_j\). Its accepted deadline includes this
+allocation interval. The independent audit also requires actual scheduler
+duration to be at most \(60L_j+60\) seconds; a rounded interval cannot hide a
+longer overrun. Historical MIT termination settings are unknown. The new
+allowance is a stated contract parameter, not a retrospective reinterpretation
+of every historical job.
 
-Experiment 22 reconstructs the regional network profile directly from the
-stored Experiment 19 job--slot service vector. A typed certificate checks job
-energy, job-to-region aggregation, region-to-bus mapping, GPU nameplate, and
-regional-capacity residuals before solving the secure network model. The
-reported network value is an arithmetic-mean event-window replay on the
-predeclared public PYPOWER IEEE RTS-24 case (four fixed generator-bus
-locations) and is not based on a second aggregate optimization. Experiment 24
-then freezes the two locked profiles and evaluates all 37 finite non-islanding
-RTS-24 outages in all 864 day/slot/profile cells. The public PGLib IEEE-118
-case supplies the independent cross-network/AC benchmark.
+### GPU energy and power
 
-Experiment 27 uses the same immutable submission digest but defines a separate
-declaration-only runtime entitlement from each requested GPU count, nameplate,
-and allocation runtime. It exports a typed baseline/counterfactual service
-certificate before the common RTS-24 settlement replay; no measured execution
-field or fitted aggregate entitlement enters that witness. Experiment 28 audits
-the held-out total-plus-CVaR tail against the total-budget-only and CVaR-only
-ablations with a paired block bootstrap. Experiment 29 independently
-re-enumerates all declaration-feasible executable starts and retains the
-total/flexible target-tracking residual as a measured certificate.
+For long telemetry records, the ratio of the raw energy counter to reported
+mean power is concentrated around one hour despite much longer scheduler
+durations. Exp34 retains those counters for audit and uses the explicitly
+reconstructed quantity
 
-Experiment 16 computes a canonical SHA-256 digest of the sorted joined
-scheduler/DCGM rows, verifies release-before-execution ordering and exact raw-
-to-join positive-energy conservation, and stores the source-file hashes. The
-raw execution peaks are at most 0.008637 MW per region; after the train-fitted
-batch scaling used for the benchmark, the regional peaks are 43.808, 62.537,
-103.197, and 132.571 MW. The flexible nameplate of 118 MW is committed before
-the validation/test split. Experiment 16 reports the raw execution envelope and
-the scaled benchmark excess explicitly; its capacity-safe conversion factor is
-the separate planning diagnostic used when a physical 118-MW bound is required.
-The payment certificate applies conversion uncertainty only to the flexible
-component after a fixed/flexible decomposition, so its raw $q_{99}$ endpoint
-is activation-eligible in the declared payment network model even when the
-independent capacity diagnostic clips that factor. Locked outcomes do not
-select the nameplate.
+\[
+E_j^{\mathrm{rec}}=
+\frac{\overline P_j\,(t_j^{\mathrm{end}}-t_j^{\mathrm{start}})}{3.6\times10^9}
+\quad\mathrm{MWh},
+\]
 
-The locked-day selector requires both the declared 40-day historical
-information set and the complete 512-slot future deadline window. The final 16
-validation and 54 test days are consecutive within that support. Experiment 12
-reads every real arrival in a 1,216-slot window around each locked day; it does
-not append zero arrivals, repeat the trace, or wrap the end of the dataset.
+where \(\overline P_j\) is the sum of reported per-GPU average watts. This
+assumes the recorded average power represents the job over its scheduler
+duration. The result is reconstructed GPU energy, excluding CPU power,
+cooling, and facility power usage effectiveness. It is not a full-facility
+meter reading. The source-unit audit reports approximately 45.0570 MWh of
+reconstructed energy versus 2.64537 MWh in raw retained counters for the valid
+population; these quantities are kept separate.
 
-## Boundaries of inference
+The current task contracts use a declared 300 W/GPU envelope. Runtime and
+power predictions are planning quantities; actual durations and reconstructed
+measurement power are stored separately for scoring. Conditional expected
+eight-slot curves are verification references and never replace completed
+task work in the integer scheduler.
 
-This is a trace-driven counterfactual systems experiment. It does not claim that the
-three public datasets came from the same operator, nor that the IEEE benchmark is an
-observed utility territory. Conclusions concern mechanism validity under measured
-workload shapes and an auditable network benchmark; external validity to a particular
-operator requires confidential co-located telemetry.
+## Temporal availability and evaluation
 
-The deployment information boundary is explicit: Experiment 17 removes all
-arrivals after the pre-event commitment gate (slot 62, 30 minutes before the
-event window) before solving and uses the locked execution trace only for
-scoring. Experiment 18 fixes three locked days crossed with the first and last
-event slots (six snapshots), the native-case connected/finite-AC outage rule,
-and a generator-bus electrical-role mapping for each public network before
-evaluating RTS-24, IEEE-30, IEEE-39, and IEEE-118 AC contingencies at the same
-0.90 native-load multiplier used by the primary preventive DC panel. It freezes
-the intact AC-OPF non-reference active plan and enforces apparent-power and
-voltage limits for every contingency; the reference generator and reactive
-variables are the only recourse.
+The fixed scheduler origin is 21,193,772 seconds. Days 0–39 provide initial
+history, days 40–55 validation, days 56–120 the **65-day main retrospective
+evaluation**, and days 121–124 a separate four-day extension. Day 125 is
+incomplete. Weekly forecast updates include labels only after their recorded
+completion times. The corrected model/window selection uses 6,413 validation
+jobs available by the day-56 freeze. The earlier `online_v2` diagnostic, which
+included 176 later-completing validation labels, remains archived.
 
-# Data construction and independent counterfactual protocol
+Submission features include user identity, requested resources, runtime limit,
+partition, job type, constraints, and calendar features. Actual future
+completion, realized remaining duration, future event power, and future
+no-event power do not enter the forecast feature matrix. The `online_v3`
+manifest and scoring-label CSV are separate files with separate roles.
 
-The benchmark uses every valid BurstGPT row and every MIT job that has both a
-scheduler record and positive DCGM energy. For MIT jobs, total measured energy is
-placed into the controllable queue at `time_submit`; the independent no-event truth
-allocates that same measured energy over `[time_start, time_end]`. Thus, the verifier
-does not generate the trajectory used to score itself.
+The `state_v4` comparison additionally supplies every baseline with the same
+gate-time active/pending/completed status, elapsed running time, and simulated
+instantaneous GPU power. Under the constant-power replay, that simulated
+measurement equals reconstructed job mean power. It is not an independently
+downloaded pre-event sensor stream. Conditional service-survival and pending-
+work curves are fitted using completed historical jobs. Exp34's core/Joint
+job-curve exports retain the exact mixture used in the main comparison.
 
-BurstGPT has no facility-power or geographic channel. Token energy is scaled to the
-declared hyperscale scenario, and immutable row identifiers determine four balanced
-experimental regions. MIT, BurstGPT, and the power-system benchmarks are not claimed
-to be co-located operator telemetry. The study is therefore a full-data,
-trace-driven joint benchmark rather than a field trial.
+## Counterfactual and executable workload roles
+
+The public release contains no observed utility DR treatment and no observed
+no-treatment outcome for the same intervention. Exp34 constructs paired
+no-event/event schedules from shared exogenous tasks and separately recorded
+power/duration labels. Both arms use a common nonpreemptive policy and finish
+the same work; the event arm pauses new starts during its declared event.
+This is a controlled trace-driven replay.
+
+Exp33 instead chooses a discrete start and destination for each admitted task.
+Cohort membership uses submission declarations and a frozen order-statistic
+rule. The estimator, no-event scenarios, returned event schedule, and later
+measured-label replay remain distinct. All scheduling decisions are saved and
+hashed before the held-out-label scoring stage. Missing labels produce
+coverage gaps, not substitute jobs or fabricated full-cohort F1 values.
+
+Current region assignment is a deterministic hash-based benchmark placement;
+it does not describe physical facility geography. Transferring a replayed job
+to another modeled site assumes its recorded power/duration is applicable to
+the common hardware envelope. The source provides no measurement of that
+actual cross-site intervention.
+
+## Native scale, replication, and electrical benchmarks
+
+Exp33's primary network study uses 10,000 synchronized replicas of each selected
+task group. Its normalized 32/64-task variants use \(K=80000/n\), fixing the
+public replicated task population without selecting a factor from test power
+peaks. Native MWh and benchmark MWh are both reported. The 200 scheduling cells
+include protocol and estimator variants, not 200 independent task populations.
+
+Exp33's case9, Exp35's RTS-24 transfer, and Exp36's AC cases use published
+network models with explicitly frozen background demand, site mappings, and
+nominal/congested rating factors. Factors are benchmark assumptions. Within
+each frozen AC case, reactive correction preserves the declared voltage,
+generator, and branch limits and the non-reference active dispatch. Financial
+valuation includes all saved event and recovery intervals. Payments use
+frozen references and meters; actual no-event truth is used only to score
+credit error. The complete declared contingency domains retain missing
+parents and numerical outcome categories.
+
+## Historical inputs and caches
+
+BurstGPT request traces, their token-to-energy transforms, the older MIT
+counter-based joins, and `data/processed/workload_15min.npz` belong to the
+historical aggregate study in Experiments 1–32. Their original hashes and row
+counts remain in `data/processed/data_manifest.json` and related audits. The
+older 71,128/68,662 join counts describe those earlier constructions and are
+not the current Exp34 labeled population.
+
+`load_workload(path)` now rejects an archive without the corrected
+preprocessing schema and minute-unit marker. Only explicitly labeled
+archive checks may use `load_workload(path, allow_legacy=True)`. The historical
+data rebuild command is `./run_all.sh --stage data --force-preprocess`; it
+requires its own raw files and does not create the current independent
+calibration, paired outcomes, or execution certificates. Current reconstruction
+commands are listed individually in `experiments/README.md`.
+
+### Compact artifact restoration
+
+Large generated CSVs are stored losslessly as `.csv.gz` with both byte hashes
+in `artifacts/compact_results.json`. From the project root, run
+`python code/scripts/restore_compact_artifacts.py` before direct readers.
+The combined revision-check helper and CI restore and verify these files
+automatically; all experiment paths and original file contents stay unchanged.

@@ -1,0 +1,21 @@
+{
+  "version": "fixed-active-reactive-recourse-v1",
+  "amendment_scope": "Additional corrective reactive-control feasibility layer. The complete native-voltage PF results remain unchanged.",
+  "known_native_setpoint_results": true,
+  "domain": "Exactly the frozen planned and realized Exp36 parent/snapshot/outage domains; no omitted cell or changed load.",
+  "active_generation": "Use linear equality rows Pg_i = Pg_i_DC for every original nonreference generator. Original reference generator active power is free only within its native P limits to balance physical losses.",
+  "reactive_controls": "Generator Q and voltage setpoints may respond to the contingency within the public case's unchanged Q and bus-voltage bounds. No shunt, transformer, line rating, load, task, or nonreference active-power changes.",
+  "feasibility_algorithm": "Retain an existing same-input native-voltage AC witness if it already meets all recourse constraints. For each remaining electrical input, solve AC OPF with exact nonreference Pg equality rows and the unchanged native cost, which only selects a loss-compensating reference-P solution.",
+  "comparison_rule": "The same recourse capability, solver chain, limits, and denominator apply to every method and no-event reference.",
+  "solver_attempts": [
+    {"algorithm": 560, "initialization": "native_case", "maximum_iterations": 100},
+    {"algorithm": 565, "initialization": "native_case", "maximum_iterations": 100}
+  ],
+  "retry_rule": "Second algorithm only after no accepted feasible witness; every numerical and physical attempt is logged.",
+  "maximum_seconds_per_attempt": 15,
+  "constraint_tolerance_pu": 1e-8,
+  "physical_checks": "Reuse the unchanged independent P/Q/V/S, nonreference-Pg, and AC-balance tolerances of the frozen PF protocol.",
+  "workers": 2,
+  "threads_per_worker": 1,
+  "interpretation": "A converged, independently checked result supplies a local feasible AC witness under corrective reactive control. Numerical nonconvergence is retained as unknown. This layer neither proves global infeasibility nor certifies untested time intervals."
+}

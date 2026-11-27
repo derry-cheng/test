@@ -379,24 +379,17 @@ EXPECTED_FILES = {
         "paper/main.pdf",
         "paper/IEEEtran.cls",
         "paper/references.bib",
-        "paper/formula_source_matrix.md",
-        "paper/model_formulation.md",
-        "paper/paper_outline_zh.md",
-        "paper/theoretical_results.md",
-        "paper/figures/framework_architecture.drawio",
-        "paper/figures/framework_architecture.svg",
-        "paper/figures/method_detail.drawio",
-        "paper/figures/method_detail.svg",
+        "paper/IEEEtran.bst",
+        "paper/sections/system_model.tex",
+        "paper/sections/methodology.tex",
+        "paper/sections/experiments.tex",
+        "reports/review/formula_source_matrix.md",
+        "paper/figures/fig0_framework.pptx",
+        "paper/figures/fig_method_detail.pptx",
         "paper/figures/fig0_framework.pdf",
         "paper/figures/fig0_framework.png",
         "paper/figures/fig_method_detail.pdf",
         "paper/figures/fig_method_detail.png",
-        "paper/figures/fig17_cross_layer_robustness.png",
-        "paper/figures/fig17_cross_layer_robustness.pdf",
-        "paper/figures/fig_risk_tail_tradeoff.png",
-        "paper/figures/fig_risk_tail_tradeoff.pdf",
-        "paper/figures/fig29_target_tracking.png",
-        "paper/figures/fig29_target_tracking.pdf",
     ],
 }
 
@@ -637,6 +630,33 @@ def run_audit(
     logger: logging.Logger,
     allow_missing_raw: bool = False,
 ) -> None:
+    """Audit the current revision while preserving the historical runner API.
+
+    Archived evidence checks below remain available to invariant tests. Their
+    October counts are not reused as verification of the corrected-unit study.
+    Scientific performance targets are reported separately from integrity.
+    """
+    from .revision_release import run_audit as run_current_audit
+
+    report = run_current_audit(root)
+    integrity = bool(report["evidence_code_integrity_pass"]
+                     and report["manuscript_integrity_pass"])
+    logger.info("Current revision integrity=%s; scientific targets=%s",
+                integrity, report["scientific_performance_targets_met"])
+    if not integrity:
+        raise RuntimeError(
+            "Current revision integrity audit failed; inspect "
+            "reports/reproducibility/nov27_revision_audit.md"
+        )
+
+
+def run_legacy_audit(
+    root: Path,
+    cfg: dict[str, Any],
+    logger: logging.Logger,
+    allow_missing_raw: bool = False,
+) -> None:
+    """Historical aggregate checker; requires the matching archived checkout."""
     checks: list[dict[str, Any]] = []
     for section, files in EXPECTED_FILES.items():
         for rel in files:
@@ -1048,7 +1068,11 @@ def run_audit(
         ),
         checks,
     )
-    workload = load_workload(root / "data/processed/workload_15min.npz")
+    # This audit checks the immutable pre-revision experiment archive.
+    # Current experiments use independent versioned inputs in Exp33/Exp34.
+    workload = load_workload(
+        root / "data/processed/workload_15min.npz", allow_legacy=True
+    )
     arrivals = workload["arrivals_mwh"]
     observed = workload["observed_counterfactual_mw"]
     _check(np.isfinite(arrivals).all() and (arrivals >= 0).all(), "processed_data_finite_nonnegative", str(arrivals.shape), checks)

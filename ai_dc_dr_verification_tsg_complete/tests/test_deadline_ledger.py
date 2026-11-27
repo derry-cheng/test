@@ -17,7 +17,7 @@ def test_declared_timelimit_is_not_extended_by_measured_runtime(tmp_path):
                 "time_submit": 0,
                 "time_start": 900,
                 "time_end": 36_000,
-                "timelimit": 900,
+                "timelimit": 15,
                 "gres_req": "gpu:1",
                 "job_type": "batch",
                 "state": "COMPLETED",
@@ -25,7 +25,7 @@ def test_declared_timelimit_is_not_extended_by_measured_runtime(tmp_path):
         ]
     ).to_csv(scheduler, index=False)
     # The measured energy needs two 15-minute slots at the declared
-    # nameplate cap, while the submit-time timelimit declares only one.
+    # nameplate cap, while the 15-minute submit-time limit declares only one.
     pd.DataFrame(
         [
             {
@@ -69,7 +69,7 @@ def test_slurm_runtime_is_separated_from_precommitted_queue_allowance(tmp_path):
                 "time_submit": 0,
                 "time_start": 900,
                 "time_end": 3600,
-                "timelimit": 900,
+                "timelimit": 15,
                 "gres_req": "gpu:1",
                 "job_type": "batch",
                 "state": "COMPLETED",

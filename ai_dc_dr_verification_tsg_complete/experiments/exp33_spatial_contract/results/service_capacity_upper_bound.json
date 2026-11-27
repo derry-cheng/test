@@ -1,0 +1,8 @@
+{
+  "expression": "U_s = dt * sum_j P_sj * (min(R_sj,L) - min(R_sj,max(0,L-(deadline_j-reservation_j))))",
+  "proof": "Every task starts no later than deadline minus its reserved runtime. For an event beginning at the gate, its event overlap decreases monotonically with its start time. The expression grants every task its latest start and ignores resource, transfer, network and credit restrictions. It is therefore an upper bound on globally delivered service in each scenario. Migration preserves the global event-energy sum.",
+  "consequence": "Any scenario upper bound below the unchanged request proves the full contract infeasible independently of solver speed or grid population scaling.",
+  "heldout_labels_used": false,
+  "rows": 30,
+  "csv_sha256": "34e2689162dd244f0971fa14964819a253e1ff5bc521aad77bde1fbaff981ae5"
+}

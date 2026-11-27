@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Matched gate-state verification on 65 evaluation days. Credit columns are kWh/day; the tail averages the worst seven days. $F_1$ pools credited-energy overlap across days. Bold numbers are column bests.}
+\label{tab:verification}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & nRMSE & False credit & Tail false credit & Under-credit & Pooled $F_1$\\
+\midrule
+History with gate state & 0.208 & 0.581 & 3.726 & 0.673 & 0.332\\
+Declaration ridge with state & 0.219 & 0.894 & 5.492 & 0.445 & 0.447\\
+Extra trees with state & 0.222 & 0.754 & 4.818 & 0.541 & 0.407\\
+Physical boosting with state & 0.250 & 0.761 & 5.231 & 0.587 & 0.371\\
+Conditional workload curve & 0.221 & \textbf{0.524} & \textbf{3.647} & 0.597 & 0.409\\
+Meter persistence & 0.239 & 1.430 & 6.951 & \textbf{0.222} & \textbf{0.480}\\
+Unconstrained pooled forecast & \textbf{0.197} & 0.795 & 4.844 & 0.475 & 0.445\\
+Mean-only risk pool & 0.204 & 0.612 & 4.099 & 0.592 & 0.395\\
+\textbf{Joint-risk pool (proposed)} & 0.221 & 0.573 & 4.118 & 0.626 & 0.375\\
+\bottomrule
+\end{tabular}
+\end{table*}

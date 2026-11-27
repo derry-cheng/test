@@ -1,0 +1,135 @@
+\section{System Model and Contract Requirements}\label{sec:model}
+
+\subsection{Workload, information, and power boundaries}
+
+Consider data centers $d\in\mathcal D$ connected to different buses of an
+electricity network. The planning window $\mathcal W$ contains the response
+intervals $\mathcal E$ and the complete recovery of participating work.
+An interval has duration $\Delta t$ hours; releases, deadlines, and starts
+are integer interval indices. At commitment time $t_c$, the
+operator admits a set $\mathcal J_{t_c}$ of tasks with release $r_j$, latest
+completion $d_j$, source $s_j$, requested GPUs $a_j$, and eligible destinations $\mathcal D_j$. A resource reservation
+and a completion deadline describe different obligations. A scheduler time
+limit $L_j$ in seconds bounds execution after a task starts. An authorized
+closing interval $\tau_j^{\rm close}$ covers resource release after termination.
+The allocation reservation is
+$U_j=\lceil(L_j+\tau_j^{\rm close})/(3600\Delta t)\rceil$ intervals.
+A separate queue allowance $q_j$ gives $d_j=r_j+U_j+q_j$ when this
+deadline rule is used. Each scenario obeys $R_j^\omega\leq U_j$.
+The accepted task record, including its closing allowance, is fixed at $t_c$.
+
+The information set $\mathcal I_{t_c}$ contains these records, the network,
+announced prices, completed-task labels, and operating measurements available
+by $t_c$. An estimator
+produces a no-event baseline $\widehat b$ from $\mathcal I_{t_c}$. A fixed
+no-event scheduling rule defines reference profiles $b^{0,\omega}$ for
+calibrated scenarios $\omega\in\Omega$. The event decision $z$ produces
+power $p^\omega(z)$ using the same tasks and scenario. The closed event
+meter is $p^{\rm met}$. In paired replay, the no-event and event executions
+share the realized task requirements; their operating decisions differ by
+the response signal. This construction separates baseline prediction,
+response planning, and the reference used to score credit.
+
+Let $T_j$ denote task duration in seconds, $E_j$ its GPU energy in MWh,
+and $\bar p_{\rm GPU}$ the device power bound in MW. The physical relation is
+\begin{equation}
+ 0\leq E_j\leq a_j\bar p_{\rm GPU}T_j/3600.
+ \label{eq:energyboundary}
+\end{equation}
+A full-facility meter additionally includes processors, storage, cooling,
+and fixed auxiliary load. These components require a declared conversion
+model or separate measurements. Equation~(\ref{eq:energyboundary}) is a
+GPU boundary and preserves this distinction. In an interval model,
+$R_j=\lceil T_j/(3600\Delta t)\rceil$ and
+$\bar w_j=E_j/(R_j\Delta t)$ conserve task energy exactly. The discretized
+power is an interval average; the nameplate is a resource and electrical
+bound. Workload--power coupling and temporal flexibility have established
+models in \cite{chen2021idccoupling,li2024computation}.
+
+\subsection{Service and verification loss}
+
+For participating sites $\mathcal D_{\rm part}$, signed event delivery is
+\begin{equation}
+ Q^\omega(z)=\Delta t\sum_{d\in\mathcal D_{\rm part},\,t\in\mathcal E}
+ \bigl(b^{0,\omega}_{dt}-p^\omega_{dt}(z)\bigr).
+ \label{eq:delivery}
+\end{equation}
+A contract specifies $Q_{\min}>0$ and requires
+$Q^\omega(z)\geq Q_{\min}$ in its finite scenario set. Loads moved to other
+sites and recovery intervals remain in the full network profile. This
+keeps local service and whole-system value observable on one schedule.
+The service quantity in (\ref{eq:delivery}) is energy in MWh; a capacity
+product would require a separately specified MW commitment.
+
+For any event meter $m$ and no-event reference $b^0$, submitted and
+reference credit are $\widehat q=[\widehat b-m]_+$ and
+$q^0=[b^0-m]_+$. Daily false credit and under-credit are
+\begin{align}
+ F_h(\widehat b,m;b^0)
+ &=\Delta t\sum_{(d,t)\in\mathcal E_h}[\widehat q_{dt}-q^0_{dt}]_+,
+ \label{eq:falsecredit}\\
+ U_h(\widehat b,m;b^0)
+ &=\Delta t\sum_{(d,t)\in\mathcal E_h}[q^0_{dt}-\widehat q_{dt}]_+.
+ \label{eq:undercredit}
+\end{align}
+These definitions retain spatial and temporal overlap, so excess credit at
+one site does not cancel missing credit at another. With
+$O_h=\sum_{\mathcal E_h}\min(\widehat q,q^0)$, the continuous credit-overlap
+score is
+\begin{equation}
+ F_{1,h}=\frac{2O_h}{\sum_{\mathcal E_h}\widehat q+
+                         \sum_{\mathcal E_h}q^0}.
+ \label{eq:f1}
+\end{equation}
+Equation~(\ref{eq:f1}) measures credited-energy agreement. Samples with zero
+credit on both sides are reported separately because their overlap score
+is undefined; if only one side is zero, the score is zero.
+The pooled score sums the numerator and denominator of (\ref{eq:f1}) over
+days before division; it weights days by credited energy.
+Under-credit in (\ref{eq:undercredit}) records the omitted response energy
+alongside the excess recorded by (\ref{eq:falsecredit}).
+For $n$ nonnegative losses, define
+$\operatorname{Tail}_k(F)=k^{-1}\sum_{i=1}^kF_{(i)}$, where $F_{(i)}$
+are sorted from largest to smallest and $k=\lceil(1-\gamma)n\rceil$.
+This empirical tail mean has the conditional value-at-risk (CVaR)
+epigraph at effective confidence $1-k/n$
+\cite{rockafellar2000cvar}. A day-based evaluation tail and a
+scenario-based contract tail use their respective sample counts.
+
+\subsection{Network and economic requirements}
+
+Let $\mathbf M$ map data-center demand to network buses. Nodal demand is
+$l_t^\omega(z)=l_t^{\rm native,\omega}+\mathbf M p_t^\omega(z)$.
+With generator-to-bus map $\mathbf C$, power-transfer distribution factor
+(PTDF) matrix $\mathbf H$, and line ratings $\bar f$, the direct-current
+(DC) dispatch model is
+\begin{align}
+ V(l)=\min_g\;&\sum_i C_i(g_i)\label{eq:sced}\\[-2pt]
+ \mathrm{s.t.}\;&\mathbf1^\top g=\mathbf1^\top l,\quad
+       \underline g\leq g\leq\bar g,\nonumber\\
+ &-\bar f\leq\mathbf H(\mathbf Cg-l)\leq\bar f.\nonumber
+\end{align}
+Costs are piecewise linear. Equation~(\ref{eq:sced}) follows the standard
+DC approximation \cite{stott2009dc,zimmerman2011matpower}. For line outage
+$k$ and monitored line $\ell\ne k$, preventive N--1 security adds
+\begin{equation}
+ -\bar f_\ell\leq(\mathbf H_\ell+L_{\ell k}\mathbf H_k)
+ (\mathbf Cg-l)\leq\bar f_\ell,
+ \label{eq:n1}
+\end{equation}
+where $L_{\ell k}$ is a line-outage distribution factor (LODF)
+\cite{tejada2018lodf}. The connected finite-outage domain is declared
+before applying (\ref{eq:n1}); islanding requires a different balance model.
+Security criteria retain the contingency identity and native ratings
+\cite{nerc2020tpl}.
+
+The complete-cycle signed value is
+\begin{equation}
+ \Delta V^\omega(z)=\Delta t\sum_{t\in\mathcal W}
+ \left[V_{N-1}(l_t^{0,\omega})-V_{N-1}(l_t^\omega(z))\right].
+ \label{eq:netvalue}
+\end{equation}
+An admitted contract must combine positive service, task feasibility,
+verification-risk limits, and the selected network-value condition on the
+same $z$. Baseline feasibility is checked before the difference in
+(\ref{eq:netvalue}) is evaluated.

@@ -1,0 +1,44 @@
+{
+  "protocol": {
+    "version": "fixed-active-reactive-recourse-v1",
+    "amendment_scope": "Additional corrective reactive-control feasibility layer. The complete native-voltage PF results remain unchanged.",
+    "known_native_setpoint_results": true,
+    "domain": "Exactly the frozen planned and realized Exp36 parent/snapshot/outage domains; no omitted cell or changed load.",
+    "active_generation": "Use linear equality rows Pg_i = Pg_i_DC for every original nonreference generator. Original reference generator active power is free only within its native P limits to balance physical losses.",
+    "reactive_controls": "Generator Q and voltage setpoints may respond to the contingency within the public case's unchanged Q and bus-voltage bounds. No shunt, transformer, line rating, load, task, or nonreference active-power changes.",
+    "feasibility_algorithm": "Retain an existing same-input native-voltage AC witness if it already meets all recourse constraints. For each remaining electrical input, solve AC OPF with exact nonreference Pg equality rows and the unchanged native cost, which only selects a loss-compensating reference-P solution.",
+    "comparison_rule": "The same recourse capability, solver chain, limits, and denominator apply to every method and no-event reference.",
+    "solver_attempts": [
+      {
+        "algorithm": 560,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      },
+      {
+        "algorithm": 565,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      }
+    ],
+    "retry_rule": "Second algorithm only after no accepted feasible witness; every numerical and physical attempt is logged.",
+    "maximum_seconds_per_attempt": 15,
+    "constraint_tolerance_pu": 1e-08,
+    "physical_checks": "Reuse the unchanged independent P/Q/V/S, nonreference-Pg, and AC-balance tolerances of the frozen PF protocol.",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "interpretation": "A converged, independently checked result supplies a local feasible AC witness under corrective reactive control. Numerical nonconvergence is retained as unknown. This layer neither proves global infeasibility nor certifies untested time intervals."
+  },
+  "frozen_at_utc": "2026-11-27T14:45:30.092705+00:00",
+  "source_sha256": {
+    "experiments/exp36_current_ac/reactive_protocol.json": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+    "experiments/exp36_current_ac/reactive_recourse.py": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+    "experiments/exp36_current_ac/run.py": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+    "experiments/exp36_current_ac/results/realized/input_freeze.json": "6fc7171f5608bbf3f771f706355f0b6892ccd004f9fdd60e81676c85299b7cc9",
+    "experiments/exp36_current_ac/results/realized/unique_case_results.csv": "41768f4236a4f4f581c1272c4f638852111255e0e73b1f9949700394450b6fc1",
+    "experiments/exp36_current_ac/results/realized/ac_cell_results.csv": "b97023cbf2f6417ef78e5aa5ba3c9d8fe753efa6de1c88b6679d5d2056b1e958",
+    "experiments/exp36_current_ac/results/realized/frozen_electrical_inputs.npz": "37a324c62233ca32d15b52711eca1adabfc249f6258938485445855035b7438e"
+  },
+  "declared_ac_cells": 1008,
+  "native_setpoint_results_known": true,
+  "recourse_solves_started": false
+}

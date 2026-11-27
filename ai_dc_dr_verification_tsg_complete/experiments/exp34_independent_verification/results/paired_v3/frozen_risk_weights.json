@@ -1,0 +1,138 @@
+{
+  "basis": [
+    "Historical",
+    "DeclarationRidge",
+    "ExtraTrees",
+    "PhysicalHGB",
+    "ZeroAnchor"
+  ],
+  "fits": {
+    "SingleProjection": {
+      "weights": [
+        0.14079862660521997,
+        0.16892720985362747,
+        0.12496533182847769,
+        0.2933437949023775,
+        0.27196503681029743
+      ],
+      "objective": 0.46728466137268193,
+      "calibration_mean_false_mwh": 0.002805534707958771,
+      "calibration_tail_false_mwh": 0.009708070000351818,
+      "total_budget": null,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 11,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "TotalOnly_0.5": {
+      "weights": [
+        0.02665147610204749,
+        0.18965853704412453,
+        0.07039810323210144,
+        0.20093315558032487,
+        0.5123587280414017
+      ],
+      "objective": 0.5289170488396462,
+      "calibration_mean_false_mwh": 0.0014027673539793862,
+      "calibration_tail_false_mwh": 0.006279460702100682,
+      "total_budget": 0.0014027673539793856,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 20,
+      "maximum_violation_mwh": 6.505213034913027e-19,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "Joint_0.5": {
+      "weights": [
+        0.10503700376770037,
+        0.08340537789306925,
+        0.03590173363015762,
+        0.2864659970589144,
+        0.4891898876501585
+      ],
+      "objective": 0.5595390750992683,
+      "calibration_mean_false_mwh": 0.0012371381786833652,
+      "calibration_tail_false_mwh": 0.004854035000201384,
+      "total_budget": 0.0014027673539793856,
+      "tail_budget": 0.004854035000175909,
+      "solver_success": true,
+      "iterations": 41,
+      "maximum_violation_mwh": 2.5474414244719412e-14,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "TotalOnly_0.75": {
+      "weights": [
+        0.06818439930149171,
+        0.18698565314568924,
+        0.10350316446882932,
+        0.24504596020313976,
+        0.39628082288085
+      ],
+      "objective": 0.47973316100087937,
+      "calibration_mean_false_mwh": 0.0021041510309690783,
+      "calibration_tail_false_mwh": 0.008210143597967012,
+      "total_budget": 0.0021041510309690783,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 10,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "Joint_0.75": {
+      "weights": [
+        0.10488541123324652,
+        0.12716937132646625,
+        0.07998981005291309,
+        0.2952407811101406,
+        0.3927146262772335
+      ],
+      "objective": 0.48917759915497117,
+      "calibration_mean_false_mwh": 0.00198558335012643,
+      "calibration_tail_false_mwh": 0.007281052500263865,
+      "total_budget": 0.0021041510309690783,
+      "tail_budget": 0.007281052500263864,
+      "solver_success": true,
+      "iterations": 28,
+      "maximum_violation_mwh": 8.673617379884035e-19,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "TotalOnly_1.0": {
+      "weights": [
+        0.14079314789736205,
+        0.16892843931541338,
+        0.12496551319320248,
+        0.2933434060230317,
+        0.27196949357099043
+      ],
+      "objective": 0.4672846613759284,
+      "calibration_mean_false_mwh": 0.002805534707958771,
+      "calibration_tail_false_mwh": 0.009708064894634622,
+      "total_budget": 0.002805534707958771,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 10,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "Joint_1.0": {
+      "weights": [
+        0.14079300858163252,
+        0.16892879079004472,
+        0.12496577048119395,
+        0.29334288339037906,
+        0.2719695467567498
+      ],
+      "objective": 0.4672846613764159,
+      "calibration_mean_false_mwh": 0.0028055347079587716,
+      "calibration_tail_false_mwh": 0.009708070000351818,
+      "total_budget": 0.002805534707958771,
+      "tail_budget": 0.009708070000351818,
+      "solver_success": true,
+      "iterations": 10,
+      "maximum_violation_mwh": 4.336808689942018e-19,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    }
+  },
+  "note": "All finite-scenario fits precede evaluation scoring; no future probability guarantee."
+}

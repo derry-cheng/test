@@ -1,0 +1,15 @@
+{
+  "version": "spatial-contract-scale-v1",
+  "base_protocol": "protocol.json",
+  "days": [61, 88, 114],
+  "jobs_per_origin_sizes": [8, 16],
+  "methods": ["joint_spatial_risk", "temporal_risk"],
+  "service_fraction": 0.1,
+  "risk_budget_multiplier": 1.0,
+  "cohort_shortfall_rule": "retain every eligible real task when a site has fewer than the requested count; report actual task count, never substitute measured-label-selected tasks",
+  "calibration_rule": "recompute validation reference error budgets using each requested cohort size and the identical eligibility policy",
+  "all_other_settings": "identical to the frozen 100-cell base protocol",
+  "solver_time_limit_seconds": 60,
+  "solver_threads": 1,
+  "cells": 24
+}

@@ -1,0 +1,269 @@
+% Integration fragment for the November 2026 revision.
+% Include only implemented constraints and report the matching evidence.
+% All labels use the prefix uc: to avoid collisions with the main manuscript.
+
+\subsection{A common task and information boundary}
+
+A demand-response contract must bind the workload used for its baseline to
+the workload that provides the service. Let $\mathcal J_{t_{\rm c}}$ contain tasks
+admitted before commitment time $t_{\rm c}$. An independently issued service record
+specifies each task's identity, release $r_j$, latest completion $d_j$,
+resource requirement $a_j$, eligible destinations $\mathcal D_j$, and
+completed-work definition. The contractual record is fixed before the event.
+The prediction model uses task metadata and measurements from the fitting
+period. Measurements from the evaluated event are reserved for settlement
+and scoring.
+
+The no-event reference and event execution have distinct roles. A fixed
+no-event scheduling policy produces $b^{0,\omega}$ under power scenario
+$\omega\in\Omega$. The estimator produces $\widehat b$ using the information
+available at commitment. The event decision produces $p^\omega(z)$. The
+observed event meter is $p^{\rm met}$. Thus response is the difference between
+a no-event baseline and event consumption. Scoring a paired replay uses the
+same tasks and exogenous power realization in both runs.
+
+Power scenarios describe conversion uncertainty at a specified metering
+boundary. Let $w_{jd\tau}^{\omega}$ denote the power required in the
+$\tau$th service interval when task $j$ runs at site $d$. Its runtime
+$R_{jd}^{\omega}$ and resource demand $a_j$ determine the scenario service
+block. Past completed tasks determine the central profile, while
+pre-evaluation calibration blocks determine runtime and power scenarios;
+the runtime limit and electrical nameplate remain separate upper bounds.
+At facility level, the scenario includes any cooling and auxiliary demand
+whose response is attributed to the tasks. Fixed facility demand is added
+once in both event and no-event profiles.
+
+When only an average GPU power summary is available, the replay energy is
+defined by $E_j^{\rm rec}=\overline P_j D_j/(3.6\times10^9)$ MWh, where
+$\overline P_j$ is the sum of GPU powers in watts and $D_j$ is the scheduler
+execution duration in seconds. This reconstruction assumes that the observed
+average represents the complete execution interval. Its metering boundary
+is GPU consumption; facility overhead requires a separate conversion.
+Retained-window energy counters and reconstructed complete-duration energy
+are recorded as separate quantities.
+
+\subsection{Spatial execution with an explicit service commitment}
+
+Let $\ell_{jd}$ be the required transfer time from the source to site $d$.
+The admissible starts are
+$\Theta_{jd}=\{\theta:r_j+\ell_{jd}\leq\theta,
+\theta+U_j\leq d_j\}$, where the declared reservation $U_j$ satisfies
+$U_j\geq\max_{d,\omega\in\Omega}R_{jd}^{\omega}$. The service deadline
+is $d_j=r_j+U_j+q_j$, with a separately admitted queue allowance $q_j$.
+Pending tasks also satisfy $\theta\geq t_{\rm c}+\ell_{jd}$.
+If the service agreement includes a shutdown allowance
+$\delta_{\rm stop}$ seconds after a scheduler limit $L_j$ minutes, its
+allocation reservation is
+$U_j=\lceil(60L_j+\delta_{\rm stop})/(3600\Delta t)\rceil$.
+The same reservation enters capacity and deadline constraints before
+optimization. Actual duration is separately checked in seconds against
+$60L_j+\delta_{\rm stop}$; interval rounding does not enlarge this limit.
+The allowance is a declared service-contract parameter.
+Binary $z_{jd\theta}$ selects one destination and
+one contiguous runtime for each task. The assignment and site profiles are
+\begin{align}
+ \sum_{d\in\mathcal D_j}\sum_{\theta\in\Theta_{jd}}
+ z_{jd\theta}&=1,\qquad z_{jd\theta}\in\{0,1\},
+ \label{uc:assignment}\\
+ p_{dt}^{\omega}(z)&=P_{dt}^{\rm fix,\omega}
+ +\sum_{j,\theta}w_{jd,t-\theta}^{\omega}z_{jd\theta},
+ \label{uc:profile}
+\end{align}
+where $w_{jd,\tau}^{\omega}=0$ outside
+$0\leq\tau<R_{jd}^{\omega}$. Already-running
+tasks have fixed destination and start, and enter the same profile as fixed
+carry-in. The resource and electrical bounds hold throughout the complete
+response and recovery horizon $\mathcal W$:
+\begin{align}
+ a_{dt}^{\rm carry}+\sum_{j,\theta}a_j\mathbf1\{\theta\leq t<\theta+U_j\}
+ z_{jd\theta}&\leq\overline A_{dt},
+ \label{uc:resource}\\
+ p_{dt}^{\omega}(z)&\leq\overline P_{dt},\quad\omega\in\Omega.
+ \label{uc:powercap}
+\end{align}
+For a transfer link $e$, a known coefficient $h_{ejd\theta t}$ gives the
+data rate required by the selected transfer. The bandwidth constraint is
+$\sum_{j,d,\theta}h_{ejd\theta t}z_{jd\theta}\leq\overline H_{et}$.
+Its coefficients and the admissible starts use the same transfer duration.
+
+For participating sites $\mathcal D_{\rm part}$ and event intervals
+$\mathcal E$, scenario delivery in MWh is
+\begin{equation}
+ R_{\omega}(z)=\Delta t
+ \sum_{d\in\mathcal D_{\rm part},\,t\in\mathcal E}
+ \bigl(b^{0,\omega}_{dt}-p^{\omega}_{dt}(z)\bigr).
+ \label{uc:delivery}
+\end{equation}
+Spatial load increases and temporal recovery remain in the complete network
+profile. A positive service commitment $Q\geq Q_{\min}>0$ excludes contracts
+whose risk reduction is obtained solely by removing the response credit.
+The finite-scenario admission rule imposes $R_{\omega}(z)\geq Q$ for every
+scenario. Delivery shortfall is reported separately as
+\begin{equation}
+ L_{\omega}=[Q-R_{\omega}(z)]_+=0.
+ \label{uc:shortfall}
+\end{equation}
+Thus each admitted scenario has zero delivery shortfall. The mean and
+top-$k$ risk constraints below apply to false baseline credit. The number
+$k$ and its effective tail level are fixed before scoring.
+
+The event program minimizes the electricity, waiting and transfer cost
+subject to (\ref{uc:assignment})--(\ref{uc:shortfall}), the prescribed risk
+budgets and the network constraints below. All coefficients are fixed before
+the mixed-integer solve. Each feasible incumbent is reconstructed from its
+selected task blocks to check assignment, contiguity, transfer, capacity and
+service independently of the solver's internal residuals. Global optimality
+is reported only when the termination status and bound gap establish it.
+The reservation proves completion and GPU-capacity feasibility for any
+realized runtime no greater than $U_j$. Verification and network conditions
+retain the power-realization scope of their stated scenario set.
+
+\subsection{False-credit transport through calibration and settlement}
+
+The original verification metric remains defined on the same profiles. For
+day $h$, event meter $m$, and no-event reference $b^0$, let
+\begin{equation}
+ F_h(\widehat b,m;b^0)=\Delta t\sum_{(d,t)\in\mathcal E_h}
+ \left[[\widehat b_{dt}-m_{dt}]_+
+       -[b^0_{dt}-m_{dt}]_+\right]_+.
+ \label{uc:falsecredit}
+\end{equation}
+For the planned scenario meter $p^\omega(z)$, this loss has an exact
+piecewise-linear representation. Set
+$A_{dt}^{\omega}=[\widehat b_{dt}-b_{dt}^{0,\omega}]_+$ and
+$v_{dt}^{\omega}=\widehat b_{dt}-p_{dt}^{\omega}(z)$. The cellwise loss is
+\begin{equation}
+ f_{dt}^{\omega}=\min\{A_{dt}^{\omega},[v_{dt}^{\omega}]_+\}.
+ \label{uc:exactloss}
+\end{equation}
+Equation (\ref{uc:exactloss}) follows by splitting the meter at
+$b^{0,\omega}$ and $\widehat b$. For every cell with $A>0$, two binary
+variables $\delta,\gamma$ and a valid power-bound constant $M_{\rm b}$ impose
+$0\leq u$, $u\geq v$, $u\leq v+M_{\rm b}(1-\delta)$,
+$u\leq M_{\rm b}\delta$, $0\leq f\leq A$, $f\leq u$,
+$f\geq u-M_{\rm b}(1-\gamma)$ and
+$f\geq A-M_{\rm b}\gamma$. These constraints give $u=[v]_+$ and
+$f=\min\{A,u\}$ regardless of the objective. Cells with $A=0$ have zero
+loss and require no auxiliary binaries. The sums
+$F_{\omega}(z)=\Delta t\sum_{d,t\in\mathcal E}f_{dt}^{\omega}$ obey
+\begin{equation}
+ \frac{1}{|\Omega|}\sum_{\omega}F_{\omega}(z)\leq B_{\rm mean},\qquad
+ \nu+\frac1k\sum_{\omega}[F_{\omega}(z)-\nu]_+\leq B_{\rm tail}.
+ \label{uc:exactrisk}
+\end{equation}
+Minimizing over the auxiliary threshold $\nu$ gives the mean of the $k$
+largest scenario losses. Equation (\ref{uc:exactrisk}) therefore enforces
+the original over-crediting risk on the returned task schedule. Together
+with (\ref{uc:assignment})--(\ref{uc:delivery}), it yields one finite mixed
+integer linear program with positive service, spatial execution and direct
+verification-risk constraints.
+
+Its meter-independent upper bound is
+\begin{equation}
+ F_h(\widehat b,m;b^0)\leq
+ U_h(\widehat b,b^0):=
+ \Delta t\sum_{(d,t)\in\mathcal E_h}
+ [\widehat b_{dt}-b^0_{dt}]_+.
+ \label{uc:calibrationbound}
+\end{equation}
+To prove (\ref{uc:calibrationbound}), apply
+$[[a-c]_+-[b-c]_+]_+\leq[a-b]_+$ pointwise and sum. Consequently, bounds
+on $\sum_h U_h$ and on the top-$k$ mean of $U_h$ also bound the corresponding
+false-credit measures for every event meter on the same reference. This
+result allows baseline calibration and event execution to use separate
+objectives while retaining an explicit credit-risk connection.
+
+The contract freezes a baseline ceiling $b^{\rm con}$ and a positive
+procured energy quantity $Q^{\rm proc}$. After meter closure, define
+$c_{dt}=\min\{[\widehat b_{dt}-p^{\rm met}_{dt}]_+,
+[b^{\rm con}_{dt}-p^{\rm met}_{dt}]_+\}$ and
+$C=\Delta t\sum_{d,t\in\mathcal E}c_{dt}$. Payable response is
+\begin{equation}
+ q^{\rm pay}_{dt}=\alpha c_{dt},\qquad
+ \alpha=\begin{cases}
+ \min\{1,Q^{\rm proc}/C\},&C>0,\\
+ 0,&C=0.
+ \end{cases}
+ \label{uc:payable}
+\end{equation}
+Thus the total paid quantity is $\min(C,Q^{\rm proc})$. Procurement
+fulfillment requires $C\geq Q^{\rm proc}$; unfulfilled quantities remain
+visible in the contract-admission count. The compared methods use the same
+procured quantity and price.
+Since $q^{\rm pay}\leq[\widehat b-p^{\rm met}]_+$, replacing submitted
+credit by $q^{\rm pay}$ preserves (\ref{uc:calibrationbound}). A separate
+service requirement such as (\ref{uc:delivery}) prevents credit capping from
+being mistaken for successful delivery. Precision, recall and $F_1$ use the
+overlap between $q^{\rm pay}$ and the independently scored response
+$[b^0-p^{\rm met}]_+$; their definitions remain unchanged across methods.
+
+For a finite calibrated scenario set, the certificate requires the reference
+and power realization to lie in that set. A probability statement for a new
+event additionally requires a valid statistical coverage argument. Empirical
+time-split calibration is evaluated by held-out coverage, false credit and
+under-credit without treating consecutive operating days as exchangeable by
+default.
+
+The service record also defines a precise declaration-integrity property.
+After identity and entitlement validation, all estimator and optimization
+inputs are retrieved from the issuer-owned canonical record. Additional
+claim fields are discarded. If a proposed change affects only those extra
+fields, the admitted task set, calibrated inputs and optimization
+constraints remain unchanged. A fixed tie-breaking rule then gives the same
+baseline, execution decision and credit ceiling. For the same closed meter,
+(\ref{uc:payable}) gives the same payment. This property covers request-field
+inflation tested against a fixed authenticated service record. Its premises
+must be established by the service provider that issues that record.
+
+\subsection{Network value of the returned task schedule}
+
+Let $\mathbf M$ map data-center demand to network buses. Every network
+calculation uses
+\begin{equation}
+ d_t^{\omega}(z)=d_t^{\rm native,\omega}+
+ \mathbf M p_t^{\omega}(z).
+ \label{uc:busmap}
+\end{equation}
+For each predeclared connected contingency, generation, balance and line
+constraints are imposed on (\ref{uc:busmap}). The same task schedule is
+retained across all scenarios. Generator recourse is allowed only to the
+extent specified by the network security model.
+
+Let $V_{N-1}(d)$ be the finite optimal security-constrained dispatch cost and
+let $C_0^{\omega}=\Delta t\sum_{t\in\mathcal W}
+ V_{N-1}(d_t^{0,\omega})$. The baseline must have a feasible dispatch under
+every claimed scenario. Introduce feasible dispatch variables $g_t^{\omega}$
+for the event profile and impose
+\begin{equation}
+ \Delta t\sum_{t\in\mathcal W} C(g_t^{\omega})
+ \leq C_0^{\omega}-V_{\min}^{\omega}.
+ \label{uc:netvaluecap}
+\end{equation}
+Because $V_{N-1}(d_t^{\omega}(z))\leq C(g_t^{\omega})$, constraint
+(\ref{uc:netvaluecap}) yields
+\begin{equation}
+ \Delta V^{\omega}(z):=
+ C_0^{\omega}-\Delta t\sum_{t\in\mathcal W}
+ V_{N-1}(d_t^{\omega}(z))\geq V_{\min}^{\omega}.
+ \label{uc:netvalueguarantee}
+\end{equation}
+Thus response, spatial rebound and recovery are valued on the returned
+schedule. If the network check is implemented after task optimization,
+(\ref{uc:netvalueguarantee}) is an admission condition: payment activation
+requires its successful verification. Any revised schedule is checked again
+on the same complete domain.
+
+The response-energy payment is
+$\Pi^{\rm en}=r^{\rm en}\Delta t\sum_{d,t\in\mathcal E}q^{\rm pay}_{dt}$,
+where $r^{\rm en}$ is in USD/MWh. Signed grid value is kept as a distinct
+ledger component. A contract that includes a true capacity reservation uses
+a separately defined MW commitment and a matching capacity price.
+
+For identical task data, risk limits, service requirement and electrical
+constraints, the feasible set of fixed-site scheduling is contained in that
+of the spatial model. If both are feasible and solved globally under the
+same cost objective, the spatial optimum has no greater cost. Strict
+improvement requires an advantageous feasible migration. This comparison
+establishes an optimization property at equal service and risk requirements;
+prediction accuracy and realized uncertainty coverage are assessed on the
+independent evaluation data.

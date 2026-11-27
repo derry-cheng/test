@@ -1,0 +1,55 @@
+{
+  "created_at_utc": "2026-11-27T14:42:25.610200+00:00",
+  "source_sha256": {
+    "code/src/aicdr/calibration_contract.py": "2d7edc60b0c32f77a49f48f1a95f60f78cc5195887e38c4fa8de234d7a419f34",
+    "code/src/aicdr/verification_rebuild.py": "91c44bf0d15958375216ce194fa35617d8594e46c7c5f3d23cb8a4e6d38f2545",
+    "code/src/aicdr/state_conditioned.py": "2a770f8a7e2d31e1917163427a004a1299ba8c459ea7a1657c92b8a221f3b299",
+    "code/tests/test_verification_rebuild.py": "f1aba94500d22c49bee14565d19a3beaf440224198a8b31dc0303ffde8c07289",
+    "experiments/exp34_independent_verification/calibrate.py": "924f7934bc60b727db8a1cf9141ca7ed39f2121a0ba72436161c1292c6e2234b",
+    "experiments/exp34_independent_verification/online_calibration.py": "2f0d3f966d551eaefe60104e8b48284b445bd3ca2df16cf3f468b243fc1eb200",
+    "experiments/exp34_independent_verification/paired_replay.py": "925df0c49b9fe10718b01603e39e1f306c67f11f99c0270a9c35b6576517c1de",
+    "experiments/exp34_independent_verification/state_conditioned_replay.py": "a5049e4a0132094beba850228bea64dc7230513def1d4e01faef24b0f104995e",
+    "paper/sections/state_calibration.tex": "d4ba7987584da7ba38f270d862d142ac2af3205fe0331ea6821510e4de083485"
+  },
+  "protocol_sha256": {
+    "experiments/exp34_independent_verification/configs/environment.json": "ce233f77f954d768e692e7f86659e3ef4c996d3db20bba36a6790aa7c9fbe119",
+    "experiments/exp34_independent_verification/configs/online_v2.json": "844eadbc7c919d7904289f4c6b10ee0a4be9e71b9b73c1576b011cf973622d4f",
+    "experiments/exp34_independent_verification/configs/online_v3.json": "d3061fd53fa6995f1cd18a75d68177c690702fa7f0ac2afa9c3ff15aa7767874",
+    "experiments/exp34_independent_verification/configs/paired_v3.json": "80aa709c6bbfa78a675653806836cfb05b4acda1a305e6f57371737b1f06630c",
+    "experiments/exp34_independent_verification/configs/paired_v3_metric_amendment.json": "f8a7217ac117bd3e75cfcefdb1d9c06da68c2f5385c5225fe715ea8d2ba9d99e",
+    "experiments/exp34_independent_verification/configs/protocol.json": "9d0815d36bf489a8b5ecb1da49c3578a23ae06f031558058439928a9bf692b24",
+    "experiments/exp34_independent_verification/configs/state_v4.json": "5121aecc56e305bda770e14f676dcb7a9d8e4df046f106a68fa11c73ee7ff020"
+  },
+  "test_count": 15,
+  "test_passed": true,
+  "failure_count": 0,
+  "error_count": 0,
+  "test_names": [
+    "test_verification_rebuild.AuthenticationTests.test_duplicate_job_id_cannot_create_work_credit",
+    "test_verification_rebuild.AuthenticationTests.test_prediction_and_unused_raw_metadata_injection_is_canonicalized",
+    "test_verification_rebuild.AuthenticationTests.test_runtime_gpu_and_window_inflation_rejected",
+    "test_verification_rebuild.CalibrationBoundaryTests.test_gpu_allocation_is_not_submission_feature",
+    "test_verification_rebuild.CalibrationBoundaryTests.test_integer_time_limit_is_minutes_and_unlimited_stays_unbounded",
+    "test_verification_rebuild.CalibrationBoundaryTests.test_outcome_columns_never_change_prediction_features",
+    "test_verification_rebuild.PairedReplayTests.test_double_zero_credit_is_undefined",
+    "test_verification_rebuild.PairedReplayTests.test_f1_is_continuous_overlap_not_binary_detection",
+    "test_verification_rebuild.PairedReplayTests.test_nonpreemptive_pair_preserves_work_and_capacity",
+    "test_verification_rebuild.PairedReplayTests.test_partial_slot_integration_conserves_energy",
+    "test_verification_rebuild.PairedReplayTests.test_prediction_perturbation_cannot_change_paired_truth",
+    "test_verification_rebuild.PairedReplayTests.test_risk_fit_obeys_both_finite_scenario_budgets",
+    "test_verification_rebuild.StateConditioningTests.test_curve_shape_and_future_label_guard",
+    "test_verification_rebuild.StateConditioningTests.test_empirical_survival_conditions_on_being_alive",
+    "test_verification_rebuild.StateConditioningTests.test_future_end_perturbation_preserves_gate_observation"
+  ],
+  "test_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m unittest discover -s code/tests -p test_verification_rebuild.py -v",
+  "thread_limits": {
+    "maximum_concurrent_own_processes": 2,
+    "threads_per_runner": 1
+  },
+  "manuscript_fragment": {
+    "path": "paper/sections/state_calibration.tex",
+    "prose_words_excluding_math": 387,
+    "numbered_equations": 3
+  },
+  "scope": "This audit covers the Exp34-owned modules and runners; it does not certify unmodified legacy experiments."
+}

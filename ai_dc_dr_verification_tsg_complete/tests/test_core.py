@@ -833,7 +833,8 @@ def test_risk_decomposition_and_structural_literature_panel_are_explicit() -> No
 
 
 def test_locked_days_have_complete_history_and_future_deadline_coverage() -> None:
-    workload = load_workload(ROOT / "data/processed/workload_15min.npz")
+    # Preserve the immutable historical panel's coverage check.
+    workload = load_workload(ROOT / "data/processed/workload_15min.npz", allow_legacy=True)
     validation, test = _event_days(workload["valid_days"], CFG)
     selected = np.concatenate([validation, test])
     future_days = int(
@@ -850,7 +851,8 @@ def test_locked_days_have_complete_history_and_future_deadline_coverage() -> Non
 
 
 def test_raw_and_processed_data_are_complete() -> None:
-    workload = load_workload(ROOT / "data/processed/workload_15min.npz")
+    # These dimensions and calibration counts belong to the historical archive.
+    workload = load_workload(ROOT / "data/processed/workload_15min.npz", allow_legacy=True)
     assert workload["arrivals_mwh"].shape == (11616, 4, 3)
     assert len(workload["valid_days"]) == 121
     assert np.isfinite(workload["arrivals_mwh"]).all()
@@ -941,7 +943,8 @@ def test_preprocessing_rejects_undeclared_raw_manifest_path() -> None:
 
 
 def test_workload_lp_conserves_energy_and_capacity() -> None:
-    workload = load_workload(ROOT / "data/processed/workload_15min.npz")
+    # The solver invariant is exercised on an explicitly historical fixture.
+    workload = load_workload(ROOT / "data/processed/workload_15min.npz", allow_legacy=True)
     arrivals = workload["arrivals_mwh"].reshape(-1, 96, 4, 3)[120]
     prices = np.full((4, 96), 50.0)
     result = solve_workload_schedule(arrivals, prices, CFG)

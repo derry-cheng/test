@@ -1,0 +1,1 @@
+This initial transfer used the scorer CSV before a trailing-infeasible-case persistence bug was identified. It retained 192 of the required 200 source/background cells. The canonical final run restores all 100 frozen planning cells by a left inventory join; existing evaluated trajectories and results are unchanged. This directory is diagnostic only.

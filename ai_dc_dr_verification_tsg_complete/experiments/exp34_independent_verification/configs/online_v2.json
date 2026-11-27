@@ -1,0 +1,45 @@
+{
+  "frozen_at_utc": "2026-11-27T14:08:20.880168+00:00",
+  "scope": "retrospective causal online replay; initial static evaluation had already been inspected",
+  "window_candidates_days": [
+    14,
+    28,
+    40
+  ],
+  "update_period_days": 7,
+  "validation_days": [
+    40,
+    56
+  ],
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "extension_days": [
+    121,
+    125
+  ],
+  "methods": [
+    "declaration_ridge",
+    "extra_trees",
+    "physical"
+  ],
+  "fit_rule": "At each gate include only jobs submitted in the chosen trailing window and completed before gate; metadata and label whitelist identical for all methods.",
+  "selection": "For each estimator select trailing window with minimum validation energy squared error; choose forecast core from ExtraTrees and physical HGB by the same validation criterion. No evaluation-based selection.",
+  "previous_results": "results/final retained in full",
+  "settings": {
+    "origin_seconds": 21193772.0,
+    "slot_seconds": 900,
+    "train_days": 40,
+    "calibration_inner_days": 28,
+    "validation_days": 16,
+    "horizon_days": 126,
+    "gpu_nameplate_watts": 300.0,
+    "queue_allowance_slots": 24,
+    "random_seed": 34017,
+    "max_iter": 160,
+    "learning_rate": 0.06,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 40
+  }
+}
