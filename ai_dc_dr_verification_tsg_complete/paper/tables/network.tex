@@ -1,16 +1,21 @@
 \begin{table}[!t]
 \centering
-\caption{AC snapshot certification with fixed preventive active powers and bounded reactive/voltage recourse. Counts combine both estimators, all roles, and all connected outages. Unavailable parent schedules remain in each denominator.}
+\caption{AC certification with fixed preventive active power and bounded reactive recourse. Each dispatch policy uses its own new generation witnesses. Complete declared denominators include all estimators, roles, and connected outages.}
 \label{tab:ac}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Method & Planned & Realized & Max. loading\\
+Method & Planning & Realized & Max. load\\
 \midrule
-Fixed-site risk & 1120/1680 & 224/336 & 0.998\\
-Spatial cost & 1680/1680 & 336/336 & 0.998\\
-\textbf{Joint spatial risk} & 1680/1680 & 336/336 & 0.998\\
+\multicolumn{4}{@{}l}{\textit{Original dispatch: planned peaks / full realized}}\\
+Fixed-site risk & 1120/1680 & 11228/17024 & 0.998\\
+Spatial cost & 1680/1680 & 17024/17024 & 0.998\\
+\textbf{Joint spatial risk} & 1680/1680 & 17024/17024 & 0.998\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Native-cost dispatch: both full horizon}}\\
+Native-cost fixed site & 30240/30240 & 6048/6048 & 0.709\\
+\textbf{Native-cost spatial} & 30240/30240 & 6048/6048 & 0.709\\
 \bottomrule
 \end{tabular}
 \end{table}

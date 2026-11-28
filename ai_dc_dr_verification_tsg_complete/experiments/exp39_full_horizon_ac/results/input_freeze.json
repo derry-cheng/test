@@ -1,0 +1,242 @@
+{
+  "protocol": {
+    "version": "nov29-full-horizon-realized-ac-v1",
+    "purpose": "Close the temporal coverage gap between peak-snapshot AC checks and the complete realized event/recovery power trajectories.",
+    "source_directories": {
+      "core": "closing_core",
+      "joint": "closing_joint"
+    },
+    "days": [
+      61,
+      88,
+      114
+    ],
+    "regimes": [
+      "nominal",
+      "congested"
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk",
+      "spatial_cost"
+    ],
+    "roles": [
+      "no_event",
+      "event"
+    ],
+    "domain_rule": "All slots of all 36 predeclared realized parent trajectories, with intact operation and every connected single-line outage. Unavailable parents retain every protocol-defined slot and outage.",
+    "physical_model": "Unchanged Exp36 float64 case9, native generator/voltage/branch bounds, data-center power factor 0.95, preventive all-outage DC active plan, fixed nonreference Pg and reference-only bounded loss balancing.",
+    "reactive_policy": "Native voltage power flow followed, only if no admissible witness exists, by the existing predeclared bounded Q/V corrective feasibility algorithms 560 and 565. The same policy applies to every method and no-event profile.",
+    "deduplication": "Byte-identical complete electrical inputs share a solve; every original slot/outage row is retained. No interpolation or peak-envelope assumption is used.",
+    "economic_scope": "This is a full-horizon AC feasibility audit of existing realized schedules. The dispatch economic ledger remains DC; no claim of an AC global economic optimum is made.",
+    "numerical_scope": "A verified feasible point is a physical certificate. Numerical unknowns and converged violations are retained as separate outcomes.",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "protocol_frozen_before_new_ac_solves": true,
+    "retrospective_source_already_inspected": true
+  },
+  "physical_protocol": {
+    "version": "current-profile-ac-v2-float-inputs",
+    "scope": "Independent AC snapshot verification of frozen November closing-contract task trajectories.",
+    "source_experiment": "exp33_spatial_contract",
+    "source_directories": {
+      "core": "closing_core",
+      "joint": "closing_joint"
+    },
+    "days": [
+      61,
+      88,
+      114
+    ],
+    "regimes": [
+      "nominal",
+      "congested"
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk",
+      "spatial_cost"
+    ],
+    "parent_cells": 36,
+    "layers": {
+      "planned": 5,
+      "realized": 1
+    },
+    "roles": [
+      "no_event",
+      "event"
+    ],
+    "snapshots": [
+      "event_peak",
+      "recovery_peak"
+    ],
+    "snapshot_rule": "For each complete role/scenario profile, select the earliest slot with maximum total nodal active demand within the event, and within the complete post-event recovery. Snapshot selection is frozen before AC solves and shared by intact and every contingency. It never depends on an AC result.",
+    "network": "PYPOWER case9",
+    "numeric_representation": "Every bus, generator, branch, and cost matrix is float64 before assigning SCED Pg or solving AC equations. The upstream case9 generator array otherwise has integer dtype.",
+    "outage_rule": "Intact plus every single active line removal that leaves the complete bus graph connected. Parallel circuits are retained. The domain is determined from topology alone.",
+    "native_load_rule": "Use the source protocol's event/recovery background factors for both native Pd and native Qd.",
+    "site_bus_rule": "Use the source protocol's internal site-bus mapping and already-scaled returned MW without any further replication.",
+    "data_center_power_factor": 0.95,
+    "power_factor_scope": "A common lagging benchmark load assumption; no measured facility power-factor claim.",
+    "dispatch_rule": "At each selected load, compute one preventive all-connected-outage DC SCED generation vector. Keep every nonreference active-generator output fixed across the intact and outage AC checks. The original reference generator alone balances AC losses.",
+    "reactive_rule": "Use the public case's generator voltage setpoints. AC power flow determines generator reactive outputs and load-bus voltage magnitudes. Check all native Q, P, voltage, and apparent-power limits without changing setpoints, limits, or task schedules.",
+    "reference_rule": "The original public-case reference generator supplies loss compensation; its final P and Q limits are checked. No reference-generator switching is permitted.",
+    "solver_attempts": [
+      {
+        "algorithm": "Newton",
+        "initialization": "native_voltage_and_DC_angles",
+        "maximum_iterations": 50
+      },
+      {
+        "algorithm": "Newton",
+        "initialization": "flat_load_bus_voltage_and_zero_angles",
+        "maximum_iterations": 50
+      }
+    ],
+    "retry_rule": "Use the second initialization only after numerical nonconvergence or an exception. A converged limit violation is retained without searching for a favorable result.",
+    "pf_tolerance_pu": 1e-09,
+    "physical_tolerance": {
+      "voltage_pu": 1e-06,
+      "apparent_loading_fraction": 1e-06,
+      "generator_mw_or_mvar": 1e-05,
+      "nonreference_active_plan_mw": 1e-06,
+      "power_balance_mva": 1e-05
+    },
+    "maximum_seconds_per_attempt": 15,
+    "workers": 2,
+    "threads_per_worker": 1,
+    "retention_rule": "Keep every declared parent, scenario, role, snapshot, and outage. Missing trajectories, unavailable DC dispatch, nonconvergence, and converged physical-limit violations remain explicit outcomes. No method-dependent denominator exclusion.",
+    "claim_scope": "Each certified cell is a feasible AC witness for that frozen snapshot and contingency. The panel supplies neither all-slot AC certification nor a global AC-infeasibility proof.",
+    "deduplication": "Byte-identical electrical inputs share a solver result identified by a case hash; every declared cell remains in the ledger."
+  },
+  "reactive_protocol": {
+    "version": "fixed-active-reactive-recourse-v1",
+    "amendment_scope": "Additional corrective reactive-control feasibility layer. The complete native-voltage PF results remain unchanged.",
+    "known_native_setpoint_results": true,
+    "domain": "Exactly the frozen planned and realized Exp36 parent/snapshot/outage domains; no omitted cell or changed load.",
+    "active_generation": "Use linear equality rows Pg_i = Pg_i_DC for every original nonreference generator. Original reference generator active power is free only within its native P limits to balance physical losses.",
+    "reactive_controls": "Generator Q and voltage setpoints may respond to the contingency within the public case's unchanged Q and bus-voltage bounds. No shunt, transformer, line rating, load, task, or nonreference active-power changes.",
+    "feasibility_algorithm": "Retain an existing same-input native-voltage AC witness if it already meets all recourse constraints. For each remaining electrical input, solve AC OPF with exact nonreference Pg equality rows and the unchanged native cost, which only selects a loss-compensating reference-P solution.",
+    "comparison_rule": "The same recourse capability, solver chain, limits, and denominator apply to every method and no-event reference.",
+    "solver_attempts": [
+      {
+        "algorithm": 560,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      },
+      {
+        "algorithm": 565,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      }
+    ],
+    "retry_rule": "Second algorithm only after no accepted feasible witness; every numerical and physical attempt is logged.",
+    "maximum_seconds_per_attempt": 15,
+    "constraint_tolerance_pu": 1e-08,
+    "physical_checks": "Reuse the unchanged independent P/Q/V/S, nonreference-Pg, and AC-balance tolerances of the frozen PF protocol.",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "interpretation": "A converged, independently checked result supplies a local feasible AC witness under corrective reactive control. Numerical nonconvergence is retained as unknown. This layer neither proves global infeasibility nor certifies untested time intervals."
+  },
+  "frozen_at_utc": "2026-11-28T16:21:51.125051+00:00",
+  "source_sha256": {
+    "experiments/exp39_full_horizon_ac/protocol.json": "ea7228f8810b4471d7e17601024248fcf480544735c70c8e6438a65b16ef78cd",
+    "experiments/exp39_full_horizon_ac/run.py": "d2343a4c692883ad849b4ccb51389746da73c271104ce0e6b29f02bf36873b05",
+    "experiments/exp36_current_ac/protocol.json": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+    "experiments/exp36_current_ac/reactive_protocol.json": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+    "experiments/exp36_current_ac/run.py": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+    "experiments/exp36_current_ac/reactive_recourse.py": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+    "code/src/aicdr/optimization.py": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+    "experiments/exp33_spatial_contract/network.py": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+    "experiments/exp33_spatial_contract/results/closing_core/planning_results.csv": "a6c951cc7cf2e5166980ba48eb56a0decd533bbecf3b2689ca5ddd2912d7f8ad",
+    "experiments/exp33_spatial_contract/results/closing_core/decisions_frozen.json": "b7b4fc30f2c1f15fc0a5617b71df3f9773533b566177cc02462552f400c6e579",
+    "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+    "experiments/exp33_spatial_contract/results/closing_core/scoring_manifest.json": "a49bf0efd611bec397955c3633b8bd4f00bbd1aa8c2ae5a088c63caf9f224f48",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_joint_spatial_risk.npz": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_joint_spatial_risk_realized.npz": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_spatial_cost.npz": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_spatial_cost_realized.npz": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_temporal_risk.npz": "42e0fc08edb925ce996d1a952573c5da5a995a25f2f3c1e1293971dc8fcaf16f",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_congested_temporal_risk_realized.npz": "1d1c63eb920d649f1ad36faf0a0f4742136a4bc0547a591f020c66035fb13b43",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_joint_spatial_risk.npz": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_realized.npz": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_spatial_cost.npz": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_spatial_cost_realized.npz": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_temporal_risk.npz": "bc2f05891b4832a4c4784e0ead69992b88e2e772188279a8e3cf85470e9ce4f4",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day61_nominal_temporal_risk_realized.npz": "0aa03320153273f59cb675feab9702ddc4129c7d088984f86953072247598792",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_joint_spatial_risk.npz": "b4b560dbc9524690cad0828c194064b55b3a83a0052966f03897d0312bda67bb",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_joint_spatial_risk_realized.npz": "3e4af7beb5b5569e0c75da89b47ddb62beb578616c456e7557e26b43b23bc7fe",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_spatial_cost.npz": "cb4ae46b27934bfe67887df1833f1da9131856e402a76e8728ceafa1a132cd2c",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_congested_spatial_cost_realized.npz": "6f46f92441cbb2ef9c93fec2d895b7d08e171ccf3a24d42f903aa5e43891db9e",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_joint_spatial_risk.npz": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_realized.npz": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_spatial_cost.npz": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_spatial_cost_realized.npz": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_temporal_risk.npz": "222808f2c9190e922d23bf3b2b3f622e0cfa21c37bd352992f1f2662e4a9fd79",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day88_nominal_temporal_risk_realized.npz": "0d76a3127d262669030e03f52623c6d9e167d0b2d119062d89c9d8e614646059",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_joint_spatial_risk.npz": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_joint_spatial_risk_realized.npz": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_spatial_cost.npz": "f693e32057cad6a68a1d232d04ac5e35c1362b0c0e0a93e82934f0045f1c8a76",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_congested_spatial_cost_realized.npz": "396f50a2863ad1e654f0c3edd2267d59fe69041b10ca7aff038ca81c71619a80",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_joint/planning_results.csv": "347872f1738e5cde77285fa2153e7d85fc916a337f46d92f3d1d9de346bcf73c",
+    "experiments/exp33_spatial_contract/results/closing_joint/decisions_frozen.json": "c65977ddca4ac03893a52990cc4bd02ee35f78133fd5384ef4ccb378d43ef1ed",
+    "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+    "experiments/exp33_spatial_contract/results/closing_joint/scoring_manifest.json": "7f23ade138c2c1b906a02040b89732247ac3b2ea41c78c877db1ba701758d51b",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_joint_spatial_risk.npz": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_joint_spatial_risk_realized.npz": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_spatial_cost.npz": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_spatial_cost_realized.npz": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_temporal_risk.npz": "9c2bf94c0680f8be431ca08470e62da3b7021a3df97e92a9209a868689dbc9cd",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_congested_temporal_risk_realized.npz": "33ea095820fc1c09b79ff8bf2adbe33f631904cc14cde723ff8b5bff3840f475",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_joint_spatial_risk.npz": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_joint_spatial_risk_realized.npz": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_spatial_cost.npz": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_spatial_cost_realized.npz": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_temporal_risk.npz": "7bdadac232c54e13f3435e938d6337d90080d937ca97d68d67dfa686c5ab63a4",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day61_nominal_temporal_risk_realized.npz": "7e7242be7dcb3794c7744e0f93fbc7634ae9769230ba7e001766aab54a275b42",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_joint_spatial_risk.npz": "2f30f68d11d951d5c216408adff7402b362606dabcbef7cef40b430b2c628aa3",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_realized.npz": "2b304ac0281d02b7165afbf6a4e5981408da75ed7d5da718fb48e8f36452abf0",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_spatial_cost.npz": "f1d4f32f13fc20691da64312cfa8fb57604bb29271bd7f930f87f88f686b4693",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_congested_spatial_cost_realized.npz": "f7f326134ee5a8de4b356bfd527aaefada43a9a40c864027a33a1f6781bbd044",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk.npz": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_realized.npz": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_spatial_cost.npz": "340060fb43721ea8aab80058ddfd9c80a1a921abf3fe6950d04a40518a93e79d",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_spatial_cost_realized.npz": "10950d245af8a296e5bde6413d2eacf9d454c232f125751b0d238947aab57772",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_temporal_risk.npz": "924ef2d91533d8863d26b32b56c8e983dd57aabb5c8c17bfab3f5fa2d9c847ae",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day88_nominal_temporal_risk_realized.npz": "66d5d637cfa276d2eecaa58d46be91ea48e1f78d44c6b47490f967fc3851a90f",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_joint_spatial_risk.npz": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_realized.npz": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_spatial_cost.npz": "77413a542ac2da7694d6ec7abdfec772f55da55021ee3f8b71e72f85a893b547",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_congested_spatial_cost_realized.npz": "6480653fdcb1e64ceff5a24d2db41e8f52e92f0192f7ab769307d10703eb4f58",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974"
+  },
+  "connected_outages": [
+    -1,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "declared_parents": 36,
+  "declared_cells": 51072,
+  "unique_cases": 364,
+  "ac_solver_called_before_freeze": false,
+  "input_hashes": {
+    "parent_manifest.csv": "5145b58b35141db4d8bce8b12dfeb5cf232283bf07ec4ab469f23010dd15ab05",
+    "common_domain_manifest.csv": "13f5207696863eab5102611fe615f5467156f7c88ee95cf70f9099ca6973b8ae",
+    "frozen_electrical_inputs.npz": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17"
+  }
+}

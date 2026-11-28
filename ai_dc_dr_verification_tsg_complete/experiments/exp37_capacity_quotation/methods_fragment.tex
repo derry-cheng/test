@@ -1,0 +1,37 @@
+% Integration fragment; do not include without merging into the existing prose.
+The requested response can be determined before commitment by the workload's
+certified service domain. Keeping the accepted tasks, baseline and contract
+limits fixed, replace the scheduling objective by
+\begin{equation}
+ q^\star=\max_{z,q\geq0}q,\qquad
+ Q^\omega(z)\geq q\quad\forall\omega\in\Omega,
+ \label{eq:capacityquote}
+\end{equation}
+subject to the same assignment, resource, transfer, network and original
+false-credit constraints. The returned integer schedule supplies a lower
+bound on attainable service, and the solver bound certifies the optimum.
+A subsequent cost minimization at an agreed quantity keeps the service
+obligation identical across spatial and fixed-site comparisons. Complete-cycle
+value and closed-meter settlement determine final admission on that returned
+schedule.
+
+The accuracy condition also supplies a screening certificate independent of
+the scheduling decision. Let $\bar b=S^{-1}\sum_\omega b^{0,\omega}$ and
+$\mathcal A$ be the common event-cell set. Then
+\begin{equation}
+ \begin{aligned}
+ \frac{\sum_{\omega,a\in\mathcal A}(\widehat b_a-b_a^{0,\omega})^2}
+ {S|\mathcal A|}
+ &=\frac{\sum_{a\in\mathcal A}(\widehat b_a-\bar b_a)^2}{|\mathcal A|}
+ +\sigma_{\mathcal A}^2,\\
+ \sigma_{\mathcal A}^2
+ &=\frac{\sum_{\omega,a\in\mathcal A}(b_a^{0,\omega}-\bar b_a)^2}
+ {S|\mathcal A|}.
+ \end{aligned}
+ \label{eq:accuracyfloor}
+\end{equation}
+Expanding the square makes the cross term vanish because the scenario
+deviations sum to zero. Thus $\sigma_{\mathcal A}^2>B_{\rm acc}$ excludes
+every common baseline and every proposed quantity before mixed-integer
+optimization. The centroid attains the statistical minimum, while task
+executability and realized accuracy remain separate contract requirements.

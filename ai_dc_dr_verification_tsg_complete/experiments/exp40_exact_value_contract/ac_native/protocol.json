@@ -1,0 +1,18 @@
+{
+  "version": "native-dispatch-complete-horizon-ac-v1",
+  "scope": "Independent feasible-point AC and native-cost evaluation of the eight frozen Exp40 maximum-quantity schedules, followed by separately frozen realized evaluation.",
+  "planning_information": "Only the original five planning scenarios, accepted declarations, issued references, frozen schedules and exported native quadratic preventive Pg are read before the new quotations are frozen.",
+  "parent_domain": "Four estimator suites by spatial and fixed-site methods. Every scenario, both no-event/event roles, every saved 15-minute slot, intact operation and all six connected single-line outages are retained.",
+  "physical_protocol": "Exact Exp39/Exp36 native bus/gen/branch bounds, power factor 0.95, fixed nonreference active outputs, reference loss balancing, native-voltage PF then the unchanged bounded Q/V corrective algorithm chain.",
+  "dispatch_source": "New native quadratic preventive generation supplied with each frozen profile. No old PWL dispatch certificate is reused.",
+  "topology_cost_rule": "Integrate each no-event/event pair over its complete horizon under one fixed topology. Native polynomial gencost is evaluated on saved AC feasible generation; no time-varying favorable topology selection.",
+  "economic_interpretation": "Cost differences between saved feasible AC schedules. They do not supply an AC global optimum or a lower bound on AC optimal savings.",
+  "price_per_mwh_usd": 10.0,
+  "strict_margin_usd": 0.01,
+  "quantity_rule": "For an unchanged frozen schedule take max(0,min(physical quantity, closed payable quantity, native DC fixed-schedule economic capacity, minimum scenario/outage AC saving minus resource cost and strict margin divided by price)).",
+  "unavailable_policy": "Any unverified planning state sets the schedule's verified AC quotation to zero; all rows and numerical outcome categories remain in the output.",
+  "realized_policy": "Read actual outcomes only after the additional quotations are frozen, retain their declared quantities, and evaluate their new native Pg with the same full-horizon AC protocol.",
+  "workers": 2,
+  "threads_per_worker": 1,
+  "retrospective": true
+}

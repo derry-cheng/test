@@ -1,0 +1,219 @@
+{
+  "protocol": {
+    "version": "closing-and-curved-baseline-v1",
+    "scope": "retrospective public-trace-driven admission experiment with frozen counterfactual replay",
+    "days": [
+      88
+    ],
+    "gate_slot_of_day": 64,
+    "pending_lookback_slots": 24,
+    "maximum_declared_runtime_slots": 96,
+    "jobs_per_origin_site": 16,
+    "cohort_rule": "equally spaced order statistics within each origin, sorted by submission time and job ID; declaration-only eligibility",
+    "validation_days": [
+      40,
+      55
+    ],
+    "validation_budget_mean": "ratio of summed positive baseline error to summed estimated baseline energy under the identical frozen no-event policy",
+    "validation_budget_tail": "90th percentile of per-cohort positive baseline error divided by estimated baseline energy",
+    "scenario_quantiles": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "scenario_weights": "uniform finite stress scenarios; no probabilistic coverage claim",
+    "event_duration_slots": 8,
+    "service_fractions": [
+      0.1
+    ],
+    "frontier_days": [],
+    "frontier_additional_service_fractions": [
+      0.25
+    ],
+    "risk_frontier_days": [],
+    "risk_frontier_budget_multipliers": [
+      0.25
+    ],
+    "accuracy_budget": "1.10 times the validation selected-forecast pooled MSE on the identical four-site event window, with no test-dependent scaling",
+    "accuracy_admission": "exact finite-scenario mean MSE of the frozen baseline against its independent no-event references",
+    "regimes": [
+      {
+        "name": "nominal",
+        "branch_rating_factor": 1.0,
+        "gpu_capacity_factor": 1.5
+      },
+      {
+        "name": "congested",
+        "branch_rating_factor": 0.7,
+        "gpu_capacity_factor": 1.0
+      }
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk"
+    ],
+    "risk_ablation_days": [],
+    "risk_ablation_methods": [
+      "mean_risk_only",
+      "tail_risk_only"
+    ],
+    "benchmark_replication_factor": 1250.0,
+    "benchmark_scope": "synchronized copies of the selected task cohort; all native MWh are reported separately",
+    "network": "PYPOWER case9; base-case plus all finite non-islanding line outages",
+    "network_site_bus_internal_indices": [
+      4,
+      5,
+      7,
+      8
+    ],
+    "network_background_load_event_factor": 0.8,
+    "network_background_load_recovery_factor": 0.5,
+    "network_admission": "fixed headroom-proportional affine dispatch rows in the scheduling MILP",
+    "network_valuation": "independent optimal all-outage SCED over every event and recovery slot, with no workload reoptimization",
+    "transfer_delay_slots": [
+      [
+        0,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    "transfer_mib_per_gpu": 4096,
+    "link_mib_per_slot": 8192,
+    "waiting_cost_per_native_gpu_slot_usd": 2e-05,
+    "migration_cost_per_mib_usd": 5e-07,
+    "payment_per_mwh_usd": 10.0,
+    "risk_tail_level": 0.75,
+    "solver_time_limit_seconds": 60,
+    "solver_threads": 1,
+    "score_rule": "load held-out telemetry only after every planned schedule and the decision manifest have been saved and hashed",
+    "retention_rule": "retain every predeclared cell, infeasible status, missing-label count, adverse metric and solver timeout",
+    "closing_variant": {
+      "version": "closing-and-curved-baseline-v1",
+      "status": "new retrospective contract and estimator variants; all zero-allowance results retained",
+      "shutdown_allowance_seconds": 60,
+      "allowance_scope": "declared parameter of this new benchmark contract; historical MIT KillWait/Epilog settings are unknown",
+      "reservation_rule": "ceil((60 * raw timelimit in minutes + shutdown_allowance_seconds) / 900)",
+      "accepted_deadline_rule": "submission slot + new allocation reservation slots + unchanged 24-slot queue allowance",
+      "strict_realized_runtime_rule": "actual scheduler duration must not exceed raw timelimit in seconds plus 60 seconds; the rounded slot reservation never replaces this seconds-level test",
+      "event_estimates": [
+        "core",
+        "joint"
+      ],
+      "curve_role": "eight-slot conditional expected pending-job load from the frozen state_v4 core and Joint_0.75 estimators; never replacement task work",
+      "accuracy_anchor": "core conditional-work-curve validation MSE; the identical 1.10 budget applies to core and joint",
+      "risk_anchor": "core conditional-work-curve validation positive-error profiles; both estimators share the same budgets and procured quantity",
+      "main_days": [
+        61,
+        88,
+        114
+      ],
+      "main_jobs_per_origin": 2,
+      "main_methods": [
+        "joint_spatial_risk",
+        "temporal_risk",
+        "spatial_cost",
+        "mean_risk_only",
+        "tail_risk_only"
+      ],
+      "main_replication_factor": 10000,
+      "scale_day": 88,
+      "scale_jobs_per_origin": [
+        8,
+        16
+      ],
+      "scale_methods": [
+        "joint_spatial_risk",
+        "temporal_risk"
+      ],
+      "scale_replication_rule": "80000 / actual admitted job count; a common public population budget independent of actual power or outcomes",
+      "service_fraction": 0.1,
+      "price_per_mwh_usd": 10.0,
+      "all_other_settings": "the original spatial contract protocol, including both network regimes and all full-recovery ledgers",
+      "expected_cells": 76,
+      "retention_rule": "retain all frozen cells, reject every failed workload/risk/accuracy/quantity/network/value condition, and preserve all uncapped metrics"
+    },
+    "estimator": "joint",
+    "public_replicated_task_population": 80000.0,
+    "actual_native_task_count_for_population": 64
+  },
+  "quotation_protocol": {
+    "version": "exact-capacity-quotation-20261129-v1",
+    "scope": "new retrospective capacity quotation on the existing frozen workload, forecast and finite-scenario contract",
+    "source_suites": [
+      "closing_core",
+      "closing_joint",
+      "normalized32_core",
+      "normalized32_joint",
+      "normalized64_core",
+      "normalized64_joint"
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk"
+    ],
+    "capacity_objective": "maximize the minimum all-site signed event response across every existing planning scenario",
+    "offer_rules": [
+      "fixed_10pct_reference",
+      "capacity_25pct",
+      "capacity_50pct",
+      "capacity_75pct"
+    ],
+    "comparison_quantity": "all methods use fractions of the same spatial capacity; fixed-site capacity is also solved and independently reported",
+    "capacity_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "accuracy_screen": "reject every reference if its scenario-variance MSE floor exceeds the unchanged source budget; retain source-task counts and all screened cells",
+    "frozen_reference_screen": "frozen baseline scenario MSE is checked separately and cannot be repaired by changing the service quantity",
+    "empty_domain_capacity": "zero admitted quantity; an independently derived physical upper bound is retained, without relabeling it a feasible contract",
+    "source_constraints": "unchanged runtime reservations, 60-second close allowance, deadlines, task identities, five power scenarios, mean/tail budgets, accuracy budget, pricing, all-outage affine network rows and complete-recovery settlement",
+    "realized_scoring": "all quantity decisions and integer trajectories are saved and hashed before loading the realized scoring ledger",
+    "statistical_scope": "three original main dates and two original network regimes; multiple methods and offers are paired decisions, not independent events",
+    "solver_time_limit_seconds": 60,
+    "solver_threads": 1,
+    "retention": "retain every predeclared method/offer cell including screened, infeasible and timeout statuses"
+  },
+  "budget": {
+    "mean_rate": 0.11744611518461645,
+    "tail_rate": 0.2655532954367502,
+    "valid_cohorts": 10,
+    "core_anchor_validation_mse_native_mw2": 4.0919138238300896e-08,
+    "accuracy_budget_benchmark_mw2": 0.07032976884707967
+  },
+  "frozen_utc": "2026-11-28T16:23:11.246219+00:00",
+  "heldout_labels_read": false,
+  "sources": {
+    "experiments/exp33_spatial_contract/results/normalized64_joint/protocol_freeze.json": "fdb1399ee83faf9f19ad6bb037b15c4349aa63da40c66b18a1e555a5fdd5d3d1",
+    "experiments/exp33_spatial_contract/results/normalized64_joint/all_cohort_jobs.csv": "4913e83714cc989ffa449a8da3cd6d66d464d31f672bc291a3a4bf8c22b88715",
+    "experiments/exp37_capacity_quotation/protocol.json": "e996321308ec1d0b6c582d4df3cdcdc90b04ae90a5d143c58f841dc882f8abe1",
+    "experiments/exp37_capacity_quotation/run.py": "70fe4e5028d729df60184b29e7985c791a946a77bbcc8fb5e37b22cf68df5acb",
+    "code/src/aicdr/spatial_contract.py": "9af4986086ade1a2e90626c9674322aa3ad2f68ff53d59f2f84175f50185c204",
+    "code/src/aicdr/nov29_contract.py": "0304d05c1990a6658d6d21e2f2fc80cbf9f0b530c60ca88070e141b89974afdd",
+    "experiments/exp33_spatial_contract/run.py": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+    "experiments/exp33_spatial_contract/network.py": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+    "experiments/exp33_spatial_contract/settlement_admission.py": "1617f435e725ba8480bcdca2b6e96c0221455c96d5e4bffc27fab2e81d054830",
+    "experiments/exp33_spatial_contract/settlement_protocol.json": "67dc6be78162d690a388bb198d33b642c06f656462fff0e70e0cc37aa48b26c0"
+  }
+}

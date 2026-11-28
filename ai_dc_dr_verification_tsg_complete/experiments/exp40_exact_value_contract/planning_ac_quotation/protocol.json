@@ -1,0 +1,14 @@
+{
+  "version": "planning-ac-fixed-schedule-quotation-v1",
+  "heldout_labels_read": false,
+  "scope": "An additional fixed-schedule quotation determined solely from all five planning scenarios and full-horizon native AC cost witnesses.",
+  "scenarios": 5,
+  "topologies": "intact plus all six original connected single-line outages held fixed throughout the horizon",
+  "price_per_mwh_usd": 10.0,
+  "strict_margin_usd": 0.01,
+  "quantity_rule": "min(physical delivery, frozen closed-meter payable volume, native DC fixed-schedule economic capacity, minimum planning scenario/outage AC saving minus unchanged resource cost and $0.01 divided by $10/MWh)",
+  "optimization_scope": "Largest payable quotation on each already frozen candidate schedule, with a $0.01 strict AC margin. Global MILP capacity bounds remain a separate result.",
+  "retention": "Eight additional quotations; preserve all original forty offered quantities and their decisions unchanged.",
+  "physical_model": "Unchanged Exp39 physical limits, float64, power factor, outage domain and Q/V corrective policy; new native quadratic Pg for both roles and both methods.",
+  "scoring_order": "Freeze this interface, solve all planning AC inputs, determine and freeze the eight additional quotations, then read the realized scoring ledger."
+}

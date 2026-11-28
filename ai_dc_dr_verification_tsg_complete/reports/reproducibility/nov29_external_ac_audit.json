@@ -1,0 +1,77 @@
+{
+  "validator": "direct branch-admittance construction, independent of project AC metrics and PYPOWER Ybus helpers",
+  "parent_trajectories": 36,
+  "available_parents": 32,
+  "outage_indices": [
+    -1,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "declared_slot_outage_cells": 51072,
+  "certified_slot_outage_cells": 45276,
+  "unavailable_slot_outage_cells": 5796,
+  "independent_electrical_cases": 364,
+  "input_reconstructions_checked": 364,
+  "witnesses_checked": 364,
+  "zero_duplicate_domain_keys": true,
+  "native_equipment_and_load_inputs_unchanged": true,
+  "finite_horizon_scenario_scope": "realized trajectories only",
+  "maxima": {
+    "balance_mva": 1.3017450631060814e-07,
+    "branch_flow_difference_mva": 7.318590178329032e-13,
+    "line_loading": 0.9982434930654789,
+    "nonreference_pg_mw": 1.4210854715202004e-14,
+    "voltage_violation_pu": 0.0,
+    "generator_limit_violation": 0.0,
+    "angle_violation_degrees": 0.0
+  },
+  "counts": [
+    {
+      "estimator": "core",
+      "method": "joint_spatial_risk",
+      "cells": 8512,
+      "certified": 8512,
+      "unavailable": 0
+    },
+    {
+      "estimator": "core",
+      "method": "spatial_cost",
+      "cells": 8512,
+      "certified": 8512,
+      "unavailable": 0
+    },
+    {
+      "estimator": "core",
+      "method": "temporal_risk",
+      "cells": 8512,
+      "certified": 5614,
+      "unavailable": 2898
+    },
+    {
+      "estimator": "joint",
+      "method": "joint_spatial_risk",
+      "cells": 8512,
+      "certified": 8512,
+      "unavailable": 0
+    },
+    {
+      "estimator": "joint",
+      "method": "spatial_cost",
+      "cells": 8512,
+      "certified": 8512,
+      "unavailable": 0
+    },
+    {
+      "estimator": "joint",
+      "method": "temporal_risk",
+      "cells": 8512,
+      "certified": 5614,
+      "unavailable": 2898
+    }
+  ],
+  "temporal_repetition_note": "Slot-outage rows are a coverage denominator, not independent statistical trials; identical electrical inputs are solved once."
+}

@@ -1,0 +1,20 @@
+{
+  "version": "exact-capacity-quotation-20261129-v2",
+  "revision_from_v1": "add frozen capacity witnesses and exact infeasibility status labels; the original workloads, scenarios, budgets, offer rules and scoring remain unchanged",
+  "scope": "new retrospective capacity quotation on the existing frozen workload, forecast and finite-scenario contract",
+  "source_suites": ["closing_core", "closing_joint", "normalized32_core", "normalized32_joint", "normalized64_core", "normalized64_joint"],
+  "methods": ["joint_spatial_risk", "temporal_risk"],
+  "capacity_objective": "maximize the minimum all-site signed event response across every existing planning scenario",
+  "offer_rules": ["fixed_10pct_reference", "capacity_25pct", "capacity_50pct", "capacity_75pct"],
+  "comparison_quantity": "all methods use fractions of the same spatial capacity; fixed-site capacity is also solved and independently reported",
+  "capacity_fractions": [0.25, 0.50, 0.75],
+  "accuracy_screen": "reject every reference if its scenario-variance MSE floor exceeds the unchanged source budget; retain source-task counts and all screened cells",
+  "frozen_reference_screen": "frozen baseline scenario MSE is checked separately and cannot be repaired by changing the service quantity",
+  "empty_domain_capacity": "zero admitted quantity; an independently derived physical upper bound is retained, without relabeling it a feasible contract",
+  "source_constraints": "unchanged runtime reservations, 60-second close allowance, deadlines, task identities, five power scenarios, mean/tail budgets, accuracy budget, pricing, all-outage affine network rows and complete-recovery settlement",
+  "realized_scoring": "all quantity decisions and integer trajectories are saved and hashed before loading the realized scoring ledger",
+  "statistical_scope": "three original main dates and two original network regimes; multiple methods and offers are paired decisions, not independent events",
+  "solver_time_limit_seconds": 60,
+  "solver_threads": 1,
+  "retention": "retain every predeclared method/offer cell including screened, infeasible and timeout statuses"
+}

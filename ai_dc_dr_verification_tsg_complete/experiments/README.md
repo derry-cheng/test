@@ -1,38 +1,119 @@
-# Experiment inventory and actual runner interfaces
+# Experiment inventory and reconstruction
 
-Experiments **33–36** are the current evidence chain. Experiments **1–32** are
-historical protocols and results. The older `run_all.py --stage all` interface
-only orchestrates the historical aggregate study; it is not a reconstruction
-command for the current manuscript.
+Experiments **33–40** supply the current manuscript. Experiments **1–32** retain the historical aggregate study. Use the [project overview](../README.md) for headline findings and [result index](../results/README.md) for authoritative tables and denominators.
 
-## Check saved evidence without rerunning experiments
+## Check saved evidence
 
 From the project root:
 
 ```bash
-PYTHONPATH=code/src:vendor python -m aicdr.revision_release --root .
-python code/scripts/run_revision_checks.py
+python code/scripts/run_revision_checks.py --audit-only
 ```
 
-The first command audits saved artifacts. The second runs `tests/` and
-`code/tests/` and then the current audit, with one numerical thread. Scientific
-outcome status is separate from code, source, and documentation integrity.
+Omit `--audit-only` to run both maintained test roots as well. The current auditor is `aicdr.nov29_release`; it reads saved evidence and manuscript sources without retraining, solving experiments or compiling LaTeX.
 
-## Reconstruction order
+The helper restores the published storage package automatically. Before running a direct experiment reader or verifier, use `python code/scripts/restore_compact_artifacts.py`. Its manifest covers 22 gzip-compressed CSVs and three deterministic NPZ bundles under `artifacts/nov29/`. All 510 bundled witnesses and every CSV return to their original paths with exact bytes and hashes; existing matching files are reused.
 
-The commands below are the actual interfaces implemented by the individual
-drivers. They reconstruct models, decisions, or witnesses and are not needed
-for a saved-evidence audit. Use a separate reconstruction tree with fresh
-generated-output targets and the original published results retained. Some
-drivers use protocol-bound output paths and refuse to replace a frozen run;
-only the drivers whose help advertises `--output` accept an alternate target.
-No undocumented `--force`, experiment selector, or unified current-stage flag
-is implied.
+## Dependency order
 
-### Exp34: corrected sources and independent verification
+Exp34 builds corrected declarations and independent paired outcomes. Exp33 constructs and scores executable contracts. Exp35 and Exp36 consume those fixed schedules. Exp38 consumes Exp34's compact records and exports conditional task-age curves; Exp37 uses the original contracts and, in a distinct interface protocol, those new curves. Exp39 extends the original closing schedules to every saved realized event/recovery interval. Exp40 integrates native quadratic economic value into the original task/risk/quantity constraints, then exports new generation plans for independent planning and actual AC certification.
 
-Restore the two hash-verified MIT CSVs named in `DATA.md`. Run the four
-no-argument drivers in dependency order:
+Run reconstruction in an isolated working copy while retaining published evidence. Several drivers reject an existing frozen output domain. Only documented flags are supported; these drivers do not share a universal `--force` or `--output` interface. Set BLAS/OpenMP threads to one and keep total concurrent workers at or below 20.
+
+### Exp38: conditional queues and two information policies
+
+The checked-in Exp34 manifests, gate observations, fitted point forecasts and scoring arrays are sufficient. Raw MIT CSVs are needed only when rebuilding Exp34 itself.
+
+```bash
+python experiments/exp38_conditional_queue/run.py
+python experiments/exp38_conditional_queue/settlement_conditioned.py
+python experiments/exp38_conditional_queue/export_service_curves.py
+python experiments/exp38_conditional_queue/summarize.py
+python experiments/exp38_conditional_queue/finalize.py
+```
+
+The queue runner uses four single-thread workers, the marginal-curve exporter two. The first command retains all gate-domain candidates and chooses the history window from validation MSE. The second evaluates a separate common-meter settlement policy and gives every comparator the same additional meter information. Every result retains the original 65-day evaluation population; the four-day extension remains separate.
+
+The optional `fit_credit.py` performs the additional exact gate-domain fractional-objective attempt. Its recorded time-limited outcomes remain under `diagnostics/gate_credit_optimization/` and supply no selected forecast. `finalize.py` captures current source/input/output hashes after a reconstruction. Use the published finalization record for verification; rewriting it creates a new retrospective record rather than validating the old one.
+
+### Exp37: original piecewise-linear quotation and task-curve interface
+
+The original quotation study retains the previous task identities, five planning scenarios, accuracy budget and mean/tail-risk budgets:
+
+```bash
+python experiments/exp37_capacity_quotation/run.py --stage plan
+python experiments/exp37_capacity_quotation/run.py --stage score
+python experiments/exp37_capacity_quotation/joint_scenario_diagnostic.py
+python experiments/exp37_capacity_quotation/audit.py
+```
+
+There are 40 capacity cells and 160 offer cells; 16 larger-cohort capacity cells have an analytic accuracy-domain exclusion. The independent audit also repeats capacity solves, so it is a reconstruction check rather than the lightweight release audit.
+
+After the Exp38 service curves exist, the separately frozen execution interface uses:
+
+```bash
+python experiments/exp37_capacity_quotation/run_queue_interface.py --stage plan
+python experiments/exp37_capacity_quotation/run_queue_interface.py --stage score
+```
+
+This interface retains 24 capacity cells and 48 offers. Task-age curves are placed at the contract's stated reference starts; the aggregate FCFS forecast and common-meter settlement output keep their original meanings. Capacity certification and strict complete-contract admission are reported separately. Planners use one solver thread and freeze all decisions before realized-label scoring.
+
+The original 0.977903 MWh, 111.9% quantity increase and USD 0.368742 margin
+retain this experiment's ten-segment piecewise-linear generation-cost basis.
+Exp40 supplies the current native-cost optimization and economic admission.
+
+### Exp39: complete realized-horizon AC
+
+```bash
+python experiments/exp39_full_horizon_ac/run.py --stage freeze
+python experiments/exp39_full_horizon_ac/run.py --stage solve --workers 2
+python experiments/exp39_full_horizon_ac/run.py --stage verify
+```
+
+The domain retains both roles, every saved event/recovery slot, intact operation and all six connected line outages for the original 36 parent cells. Exact input hashing reduces 51,072 declared occurrences to 364 distinct electrical inputs. The verifier checks saved voltages, generation, original limits, fixed non-reference active dispatch and nodal balances. The five-scenario planned AC layer remains the Exp36 peak-snapshot domain.
+
+### Exp40: native-cost quantity and new generation plans
+
+The [experiment README](exp40_exact_value_contract/README.md) describes the
+cost certificates and information chronology. Its [AC guide](exp40_exact_value_contract/ac_native/README.md)
+defines the complete physical and economic domain. In an isolated
+reconstruction checkout, plan the four suites and bind all forty decisions:
+
+```bash
+python experiments/exp40_exact_value_contract/run.py --stage plan --suite closing_core
+python experiments/exp40_exact_value_contract/run.py --stage plan --suite closing_joint
+python experiments/exp40_exact_value_contract/run.py --stage plan --suite closing_queue14
+python experiments/exp40_exact_value_contract/run.py --stage plan --suite closing_queue28
+python experiments/exp40_exact_value_contract/run.py --stage freeze
+python experiments/exp40_exact_value_contract/export_planning_ac.py
+```
+
+Run `ac_native/run.py` with `--layer planned` in the order `freeze`, `solve`,
+`verify`, `value`. The freeze command requires
+`--source-manifest experiments/exp40_exact_value_contract/planning_ac_quotation/dispatch_inputs_frozen.json`.
+Then `freeze_ac_quotes.py` freezes all eight additional quantities, and
+`score.py` evaluates all 48 using the separately recorded actual ledger.
+Repeat the AC stages with `--layer realized` and
+`--source-manifest experiments/exp40_exact_value_contract/scoring/actual_dispatch_inputs_frozen.json`.
+Finally run `finalize_score.py`, followed by `ac_native/extend_offer_values.py`.
+All named scripts are under `experiments/exp40_exact_value_contract/`.
+Planning uses one solver thread per process; AC solving permits at most
+two single-thread workers. Generated verification records belong to the
+new reconstruction, preserving the published freeze.
+
+All 16 capacity-bound solves across eight comparisons are retained. Of the
+48 quantities, 24 pass complete actual admission on one independent
+day/network condition; the eight additional largest planning quotations
+have zero actual complete admissions. The predeclared 50% conditional-
+14-day quotation increases purchased service to 0.786334 MWh, 70.4% above
+the fixed request, at a USD 1.634202 minimum native-AC margin. The same
+condition yields uncapped executed-cohort F1 of 0.896655. Aggregate
+common-meter F1 remains 0.620294, and its broader performance targets
+retain the status in Exp38.
+
+## Foundation experiments 33–36
+
+Restore and hash-check public source CSVs with `python code/scripts/download_public_inputs.py` before rebuilding calibration. Exp34's no-argument drivers run in this order:
 
 ```bash
 python experiments/exp34_independent_verification/calibrate.py
@@ -41,127 +122,12 @@ python experiments/exp34_independent_verification/paired_replay.py
 python experiments/exp34_independent_verification/state_conditioned_replay.py
 ```
 
-The current online driver writes `results/online_v3/`; its model/window choice
-uses only validation labels available at the freeze. The paired driver writes
-`results/paired_v3/`. The state-conditioned driver consumes those identical
-scoring outcomes and writes the main **65-day** comparison to
-`results/state_v4/`, along with core/Joint per-job eight-slot curves. Earlier
-static and `online_v2` outputs remain diagnostics. All four drivers limit their
-numerical/model worker counts to one.
+Exp33's original contract uses `run.py --stage plan`, then `--stage score`, then `settlement_admission.py`. Its scale extension uses `run_scale.py` with the same two stages and the settlement audit's documented `--output`. The closing core/joint variants use `run_variant.py --stage plan`, `score_variants.py --stage score`, then `--stage audit`. `capacity_upper_bound.py`, `capacity_quote.py` and `ledger_stages.py` create the complete original indexes. All paths are under `experiments/exp33_spatial_contract/`.
 
-### Exp33: executable contracts and strict settlement
+Exp35's fixed-profile transfer is `python experiments/exp35_network_transfer/run.py`.
 
-With Exp34's corrected forecasts and validation labels available, the original
-100-cell protocol uses separate planning and scoring stages:
+Exp36 uses `run.py --stage freeze --layer planned`, then `run.py --stage solve --layer planned --workers 2`; repeat both for `--layer realized`. Run `reactive_recourse.py --layer planned --workers 2` and the corresponding realized layer, followed by `verify.py`. All three drivers are under `experiments/exp36_current_ac/`. Their [experiment README](exp36_current_ac/README.md) defines the physical and information boundaries.
 
-```bash
-python experiments/exp33_spatial_contract/run.py --stage plan
-python experiments/exp33_spatial_contract/run.py --stage score
-python experiments/exp33_spatial_contract/settlement_admission.py
-```
+## Historical and storage boundaries
 
-Planning freezes every decision before scoring opens held-out labels. The
-settlement audit restores all frozen planning rows, including terminal
-infeasible entries, and adds the distinct procurement-cap ledger.
-
-The 24-cell original scale extension uses:
-
-```bash
-python experiments/exp33_spatial_contract/run_scale.py --stage plan
-python experiments/exp33_spatial_contract/run_scale.py --stage score
-python experiments/exp33_spatial_contract/settlement_admission.py --output experiments/exp33_spatial_contract/results/scale
-```
-
-After Exp34's state-conditioned core/Joint curves are complete, the declared
-60-second closing contracts and common-population 32/64-task variants use:
-
-```bash
-python experiments/exp33_spatial_contract/run_variant.py --stage plan
-python experiments/exp33_spatial_contract/score_variants.py --stage score
-python experiments/exp33_spatial_contract/score_variants.py --stage audit
-```
-
-`run_variant.py` supports the named suites printed by `--help`; its default
-plans all six suites. `score_variants.py` handles fully infeasible suites and
-applies the independent seconds-level limit audit. The complete index and
-capacity certificates are generated after all protocol suites exist:
-
-```bash
-python experiments/exp33_spatial_contract/capacity_upper_bound.py
-python experiments/exp33_spatial_contract/capacity_quote.py
-python experiments/exp33_spatial_contract/ledger_stages.py
-```
-
-The complete record has **200 scheduling cells, 135 feasible integer optima,
-ten strict realized admissions, and eight separate empty-domain quote
-certificates**. The 200-row merged index, rather than an older incremental
-score CSV, defines the scheduling denominator. The per-protocol results keep
-all missing-label, infeasible, and adverse cells. Each MILP uses one solver
-thread and a 60-second per-solve limit.
-
-### Exp35: same-profile RTS-24 transfer
-
-After the original Exp33 `results/final/` scoring manifest exists:
-
-```bash
-python experiments/exp35_network_transfer/run.py
-```
-
-This driver consumes the original 100-cell planning inventory and two frozen
-network backgrounds, retaining **200 transfer cells**. **96** have complete
-realized profiles and ledgers; the other 104 remain unavailable. Every
-evaluable profile includes its full recovery horizon. No workload schedule or
-power is reoptimized during transfer. Its earlier partial-domain attempt is
-kept in `results/diagnostics/incomplete_domain_v1/`.
-
-### Exp36: current planned and realized AC domains
-
-After the closing core/Joint plans and independent scoring profiles exist,
-freeze and solve each native-setpoint layer:
-
-```bash
-python experiments/exp36_current_ac/run.py --stage freeze --layer planned
-python experiments/exp36_current_ac/run.py --stage solve --layer planned --workers 2
-python experiments/exp36_current_ac/run.py --stage freeze --layer realized
-python experiments/exp36_current_ac/run.py --stage solve --layer realized --workers 2
-```
-
-The separately declared reactive-correction layer and independent verification
-use these actual interfaces:
-
-```bash
-python experiments/exp36_current_ac/reactive_recourse.py --layer planned --workers 2
-python experiments/exp36_current_ac/reactive_recourse.py --layer realized --workers 2
-python experiments/exp36_current_ac/verify.py
-```
-
-The correction preserves non-reference active dispatch and the case's declared
-generator, voltage, and branch limits. Two single-threaded workers are used.
-Its planned domain certifies **4,480/5,040** cells; its realized domain certifies
-**896/1,008**. The remaining 560/112 entries have unavailable parent
-trajectories. Both layers retain their complete denominators and have zero
-remaining numerical unknowns or converged limit violations. Native-setpoint
-results remain separately available.
-
-## Historical commands
-
-The following interfaces remain associated with Experiments 1–32:
-
-```bash
-PYTHONPATH=code/src:vendor python run_all.py --config configs/default.yaml --stage audit
-./run_all.sh --stage data --force-preprocess
-./run_all.sh --stage all --force-preprocess
-```
-
-The normal loader rejects legacy-unit caches. An explicitly labeled
-archive-only Python check may use `allow_legacy=True`; this does not turn its
-old units or counter interpretation into current evidence. See
-`ARCHIVE_STATUS.md` and `DATA.md` before reconstructing historical stages.
-
-### Compact artifact restoration
-
-Large generated CSVs are stored losslessly as `.csv.gz` with both byte hashes
-in `artifacts/compact_results.json`. From the project root, run
-`python code/scripts/restore_compact_artifacts.py` before direct readers.
-The combined revision-check helper and CI restore and verify these files
-automatically; all experiment paths and original file contents stay unchanged.
+`run_all.py`/`run_all.sh` numerical stages reproduce Experiments 1–32. Their older aggregate caches and risk certificates retain their original scope. `artifacts/compact_results.json` preserves the complete storage mapping, including the original 14 CSV entries, four Exp38/39 CSVs, four Exp40 CSVs and every bundled NPZ. Packaging changes file transport only; all declared method, cohort, diagnostic and contingency rows remain available. The current byte-for-byte restoration audit is `reports/reproducibility/nov29_exp40_storage_roundtrip.json`.

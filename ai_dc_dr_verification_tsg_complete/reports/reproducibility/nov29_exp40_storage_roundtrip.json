@@ -1,0 +1,38 @@
+{
+  "scope": "Full current storage package round trip including immutable Exp40 extension",
+  "verified_at_utc": "2026-11-28T17:22:25.443479+00:00",
+  "manifest_sha256": "e1636298c39594362ca1dd4b34d419c6b1d982e2b7fda1389fa1321f1419bff7",
+  "restorer_sha256": "e5e29bb6d0095e31f08165354fac14645c982e86fa11f5856e551ea6ebe4f715",
+  "exp40_packager_sha256": "35ef44ddd993201630352583aa9380c014953f193fda2423ce997a5a4bfb3001",
+  "prior_storage_manifest_path": "artifacts/nov29/manifests/exp37_39.json",
+  "prior_storage_manifest_sha256": "95281799f8a7f6fa0e6850ac6b96378d3da16ddaec71b164ee431f87d0fbed12",
+  "all_prior_entries_and_archives_unchanged": true,
+  "gzip_artifacts": 22,
+  "bundles": 3,
+  "bundle_members": 510,
+  "total_files_restored": 532,
+  "total_uncompressed_bytes": 352536213,
+  "exp40_uncompressed_bytes": 69430650,
+  "exp40_archive_bytes": 1865505,
+  "all_files_bytewise_equal_to_originals": true,
+  "all_source_hashes_unchanged": true,
+  "second_restore_writes_zero_files": true,
+  "deterministic_repack_verified": true,
+  "restoration_safety_test_record": "reports/reproducibility/nov29_storage_roundtrip.json",
+  "roundtrip_restorer_result": {
+    "artifacts_checked": 22,
+    "bundles_checked": 3,
+    "bundle_members_checked": 510,
+    "files_checked": 532,
+    "restored": 532,
+    "all_uncompressed_hashes_verified": true
+  },
+  "second_restore_result": {
+    "artifacts_checked": 22,
+    "bundles_checked": 3,
+    "bundle_members_checked": 510,
+    "files_checked": 532,
+    "restored": 0,
+    "all_uncompressed_hashes_verified": true
+  }
+}

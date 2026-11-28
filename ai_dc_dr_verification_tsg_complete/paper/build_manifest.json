@@ -1,8 +1,8 @@
 {
-  "built_utc": "2026-11-27T15:29:58.777292+00:00",
+  "built_utc": "2026-11-28T17:23:49.796660+00:00",
   "pdf": {
     "path": "paper/main.pdf",
-    "sha256": "5d36b86ad332d75576c9bd541e2d794503b5a6ec7b7f7159a339317455101048",
+    "sha256": "c394a51d0930d34eec3a5ce9a7f488fcfb615f4a58e90cc9b06b266c7bcf4ec2",
     "pages": 10
   },
   "inputs": [
@@ -20,51 +20,51 @@
     },
     {
       "path": "paper/figures/fig0_framework.pdf",
-      "sha256": "f208ff0734ac3a7f1e0f34f75e4899e72a96031724156d2420f367bc16a62c78"
+      "sha256": "7423cdfb37fec0710e277f3ceb7979c2114d66b63cf21115d9662bf51a5f17cd"
     },
     {
       "path": "paper/figures/fig_contract_execution.pdf",
-      "sha256": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203"
+      "sha256": "b1ca93d76e1d33c692f164e7265d5ce6159aee7eee7dfa634516ac4d54bb2a27"
     },
     {
       "path": "paper/figures/fig_method_detail.pdf",
-      "sha256": "881dfed70afedae431e7cddac7f7d40fced93ed7828216cb4a27f47838617b49"
+      "sha256": "ae9aea0a66d7a923e05ccb47a8db1a322554dd39322f326bcc38fd015a096036"
     },
     {
       "path": "paper/figures/fig_verification_frontier.pdf",
-      "sha256": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48"
+      "sha256": "3be3a3f1550c2bde1f84048f0aa3e5dd8b78b6168a1cc75e8d5a0b1dabd8e97b"
     },
     {
       "path": "paper/main.tex",
-      "sha256": "8edf785904d6d50fc5c4d6176fb2fcbff5bc0fa632007119cfcbb0d947ee4b29"
+      "sha256": "10b70c94676d6cd78c4d08f1eb5f9636f63e1f1a4f2d63e3ed1728a58a6325e6"
     },
     {
       "path": "paper/record_build.py",
-      "sha256": "88c3934b10311142dddb2b7f2f12e151888a6eec9de14a55c16edf2e2d31dbcf"
+      "sha256": "d188a2d146b0377b3de1d92e726606e3d15631f9a74d9d88961fbb4381e457a0"
     },
     {
       "path": "paper/references.bib",
-      "sha256": "38a510be77f0b0f9ba1a41a5ebcb0c025e9f854f399f120751d124e00b760b20"
+      "sha256": "2f8b9601bcb7de5c5a7ffc893accb4d404f7e26d5f779657a72863fab0942089"
     },
     {
       "path": "paper/sections/experiments.tex",
-      "sha256": "ee662640b0ea66a3ec5d720943dd23d20990060a63cd9b6f6fa08bccd1b91f25"
+      "sha256": "5bc63a7d8cbd3749c12d5a74602a795d410f6921358be6f3932300c8538979c1"
     },
     {
       "path": "paper/sections/methodology.tex",
-      "sha256": "40bb67a9e7c260317039b38a01d0c44ab073759691af902c15d3d15c2b829659"
+      "sha256": "439245c8a2b56afeb4b9c6c6c4f37769c3f11f6701b3ce411e0c167e11905650"
     },
     {
       "path": "paper/sections/state_calibration.tex",
-      "sha256": "954879b7b1554d312a6b8c32270b586b33afbf23edf9cd85d88c9915fca305cf"
+      "sha256": "56f4ec4e7d7d26ca137a9ceaee58c46cd61a8f248abe4e3b3ec7f20fb04b9afd"
     },
     {
       "path": "paper/sections/system_model.tex",
-      "sha256": "4112a046c5425dce6ee276cfada2a52c04549d21fd4b4f09c2b65d802afe97f4"
+      "sha256": "264a8cde649833e081500f6e5a72ce760543fc9933eeb0553c6c7ec5dffeaee7"
     },
     {
       "path": "paper/tables/execution.tex",
-      "sha256": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706"
+      "sha256": "4ab965a10c7ff26923b4e35a2bebf3cfa2c85491a43984ed1e6f1ffed22d18ab"
     },
     {
       "path": "paper/tables/integrity.tex",
@@ -72,19 +72,94 @@
     },
     {
       "path": "paper/tables/network.tex",
-      "sha256": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157"
+      "sha256": "fe1992b77b91cbf49ac978d5e75005f64c0552e312569776625964f5d554e7f9"
     },
     {
       "path": "paper/tables/verification.tex",
-      "sha256": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410"
+      "sha256": "be566b6750f00cadfca1b01a203ffff89f52995094ec76320d62445c90518caf"
     }
   ],
   "toolchain": {
     "pdflatex": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
     "bibtex": "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+    "pdftoppm": "pdftoppm version 26.05.0",
+    "result_figure_backend": "Matplotlib PGF with pdfLaTeX and embedded Times-compatible Type 1 fonts",
     "class": "IEEEtran journal 10pt"
   },
-  "abstract_words": 191,
+  "fonts": {
+    "all_embedded": true,
+    "font_count": 39,
+    "type_warnings": "",
+    "font_names": [
+      "TMQFZN+NimbusRomNo9L-Regu",
+      "QVCFWU+NimbusRomNo9L-MediItal",
+      "AOTYGU+NimbusRomNo9L-Medi",
+      "CUUFGY+NimbusRomNo9L-ReguItal",
+      "QHAUKG+CMMI10",
+      "YTSZOB+CMSY10",
+      "IWWZVN+CMR10",
+      "LBEWPJ+CMMI7",
+      "CZKSVD+CMMI5",
+      "NAEPYK+CMR7",
+      "TIRKAG+CMEX10",
+      "MNDDPT+CMSY7",
+      "EBOKSV+CMR5",
+      "XHPPLK+CMBX10",
+      "MBADKU+MSBM10",
+      "BAAAAA+NimbusRoman-Bold",
+      "CAAAAA+NimbusRoman-Bold",
+      "DAAAAA+NimbusRoman-Regular",
+      "EAAAAA+NimbusRoman-Bold",
+      "FAAAAA+NimbusRoman-Regular",
+      "GAAAAA+NimbusRoman-Bold",
+      "HAAAAA+NimbusRoman-Regular",
+      "BAAAAA+NimbusRoman-Bold",
+      "CAAAAA+NimbusRoman-Bold",
+      "DAAAAA+NimbusRoman-Regular",
+      "EAAAAA+NimbusRoman-Regular",
+      "FAAAAA+NimbusRoman-Bold",
+      "GAAAAA+NimbusRoman-Bold",
+      "HAAAAA+NimbusRoman-Bold",
+      "MDXNQI+CMMI8",
+      "WIRDCL+CMR6",
+      "TMQFZN+NimbusRomNo9L-Regu",
+      "ORJCMG+CMMI9",
+      "WIRDCL+CMR6",
+      "VOEFGO+CMSY8",
+      "ZWZEPQ+CMR8",
+      "VOEFGO+CMSY8",
+      "TMQFZN+NimbusRomNo9L-Regu",
+      "PQWBFZ+CMSY6"
+    ],
+    "external_font_dependencies": [
+      {
+        "name": "ps2pk35.map",
+        "resolved_path": "/usr/share/texlive/texmf-dist/fonts/map/dvips/tetex/ps2pk35.map",
+        "sha256": "5256b13f79e878970808fb4bb998df006e3d0725a3b668a1f6fcfe2be8535057"
+      },
+      {
+        "name": "utmr8a.pfb",
+        "resolved_path": "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb",
+        "sha256": "2ef9d47303d25f3c9553a43255dae8c39160e130ad5ed34444e39dee03d796a1"
+      },
+      {
+        "name": "utmb8a.pfb",
+        "resolved_path": "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb",
+        "sha256": "7f3f19f61452892a29d06af2836331ca78aed29390914d294f7a440d35927142"
+      },
+      {
+        "name": "utmri8a.pfb",
+        "resolved_path": "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb",
+        "sha256": "f9a0c528b42d2ded2884e31cf1d225b81739ca9b17a0e7cb362fad404ce0aedf"
+      },
+      {
+        "name": "utmbi8a.pfb",
+        "resolved_path": "/usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb",
+        "sha256": "21d029fda4757908be702f42811199eac11ce5886c0acfddd574df4545b1e7a9"
+      }
+    ]
+  },
+  "abstract_words": 200,
   "unique_citations": 35,
-  "visual_review": "See reports/reproducibility/nov27_visual_review.md for the separate rendered-page inspection."
+  "visual_review": "See reports/reproducibility/nov29_visual_review.md for the separate rendered-page inspection."
 }

@@ -1,8 +1,34 @@
 # Revision and verification log
 
-The current release rebuilds the declaration, risk, executable, network, and
-settlement evidence chain. The detailed point-by-point mapping is in
-`reports/review/tsg_resolution.md`.
+## 2026-11-29 — Conditional service, certified quotation, and complete-horizon audit
+
+Exp37 adds exact max–min service quotation with saved integer witnesses and
+baseline-independent accuracy floors. Exp38 propagates conditional joint
+duration–power laws through an event-driven queue and evaluates a separate
+common-meter settlement rule. Gate-time and post-event information policies,
+their validation budgets, and their actual performance remain distinct.
+Exp39 verifies every saved realized event/recovery slot and connected outage;
+an independent branch-equation audit and a byte-identical quotation bridge
+retain complete coverage and unique-input denominators.
+
+A further native-cost audit found that the previous narrow positive margin
+was sensitive to ten-segment generation-cost approximation and AC losses.
+Exp40 therefore rebuilds the economic contract with native quadratic dispatch,
+certified lower/upper costs, explicit payable quantity, and fresh AC witnesses
+for the new active-power decisions. All original records are retained with
+their original cost model and retrospective scope.
+
+The manuscript retains its original IEEEtran 10pt template. Editable PowerPoint
+diagrams and PGF/pdfLaTeX result figures use consistent embedded fonts; the
+build checks page, citation, cross-reference, overflow, and font integrity.
+Large generated CSVs and per-case NPZ witnesses are losslessly packaged with
+deterministic archives, safe restoration, and byte-for-byte round-trip checks.
+The current test log and numerical release audit are generated from the final
+source; scientific targets are reported separately from artifact integrity.
+The detailed current mapping is in `reports/review/tsg_resolution.md` and
+the reviewer assessment is in `reports/review/tsg_review_20261129.md`.
+
+## Historical evidence — September 2026
 
 Exp2, Exp9, Exp17, Exp20, Exp22, Exp23, Exp24, Exp26, Exp27, Exp28, Exp29, and
 Exp30 were regenerated after the causal-Pareto risk-contract and active-window

@@ -1,0 +1,84 @@
+{
+  "scope": "Planning scenarios only",
+  "validator": "Direct branch-admittance equations and direct native quadratic polynomial evaluation",
+  "source_sha256": "f99125fe6e09095145abc1b61fdfa89a2c583407aad4572e9e343f70c7ecf45a",
+  "parent_scenario_rows": 40,
+  "contract_exposure_cells": 60480,
+  "canonical_scenario_role_slot_outage_cells": 7560,
+  "unique_electrical_inputs": 301,
+  "duplicate_domain_keys": 0,
+  "canonical_hash_assignments_reconstructed": 7560,
+  "all_repeated_exposure_assignments_checked": true,
+  "all_input_reconstructions_passed": true,
+  "all_witnesses_passed": true,
+  "all_fixed_topology_valuations_passed": true,
+  "maximum_native_cost_value_difference_usd": 1.4210854715202004e-14,
+  "maxima": {
+    "balance_mva": 1.1069608284344315e-07,
+    "flow_difference_mva": 8.86402062860725e-13,
+    "loading": 0.7086773023887611,
+    "nonreference_pg_mw": 1.4210854715202004e-14,
+    "voltage_violation_pu": 0.0,
+    "generator_violation": 0.0,
+    "angle_violation_deg": 0.0
+  },
+  "quotation_checks": [
+    {
+      "key": "closing_core__joint_spatial_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    },
+    {
+      "key": "closing_core__temporal_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    },
+    {
+      "key": "closing_joint__joint_spatial_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.3373215285786881,
+      "minimum_planning_ac_margin_usd": 3.710488523841633
+    },
+    {
+      "key": "closing_joint__temporal_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.3373215285786881,
+      "minimum_planning_ac_margin_usd": 3.710488523841633
+    },
+    {
+      "key": "closing_queue14__joint_spatial_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    },
+    {
+      "key": "closing_queue14__temporal_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    },
+    {
+      "key": "closing_queue28__joint_spatial_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    },
+    {
+      "key": "closing_queue28__temporal_risk",
+      "minimum_planning_ac_saving_usd": 26.883703809628514,
+      "fixed_schedule_quantity_mwh": 1.5727425573904679,
+      "minimum_planning_ac_margin_usd": 1.3562782357238348
+    }
+  ],
+  "source_files": {
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/dispatch_inputs_frozen.json": "4ed3b2af86b573814e4f1abfc35a030e57e4ad05477ee70caffa8da7b4cdf8a0",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/input_freeze.json": "96fbc04e36c92d53da4835eba6db222964e0b84fe61da1c61b3558915853dc38",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/frozen_electrical_inputs.npz": "2247533cc65f3aeeca82fb62b66f214a700494f2574a2d154e87b448f59e1912",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_witnesses.npz": "85a0559a134bf48d1db3fd976c2fcf1a3d8f0186da0b3a49019cdf29d75e75ad",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_cell_results.csv": "127770f8cac76e0c116b3f11caf03d901044bc82e682077ba6d933cba13273ec",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/fixed_topology_values.csv": "8738510014c2ba02854de4f6881772062858cde5a2305ba231779c20dac8abdf",
+    "experiments/exp40_exact_value_contract/ac_native/planned/results/quotation_bounds.csv": "f06d65a30a49feaf593ce6fdb1a7d1d74a979885196bb39741fd6e6895776937"
+  }
+}

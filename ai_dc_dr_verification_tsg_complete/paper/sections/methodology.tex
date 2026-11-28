@@ -4,11 +4,9 @@
 
 Figure~\ref{fig:framework} connects three decisions: committing a calibrated
 workload baseline, selecting its executable response, and admitting payment
-after network and meter checks. The central design requirement is identity
-of the returned task schedule across these stages. A profile that passes a
-risk calculation cannot be replaced by a separately optimized profile for
-execution or valuation. Carry-in jobs retain their accepted start and site;
-pending jobs receive one destination and one continuous execution block.
+after network and meter checks. Carry-in jobs retain their start and site;
+pending jobs receive one destination and continuous execution block.
+Risk, delivery, and valuation all use this returned schedule.
 
 \begin{figure*}[!t]
 \centering
@@ -19,26 +17,15 @@ recomputed on its returned task blocks. A closed meter activates payment.}
 \label{fig:framework}
 \end{figure*}
 
-The accepted workload record contains an issuer identity and task-level
-resource entitlements. A canonical digest using the Secure Hash Algorithm
-256 (SHA-256) binds its contents at commitment
-\cite{nist2015fips1804}. The operator checks a submitted claim against the
-issuer's record before running the estimator. This separates record
-integrity from the resource authority that defines admissible work. The
-statistical model uses a whitelist of commitment-time metadata and past
-completed-task labels. Scoring reads an independent execution ledger only
-after the plan has been saved.
-
-The optimization objective contains electricity, queueing, and transfer
-costs. Risk, service, and security are constraints with physical units.
-This makes the service contract inspectable: reducing cost cannot silently
-relax its required response or exchange false credit for a smaller objective.
-The final program is a mixed-integer linear program (MILP), followed by
-independent reconstruction of its selected blocks and full-cycle dispatch.
-Linear programs (LPs) provide network evaluation. The fractional-task
-control relaxes task assignments while retaining exact binary risk rows.
-Standard convex and mixed-integer modeling principles are used throughout
-\cite{boyd2004convex}.
+An independent issuer fixes task identities and resource entitlements.
+The Secure Hash Algorithm 256 (SHA-256) binds this canonical record at
+commitment \cite{nist2015fips1804}. Estimation uses authorized metadata,
+observed operating state, and previously completed labels; an independent
+execution ledger scores the saved plan. The mixed-integer linear program
+(MILP) combines electricity and resource costs with risk, service,
+and security constraints, returning independently reconstructible task blocks.
+Network evaluation uses linear programs (LPs) and convex quadratic
+programs (QPs), with primal and dual certificates \cite{boyd2004convex}.
 
 \subsection{Calibrated baselines and original false-credit control}
 
@@ -60,10 +47,9 @@ parts reduce exactly to
 Equation~(\ref{eq:exactloss}) is a capped positive part in the decision
 $x$. For $a>b$, the implementation introduces $v=[a-x]_+$ and
 $f=\min\{a-b,v\}$ with two binary disjunctions. Bounds on $x$ follow
-from the sum of admitted task powers, giving finite, data-derived
-linearization constants. These rows enforce equality even when risk is
-absent from the objective. Consequently, the direct false-credit
-constraints apply to the scenario event profile selected by the MILP.
+from admitted task powers, giving finite linearization constants.
+The rows enforce equality on the selected profile even when risk is
+absent from the objective.
 
 With $S=|\Omega|$, scenario losses
 $F_\omega(z)=\Delta t\sum_{d,t\in\mathcal E}f_{dt}^\omega(z)$ satisfy
@@ -87,12 +73,26 @@ condition. For the common event-cell set $\mathcal A=\mathcal D\times\mathcal E$
  (\widehat b_{dt}-b^{0,\omega}_{dt})^2\leq B_{\rm acc}.
  \label{eq:accuracy}
 \end{equation}
-The budget is a fixed neighborhood of the validation-selected forecast's
-MSE on the same reference and power scale. Since the baseline is frozen,
-(\ref{eq:accuracy}) is checked before contract admission; changing the
-event schedule cannot improve its baseline accuracy. The closed-ledger
-evaluation repeats this exact calculation with the independently realized
-no-event reference.
+The budget is fixed around validation MSE on the same reference and power
+scale. Equation~(\ref{eq:accuracy}) is independent of the event schedule
+and is repeated with the realized no-event reference at admission.
+
+The admissible accuracy domain can be screened before scheduling.
+Let $\bar b^0=S^{-1}\sum_\omega b^{0,\omega}$ and let $\|\cdot\|_{\mathcal A}^2$
+denote the mean square over the event cells. The variance decomposition gives
+\begin{equation}
+ \begin{aligned}
+ S^{-1}\sum_\omega\|\widehat b-b^{0,\omega}\|_{\mathcal A}^2
+ &=\|\widehat b-\bar b^0\|_{\mathcal A}^2+\sigma_\Omega^2,\\
+ \sigma_\Omega^2&=S^{-1}\sum_\omega
+              \|b^{0,\omega}-\bar b^0\|_{\mathcal A}^2.
+ \end{aligned}
+ \label{eq:accuracyfloor}
+\end{equation}
+The cross term vanishes by the definition of $\bar b^0$.
+Thus $\sigma_\Omega^2>B_{\rm acc}$ in (\ref{eq:accuracyfloor}) excludes
+every common baseline and quantity before integer optimization.
+Subsequent physical and credit checks remain necessary.
 
 A complementary calibration certificate explains the relation between
 baseline error and credit risk. Define
@@ -104,11 +104,8 @@ $A_h=\Delta t\sum_{\mathcal E_h}[\widehat b-b^0]_+$. Then
 The pointwise inequality
 $[[a-c]_+-[b-c]_+]_+\leq[a-b]_+$ proves
 (\ref{eq:transport}) after summation. Monotonicity transfers the bound to
-the sum and to the top-$k$ mean of daily losses. Thus a calibrated bound on
-positive baseline error has a precise consequence for payment risk.
-The direct MILP rows can be tighter because they also use the planned
-event profile. Baseline error, uncapped credit, payable credit, and
-delivered response remain separate evaluation quantities.
+the sum and top-$k$ mean of daily losses. The direct MILP rows can be
+tighter because they also use the planned event profile.
 
 \subsection{Joint destination and continuous-runtime optimization}
 
@@ -160,8 +157,8 @@ while retaining a continuous service block.
 \includegraphics[width=\columnwidth]{figures/fig_method_detail.pdf}
 \caption{Destination-and-start decision for one task. The selected task
 moves from site A to site B, completes its transfer before execution, and
-runs continuously through recovery. All risk and network checks use these
-same occupied intervals.}
+runs continuously through recovery. Scenario runtime determines power;
+capacity remains reserved through the accepted resource-release limit.}
 \label{fig:detail}
 \end{figure}
 
@@ -182,45 +179,40 @@ network policy, including the outage rows that policy supports. General
 economic redispatch is checked on the saved profile in the following
 stage. The objective coefficients are derived from energy and resource
 occupation, consistent with workload flexibility models
-\cite{cao2022flexibility,cao2024nonwire}. They contain no post-hoc
-target-following price or correction to the selected start times.
+\cite{cao2022flexibility,cao2024nonwire}.
 
 For any realized resource occupancy within $L_j+\tau_j^{\rm close}$
 seconds, the same assignment retains its reservation and completion deadline.
 The closed-ledger check tests this seconds-level bound independently of
 interval rounding.
-Power and credit guarantees use the explicitly declared scenario domain.
-The returned schedule is reconstructed from the binary assignments.
-Independent checks evaluate completion, transfer timing, every occupied
-capacity row, energy conservation, service, and original false credit.
-Optimality is recorded with the solver's termination status and bound gap.
-An independent exhaustive enumeration supplies an implementation check on
-small coupled instances. For identical constraints and objective,
+Power and credit guarantees use the declared scenario domain. Independent
+reconstruction checks completion, transfer, occupancy, energy, service,
+and original false credit; solver status and bound gap record optimality.
+For identical constraints and objective,
 fixed-site scheduling is a subset of (\ref{eq:jointprogram}); hence its
 global optimum cannot have lower cost than the spatial optimum. This
 set-inclusion result links the value of spatial flexibility to equal
 service and risk requirements.
 
-A service-capacity bound can screen a request before optimization. For the
-all-site product $\mathcal D_{\rm part}=\mathcal D$ used in the benchmark,
-consider an event beginning at the commitment gate with length $L_{\mathcal E}$;
-suppose its no-event pending tasks start at the gate. Set
-$\theta_j^{\max}=d_j-U_j-t_c$. Ignoring capacity, transfer, and network
-restrictions gives every task its latest start, so
+Procurement can also be determined by the workload's available service.
+Let $\mathcal Z$ contain the unchanged assignment, capacity, transfer,
+network, and credit-risk constraints of (\ref{eq:jointprogram}). The
+maximum common scenario delivery is obtained from
 \begin{equation}
- \begin{aligned}
- \max_z\min_\omega Q^\omega(z)&\leq\min_\omega \overline Q^\omega,\\
- \overline Q^\omega&=\Delta t\sum_j\bar w_j^\omega
- \bigl[\min(R_j^\omega,L_{\mathcal E})\\[-2pt]
- &\hspace{24pt}-\min\{R_j^\omega,[L_{\mathcal E}-\theta_j^{\max}]_+\}\bigr].
- \end{aligned}
- \label{eq:capacitybound}
+ Q^\star=\max_{z\in\mathcal Z,\,q\geq0}
+ \{q:Q^\omega(z)\geq q\ \text{for all }\omega\}.
+ \label{eq:capacityquote}
 \end{equation}
-Event overlap decreases monotonically with start time, proving
-(\ref{eq:capacitybound}). A request exceeding this bound is outside the
-workload's service domain regardless of the network solver. Likewise,
-failure of the fixed-baseline condition (\ref{eq:accuracy}) makes the
-contract domain empty for every proposed service quantity.
+Equation~(\ref{eq:capacityquote}) adds one continuous variable and one
+row per scenario to the exact integer model. Its incumbent and dual
+bound bracket available service. A predeclared fraction of $Q^\star$
+defines a quantity for a subsequent cost-minimizing solve; the same
+quantity and budgets apply to the fixed-site comparison. The resulting
+offer still undergoes the accuracy, full-cycle value, and closed-meter
+admission checks. Spatial set inclusion implies
+$Q^\star_{\rm spatial}\geq Q^\star_{\rm fixed}$ whenever both domains
+are feasible, connecting computational flexibility to a procurable
+electrical service quantity.
 
 \subsection{Complete-cycle security and meter-backed settlement}
 
@@ -240,28 +232,12 @@ share a supporting dispatch subgradient. Exact dispatch value therefore
 remains the grid-value benchmark when congestion changes the marginal
 regime.
 
-For each admitted scenario, the baseline dispatch must be feasible. A
-feasible event dispatch $g_t^\omega$ satisfying
-\begin{equation}
- \begin{aligned}
- \Delta t\sum_{t\in\mathcal W}\sum_i C_i(g_{it}^\omega)
- &\leq C_0^\omega-V_{\min}^\omega,\\
- C_0^\omega&=\Delta t\sum_{t\in\mathcal W}V_{N-1}(l_t^{0,\omega}).
- \end{aligned}
- \label{eq:valueadmission}
-\end{equation}
-certifies $\Delta V^\omega\geq V_{\min}^\omega$: optimal event dispatch
-cost is bounded above by the feasible dispatch cost on the left of
-(\ref{eq:valueadmission}). The implementation uses this as an admission
-check on the returned task schedule. Its domain contains every predeclared
-connected outage; any numerical unknown remains in the denominator.
-The same load mapping is used for an alternating-current (AC) audit when
-voltage and reactive-power information are available. For each declared
-snapshot and outage, nonreference generator active powers remain at the
-preventive DC dispatch. Voltage setpoints and reactive outputs can adjust
-within their native bounds; the reference generator balances losses within
-its original active-power bounds. An independently verified AC feasible
-point certifies that snapshot. The workload schedule remains fixed.
+The same saved load mapping enters AC verification. Nonreference active
+generation remains at its native-cost preventive dispatch. Voltage and
+reactive outputs adjust within the original bounds, and the reference
+generator balances losses within its active-power limits. Each declared
+scenario, event/recovery interval, and connected outage retains its own
+status and feasible witness. Numerical unknowns remain in the denominator.
 
 Before commitment, set the contract ceiling to the mean calibrated
 no-event profile, $b^{\rm con}=S^{-1}\sum_\omega b^{0,\omega}$.
@@ -289,22 +265,60 @@ delivery is established separately by (\ref{eq:delivery}). This ties
 physical service to the settlement boundary used in demand-response
 contracts \cite{satchidanandan2023twostage,chen2021incentive}.
 
-Let $C^{\rm res}$ contain queueing and transfer costs, and let
-$\Delta C^{\rm bill}$ be the operator's electricity-bill saving over
-$\mathcal W$. Social surplus, payer balance, and operator surplus are
-$\Delta V-C^{\rm res}$, $\Delta V-\Pi^{\rm en}$, and
-$\Pi^{\rm en}+\Delta C^{\rm bill}-C^{\rm res}$, respectively.
-The implemented admission rule requires positive conservative margin
-$\Delta V-C^{\rm res}-\Pi^{\rm en}$ and nonnegative operator surplus
-in every scenario and in the realized ledger. Generation cost and the
-retail electricity bill retain their separate accounting roles.
+Economic admission must account for generation-cost approximation.
+Let $C^{\rm res}(z)$ be waiting and transfer costs. Reference QP primal
+and dual solutions give
+$\underline C_\omega^0\leq C_\omega^{0,*}\leq\overline C_\omega^0$ over
+the complete horizon. Unconstrained quadratic economic dispatch has
+an affine generation policy and a quadratic value of total demand,
+which lower-bounds security-constrained cost. Tangents provide
+$\underline C_\omega(z)$; secants provide $\overline C_\omega(z)$
+under that policy. For quadratic curvature $a_{\rm ED}$ and segment
+width $h$, the hourly interpolation error is at most $a_{\rm ED}h^2/4$.
+Both costs include the same background load; errors accumulate with
+$\Delta t$ over the complete horizon.
+The quantity programs impose
+\begin{align}
+ \underline C_\omega(z)+C^{\rm res}(z)+r^{\rm en}q
+ &\leq\overline C_\omega^0,\label{eq:costupper}\\
+ \overline C_\omega(z)+C^{\rm res}(z)+r^{\rm en}q
+ &\leq\underline C_\omega^0.\label{eq:costfeasible}
+\end{align}
+Both retain the original workload and risk rows, $q\leq Q^\omega(z)$,
+and $q\leq\Delta t\sum q^{\rm int,\omega}$ using the scenario form of
+(\ref{eq:payable}). The positive-part equality is enforced exactly.
+Only (\ref{eq:costfeasible}) adds the economic policy's generator and
+contingency rows. The optimum or solver dual bound of (\ref{eq:costupper})
+upper-bounds capacity over the original $\mathcal Z$, while
+(\ref{eq:costfeasible}) supplies a feasible
+quantity and witness. Their gap certifies economic capacity.
+For a fixed quantity, a second solve maximizes a certified lower bound
+on the minimum native-cost margin across scenarios.
 
-The accepted service record supplies a limited but exact integrity
-property. A claim that changes an authenticated field is rejected before
-optimization. After task identities are matched, all estimator and solver
-inputs are retrieved from the issuer-owned record. Changes to excluded
-request fields then leave the model inputs, constraints, and payment ceiling
-unchanged under deterministic tie-breaking.
-For the same closed meter, (\ref{eq:payable}) then gives the same payment.
-This property depends on an independently issued entitlement; its empirical
-test varies requests while holding the completed workload fixed.
+Let $\Delta C_{\omega k}^{\rm AC}(z)$ be the complete-cycle native-cost
+difference between verified baseline and event AC dispatches for
+scenario $\omega$ and fixed topology $k$. For the same $z$, let
+$q_z^{\rm cap}$ be the largest quantity satisfying physical delivery,
+payable credit, and nonnegative native-DC margin. A fixed reserve
+$\epsilon>0$ gives the AC-valued quotation
+\begin{equation}
+ q_z^{\rm AC}=\left[\min\left\{q_z^{\rm cap},
+ \min_{\omega,k}
+ \frac{\Delta C_{\omega k}^{\rm AC}(z)-C^{\rm res}(z)-\epsilon}
+ {r^{\rm en}}\right\}\right]_+.
+ \label{eq:acquote}
+\end{equation}
+Equation~(\ref{eq:acquote}) values the certified corrective policy;
+the global capacity bounds belong to the preceding DC programs.
+A positive quantity is frozen for independent realized verification.
+Social surplus, payer balance, and operator surplus retain separate
+ledger entries. Admission requires positive conservative margin after
+resource cost and payment under the selected certified dispatch ledger,
+and nonnegative operator surplus including
+the operator's complete-cycle electricity-bill saving.
+
+The issuer record also supplies an integrity property. Changed authenticated
+fields are rejected; other inputs are retrieved from the matched issuer
+record. Excluded request fields therefore leave the model, constraints,
+and ceiling unchanged under deterministic tie-breaking. The same closed
+meter then gives the same payment in (\ref{eq:payable}).

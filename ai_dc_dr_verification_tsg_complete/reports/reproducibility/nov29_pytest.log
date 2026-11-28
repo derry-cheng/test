@@ -1,0 +1,11 @@
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+...........................                                              [100%]
+=============================== warnings summary ===============================
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /workspace/scratch/6308c61c8add/test/ai_dc_dr_verification_tsg_complete/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+171 passed, 2 warnings in 12.90s

@@ -1,0 +1,77 @@
+\subsection{Generation-Cost-Certified Quotations}
+
+The complete recovery horizon enters the procurement constraint. Let
+$J(p)=\sum_g(a_gp_g^2+b_gp_g+c_g)$ denote the benchmark's native convex
+generation cost, $K(z)$ the unchanged waiting and transfer cost, and $\pi$
+the contract price. For scenario $s$, primal and dual solutions of the
+no-event security-constrained dispatch give
+$\underline C_s^0\le C_s^{0,*}\le\overline C_s^0$ over the full horizon.
+The lower bound follows from a feasible nonnegative inequality multiplier
+and an unrestricted balance multiplier in the quadratic Lagrangian.
+The reference and event costs use the same generator polynomial and time
+integration.
+
+Unconstrained economic dispatch has
+$p_g(d)=\gamma_gd+\delta_g$, with
+$A=(\sum_g a_g^{-1})^{-1}$,
+$\gamma_g=A/a_g$, $B=A\sum_g b_g/a_g$, and
+$\delta_g=(B-b_g)/(2a_g)$. Its minimized cost is quadratic in total demand,
+with curvature $A$. At background demand $d_t^0$, an additional workload
+load $x_{st}(z)$ contributes
+$A x_{st}(z)^2+(2Ad_t^0+B)x_{st}(z)$.
+This expression is a lower bound on security-constrained generation cost.
+When its associated affine generator outputs satisfy every original
+generator and connected-contingency limit, it is also attainable.
+
+Let $\underline C_s(z)$ use tangents to the quadratic term and
+$\overline C_s^{\rm ED}(z)$ use its piecewise secants. A segment of width
+$h$ has maximum cost error $Ah^2/4$; multiplying by the slot duration and
+summing over the full horizon bounds the accumulated approximation error.
+The two mixed-integer programs impose, respectively,
+\begin{align}
+ \underline C_s(z)+K(z)+\pi q&\le\overline C_s^0,
+ &&\text{capacity upper bound},\\
+ \overline C_s^{\rm ED}(z)+K(z)+\pi q&\le\underline C_s^0,
+ &&\text{feasible capacity}.
+\end{align}
+Both retain the original task, transfer, risk and network constraints.
+Only the feasible-capacity program adds the economic-dispatch affine
+generator and contingency rows. The upper-bound program therefore
+preserves all original schedules, including those requiring other
+redispatch patterns. Its maximized quantity bounds the feasible program's
+quantity from above. No uncertainty or accuracy budget changes.
+
+The quantity must also be payable by the frozen verification rule.
+Writing $\bar b_s^0$ for the scenario-mean reference, the same integer
+schedule satisfies
+\begin{equation}
+ q\le\Delta t\sum_{i,t\in\mathcal E}
+ \bigl[\min\{\widehat b_{it},\bar b_{it}^0\}
+       -x_{sit}(z)\bigr]_+\quad\text{for every }s.
+\end{equation}
+An exact binary positive-part formulation enforces this row. It accompanies
+the signed physical-delivery constraints and the original mean and tail
+false-credit limits. For each predeclared quantity, a second solve
+maximizes the minimum complete-cycle native margin.
+
+Each resulting schedule is evaluated with its new native-cost generator
+outputs under the unchanged AC feasibility policy. Every planning
+scenario, event/recovery slot and fixed connected outage is retained.
+Let $\Delta C_{so}^{\rm AC}(z)$ be the full-horizon difference between the
+native operating costs of the verified no-event and event AC witnesses
+under topology $o$. These are operating costs of feasible dispatches.
+They do not require a globally optimal AC dispatch.
+If $q_z^{\rm cap}$ is the minimum physical, payable and native-DC economic
+capacity of the fixed schedule, its additional AC-valued quotation is
+\begin{equation}
+ q_z^{\rm AC}=\max\!\left\{0,
+ \min\!\left[q_z^{\rm cap},
+ \min_{s,o}\frac{\Delta C_{so}^{\rm AC}(z)-K(z)-\epsilon}{\pi}
+ \right]\right\}.
+\end{equation}
+The fixed $\epsilon=0.01$ USD reserve reduces the largest nonnegative
+fixed-schedule quantity by at most $\epsilon/\pi=0.001$ MWh at the
+unchanged price. This quantity is frozen before the new scoring program
+reads realized labels. The study is retrospective; the original forty
+offers' realized outcomes had already been independently inspected before
+these eight additional quantities were finalized.

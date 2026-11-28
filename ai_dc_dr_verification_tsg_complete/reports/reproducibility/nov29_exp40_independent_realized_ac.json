@@ -1,0 +1,84 @@
+{
+  "scope": "Frozen realized profiles and quantities; no requotation",
+  "validator": "Direct branch-admittance equations and direct native quadratic polynomial evaluation",
+  "source_sha256": "f99125fe6e09095145abc1b61fdfa89a2c583407aad4572e9e343f70c7ecf45a",
+  "parent_scenario_rows": 8,
+  "contract_exposure_cells": 12096,
+  "canonical_scenario_role_slot_outage_cells": 1512,
+  "unique_electrical_inputs": 70,
+  "duplicate_domain_keys": 0,
+  "canonical_hash_assignments_reconstructed": 1512,
+  "all_repeated_exposure_assignments_checked": true,
+  "all_input_reconstructions_passed": true,
+  "all_witnesses_passed": true,
+  "all_fixed_topology_valuations_passed": true,
+  "maximum_native_cost_value_difference_usd": 7.105427357601002e-15,
+  "maxima": {
+    "balance_mva": 8.523786968840813e-08,
+    "flow_difference_mva": 7.39575067854048e-13,
+    "loading": 0.7031174360005255,
+    "nonreference_pg_mw": 1.4210854715202004e-14,
+    "voltage_violation_pu": 0.0,
+    "generator_violation": 0.0,
+    "angle_violation_deg": 0.0
+  },
+  "quotation_checks": [
+    {
+      "key": "closing_core__joint_spatial_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701888
+    },
+    {
+      "key": "closing_core__temporal_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701888
+    },
+    {
+      "key": "closing_joint__joint_spatial_risk",
+      "frozen_quantity_mwh": 1.337321528578688,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -3.87567287258409
+    },
+    {
+      "key": "closing_joint__temporal_risk",
+      "frozen_quantity_mwh": 1.337321528578688,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -3.87567287258409
+    },
+    {
+      "key": "closing_queue14__joint_spatial_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701892
+    },
+    {
+      "key": "closing_queue14__temporal_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701892
+    },
+    {
+      "key": "closing_queue28__joint_spatial_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701888
+    },
+    {
+      "key": "closing_queue28__temporal_risk",
+      "frozen_quantity_mwh": 1.572742557390468,
+      "minimum_realized_ac_saving_usd": 19.29754241320279,
+      "minimum_realized_ac_margin_usd": -6.229883160701888
+    }
+  ],
+  "source_files": {
+    "experiments/exp40_exact_value_contract/scoring/actual_dispatch_inputs_frozen.json": "4823e69e1adc62d3c45c1e2a507b08663154aa4c7406c267a7c5e2eb65176602",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/input_freeze.json": "ae9ae7b27ee032e05e34dc324a7e3e04012da09e8275d943d7e740b483ae196f",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/frozen_electrical_inputs.npz": "60a29416605dd39f508d8125f79ccb19110512e5d834e092519d829413cd8339",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_witnesses.npz": "955ef869acaeb8c1d5e597f80f7835f2fdb9f8e18509ee411ccfc2092b9d28e2",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_cell_results.csv": "374b9897b30aa0951063fa7270f6003881dcc986e9d8a32b03a070b7756fee0e",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/fixed_topology_values.csv": "416e1b23b6fd17124f8bb4bb55fc789ee1abbd2d6f90896395b3057c28c66d10",
+    "experiments/exp40_exact_value_contract/ac_native/realized/results/quotation_bounds.csv": "905e2f56514a3a4dbcae1338b936e5653a81a996b79c0ba3a26c960bffa8e305"
+  }
+}

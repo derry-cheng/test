@@ -109,8 +109,10 @@ With generator-to-bus map $\mathbf C$, power-transfer distribution factor
        \underline g\leq g\leq\bar g,\nonumber\\
  &-\bar f\leq\mathbf H(\mathbf Cg-l)\leq\bar f.\nonumber
 \end{align}
-Costs are piecewise linear. Equation~(\ref{eq:sced}) follows the standard
-DC approximation \cite{stott2009dc,zimmerman2011matpower}. For line outage
+Generator costs are convex. The native quadratic benchmark is retained,
+with certified linear bounds used in integer optimization.
+Equation~(\ref{eq:sced}) follows the standard DC approximation
+\cite{stott2009dc,zimmerman2011matpower}. For line outage
 $k$ and monitored line $\ell\ne k$, preventive N--1 security adds
 \begin{equation}
  -\bar f_\ell\leq(\mathbf H_\ell+L_{\ell k}\mathbf H_k)

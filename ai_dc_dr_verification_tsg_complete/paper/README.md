@@ -1,63 +1,33 @@
-# Current IEEE TSG manuscript
+# Current IEEE journal manuscript
 
-`main.tex` and its inputs under `sections/` are the current manuscript.
-`main.pdf` is the compiled anonymous review copy. `build_manifest.json`
-binds the PDF to its actual TeX, bibliography, official IEEE class/style,
-and included figure bytes. The date on a copied file is not used as a
-substitute for source identity.
+[main.pdf](main.pdf) is the current anonymous review manuscript. `main.tex`, `sections/`, `tables/` and `references.bib` are its editable sources. [build_manifest.json](build_manifest.json) binds the compiled PDF to the exact LaTeX, bibliography, IEEE class/style and included graphics.
+
+Read the [November 29 review](../reports/review/tsg_review_20261129.md) and [C1–C5 resolution record](../reports/review/tsg_resolution.md) alongside the paper. Current evidence spans Exp33–40. Gate forecasting, common-meter settlement, task-level execution and full-horizon electrical validation retain their distinct information and cohort scopes. The main economic case uses Exp40's native quadratic generation costs and new active-generation plans: the predeclared 50% quotation gains 70.4% in purchased quantity with a USD 1.634202 minimum fixed-topology AC margin. Earlier Exp37 piecewise-linear results retain their original cost scope.
 
 ## Build
 
-Install a normal TeX Live distribution with `pdflatex`, `bibtex`, IEEE-compatible
-fonts, `microtype`, `mathtools`, `booktabs`, and the standard packages named in
-`main.tex`; install Python dependencies from the project `requirements.txt`. The build helper uses ripgrep (`rg`)
-to inspect its compiler log.
-The official `IEEEtran.cls` and `IEEEtran.bst` are included with their licenses.
-From the project root:
+Use a standard complete TeX Live installation with pdfLaTeX, BibTeX, PGF/TikZ, PSNFSS and the URW/PostScript font maps. Poppler's `pdftoppm` and `pdffonts` provide plot previews and font inspection. The official `IEEEtran.cls` and `IEEEtran.bst` are included with their licenses. Configure the normal TeX environment so the figure generator and manuscript build resolve the same installation and font maps. From the project root, restore the evidence and regenerate the numerical assets before compiling:
 
 ```bash
+python code/scripts/restore_compact_artifacts.py
+python paper/figures/build_nov29_results.py
 bash paper/build.sh
 ```
 
-The script makes the bibliography and reference passes, checks unresolved
-citations and overfull boxes, copies the final PDF to `paper/main.pdf`, and
-writes its content-based build manifest. `PAPER_PYTHON` can select a particular
-Python interpreter. Temporary TeX products and page renders stay under the
-ignored `build_revision/` directory.
+The plot exporter uses PGF/pdfLaTeX to embed the same Times family as the manuscript. The build helper makes the bibliography/reference passes, checks unresolved citations and overfull boxes, writes `paper/main.pdf` and records the build manifest. With the committed figures already present, `bash paper/build.sh` rebuilds the document directly. `PAPER_PYTHON` selects the Python interpreter used by the manifest writer. Temporary TeX outputs and page renders belong under the ignored `paper/build_revision/` directory. The manuscript retains the original 10pt IEEE journal class. The editorial targets are ten pages and a 200-word abstract; the final build and review records establish the actual counts.
 
 ## Figures and tables
 
-The overall framework and destination/start illustration are available as
-native editable PowerPoint files, vector PDFs and PNG previews in `figures/`.
-The diagrams use editable shapes and text; the PDFs are exported through
-LibreOffice with embedded serif fonts. Their builder is
-`figures/build_contract_diagrams.mjs`, which uses the installed
-`@oai/artifact-tool` runtime selected by `CODEX_PRIMARY_RUNTIME_NODE_MODULES`,
-plus `soffice` and `pdftoppm`. Rebuilding the manuscript uses the committed
-vector PDFs and does not require that diagram runtime.
+The two method diagrams have editable native PowerPoint sources, vector PDFs and previews under `figures/`. Their builder is `figures/build_contract_diagrams.mjs`; runtime requirements are recorded in that source. The committed vector PDFs are sufficient for a normal manuscript build.
 
-The statistical and contract-execution plots, and Tables II–V, are generated
-from the actual current experiment outputs:
+The numerical generator shown above imports shared drawing and TeX-export routines from `build_revision_results.py`. Running that older generator by itself produces the previous experiment selection. `figures/revision_artifact_sources.json` binds every current artifact to its exact result files, filters, units and generator. The release auditor independently recomputes the published verification rows from their declared sources.
 
-```bash
-python paper/figures/build_revision_results.py
-bash paper/build.sh
-```
+The native-cost quantity table retains all six conditional-14-day quotations.
+Its cost figure uses `experiments/exp40_exact_value_contract/ac_native/all_offers/`:
+`paper_queue14_fixed_and_half.csv` and `paper_queue14_worst_topology_slots.csv`
+keep the quantity comparison, event benefit, recovery cost and final margin
+on the same 108-slot intact-topology trajectory. Complete inventories retain
+48 quantities, 24 strict admissions and the common-meter F1 of 0.620294;
+the review records the remaining scientific targets.
 
-`figures/revision_artifact_sources.json` records the generator, exact input
-files, output hashes, filters and units. Table I is bound to the current
-source-unit audit and initial fitting metadata. The release auditor
-independently recomputes the main verification table.
-
-The manuscript uses the original 10pt IEEE journal class, a 150–200-word
-abstract, 35 references, five tables and four figures. Figure 1 and Figure 2
-are method diagrams; the remaining figures display calculated experimental
-results. The reference-column break uses the official IEEEtran mechanism.
-The draft contains no author affiliations or identities because those
-submission details have not been supplied.
-
-Current issue resolution is in `../reports/review/tsg_resolution.md`.
-Superseded formulation notes have moved to
-`../reports/archive/manuscript_before_unit_rebuild/`; they are historical
-material. Scientific performance targets remain distinct from formatting
-and reproducibility acceptance.
+Author identities and affiliations remain placeholders for anonymous review. Earlier formulation notes are retained in `../reports/archive/manuscript_before_unit_rebuild/` with their historical scope.

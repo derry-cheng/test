@@ -1,4 +1,6 @@
 \documentclass[10pt,journal]{IEEEtran}
+% Embed the standard Times-compatible Type 1 fonts with their native metrics.
+\pdfmapfile{=ps2pk35.map}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,multirow,array}
@@ -21,29 +23,32 @@ Spatially Coupled Data Centers}
 
 \begin{abstract}
 Artificial intelligence workloads offer temporal and spatial flexibility
-for demand response when credited reductions remain consistent with
-completed computing work and network operating limits. This consistency
-is difficult to maintain across baseline estimation, discrete task
-execution, and settlement: carry-in work affects the reference meter,
-while migration and recovery change the grid value of an event.
-This paper develops a workload contract that carries the same accepted
-tasks and returned schedule through all three stages. State-conditioned
-power curves support baseline calibration and an explicit bound on
-false credit. An exact mixed-integer formulation jointly selects task
-destinations and uninterrupted execution blocks under positive service,
-resource, transfer, and original mean/tail credit-risk constraints.
-Complete-cycle dispatch and quantity-capped meter settlement then determine
-contract admission. On 65 public-trace evaluation days, state conditioning
-reduces normalized prediction error from 0.851 to 0.221 and mean false
-credit by 88.9\% relative to the submission-only reference.
-All 135 feasible scheduling instances among 200 retained cases reach
-proven optima within 7.89 seconds each. Independent network checks certify
-all 5,376 available alternating-current snapshot cases using bounded reactive recourse,
-with unavailable task schedules retained in the complete evaluation domain.
+for demand response when completed computing work, credited reductions,
+and network limits remain consistent. Establishing this consistency requires
+a baseline that resolves small controllable loads within larger background
+demand, an executable task schedule, and a service quantity compatible with
+verification risk. This paper develops a workload contract linking these
+requirements through one accepted task population. Conditional duration--power
+distributions propagate resource release through a nonpreemptive queue;
+a separately declared common-meter rule removes unchanged carry-in load
+from settlement error. An exact mixed-integer formulation determines
+destinations, uninterrupted execution, and maximum common delivery under
+resource, transfer, and mean/tail credit-risk constraints. A variance bound
+screens incompatible accuracy requirements before optimization. Native-cost
+bounds and complete-cycle dispatch certify economic capacity and evaluate
+the returned schedule. On 65 public-trace
+evaluation days, common-meter joint calibration achieves credited-energy
+overlap of 0.620. At equal risk budgets, spatial scheduling increases
+representative available capacity by 33.3\%. Economic-capacity bounds close
+within 0.006\%, and an admitted offer increases procurement by 70.4\%
+with positive native-cost margin. Its new dispatch passes full-horizon
+alternating-current verification over all five planning scenarios and
+realized execution, with bounded reactive recourse and complete coverage
+of declared electrical inputs.
 \end{abstract}
 
-\noindent\textbf{Index Terms---}Data centers, demand response, baseline
-verification, workload scheduling, security-constrained dispatch.
+\noindent\textbf{Index Terms---}Baseline verification, data centers, demand
+response, security-constrained dispatch, workload scheduling.
 
 \section{Introduction}
 
@@ -51,8 +56,8 @@ The growth of artificial intelligence (AI) is increasing both data-center
 electricity consumption and the value of controllable computing demand.
 The International Energy Agency estimates that data centers consumed
 485 TWh in 2025 and projects approximately 950 TWh in 2030 under its
-base case \cite{iea2026ai}. Their geographic concentration can produce
-large local impacts even when their global electricity share is modest.
+base case \cite{iea2026ai}. Geographic concentration can produce
+large local grid impacts.
 Computing work can move across time and sites, giving a data-center
 operator several ways to provide demand response (DR). A useful contract
 must establish how much of the resulting meter reduction corresponds to
@@ -65,12 +70,10 @@ encourage strategic changes to reference-day demand
 deadlines, and service requirements to this counterfactual problem.
 Existing studies quantify batch flexibility and the coupling between
 computation and power \cite{cao2022flexibility,li2024computation}.
-Workload-aware flexibility and power-coupled scheduling provide the
-physical foundation. A settlement contract additionally requires its
-baseline-verification bounds to hold on the individual task schedule
-returned for execution. For nonpreemptive tasks, an aggregate relaxation
-can allocate work across intervals or destinations that the task cannot use. The verification problem must therefore connect baseline
-error to the actual discrete decision returned for execution.
+A settlement contract requires verification bounds on the individual
+schedule returned for execution. For nonpreemptive tasks, aggregate
+relaxations can allocate work across incompatible intervals or destinations.
+Verification must therefore account for the returned discrete decision.
 
 Spatial coordination and its remuneration are well established.
 Chen et al.\ couple internet data centers to optimal power flow and
@@ -83,18 +86,15 @@ network-related flexibility services \cite{cao2024nonwire}.
 More recent work introduces cross-regional dispatchable-capacity risk
 \cite{han2026dispatchable} and chance-constrained electricity--computation
 coordination with risk-reflective prices \cite{ye2026harvesting}.
-These studies establish a demanding comparison: a new contract must
-connect its verification loss, delivered service, and security value
-beyond the use of spatial scheduling or a standard risk measure alone.
+A verifiable contract must additionally connect credit loss, delivered
+service, and security value on its returned workload schedule.
 
-The unresolved interface concerns the identity and meaning of the
-quantities crossing these layers. A baseline estimate, a no-event
-reference, and an event execution have different roles. A risk bound
+The unresolved interface concerns the quantities crossing these layers.
+A risk bound
 evaluated against the same declaration model that generated the
-baseline can obscure counterfactual error. A scheduler that completes
-tasks on a different power scale can also detach the claimed risk from
-the delivered profile. Public workload releases make these issues
-testable, but their measurement boundaries require care.
+baseline can obscure counterfactual error. A different execution power
+scale can detach credit risk from delivered service. Public releases
+make these interfaces testable.
 BurstGPT records serving demand \cite{wang2024burstgpt}.
 The Supercloud releases combine scheduler and graphics processing unit (GPU) statistics
 \cite{samsi2021supercloud,li2022aienabling}. A contract should preserve
@@ -102,20 +102,21 @@ task identity, physical units, and information availability from its
 commitment through settlement.
 
 This paper develops an executable verification contract with three
-contributions. 1) State-conditioned workload power curves bind baseline credit to
-an accepted task population, observable operating state, and a common
-energy boundary. The resulting baseline-error certificate bounds original
-false credit against a matched event meter, and an independent paired
-replay tests that connection. 2) A joint destination-and-start
-formulation embeds mean and tail false-credit limits together with
-positive DR service, uninterrupted task execution, resource capacity,
-and migration constraints. The returned schedule supplies all profiles
-used in the contract checks. 3) A complete-cycle security and settlement
-interface values this same schedule, including destination load and
-recovery, and combines signed network admission with a closed-meter
-payment ceiling. Together these contributions address whether a
-credited DR commitment can be executed and valued on a consistent
-physical object.
+contributions. 1) A workload-to-credit construction propagates conditional
+duration--power distributions through resource-constrained queues and
+separates controllable work from unchanged metered carry-in demand.
+Its original false-credit bound retains the accepted task population and
+energy boundary. 2) A joint destination-and-start formulation determines
+executable DR capacity under mean/tail credit-risk limits, uninterrupted
+task execution, and migration constraints. An analytic accuracy floor
+screens incompatible contracts, while exact capacity quotation links the
+procured quantity to feasible workload service. 3) A complete-cycle
+security and settlement interface evaluates the returned schedule,
+including destination load and recovery, and combines signed network
+admission with native generation-cost bounds, fixed-active-power
+alternating-current (AC) verification, and a closed-meter payment
+ceiling. These contributions connect credited DR commitments to the
+computing work and grid conditions that support delivery.
 
 Section~\ref{sec:model} defines the information, workload, and network
 requirements. Section~\ref{sec:method} presents the contract and its
@@ -129,24 +130,25 @@ concludes.
 
 \section{Conclusion}\label{sec:conclusion}
 
-This paper develops a demand-response contract that uses one accepted
-workload and one executable spatial schedule for verification, delivery,
-and grid valuation. State-conditioned power curves connect observable
-workload information to the credited-energy reference. Direct scenario
-constraints preserve the original false-credit loss while continuous task
-blocks enforce release, completion, transfer, and resource requirements.
-The public-trace evaluation reduces mean false credit by 88.9\% relative
-to submission-only calibration. Spatial execution expands the tested
-congested scheduling domain, and complete-cycle procurement produces a
-positive-margin contract with independently checked resource occupancy.
-AC feasibility witnesses preserve the preventive active-power decisions
-while allowing bounded reactive recourse. These results establish a
-reproducible interface between workload commitments, verification risk,
-and grid-valued service. Future deployment can extend the same contract
-to independently metered facility components and operator-issued service
-entitlements.
+This paper develops a demand-response contract linking accepted computing
+work, original credit-risk limits, and complete-cycle grid value.
+Conditional service laws propagate resource release through nonpreemptive
+queues, while a separately specified common-meter policy removes unchanged
+carry-in demand from settlement error. Joint destination-and-start
+optimization provides an exact workload capacity with executable witnesses;
+an analytic variance floor screens incompatible accuracy requirements.
+The 65-day replay yields common-meter credit overlap of 0.620.
+Spatial capacity increases by 33.3\% in the matched comparison. Native
+generation-cost bounds close the economic-capacity gap to 0.006\%, and
+an admitted capacity-based offer increases procurement by 70.4\%
+with a positive minimum AC-policy margin. Full-horizon AC witnesses cover every
+available realized event and recovery interval while preserving preventive
+active generation and native reactive limits. These results connect
+verifiable workload commitments to physically supported electrical service.
+Future deployment can extend the same accounting boundary to independently
+metered facility components, measured service-release uncertainty, and
+operator-issued entitlements.
 
-\IEEEtriggeratref{22}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

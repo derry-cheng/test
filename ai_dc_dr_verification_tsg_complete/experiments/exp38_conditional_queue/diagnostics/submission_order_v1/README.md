@@ -1,0 +1,1 @@
+Superseded development run: gate-before pending submissions were clamped to zero for FIFO sorting. The corrected run keeps signed release offsets for FIFO order and clips execution start times only. These rows are retained as diagnostics, not current evidence. No model hyperparameters were changed in response to evaluation outcomes.

@@ -1,18 +1,27 @@
 \begin{table}[!t]
 \centering
-\caption{Unified state-conditioned contracts: six cases per method. Execution requires positive scenario service and physical feasibility; risk counts require both original risk budgets. Full admission includes accuracy, procurement, seconds-level execution, and net value.}
+\caption{Physical/risk controls over six cases per method, and native-cost quotations for the 14-day conditional reference on nominal day 114. Net value is the minimum realized AC-policy margin across all seven fixed topologies. All six quantity rules are retained.}
 \label{tab:execution}
 \footnotesize
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Method & Execution & Risk & Full & Max. s\\
+Method & Execution & Risk & \multicolumn{2}{r}{Max. s}\\
 \midrule
-Fixed-site risk & 4/6 & 4/6 & 1/6 & 0.23\\
-Spatial cost & 6/6 & 4/6 & 1/6 & 1.07\\
-Mean-only risk & 6/6 & 4/6 & 1/6 & 1.05\\
-Tail-only risk & 6/6 & 6/6 & 1/6 & 0.95\\
-\textbf{Joint spatial risk} & 6/6 & 6/6 & 1/6 & 1.12\\
+Fixed-site risk & 4/6 & 4/6 & \multicolumn{2}{r}{0.23}\\
+Spatial cost & 6/6 & 4/6 & \multicolumn{2}{r}{1.07}\\
+Mean-only risk & 6/6 & 4/6 & \multicolumn{2}{r}{1.05}\\
+Tail-only risk & 6/6 & 6/6 & \multicolumn{2}{r}{0.95}\\
+\textbf{Joint spatial risk} & 6/6 & 6/6 & \multicolumn{2}{r}{1.12}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Native-cost offered quantities and admission}}\\
+Rule & MWh & Paid USD & Net USD & Admitted\\
+Fixed request & 0.461 & 4.615 & 4.883 & Yes\\
+Capacity 25\% & 0.393 & 3.932 & 5.566 & Yes\\
+\textbf{Capacity 50\%} & 0.786 & 7.863 & 1.634 & Yes\\
+Capacity 75\% & 1.180 & 11.795 & -2.297 & No\\
+Capacity 100\% & 1.573 & 15.727 & -6.229 & No\\
+AC-valued maximum & 1.573 & 15.727 & -6.230 & No\\
 \bottomrule
 \end{tabular}
 \end{table}

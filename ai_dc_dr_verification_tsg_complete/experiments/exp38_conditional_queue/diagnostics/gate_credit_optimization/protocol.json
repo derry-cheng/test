@@ -1,0 +1,18 @@
+{
+  "method": "Exact positive-part MILP and globally converged Dinkelbach validation F1 maximization",
+  "calibration_days": [
+    40,
+    56
+  ],
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "budgets_source": "Existing state_v4 Joint_0.75 frozen validation budgets",
+  "mean_budget_mwh": 0.0006317678702642926,
+  "tail_budget_mwh": 0.0024622820698500985,
+  "validation_selection": "Uses ConditionalQueue window selected previously by validation MSE",
+  "time_limit_per_inner_problem_seconds": 45,
+  "cpu_threads": 1,
+  "selection_warning": "All evaluated dates were used in previous project revisions; retrospective only."
+}

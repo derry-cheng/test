@@ -1,0 +1,23 @@
+{
+  "version": "native-quadratic-value-contract-v1",
+  "scope": "Retrospective reconstruction of the previously examined day114 nominal small cohort with unchanged contract price, task entitlements, risk, accuracy, network and settlement rules.",
+  "days": [114],
+  "regimes": ["nominal"],
+  "suites": ["closing_core", "closing_joint", "closing_queue14", "closing_queue28"],
+  "methods": ["joint_spatial_risk", "temporal_risk"],
+  "price_per_mwh_usd": 10.0,
+  "cost_model": "Original MATPOWER case9 native convex quadratic generator polynomials across every event and recovery slot, with preventive N-1 dispatch.",
+  "upper_capacity_bound": "Relax event dispatch to unconstrained quadratic economic cost, use tangent cost lower bounds and certified reference QP primal upper bounds; retain all original task/risk/network rows and exact closed-meter payout constraints.",
+  "feasible_capacity_bound": "Use quadratic secant cost upper bounds and reference QP dual lower bounds; add the economic-dispatch affine policy's original N-1 line and generator constraints.",
+  "secondary_objective": "For each predeclared offered quantity maximize the minimum complete-cycle native margin across all original five scenarios.",
+  "offer_rules": ["fixed_10pct_reference", "economic_capacity_25pct", "economic_capacity_50pct", "economic_capacity_75pct", "economic_capacity_100pct"],
+  "economic_capacity_fractions": [0.25, 0.5, 0.75, 1.0],
+  "shared_offer_reference": "Fractions use the spatial feasible economic capacity for both spatial and fixed-site controls within an estimator suite.",
+  "cost_segments": 24,
+  "solver_time_limit_seconds": 30,
+  "solver_threads": 1,
+  "maximum_parallel_processes": 4,
+  "planning_labels": "Only the original frozen five stress scenarios, declarations and gate-available predictor curves; all decisions are frozen before the separate realized scoring command.",
+  "retention": "All eight capacity comparisons, all forty declared offers and every infeasible, timeout, marginal or adverse outcome remain in the ledgers.",
+  "ac_scope": "New native-cost dispatch requires its own unchanged-physics all-slot/all-outage AC feasibility and native operating-cost evaluation. Existing PWL dispatch AC witnesses are not reused as new dispatch witnesses."
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Storage-only temporary-directory round trip; original scientific files unchanged",
+  "verified_at_utc": "2026-11-28T17:00:25.625575+00:00",
+  "manifest_sha256": "95281799f8a7f6fa0e6850ac6b96378d3da16ddaec71b164ee431f87d0fbed12",
+  "restorer_sha256": "e5e29bb6d0095e31f08165354fac14645c982e86fa11f5856e551ea6ebe4f715",
+  "packager_sha256": "7493ba86b01927df367c29d7d736fca9c6b3b5bce5e82d30ed844976cda5ce95",
+  "tests_sha256": "93940c98164aadaf9e9f4583a5c676817ac0d0b8aff26c11dbb4bcc30bab84a2",
+  "legacy_14_entries_exactly_preserved": true,
+  "gzip_artifacts": 18,
+  "bundles": 2,
+  "bundle_members": 386,
+  "total_files_restored": 404,
+  "total_uncompressed_bytes": 283105563,
+  "new_uncompressed_bytes": 70704310,
+  "new_archive_bytes": 5238243,
+  "all_files_bytewise_equal_to_originals": true,
+  "all_source_hashes_unchanged": true,
+  "second_restore_writes_zero_files": true,
+  "deterministic_repack_verified": true,
+  "focused_tamper_safety_tests_passed": 14,
+  "roundtrip_restorer_result": {
+    "artifacts_checked": 18,
+    "bundles_checked": 2,
+    "bundle_members_checked": 386,
+    "files_checked": 404,
+    "restored": 404,
+    "all_uncompressed_hashes_verified": true
+  },
+  "second_restore_result": {
+    "artifacts_checked": 18,
+    "bundles_checked": 2,
+    "bundle_members_checked": 386,
+    "files_checked": 404,
+    "restored": 0,
+    "all_uncompressed_hashes_verified": true
+  }
+}

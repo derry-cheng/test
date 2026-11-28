@@ -46,3 +46,18 @@ experiments/exp34_independent_verification/results/online_v3/extra_trees_job_man
 experiments/exp34_independent_verification/results/online_v3/physical_job_manifest.csv
 experiments/exp34_independent_verification/results/online_v3/scoring_labels.csv
 experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv
+
+# Frozen November artifacts are restored byte-for-byte from the storage manifest.
+experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv
+experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv
+experiments/exp39_full_horizon_ac/results/ac_cell_results.csv
+experiments/exp39_full_horizon_ac/results/common_domain_manifest.csv
+experiments/exp37_capacity_quotation/**/*.npz
+experiments/exp39_full_horizon_ac/results/*.npz
+
+# The stable Exp40 evidence has a separate deterministic archive extension.
+experiments/exp40_exact_value_contract/ac_native/planned/results/ac_cell_results.csv
+experiments/exp40_exact_value_contract/ac_native/planned/results/common_domain_manifest.csv
+experiments/exp40_exact_value_contract/ac_native/realized/results/ac_cell_results.csv
+experiments/exp40_exact_value_contract/ac_native/realized/results/common_domain_manifest.csv
+experiments/exp40_exact_value_contract/**/*.npz

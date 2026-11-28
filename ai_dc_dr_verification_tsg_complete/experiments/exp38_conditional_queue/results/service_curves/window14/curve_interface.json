@@ -1,0 +1,19 @@
+{
+  "method": "ConditionalQueue14 marginal service law",
+  "meaning": "Exact conditional expectation of occupied GPU power by time since job start, before queue waiting, destination selection or event-time carry-in meter.",
+  "core": "Marginal forest expectation, 64 trees; powerW/gpu \u00d7 expected occupied fraction \u00d7 requested GPUs /1e6.",
+  "joint": "Compatibility alias equal byte-for-byte to core. No risk-mixing weights or SettlementJoint claim is attached to this alias.",
+  "units": "MW per complete job; eight15-minute bins after start; reconstructed GPU-only power.",
+  "time_limit_rule": "Bins at or beyond the signed integer reservation upper bound are zero; unlimited jobs retain all8 bins.",
+  "history_days": 14,
+  "training_cutoff": "Only labels completed before each weekly gate are admitted.",
+  "rows": 42083,
+  "first_day": 40,
+  "last_day": 125,
+  "curve_sha256": "3e6fd77028bce37a8bfe73bfcf162e1f9043553ea3687fbecf1f7a243e62bfc0",
+  "calibration_curve_sha256": "ea51e7c3813a8debb6a4a26d7031d99fff1f9e9695b2c683abd16ccb8d16b64d",
+  "fit_audit_sha256": "c04be66341e76af3d0788672c03857f031d3db9a9fa293dd0cc743d5db6132fd",
+  "export_source_sha256": "3ad17f5311ee90a4cf5ea3163f9c8fe91eb4f5e737d7db6e32c9341601a56671",
+  "law_source_sha256": "cd702cdd0cc0acd04fab1f1fd7e699fe8f7fdd6132d43f95b07d7fa558f73e6a",
+  "forecast_scope": "The marginal law is a causal input for a new execution experiment. It is not equal to the already integrated aggregate queue forecast or the common-meter settlement estimator."
+}

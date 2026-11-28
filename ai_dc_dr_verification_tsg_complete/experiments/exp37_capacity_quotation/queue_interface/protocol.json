@@ -1,0 +1,47 @@
+{
+  "version": "conditional-job-curve-contract-20261129-v1",
+  "revision_from_v1": "add frozen capacity witnesses and exact infeasibility status labels; the original workloads, scenarios, budgets, offer rules and scoring remain unchanged",
+  "scope": "new retrospective capacity quotation on the existing frozen workload, forecast and finite-scenario contract",
+  "source_suites": [
+    "closing_queue14",
+    "closing_queue28"
+  ],
+  "methods": [
+    "joint_spatial_risk",
+    "temporal_risk"
+  ],
+  "capacity_objective": "maximize the minimum all-site signed event response across every existing planning scenario",
+  "offer_rules": [
+    "fixed_10pct_reference",
+    "capacity_25pct"
+  ],
+  "comparison_quantity": "all methods use fractions of the same spatial capacity; fixed-site capacity is also solved and independently reported",
+  "capacity_fractions": [
+    0.25
+  ],
+  "accuracy_screen": "reject every reference if its scenario-variance MSE floor exceeds the unchanged source budget; retain source-task counts and all screened cells",
+  "frozen_reference_screen": "frozen baseline scenario MSE is checked separately and cannot be repaired by changing the service quantity",
+  "empty_domain_capacity": "zero admitted quantity; an independently derived physical upper bound is retained, without relabeling it a feasible contract",
+  "source_constraints": "unchanged runtime reservations, 60-second close allowance, deadlines, task identities, five power scenarios, mean/tail budgets, accuracy budget, pricing, all-outage affine network rows and complete-recovery settlement",
+  "realized_scoring": "all quantity decisions and integer trajectories are saved and hashed before loading the realized scoring ledger",
+  "statistical_scope": "three original main dates and two original network regimes; multiple methods and offers are paired decisions, not independent events",
+  "solver_time_limit_seconds": 60,
+  "solver_threads": 1,
+  "retention": "retain every predeclared method/offer cell including screened, infeasible and timeout statuses",
+  "estimator_role": "the same Experiment38 forest conditional law evaluated as job-age expected occupied power; no aggregate SettlementJoint weights are imported",
+  "risk_energy_anchor": "unchanged old state-v4 core task curves with the unchanged original validation rates",
+  "accuracy_budget": "unchanged closing_core source budget for all candidates",
+  "scheduling_domain": "the original gate-start admission cohort; distinct from the FCFS queue that generates aggregate forecast figures",
+  "original_scoring_ledger_accessed_before_decisions": false,
+  "interface_runner_sha256": "a14845e8a86ad663e9653550a45df1b37c8b13440f04c3dedc9993e1346a7d11",
+  "conditional_curve_input_hashes": {
+    "experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv": "3e6fd77028bce37a8bfe73bfcf162e1f9043553ea3687fbecf1f7a243e62bfc0",
+    "experiments/exp38_conditional_queue/results/service_curves/window14/calibration_pending_job_curves.csv": "ea51e7c3813a8debb6a4a26d7031d99fff1f9e9695b2c683abd16ccb8d16b64d",
+    "experiments/exp38_conditional_queue/results/service_curves/window14/fit_availability_audit.csv": "c04be66341e76af3d0788672c03857f031d3db9a9fa293dd0cc743d5db6132fd",
+    "experiments/exp38_conditional_queue/results/service_curves/window14/curve_interface.json": "da6fe5a341efd975ecd17a0d98b77b0a7a7dbbb21048638a1dfa9acbac83afe7",
+    "experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv": "d74dfa5a10ff549f43f042e3dcc360b8ac072b59e6e21f665dcaba339231734f",
+    "experiments/exp38_conditional_queue/results/service_curves/window28/calibration_pending_job_curves.csv": "3aa64144ba405ea4e8e90f4d12fa50692b25924fc6436cbbed87d8f3a4d478b0",
+    "experiments/exp38_conditional_queue/results/service_curves/window28/fit_availability_audit.csv": "178a7ce79e8a788eb1b7724813aeeb1656f006b7fbdc7af37cc677473d3a5cad",
+    "experiments/exp38_conditional_queue/results/service_curves/window28/curve_interface.json": "1a2ae922ad550920b3561ea27ae41673362271b36484da2267db06cf7696e4eb"
+  }
+}

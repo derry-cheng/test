@@ -1,22 +1,17 @@
-Nonpreemptive carry-in work can dominate the event meter while only pending
-tasks provide an immediate response. The reference therefore conditions on
-the state observed at commitment. Let $\xi_j$ contain authorized submission
-features, $e_j$ the elapsed time in seconds of an active task, and
-$P_j^{\rm obs}$ its observed total GPU power in MW; $P_j$ denotes the
-corresponding full-task mean power. Future completion times remain outside
-$\mathcal I_{t_c}$. In trace replay, $P_j^{\rm obs}$ is a simulated gate
-observation under the recorded-average-power reconstruction. With
-$\delta=3600\Delta t$ seconds, the occupied fraction of age interval $k$ is
+Nonpreemptive carry-in work can dominate the meter while pending tasks
+supply the controllable response. Let $\xi_j$ contain authorized submission
+features, $e_j$ the elapsed service of an active task, and $P_j^{\rm obs}$
+its power observed at commitment. Future completion times remain outside
+$\mathcal I_{t_c}$. Let $P_j=3600E_j/T_j$ be total mean task power in MW
+for duration $T_j$ in seconds. With $\delta=3600\Delta t$ seconds, the occupied
+fraction of age interval $k$ is
 \begin{equation}
  \phi_k(v)=\min\left\{1,\left[\frac{v-k\delta}{\delta}\right]_+\right\}.
  \label{eq:occupiedfraction}
 \end{equation}
 
-Using the occupied fraction in (\ref{eq:occupiedfraction}), calibration
-targets the power contributing within each event interval.
-For a pending task, define the expected occupied power per GPU
-$\widehat\mu_{jk}$ in MW/GPU; for an active task, define the conditional remaining
-service fraction $\widehat\sigma_{jk}$:
+Using (\ref{eq:occupiedfraction}), the pending occupied power per GPU
+and active remaining-service fraction are
 \begin{equation}
  \begin{aligned}
  \widehat\mu_{jk}
@@ -27,44 +22,66 @@ service fraction $\widehat\sigma_{jk}$:
  \end{aligned}
  \label{eq:conditionalwork}
 \end{equation}
-Equation~(\ref{eq:conditionalwork}) preserves the dependence between power
-and duration in the pending-work prediction. Active-task load is obtained
-by multiplying the survival fraction by the power observed at commitment.
-The realized future trajectory is reserved for scoring.
+Equation~(\ref{eq:conditionalwork}) retains the dependence between power
+and duration. Completed historical task pairs $(T_j,P_j)$ populate
+extremely randomized tree leaves \cite{geurts2006extratrees}.
+Conditional averaging gives nonnegative, nonincreasing age curves;
+device and accepted runtime bounds preserve their physical domain.
+For an active task, the conditional duration law is restricted to
+$T_j>e_j$, and observed power replaces its pending-power prediction.
+Every fitting label must be complete before the update gate.
 
-Multi-output extremely randomized trees provide the implemented calibration
-component \cite{geurts2006extratrees}. Each leaf averages completed historical
-trajectories; averaging preserves their nonnegative, nonincreasing shapes.
-Device power and authorized runtime bounds additionally cap the predictions.
-Training uses only tasks completed before the current update. Validation
-selects the history window, and all comparison estimators receive the same
-submission fields, update times, and gate observations. The contribution
-to verification is this observable workload-to-credit construction and its
-integration with the contract constraints.
+Queue release is uncertain even with known task identities. The reference
+therefore propagates joint duration--power draws through the same
+nonpreemptive first-come, first-served resource rule used for the no-event
+reference. Denote this event-driven mapping by $\mathcal Q$ and the
+observed gate state by $\mathcal O_{t_c}$. Its candidate baseline is
+\begin{equation}
+ v^{\rm Q}=\frac{1}{M}\sum_{m=1}^{M}
+ \mathcal Q\bigl(\mathcal O_{t_c},T^{(m)},P^{(m)}\bigr).
+ \label{eq:queuebaseline}
+\end{equation}
+Original submission times retain the order of jobs already waiting at
+the gate. Each sampled completion releases its reserved GPUs for the
+next task. Equation~(\ref{eq:queuebaseline}) integrates queue nonlinearity
+before averaging; the hard execution reservation $U_j$ remains unchanged.
+Empirical and forecast-residual distributions use the same queue,
+observations, and sampling budget. Validation alone selects the history
+window. Individual age curves also supply the reference for a separately
+declared task-start rule in the execution contract.
 
-Reference starts follow one common resource-reservation rule. Running tasks
-reserve their remaining authorized runtime; an unbounded reservation covers
-the event horizon. Pending tasks follow first-come, first-served admission
-within the same GPU limits. This rule uses declared bounds and observed
-elapsed time, so a future departure cannot create capacity in the forecast.
-Shifting and aggregating the task curves gives candidate profiles
-$v^{(\ell)}$. The pool includes conditional-work, historical, regression,
-and meter-persistence references, together with $v^{(0)}=0$:
+Candidate profiles include these queue references, conditional-work
+curves, historical and regression estimates, and meter persistence.
+With a zero-reference endpoint, their convex pool is
 \begin{equation}
  \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},\qquad
  \lambda_\ell\geq0,\quad\sum_{\ell=0}^{L}\lambda_\ell=1.
  \label{eq:referencepool}
 \end{equation}
 
-Validation-only weights minimize baseline mean-square error (MSE), with total-only or joint
-mean/tail constraints on the original loss (\ref{eq:falsecredit}). Their
-finite-scenario budgets and weights are frozen before evaluation. The zero
-reference provides a conservative statistical option; its weight and
-under-credit cost are reported. Positive completed-task service is enforced
-by the execution contract. Since all candidates share reference starts,
-the mixture in (\ref{eq:referencepool}) can be applied to individual curves
-before aggregation. The implemented eight-slot interface therefore passes
-the same reference to execution-risk and MSE checks. It describes event
-load; complete-task energy and recovery retain their separate workload
-constraints. Aggregate residual scenarios preserve the GPU metering
-boundary, with subsequent coverage assessed empirically.
+Validation minimizes mean-square error (MSE) for (\ref{eq:referencepool}),
+subject to mean-only or joint mean/tail false-credit budgets.
+Both controls share the same absolute budgets and candidate information.
+The zero endpoint's weight and under-credit cost remain observable;
+completed work and positive service are enforced by the execution model.
+
+A separately specified settlement policy conditions on metered work
+whose nonresponsive identity is fixed at commitment. Write the no-event
+and event loads as $b^0=c+b^{0,\rm new}$ and $m=c+p^{\rm new}$.
+When the same carry-in trajectory $c$ is retained in both executions,
+its closed meter yields
+\begin{equation}
+ \widehat b^{\rm met}=c^{\rm met}+\widehat b^{\rm new},\qquad
+ [\widehat b^{\rm met}-m]_+
+ =[\widehat b^{\rm new}-p^{\rm new}]_+.
+ \label{eq:commonmeter}
+\end{equation}
+Equation~(\ref{eq:commonmeter}) removes common background uncertainty
+without observing the controlled work's counterfactual. The pending-work
+prediction and cohort identities remain fixed before the event; all
+comparators receive the same common meter at settlement. Its applicability
+requires unchanged carry-in execution and identifiable cohort metering.
+The event product that pauses every new start has $p^{\rm new}=0$.
+The original uncapped credit loss then operates on the controlled-work
+component. The separate payment ceiling retains its committed reference,
+and all task and recovery obligations remain enforced.

@@ -1,0 +1,58 @@
+{
+  "frozen_at_utc": "2026-11-28T16:21:19.009638+00:00",
+  "scope": "Retrospective reconstruction on the unchanged 85-day paired outcomes; same 16 validation and65 main evaluation days. These outcomes have been examined in earlier revisions.",
+  "selection": "Select forest history window by validation pooled MSE only, before evaluating days56\u2013120. All candidates and baseline results retained.",
+  "specifications": [
+    [
+      "EmpiricalQueue14",
+      14,
+      "empirical",
+      128
+    ],
+    [
+      "ResidualQueue14",
+      14,
+      "residual",
+      128
+    ],
+    [
+      "ConditionalQueue14",
+      14,
+      "forest",
+      128
+    ],
+    [
+      "ConditionalQueue28",
+      28,
+      "forest",
+      128
+    ]
+  ],
+  "inputs": [
+    "authenticated metadata in existing corrected manifests",
+    "Historical prediction vectors available by each fitting gate; static predictions for source days below25 were issued on day25 and may be in-sample. No label completed after the current gate is used.",
+    "completed labels before each weekly fitting gate",
+    "current active/pending state, elapsed service, simulated observed active power"
+  ],
+  "excluded_inputs": [
+    "future completion",
+    "realized pending duration or power",
+    "future event or no-event meter",
+    "realized resource release"
+  ],
+  "queue": "Joint duration-power scenarios are integrated through event-driven nonpreemptive FCFS. Declared resource reservation is not used as expected service time.",
+  "power": "Same constant-power GPU-only replay as Exp34; no additional sensor data.",
+  "capacity_per_region": 224,
+  "event_slots": [
+    64,
+    72
+  ],
+  "sample_count": 128,
+  "cpu_workers": 4,
+  "blas_threads": 1,
+  "paired_outcomes_sha256": "4bad87449c22859423a35b38a7655a7797cc8c7f30b38b5761ad611d4d9f1d4e",
+  "primary_risk_factor": 0.75,
+  "risk_definition": "Same upperceil(10%*N) mean as existing Exp34 for matched comparison; this is not interpolated empirical CVaR.",
+  "implementation_amendment": "Preserve negative submit-minus-gate offsets for FIFO ordering; execution starts are bounded below by zero. Corrected before the canonical run; superseded scores retained under diagnostics.",
+  "common_budget_comparison": "QueueCommonMean and QueueCommonJoint use exactly the original state-v4 primary absolute mean and tail budgets."
+}

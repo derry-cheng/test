@@ -1,0 +1,480 @@
+{
+  "finalized_at_utc": "2026-11-28T16:36:38.284741+00:00",
+  "scope": "Retrospective finalization after execution; the main65-day outcome population was previously examined in earlier revisions. This manifest is not an independent preregistration.",
+  "protocol_history": "Current main and settlement protocols were written during this retrospective implementation. Early text edits and an interrupted development run were not archived byte-for-byte; no original pre-evaluation registration is claimed. Known FIFO development diagnostics and all globally uncertified gate optimization outcomes are retained. Subsequent verification must read these hashes without rewriting protocol timestamps.",
+  "information_domains": [
+    "gate forecast",
+    "common-meter post-event settlement"
+  ],
+  "input_records": [
+    {
+      "path": "experiments/exp34_independent_verification/results/final/calibrated_job_manifest.csv",
+      "role": "input",
+      "bytes": 21116094,
+      "sha256": "b1c70e7eca69804ba5fd3bd262b5dfb6c9823cd93c39b3343e004f6008676821"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/final/ridge_job_manifest.csv",
+      "role": "input",
+      "bytes": 20931208,
+      "sha256": "384c660121bd6271c3e5b85fe64792d3fcb8b530642e736eebcbc5816e71ba8e"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/calibrated_job_manifest.csv",
+      "role": "input",
+      "bytes": 13810442,
+      "sha256": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/scoring_labels.csv",
+      "role": "input",
+      "bytes": 14087767,
+      "sha256": "b20d5d84ca866d313306132ed38e2a6fc93d008ac498d17b0cd21cae827d7479"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/physical_job_manifest.csv",
+      "role": "input",
+      "bytes": 13810442,
+      "sha256": "f2dedc20da56d3167cf32bde03592b01d77a7ab2c0d09d27e57aaf8c5abff7b4"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/declaration_ridge_job_manifest.csv",
+      "role": "input",
+      "bytes": 13492335,
+      "sha256": "2c529c69284b319a39370487257cc9f5a78bfbdb56d013cb3f96c2577db16315"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/extra_trees_job_manifest.csv",
+      "role": "input",
+      "bytes": 13800835,
+      "sha256": "4b2f5d19969b40c5b0b776bab197bd986bb6cb1c96f39b601a60e5bac9731c3d"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/calibration_profiles_jobs.csv",
+      "role": "input",
+      "bytes": 2514014,
+      "sha256": "abfb7ee762afae8f7574556ab5b3a1c0c8f3b0343a97d889ccfc4f6de0f3b1dc"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/frozen_selection.json",
+      "role": "input",
+      "bytes": 262,
+      "sha256": "26b3e31bbfdba5b1d59084f33b28d69f5a8b5d4434eb0b2f7001894a35e16942"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/unit_and_source_audit.json",
+      "role": "input",
+      "bytes": 927,
+      "sha256": "a4283544cf55b18b8dffdde0683223d0c2e1327022e523af86a9b8938cec9236"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/gate_observations.csv",
+      "role": "input",
+      "bytes": 1534339,
+      "sha256": "06ddb5fee4ab4b610d847ed88b373515ace74d71567fd554ff582ab4a07911e4"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/state_conditioned_profiles.npz",
+      "role": "input",
+      "bytes": 393906,
+      "sha256": "f1c13700dcfafe2378a8af30f5ceb02ddf4f73ae1abcc9a74cf5ec36bbbf0677"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/frozen_risk_weights.json",
+      "role": "input",
+      "bytes": 4959,
+      "sha256": "d09b8b069bc6a5d3e1b6585d7b8d23b255c7d0ba04d6c380d88bdc677d432646"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/paired_v3/paired_job_scoring.csv",
+      "role": "input",
+      "bytes": 2296823,
+      "sha256": "b68cea04783d8c62cb45d2f64e5ae2ae32cadda67447aff0440061b18a08d40b"
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/paired_v3/paired_profiles_scoring.npz",
+      "role": "input",
+      "bytes": 3196532,
+      "sha256": "4bad87449c22859423a35b38a7655a7797cc8c7f30b38b5761ad611d4d9f1d4e"
+    }
+  ],
+  "code_records": [
+    {
+      "path": "experiments/exp38_conditional_queue/fit_credit.py",
+      "role": "current source",
+      "bytes": 3885,
+      "sha256": "d10f45e59a92347879cac54b95770b0579a2a784cd59e36aa3bca8735e66949d"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/summarize.py",
+      "role": "current source",
+      "bytes": 8944,
+      "sha256": "6a81552e9055b2341de770e609ca7ce2c9ef8ce00f795cca100914517a34de48"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/run.py",
+      "role": "current source",
+      "bytes": 12753,
+      "sha256": "8ca185888463466b5f6169c3ebea7a4fed28fdf003b31160c090bb044b3a1207"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/finalize.py",
+      "role": "current source",
+      "bytes": 4783,
+      "sha256": "d2ed593a62b1846b3d20e76fafbde5a5c3597feaed2aada52712c56da296e15f"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/export_service_curves.py",
+      "role": "current source",
+      "bytes": 4518,
+      "sha256": "3ad17f5311ee90a4cf5ea3163f9c8fe91eb4f5e737d7db6e32c9341601a56671"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/settlement_conditioned.py",
+      "role": "current source",
+      "bytes": 7276,
+      "sha256": "fb45c7c6cf0b92966a586e6e6b060d6c6273cc2d6fc87596833a33f87a235fb9"
+    },
+    {
+      "path": "code/src/aicdr/nov29_conditional_queue.py",
+      "role": "current source",
+      "bytes": 8525,
+      "sha256": "cd702cdd0cc0acd04fab1f1fd7e699fe8f7fdd6132d43f95b07d7fa558f73e6a"
+    },
+    {
+      "path": "code/src/aicdr/nov29_credit_calibration.py",
+      "role": "current source",
+      "bytes": 5233,
+      "sha256": "04053d6c49a26034ce1be76eacd510e78af326f52bc040e4e720c83ba892d169"
+    },
+    {
+      "path": "code/src/aicdr/verification_rebuild.py",
+      "role": "current source",
+      "bytes": 11939,
+      "sha256": "91c44bf0d15958375216ce194fa35617d8594e46c7c5f3d23cb8a4e6d38f2545"
+    },
+    {
+      "path": "code/src/aicdr/calibration_contract.py",
+      "role": "current source",
+      "bytes": 16243,
+      "sha256": "2d7edc60b0c32f77a49f48f1a95f60f78cc5195887e38c4fa8de234d7a419f34"
+    },
+    {
+      "path": "code/src/aicdr/state_conditioned.py",
+      "role": "current source",
+      "bytes": 6745,
+      "sha256": "2a770f8a7e2d31e1917163427a004a1299ba8c459ea7a1657c92b8a221f3b299"
+    },
+    {
+      "path": "tests/test_nov29_conditional_queue.py",
+      "role": "current source",
+      "bytes": 4968,
+      "sha256": "9f5e24b3416b1b5decad941edbf8df612a1951266c3e12cdfd51adfb58ead91c"
+    }
+  ],
+  "protocol_records": [
+    {
+      "path": "experiments/exp38_conditional_queue/protocol.json",
+      "role": "protocol or explanatory report",
+      "bytes": 2347,
+      "sha256": "89baef3457b0dd24423552b89eafc7c0ded4c53d60346589aef889fe4fabe8ff"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/README.md",
+      "role": "protocol or explanatory report",
+      "bytes": 4769,
+      "sha256": "71bfe924b169a4b3465ff0437c37bc70b26375db2a21167aebd38de6416b1995"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/RESULTS.md",
+      "role": "protocol or explanatory report",
+      "bytes": 8941,
+      "sha256": "3cc1ec746c98bb6aefd5c24bc94f85b71355715ef21213232ff2fe5c88a00384"
+    }
+  ],
+  "output_records": [
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/gate_credit_optimization/fits.json",
+      "role": "result or retained diagnostic",
+      "bytes": 1378,
+      "sha256": "acfa81d5edd4efb1b3c1fc4b71fef98f7176e25f443400d5f316a04bb815ac1b"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/gate_credit_optimization/forecasts.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/gate_credit_optimization/protocol.json",
+      "role": "result or retained diagnostic",
+      "bytes": 627,
+      "sha256": "0693013b50c9d9a5ad2bdb4914bc56809a5ab2b1372f198d9adb9d8fa10b5b43"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/submission_order_v1/README.md",
+      "role": "result or retained diagnostic",
+      "bytes": 335,
+      "sha256": "999f30ed6deeddef4887da349b9b97b251cbbb0d5950edf0fc3cebd577e16798"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/submission_order_v1/daily_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 562028,
+      "sha256": "d3cfcbf26730e2ac48143a2e6ced2d6c02f676b834f5c079f47d5b6c056d0881"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/submission_order_v1/paired_confidence_intervals.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 9068,
+      "sha256": "8ded65653ba05ea3a6c2539d2c84b3f0a59bbafa1b3537b6db749539fbaae93b"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/submission_order_v1/selection.json",
+      "role": "result or retained diagnostic",
+      "bytes": 7610,
+      "sha256": "13fda1e3f8f735587f7de7314d860dd0fb1646df367f9e7125816c86e89eee7a"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/diagnostics/submission_order_v1/summary_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 16698,
+      "sha256": "297ac150aa64d15b0eb9ccadf72db510675e21675ead8c383c7467439c86dced"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/logs/credit_fit.log",
+      "role": "result or retained diagnostic",
+      "bytes": 1426,
+      "sha256": "2f53dbd273b7cc7a0936cad296c994367c9e5a22b1726951c77a15bec41dd08c"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/logs/curve_export.log",
+      "role": "result or retained diagnostic",
+      "bytes": 4175,
+      "sha256": "8e4ae8b861b80dff7ae498e77518306f1dcebabb22f4ac10af9efdaea3cf8b99"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/logs/pytest.log",
+      "role": "result or retained diagnostic",
+      "bytes": 1330,
+      "sha256": "d4bb504abcae2c54ee89e60a1df426f562cd722501f40ad184bcde470d269889"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/logs/run.log",
+      "role": "result or retained diagnostic",
+      "bytes": 9225,
+      "sha256": "4270ffcfa23ad902fa4765419444264f4c098fccb40e3d74166462955589b35f"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/logs/settlement_run.log",
+      "role": "result or retained diagnostic",
+      "bytes": 2737,
+      "sha256": "d6f2b3bd0e91c471810f2623f59eb0822fc80c3b5948de9ac920f33342d917fa"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ConditionalQueue14_fit_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1752,
+      "sha256": "6d2d0d7a8e7f4009c79589a11f3fe419801287810d4ce42525cacd1460e0a201"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ConditionalQueue14_profiles.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 2661229,
+      "sha256": "7ef8520c058627bf45942175d38aee74e0356b6d4475c904dabbfd9708a06a53"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ConditionalQueue28_fit_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1763,
+      "sha256": "13a953fb5d91255183386524342573c2a529fb59042b0f1e4965abbd45150868"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ConditionalQueue28_profiles.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 2689075,
+      "sha256": "d01b00caebbc2a817c73d12afe4a6509fc9a51fe80ed781ef5d3e976486fd6b6"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/EmpiricalQueue14_fit_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1687,
+      "sha256": "0faaa2f64d5235326f9548153a0c142e9a1d232637a6ceed087fd725f11d019c"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/EmpiricalQueue14_profiles.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 2676611,
+      "sha256": "7c45b390e2e7babb4de25d433364907cc3054646262887e94fe0e78937a50d2b"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ResidualQueue14_fit_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1674,
+      "sha256": "c2f17a584f46abd77732ac4a3e8b2aa68d4eef43eb36a6a18a448db8ebb8e643"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/ResidualQueue14_profiles.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 2852575,
+      "sha256": "1406b1825a4fec042be800c55767da20315e3c080d6d774e24e7df197070df2c"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/all_forecasts.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 539095,
+      "sha256": "dacd4236e45be396ac6df0ea83db6c10f9690f2bbb71740a42dea0da19e6bc0f"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/common_budget_paired_intervals.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 7681,
+      "sha256": "44c07aea772534879bd61b8a73fafdf1346bbe4f46358288e4be7b19c3c6499c"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/daily_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 608390,
+      "sha256": "ecde16bc79c1dd2b954fe49e7fbff5e1a3d3f616dee762e71442295c4e4fe96b"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/paired_confidence_intervals.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 9068,
+      "sha256": "8ded65653ba05ea3a6c2539d2c84b3f0a59bbafa1b3537b6db749539fbaae93b"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/run.json",
+      "role": "result or retained diagnostic",
+      "bytes": 248,
+      "sha256": "8564c4770efc1c1867bcb1032b0ef5926c40eb5a154f29023a1ac31b2b9fa127"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/selection.json",
+      "role": "result or retained diagnostic",
+      "bytes": 9010,
+      "sha256": "83c18c97f2a64ecd0d649645110451edcbea0149d7531d530651fbd76845f49e"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/calibration_pending_job_curves.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 2702769,
+      "sha256": "ea51e7c3813a8debb6a4a26d7031d99fff1f9e9695b2c683abd16ccb8d16b64d"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/curve_interface.json",
+      "role": "result or retained diagnostic",
+      "bytes": 1533,
+      "sha256": "da6fe5a341efd975ecd17a0d98b77b0a7a7dbbb21048638a1dfa9acbac83afe7"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/fit_availability_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1532,
+      "sha256": "c04be66341e76af3d0788672c03857f031d3db9a9fa293dd0cc743d5db6132fd"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 17991390,
+      "sha256": "3e6fd77028bce37a8bfe73bfcf162e1f9043553ea3687fbecf1f7a243e62bfc0"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/calibration_pending_job_curves.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 2699329,
+      "sha256": "3aa64144ba405ea4e8e90f4d12fa50692b25924fc6436cbbed87d8f3a4d478b0"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/curve_interface.json",
+      "role": "result or retained diagnostic",
+      "bytes": 1533,
+      "sha256": "1a2ae922ad550920b3561ea27ae41673362271b36484da2267db06cf7696e4eb"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/fit_availability_audit.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 1543,
+      "sha256": "178a7ce79e8a788eb1b7724813aeeb1656f006b7fbdc7af37cc677473d3a5cad"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 17960046,
+      "sha256": "d74dfa5a10ff549f43f042e3dcc360b8ac072b59e6e21f665dcaba339231734f"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/SettlementF1Joint_paired_intervals.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 16572,
+      "sha256": "8c7ca3f7b79238ca5f20d7a043d7d39011b9987c21de13647cfaf38479e6c10a"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/SettlementJoint_paired_intervals.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 16381,
+      "sha256": "1d39b022954fc2115a5f1bc10a61bc00001d7cf8343330a1ed0e36fea03daa76"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/daily_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 275389,
+      "sha256": "769edb66052b364ce4cc36fc408fe10aac425815493dc04c2752c1c9fdda8ab4"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/forecasts.npz",
+      "role": "result or retained diagnostic",
+      "bytes": 216394,
+      "sha256": "c453f0d19bdd584d2a622428a368012e2d745e909c429a64e351a2bb13e6b1ea"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/identity_audit.json",
+      "role": "result or retained diagnostic",
+      "bytes": 267,
+      "sha256": "d44b3e34ca47e2770ebe45013d93c3b1c7aef548a86c3b6b7b8f83f89338ed11"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/protocol.json",
+      "role": "result or retained diagnostic",
+      "bytes": 1673,
+      "sha256": "0f65f45cb90704c7896c0c6a0e87a4f162cf5f6392eecfefb0f581387e7611e7"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/selection_and_fits.json",
+      "role": "result or retained diagnostic",
+      "bytes": 9525,
+      "sha256": "0f7332fc16075b1288f88a80efcef42d47b214a7dc1d9d584f31ef83fe71b314"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 7593,
+      "sha256": "e3c43a4d068e96d4299b6c188ea688074c8653564ce37d20dea0b1d8abe79b00"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "role": "result or retained diagnostic",
+      "bytes": 18052,
+      "sha256": "bdef9e3afda5ef8cd73d1ee8be9ad03ac4323e3b2b79a2f9bbc472ac03ed2aab"
+    }
+  ],
+  "checks": {
+    "original_truth_bitwise_preserved": true,
+    "original_meter_bitwise_preserved": true,
+    "gate_all_methods_have_exact65_days": true,
+    "gate_method_count": 26,
+    "settlement_all_methods_have_exact65_days": true,
+    "settlement_method_count": 12,
+    "EmpiricalQueue14_fit_audit_causal": true,
+    "ConditionalQueue14_fit_audit_causal": true,
+    "ResidualQueue14_fit_audit_causal": true,
+    "ConditionalQueue28_fit_audit_causal": true,
+    "window14_unique_task_ids": true,
+    "window14_nonnegative_monotone_power_cap": true,
+    "window14_task_count": 42083,
+    "window28_unique_task_ids": true,
+    "window28_nonnegative_monotone_power_cap": true,
+    "window28_task_count": 42083,
+    "no_failed_milp_incumbents_promoted": true
+  }
+}

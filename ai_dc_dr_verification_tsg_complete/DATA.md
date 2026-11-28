@@ -2,7 +2,7 @@
 
 ## Current source reconstruction
 
-The current Exp33–36 chain uses the public MIT SuperCloud HPCA scheduler and
+The current Exp33–40 evidence chain uses the public MIT SuperCloud HPCA scheduler and
 GPU telemetry release. The source authors' repository is
 [HPCA22_SuperCloud](https://github.com/lbaolin/HPCA22_SuperCloud). The restored
 inputs used by the current calibration driver are:
@@ -92,6 +92,46 @@ downloaded pre-event sensor stream. Conditional service-survival and pending-
 work curves are fitted using completed historical jobs. Exp34's core/Joint
 job-curve exports retain the exact mixture used in the main comparison.
 
+## November 29 prediction and settlement interfaces
+
+Exp38 retains the same 16 validation days, 65 evaluation days and paired
+outcome arrays. These dates had already been examined in previous project
+revisions, so this reconstruction remains retrospective. Its conditional
+service laws use only labels completed before each weekly fitting gate.
+Submission features and the three previously issued point-forecast vectors
+supply a joint duration–power distribution. Static forecast vectors for
+source days below 25 were issued on day 25 and may be in-sample; they are
+available by the earliest new fitting gate on day 40. Recorded gate audits
+retain every training cutoff and task-identity hash.
+
+The gate forecast integrates service scenarios through the shared FCFS queue.
+The separate common-meter settlement policy locks the gate-active cohort as
+nonresponsive. Under the declared pause of all new starts, that cohort is
+identical in the two arms. Every comparator receives its same event-period
+meter, and adds only the predicted no-event contribution from pending tasks.
+The meter is taken from the explicit constant-power replay; pending future
+power, runtime and no-event starts remain confined to independent scoring.
+This interface measures settlement accuracy and has its own validation
+selection and comparison table.
+
+The gate-domain `QueueCommonMean` and `QueueCommonJoint` retain the original
+state-v4 absolute risk budgets. The selected settlement `SettlementMean` and
+`SettlementJoint` use 0.75 times their own validation-pool risks: mean
+0.00012268791274705403 MWh and tail 0.00038419748051072514 MWh. Their named
+`SettlementCommon*` sensitivity instead uses the original mean
+0.0006317678702642926 MWh and tail 0.0024622820698500985 MWh. Each domain
+retains both its budgets and every evaluated day.
+
+The 14/28-day forest laws export exact expected occupied power in eight
+15-minute bins after job start. Each export covers 42,083 unique task IDs,
+including incomplete day-125 declarations; the score population remains days
+56–120. The 6,413-task validation subset and fitting hashes accompany each
+file. These marginal curves precede queue waiting and site assignment.
+Their `joint_` columns are compatibility aliases equal to `core_`, not the
+aggregate risk-mixed settlement estimate. Exp37's separate queue-interface
+protocol consumes these curves while retaining the original accepted task
+sets, full runtime/power scenarios and accuracy/risk budget anchors.
+
 ## Counterfactual and executable workload roles
 
 The public release contains no observed utility DR treatment and no observed
@@ -122,7 +162,7 @@ public replicated task population without selecting a factor from test power
 peaks. Native MWh and benchmark MWh are both reported. The 200 scheduling cells
 include protocol and estimator variants, not 200 independent task populations.
 
-Exp33's case9, Exp35's RTS-24 transfer, and Exp36's AC cases use published
+Exp33's case9, Exp35's RTS-24 transfer, and Exp36/39's AC cases use published
 network models with explicitly frozen background demand, site mappings, and
 nominal/congested rating factors. Factors are benchmark assumptions. Within
 each frozen AC case, reactive correction preserves the declared voltage,
@@ -131,6 +171,54 @@ valuation includes all saved event and recovery intervals. Payments use
 frozen references and meters; actual no-event truth is used only to score
 credit error. The complete declared contingency domains retain missing
 parents and numerical outcome categories.
+
+Exp37's capacity witness maximizes the scenario-supported quantity under
+its declared ex-ante constraints. Independent measured-label completion,
+procurement and full-recovery economic admission remain subsequent checks.
+Exp39 evaluates every saved realized event/recovery interval of the original
+closing schedules, retaining both roles and the full connected-outage domain.
+Its input reuse is exact byte-identity deduplication. The original planned
+five-scenario AC evidence remains the peak-snapshot layer in Exp36.
+
+### Generation-cost models and the native-cost reconstruction
+
+The original Exp33/37 dispatch ledger uses ten equal-width piecewise-linear
+segments for the public case's quadratic generation costs. Its quantities,
+profits and Exp39 electrical witnesses preserve that declared scope. For
+example, Exp37's 0.977903 MWh quotation, 111.9% quantity increase and
+USD 0.368742 margin come from that earlier ledger. The independent
+`reports/reproducibility/nov29_ac_cost_sensitivity.json` evaluates both the
+original approximation and native polynomials on the saved DC/AC outputs.
+This exposed an economic difference larger than the quotation's margin.
+
+Exp40 adds the original native quadratic generation costs to the discrete
+schedule/quantity optimization. Tangent and secant bounds certify economic
+quantities, and each new active-generation plan receives its own full
+planning and actual-horizon AC check under the original electrical limits.
+The native polynomial is then evaluated on the certified feasible AC
+generation. Every scenario/outage cost uses one topology throughout all
+108 intervals, covering event and complete recovery. The reported difference
+is a feasible-dispatch economic value; it has its own scope alongside the
+capacity optimization bounds.
+
+The 40 original quantities and eight additional planning-AC quantities
+remain in the final ledger. Twenty-four pass complete actual admission on
+one independent day/network condition; the additional eight largest planning
+quantities have zero actual complete admissions. The accepted conditional-
+14-day 50% quantity is 0.786334 MWh, 70.4% above the fixed request, with
+USD 1.634202 minimum native-AC margin. Its uncapped cohort F1 is 0.896655.
+The aggregate common-meter F1 remains 0.620294 over its original 65 days;
+the broader F1 > 0.9 and all-metric targets remain open.
+
+The native-cost refinement is retrospective. Historical day-114 outcomes
+were already known, and an independent auditor inspected the original
+forty offers' actual DC results before the eight additional quotations
+were finalized. The quotation function itself uses only its frozen planning
+inputs. `planning_ac_quotation/exposure_scope.json` records this distinction,
+and all eight quantities remain fixed for actual scoring. Program-level
+`heldout_labels_read` flags are interpreted with the recorded team exposure.
+Actual offers share one physical load/generation pair; separate
+estimator, method and quotation rows retain their comparison meanings.
 
 ## Historical inputs and caches
 
@@ -151,8 +239,28 @@ commands are listed individually in `experiments/README.md`.
 
 ### Compact artifact restoration
 
-Large generated CSVs are stored losslessly as `.csv.gz` with both byte hashes
-in `artifacts/compact_results.json`. From the project root, run
-`python code/scripts/restore_compact_artifacts.py` before direct readers.
-The combined revision-check helper and CI restore and verify these files
-automatically; all experiment paths and original file contents stay unchanged.
+The storage manifest `artifacts/compact_results.json` maps 22 generated CSVs
+to their `.csv.gz` copies. It also lists every member of three deterministic
+`artifacts/nov29/*.tar.gz` bundles: 384 frozen Exp37 NPZ files, including the
+retained diagnostic and queue-interface witnesses, the two complete
+Exp39 input/witness NPZ files, and 124 Exp40 native-dispatch and AC files.
+Each archive and each restored file has an
+explicit byte count and SHA-256. The original 14 CSV entries retain their
+previous format and hashes.
+
+From the project root, run `python code/scripts/restore_compact_artifacts.py`
+before direct readers. Restoration checks the complete bundle member set and
+all content hashes before publishing its files. It accepts regular files at
+the declared relative paths, preserves matching local results, and rejects
+altered existing files or unsafe archive members. The combined revision-check
+helper and CI perform restoration automatically. Scientific manifests,
+experiment paths and uncompressed content remain byte-identical.
+
+The Exp37–39 extension stores 70,704,310 original bytes in 5,238,243 archive
+bytes. Its deterministic command is `python code/scripts/package_nov29_artifacts.py`.
+The separate `python code/scripts/package_exp40_artifacts.py` extension stores
+69,430,650 original bytes in 1,865,505 archive bytes. Earlier entries and
+archives remain unchanged; the previous manifest is preserved under
+`artifacts/nov29/manifests/`. Local original files remain available. The
+current full restoration check verifies all 532 files and 352,536,213 original
+bytes in `reports/reproducibility/nov29_exp40_storage_roundtrip.json`.

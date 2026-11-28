@@ -1,6 +1,6 @@
 {
-  "version": "lossless-generated-csv-v1",
-  "scope": "Storage-only packaging. Decompressed paths and every original byte hash remain unchanged; statistical and execution protocols are unaffected.",
+  "version": "lossless-generated-artifacts-v2",
+  "scope": "Storage-only packaging. Legacy per-file gzip entries remain compatible; deterministic tar.gz bundles retain every member path, byte count and SHA-256. All original uncompressed bytes, scientific manifests and evidence domains are unchanged.",
   "artifacts": [
     {
       "path": "experiments/exp34_independent_verification/results/final/calibrated_job_manifest.csv",
@@ -113,6 +113,2653 @@
       "sha256": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
       "archive_bytes": 2188843,
       "archive_sha256": "12610c74fd11cac3b8c7af309c964fd7a0d21b22598c4c4aa13da478f854797d"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv",
+      "bytes": 17991390,
+      "sha256": "3e6fd77028bce37a8bfe73bfcf162e1f9043553ea3687fbecf1f7a243e62bfc0",
+      "archive": "experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv.gz",
+      "archive_bytes": 1968334,
+      "archive_sha256": "30e24cdaaee489cbdec753cf6118b56c0a93ee38988d6a1120a98eb7cd390c6a"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv",
+      "bytes": 17960046,
+      "sha256": "d74dfa5a10ff549f43f042e3dcc360b8ac072b59e6e21f665dcaba339231734f",
+      "archive": "experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv.gz",
+      "archive_bytes": 1985803,
+      "archive_sha256": "5d27b1d656c8c493e7c8d9693dc05416e6358c2fe5e248a21f823fa5e013004d"
+    },
+    {
+      "path": "experiments/exp39_full_horizon_ac/results/ac_cell_results.csv",
+      "bytes": 20474764,
+      "sha256": "ef55c199dacffbd2c20c3241c9b2e69238acef76ec8e1bf2302188616d65e229",
+      "archive": "experiments/exp39_full_horizon_ac/results/ac_cell_results.csv.gz",
+      "archive_bytes": 518443,
+      "archive_sha256": "6ad9bccdab88c12f739ffefb0b4ef13881361292bff3fb3406aa7b4aff36ccde"
+    },
+    {
+      "path": "experiments/exp39_full_horizon_ac/results/common_domain_manifest.csv",
+      "bytes": 11455980,
+      "sha256": "13f5207696863eab5102611fe615f5467156f7c88ee95cf70f9099ca6973b8ae",
+      "archive": "experiments/exp39_full_horizon_ac/results/common_domain_manifest.csv.gz",
+      "archive_bytes": 276218,
+      "archive_sha256": "8d7b9b0e6a4eac169bb2a38910107bfafbe4794b3aaa4bd58969b71211a73b62"
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_cell_results.csv",
+      "bytes": 33848152,
+      "sha256": "127770f8cac76e0c116b3f11caf03d901044bc82e682077ba6d933cba13273ec",
+      "archive": "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_cell_results.csv.gz",
+      "archive_bytes": 817743,
+      "archive_sha256": "d62cb8e8908c68ff6a1acea6d2e5ed4fd43d0edb3e9f3c805e75b8ac55e62d65"
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/common_domain_manifest.csv",
+      "bytes": 22225678,
+      "sha256": "24c042b07e5d3420d598d64b29cbf8e09df19e95f0098152aae20877216627a9",
+      "archive": "experiments/exp40_exact_value_contract/ac_native/planned/results/common_domain_manifest.csv.gz",
+      "archive_bytes": 425586,
+      "archive_sha256": "9295dc3e7adeee57a49a2811d88120fed99d164f2e1a0e124e2bfd2159f9c569"
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_cell_results.csv",
+      "bytes": 6795856,
+      "sha256": "374b9897b30aa0951063fa7270f6003881dcc986e9d8a32b03a070b7756fee0e",
+      "archive": "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_cell_results.csv.gz",
+      "archive_bytes": 157575,
+      "archive_sha256": "c22f960a2e98b48b9e4ed7c26d15d6a430f62bf848f8dd26ec3d5e447e4c8f5f"
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/common_domain_manifest.csv",
+      "bytes": 4476622,
+      "sha256": "b7e5b8e6b72b046624ffb88961ee88461577336ff6d71c9bbab7fb1a25162a97",
+      "archive": "experiments/exp40_exact_value_contract/ac_native/realized/results/common_domain_manifest.csv.gz",
+      "archive_bytes": 84033,
+      "archive_sha256": "643dabf9a2bc9c9b1d9a4f7eea61916f0dbd158d95860d57af10929d125d8194"
+    }
+  ],
+  "bundles": [
+    {
+      "format": "tar.gz",
+      "archive": "artifacts/nov29/exp37_npz.tar.gz",
+      "archive_bytes": 144306,
+      "archive_sha256": "2582105b982cfb53857271a46ebeae8b23ad49ff9b5846b77424a47f67b50bfb",
+      "members": [
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4926,
+          "sha256": "c8e0738900c016952a0eca163fecec70c2e90dd837013d3f584f3428b04a52f6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2047,
+          "sha256": "9eca7bd24ba89f66917141c1ed5b97103cb499f43d01061e1462e22605a6dbf0"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3390,
+          "sha256": "530e636f402c816dc6e86f45d7e803ebe43f14daa80b61f34f71e7cd5b5086c6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3400,
+          "sha256": "8e10537750339661e1abd80e058195f449a5fea7cadc5d015f2be291513f420c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_temporal_risk.npz",
+          "bytes": 3400,
+          "sha256": "975677a965b966af02c93da5d3c56b76385c44dd023af20fc73b6bb99a5b686a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day88_congested_joint_spatial_risk.npz",
+          "bytes": 3311,
+          "sha256": "4e2e489aaf1458047cc8dc9897ad407ab68f253dd143e5d23f31a1d40294e369"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_joint_spatial_risk.npz",
+          "bytes": 3334,
+          "sha256": "c685efe3c23061e215b294b2a9bd60e1890bbf39bb7888dd88d80210aff6b49f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_temporal_risk.npz",
+          "bytes": 3259,
+          "sha256": "ea5535a3b9293aeeb9c933bcafc19f393a22797a10df29b888cf2ab5558eba9f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3383,
+          "sha256": "f207ff508f844177ef582d10a7fdf96b588cee2070db67e6a38afc73c0d1d634"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3406,
+          "sha256": "9af5747d48c820f4e2dd99be035731d5cdcca2e506250864de78ff642a48b91f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_temporal_risk.npz",
+          "bytes": 3402,
+          "sha256": "0f75090015ae56b061899e8142c63f83ce91214830fde86368e8b45bd0df618e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day88_congested_joint_spatial_risk.npz",
+          "bytes": 3312,
+          "sha256": "5d8ea7e9f34521ec776e088a343b9c8b6a501cdece3de12e849dc545e7c90213"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_joint_spatial_risk.npz",
+          "bytes": 3334,
+          "sha256": "b6123d38be2fe40388a845b66ff2b211b7ec4bec658f9547110694452aa0e774"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/diagnostics/pre_witness_v1/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_temporal_risk.npz",
+          "bytes": 3333,
+          "sha256": "af2feb53ca60e9764a258a596f6e5ea075b67e95e6a4059d97a9d85515133a5e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+          "bytes": 5205,
+          "sha256": "19115e0c79ac4eed38709ae98bde0f3ef97b38858f9bd8ee8fc248309c5fc5e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+          "bytes": 5223,
+          "sha256": "573ead53a04a16848da2ca35930b7e2c6a5355f6d510586a0eb5943162ebef53"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_nominal_temporal_risk.npz",
+          "bytes": 5236,
+          "sha256": "daa6824edd6a00132a4585c1c339e75f3babafbbf3dd0b51ef2441751d922f0f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+          "bytes": 5162,
+          "sha256": "6c1088fae3fa05616b752fa14309490bf8f39defb5576a50d0272f8e474aaa12"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_congested_temporal_risk.npz",
+          "bytes": 5162,
+          "sha256": "6c1088fae3fa05616b752fa14309490bf8f39defb5576a50d0272f8e474aaa12"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+          "bytes": 5200,
+          "sha256": "9092cba2cd6d2cdc526d96e03902d688660bd5e092f018dfea3b36b3541993a6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_nominal_temporal_risk.npz",
+          "bytes": 5173,
+          "sha256": "8e1082fee5226d7e704abab7e4598fb5ec7040871df99c7389ba82e813db476f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5009,
+          "sha256": "a0afd236868a702197269f94cb25d37a329af752b6fb15a85acf145deb8edaef"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2039,
+          "sha256": "d7af0bb668dc1e918d20246f70c8743f5a9cc2b818abd75ff4c9e46cd6d158eb"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5009,
+          "sha256": "a0afd236868a702197269f94cb25d37a329af752b6fb15a85acf145deb8edaef"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2039,
+          "sha256": "d7af0bb668dc1e918d20246f70c8743f5a9cc2b818abd75ff4c9e46cd6d158eb"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5026,
+          "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2042,
+          "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5026,
+          "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2042,
+          "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5026,
+          "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2042,
+          "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5026,
+          "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2042,
+          "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+          "bytes": 5203,
+          "sha256": "aa9279d0454f42ba28b958c56a1fbba26028e413d185aa7c24f34b23fef4b9fa"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+          "bytes": 5216,
+          "sha256": "17ca1881b95e8c68c36d90b56939c157e3eafc6b1dd737d95cf6885d34672dd8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_nominal_temporal_risk.npz",
+          "bytes": 5229,
+          "sha256": "36f34ea0f35f9d64138d4ce2f34879005855a46dc8513a445712cf56beca56bb"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+          "bytes": 5162,
+          "sha256": "5b5be61106b8219195a5159f0a4e3a4b364cc5d2e6879c7e9b3ae50a043389bd"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_congested_temporal_risk.npz",
+          "bytes": 5162,
+          "sha256": "5b5be61106b8219195a5159f0a4e3a4b364cc5d2e6879c7e9b3ae50a043389bd"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+          "bytes": 5200,
+          "sha256": "8a61416bbddb0a1df1a39ba2798c084e8f040302b69b692e391b3fc7d780ab13"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_nominal_temporal_risk.npz",
+          "bytes": 5173,
+          "sha256": "c28c25c9ddd2eaf3bb9e6fde9643d9d24654855d81185a2dbd85dfd5e0983042"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5007,
+          "sha256": "60244d1846a6162b0b1fbe78c2197fb460261a103355836463c6cfc0e8576338"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2032,
+          "sha256": "ada95d12017e45cfd129ab80eced4bf50ba507afd07e2ebd1e2176c5bfa1ba20"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5007,
+          "sha256": "60244d1846a6162b0b1fbe78c2197fb460261a103355836463c6cfc0e8576338"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2032,
+          "sha256": "ada95d12017e45cfd129ab80eced4bf50ba507afd07e2ebd1e2176c5bfa1ba20"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2040,
+          "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2040,
+          "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2040,
+          "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2040,
+          "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4954,
+          "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2002,
+          "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4954,
+          "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2002,
+          "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_capacity_25pct.npz",
+          "bytes": 4954,
+          "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2002,
+          "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4954,
+          "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2002,
+          "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4967,
+          "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2007,
+          "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4967,
+          "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2007,
+          "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4967,
+          "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2007,
+          "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4967,
+          "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2007,
+          "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3381,
+          "sha256": "c77d17973621c48f817d492332ad6ac01ad84f81c0cec501e80975c64bd3d728"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3399,
+          "sha256": "45575afeeaedeb9213f966ac7a343a5bf3a5c8e7c6439ff2be66bfd2c2aa9a6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_nominal_temporal_risk.npz",
+          "bytes": 3412,
+          "sha256": "9ecabbd67371bf41d988c66752c4db7eb672c3553ca83d281db8baee3df74508"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3381,
+          "sha256": "56e19ae18c393213a23e602a24803da64f03de691681ebd0ed9b7ff26e32b6ba"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3394,
+          "sha256": "5a12429300a1648c3bb618b0703f70e56a8a95bfcdbedf80fcc91a5d47238578"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_nominal_temporal_risk.npz",
+          "bytes": 3407,
+          "sha256": "bea3e7c00d51edab1fc241ba3dd20a67f3f21141a37b7cdba3b3e514c39655eb"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+          "bytes": 5213,
+          "sha256": "9bd5bb2cad38dc3d44f0acf3feb69990811b9889536de181f586cc4cd1c978b5"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+          "bytes": 5223,
+          "sha256": "97acfc13a3786ac4002d77cb41f6101c47dd575102ade3e88a711a48731ef779"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_nominal_temporal_risk.npz",
+          "bytes": 5223,
+          "sha256": "02eb95d4edb5254b9654016478eb6a4ae61d6a1e77034d63d64b5ca5f9dedb23"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+          "bytes": 5161,
+          "sha256": "478fb269e5f41bd7522d9f5e5b8340ba257a13569b613ef86ea7168ca0dfc55f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_congested_temporal_risk.npz",
+          "bytes": 5161,
+          "sha256": "478fb269e5f41bd7522d9f5e5b8340ba257a13569b613ef86ea7168ca0dfc55f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+          "bytes": 5199,
+          "sha256": "455aef16f63c76e6293802a792107ccaa08e1d61d6a812c394ba70ff506b0cb7"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_nominal_temporal_risk.npz",
+          "bytes": 5172,
+          "sha256": "d07eba3e18c14e2770c08d424325b32d1796b351133d834399a6b46a0d377f57"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_congested_joint_spatial_risk.npz",
+          "bytes": 4999,
+          "sha256": "085d61eb65d6e1ea562b3d2208cad13a1084f063707ee67b4d8c1a8160070c9e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_nominal_joint_spatial_risk.npz",
+          "bytes": 5022,
+          "sha256": "f9e83ce3c038a59c3b0d2f9346fc17801dade5c1d0df233079a0d26b9de324af"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_nominal_temporal_risk.npz",
+          "bytes": 4947,
+          "sha256": "4c4d335f609d17857da4d2071c218c5cc32e8afed354a85d395abf5f187f11f8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5008,
+          "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5025,
+          "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4953,
+          "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2003,
+          "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4966,
+          "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2005,
+          "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4805,
+          "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1935,
+          "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4745,
+          "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 1936,
+          "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+          "bytes": 5205,
+          "sha256": "bb1668eb1bd4c1238b4eb848fdd187e2f08e308b39f56b27221be4471c58e80e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+          "bytes": 5228,
+          "sha256": "d90dd00c59e37f8fc8cbf7a66fb24bc6b7b7c1f15f320788622600648acd0f3b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_nominal_temporal_risk.npz",
+          "bytes": 5224,
+          "sha256": "450f517fe6eda6105717aeae0f99f8ce17bf4cc042cf80fcea003aa83e4e26ae"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+          "bytes": 5163,
+          "sha256": "171b1ee7130eac73a67db6fd89d9f4be8d1028d01aa6747eb6679a2d4c8438b8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_congested_temporal_risk.npz",
+          "bytes": 5163,
+          "sha256": "171b1ee7130eac73a67db6fd89d9f4be8d1028d01aa6747eb6679a2d4c8438b8"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+          "bytes": 5201,
+          "sha256": "cb00c50c3aaacb53fb4bdc5efdf20b1436907e8c3d00224eaca3a56ed9f1603f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_nominal_temporal_risk.npz",
+          "bytes": 5174,
+          "sha256": "fc34a0d5d6514b9f3dcb62e449c7a0e5fe611cf4349c6213d06647ee6752eb5d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_congested_joint_spatial_risk.npz",
+          "bytes": 5130,
+          "sha256": "7be13162158905b32cea4a3772b9bd28f72e84747fe40edc71f7c85ea4ee4851"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_nominal_joint_spatial_risk.npz",
+          "bytes": 5152,
+          "sha256": "a4354ff32d7b30b615c05510b80f41ae93a7fdde1004dfcee68ff0c76ee9a926"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_nominal_temporal_risk.npz",
+          "bytes": 5151,
+          "sha256": "42fe4f069f5eac29f0a690abcb1935527ad03475c3112f2b268ff0174ab7e00b"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5007,
+          "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2037,
+          "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 5024,
+          "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2041,
+          "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4926,
+          "sha256": "c8e0738900c016952a0eca163fecec70c2e90dd837013d3f584f3428b04a52f6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2047,
+          "sha256": "9eca7bd24ba89f66917141c1ed5b97103cb499f43d01061e1462e22605a6dbf0"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4984,
+          "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2064,
+          "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+          "bytes": 4946,
+          "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+          "bytes": 2067,
+          "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 4947,
+          "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+          "bytes": 2071,
+          "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3390,
+          "sha256": "530e636f402c816dc6e86f45d7e803ebe43f14daa80b61f34f71e7cd5b5086c6"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3400,
+          "sha256": "8e10537750339661e1abd80e058195f449a5fea7cadc5d015f2be291513f420c"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_temporal_risk.npz",
+          "bytes": 3400,
+          "sha256": "975677a965b966af02c93da5d3c56b76385c44dd023af20fc73b6bb99a5b686a"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_congested_joint_spatial_risk.npz",
+          "bytes": 3311,
+          "sha256": "4e2e489aaf1458047cc8dc9897ad407ab68f253dd143e5d23f31a1d40294e369"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_joint_spatial_risk.npz",
+          "bytes": 3334,
+          "sha256": "c685efe3c23061e215b294b2a9bd60e1890bbf39bb7888dd88d80210aff6b49f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_temporal_risk.npz",
+          "bytes": 3259,
+          "sha256": "ea5535a3b9293aeeb9c933bcafc19f393a22797a10df29b888cf2ab5558eba9f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_congested_joint_spatial_risk.npz",
+          "bytes": 3383,
+          "sha256": "f207ff508f844177ef582d10a7fdf96b588cee2070db67e6a38afc73c0d1d634"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_joint_spatial_risk.npz",
+          "bytes": 3406,
+          "sha256": "9af5747d48c820f4e2dd99be035731d5cdcca2e506250864de78ff642a48b91f"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_temporal_risk.npz",
+          "bytes": 3402,
+          "sha256": "0f75090015ae56b061899e8142c63f83ce91214830fde86368e8b45bd0df618e"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_joint_spatial_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_temporal_risk.npz",
+          "bytes": 3346,
+          "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_joint_spatial_risk.npz",
+          "bytes": 3386,
+          "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_temporal_risk.npz",
+          "bytes": 3359,
+          "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_congested_joint_spatial_risk.npz",
+          "bytes": 3312,
+          "sha256": "5d8ea7e9f34521ec776e088a343b9c8b6a501cdece3de12e849dc545e7c90213"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_joint_spatial_risk.npz",
+          "bytes": 3334,
+          "sha256": "b6123d38be2fe40388a845b66ff2b211b7ec4bec658f9547110694452aa0e774"
+        },
+        {
+          "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_temporal_risk.npz",
+          "bytes": 3333,
+          "sha256": "af2feb53ca60e9764a258a596f6e5ea075b67e95e6a4059d97a9d85515133a5e"
+        }
+      ]
+    },
+    {
+      "format": "tar.gz",
+      "archive": "artifacts/nov29/exp39_npz.tar.gz",
+      "archive_bytes": 345139,
+      "archive_sha256": "ac71832ed7db4485416748d8a31be5d2846170277c0b92602accfc813621b32c",
+      "members": [
+        {
+          "path": "experiments/exp39_full_horizon_ac/results/ac_witnesses.npz",
+          "bytes": 665236,
+          "sha256": "d2ea84a6df22c0722cd1bc331d11b2db6f9dab71d1d9d262430f6bca89c98604"
+        },
+        {
+          "path": "experiments/exp39_full_horizon_ac/results/frozen_electrical_inputs.npz",
+          "bytes": 768247,
+          "sha256": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17"
+        }
+      ]
+    },
+    {
+      "format": "tar.gz",
+      "archive": "artifacts/nov29/exp40_npz.tar.gz",
+      "archive_bytes": 380568,
+      "archive_sha256": "8f99a1128ad873bd7b2cfb458cd6343bfb96ddd183048edcddb8fb7dc2150689",
+      "members": [
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_witnesses.npz",
+          "bytes": 546944,
+          "sha256": "85a0559a134bf48d1db3fd976c2fcf1a3d8f0186da0b3a49019cdf29d75e75ad"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/frozen_electrical_inputs.npz",
+          "bytes": 638520,
+          "sha256": "2247533cc65f3aeeca82fb62b66f214a700494f2574a2d154e87b448f59e1912"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_witnesses.npz",
+          "bytes": 127253,
+          "sha256": "955ef869acaeb8c1d5e597f80f7835f2fdb9f8e18509ee411ccfc2092b9d28e2"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/frozen_electrical_inputs.npz",
+          "bytes": 148334,
+          "sha256": "60a29416605dd39f508d8125f79ccb19110512e5d834e092519d829413cd8339"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__joint_spatial_risk.npz",
+          "bytes": 8760,
+          "sha256": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__temporal_risk.npz",
+          "bytes": 8760,
+          "sha256": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__joint_spatial_risk.npz",
+          "bytes": 8759,
+          "sha256": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__temporal_risk.npz",
+          "bytes": 8759,
+          "sha256": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__joint_spatial_risk.npz",
+          "bytes": 8761,
+          "sha256": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__temporal_risk.npz",
+          "bytes": 8761,
+          "sha256": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__joint_spatial_risk.npz",
+          "bytes": 8759,
+          "sha256": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__temporal_risk.npz",
+          "bytes": 8759,
+          "sha256": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_joint_spatial_risk_feasible.npz",
+          "bytes": 4659,
+          "sha256": "1812128107a7f55bb6e3f33a3c172f6075de4303475f118e85624dd225212c6f"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_joint_spatial_risk_upper.npz",
+          "bytes": 4658,
+          "sha256": "f3a47e87b600171c6cdcae88d4be22d52b571178895f617d816e1b3ad7a821a0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_temporal_risk_feasible.npz",
+          "bytes": 4659,
+          "sha256": "1a0f7e29c27064f6fd8b907acb60c149d33c595997b29fee6359ef74e5607367"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_temporal_risk_upper.npz",
+          "bytes": 4658,
+          "sha256": "6c7a1033e318fc203ed2d999f5ef0654ccc7c3243282ee7f57d26029abcfec09"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 7305,
+          "sha256": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 7305,
+          "sha256": "8f4c600d087c8e1913cd5bf8c23cd7bc01cb2c9345a84fd083b94afde40dd205"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 7305,
+          "sha256": "af731f26ca04681a41f2ddfc1ae0e2d6d1260504a5f22237d7c84043971e0ad8"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 7305,
+          "sha256": "5b0a73016e724ee2387eb38ec5d8e0c06a2059699f179067f2d91053fac521c6"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 7305,
+          "sha256": "fc112f222923d77b33db476491025d9977e7219f8b30e6093919a4b386b717ae"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 7305,
+          "sha256": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 7305,
+          "sha256": "8f4c600d087c8e1913cd5bf8c23cd7bc01cb2c9345a84fd083b94afde40dd205"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 7305,
+          "sha256": "af731f26ca04681a41f2ddfc1ae0e2d6d1260504a5f22237d7c84043971e0ad8"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 7305,
+          "sha256": "5b0a73016e724ee2387eb38ec5d8e0c06a2059699f179067f2d91053fac521c6"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 7305,
+          "sha256": "fc112f222923d77b33db476491025d9977e7219f8b30e6093919a4b386b717ae"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_joint_spatial_risk_feasible.npz",
+          "bytes": 4658,
+          "sha256": "fb2609edffda0c33a47e3957f5fb8156cad787b0d7d0698962ac517c53c58cb9"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_joint_spatial_risk_upper.npz",
+          "bytes": 4658,
+          "sha256": "fb2609edffda0c33a47e3957f5fb8156cad787b0d7d0698962ac517c53c58cb9"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_temporal_risk_feasible.npz",
+          "bytes": 4653,
+          "sha256": "3672c187d3ae6290c06894dd9d5e50579e50bb67bc808bb843a04b4f0dc8e480"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_temporal_risk_upper.npz",
+          "bytes": 4652,
+          "sha256": "d554531bdfb8a9e547b13cca8b4c4808d0dbcb4ab0156db72d08cc2c2e21db6b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 7304,
+          "sha256": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 7304,
+          "sha256": "414b152e80c3d0a02b604ae4c5c02ac7b9c8865045b231a9bfaaa53975c7d580"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 7304,
+          "sha256": "4569face473ee6c4bcae845e0264db73cf419cdec5f7bda0cf2a83d733ab0151"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 7304,
+          "sha256": "505173d53de7411a5751fbbf04e644580a402086254e85514027c9003c6d0e47"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 7304,
+          "sha256": "ae96c539e7e7520c939c7dd71b83822effa8e8d1a5abfcb5ed6f1ce2a9fbe2c4"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 7304,
+          "sha256": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 7304,
+          "sha256": "414b152e80c3d0a02b604ae4c5c02ac7b9c8865045b231a9bfaaa53975c7d580"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 7304,
+          "sha256": "4569face473ee6c4bcae845e0264db73cf419cdec5f7bda0cf2a83d733ab0151"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 7304,
+          "sha256": "505173d53de7411a5751fbbf04e644580a402086254e85514027c9003c6d0e47"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 7304,
+          "sha256": "ae96c539e7e7520c939c7dd71b83822effa8e8d1a5abfcb5ed6f1ce2a9fbe2c4"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_joint_spatial_risk_feasible.npz",
+          "bytes": 4660,
+          "sha256": "b41f1d0a25fe4fe6ec30c0b31f25ec1e5cfc0ee3d3e846d4b6ecee7716672685"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_joint_spatial_risk_upper.npz",
+          "bytes": 4659,
+          "sha256": "f7230bfb6137bf8871e83c5cb8dbd5bc196fa8b8f812fca8704de0a8dd3cb69b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_temporal_risk_feasible.npz",
+          "bytes": 4660,
+          "sha256": "9997868d90b21273743016eeb9111b576621b01f4ca9b002f56228b71807f1b3"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_temporal_risk_upper.npz",
+          "bytes": 4659,
+          "sha256": "a88240fb0a428aca0a4ca1f266887ae1cf99f9e80174b3fdefb2344ed4463729"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 7306,
+          "sha256": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 7306,
+          "sha256": "fa7dd85f7e0b452efa0cbadb9dbea0163839368a1ff769a544c1ae474a7f8394"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 7306,
+          "sha256": "9a8bca8acf57d666c38e6b950db6c5772f39396ccdecae324aab68f285949f9b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 7306,
+          "sha256": "5e97acad938e65a57dcdcf3e84e798acb5cad9dd30941bcb92551178b0746536"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 7306,
+          "sha256": "4eb1d4030b332297c69c600c75c564171a9821f9703f762c9b34f3dc17bec63b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 7306,
+          "sha256": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 7306,
+          "sha256": "fa7dd85f7e0b452efa0cbadb9dbea0163839368a1ff769a544c1ae474a7f8394"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 7306,
+          "sha256": "9a8bca8acf57d666c38e6b950db6c5772f39396ccdecae324aab68f285949f9b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 7306,
+          "sha256": "5e97acad938e65a57dcdcf3e84e798acb5cad9dd30941bcb92551178b0746536"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 7306,
+          "sha256": "4eb1d4030b332297c69c600c75c564171a9821f9703f762c9b34f3dc17bec63b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_joint_spatial_risk_feasible.npz",
+          "bytes": 4658,
+          "sha256": "610ea7fb148793207fc23bf630d1f15dbe669e5f8ce66d5dee7442e23fa1e969"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_joint_spatial_risk_upper.npz",
+          "bytes": 4657,
+          "sha256": "7bb3d383a0cfdd99b7abb879a8de227ae294dbd3ece54127eb87af3b213586a0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_temporal_risk_feasible.npz",
+          "bytes": 4658,
+          "sha256": "74d4a47a5e9193aeeb6becc03760d9748b5b07a4bde67038ea7cd0af587e9907"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_temporal_risk_upper.npz",
+          "bytes": 4657,
+          "sha256": "4df5d01c0c7e512ca53815f2b0602d30d98c0ae0acc03accdb84526ead598ef5"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 7304,
+          "sha256": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 7304,
+          "sha256": "3a55f0fe6eadcac603a6cd8a1b1a52dd71c5ee1c4f38f2f9a5baf1f2da362f17"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 7304,
+          "sha256": "8b124a35e6e1bf82fd5cbc90d47438b238709de8040511b18c3eae52cc188ea0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 7304,
+          "sha256": "0ba73bae76e58353971baf47ce10a53711c6fd2bf12275e4175eb58f7f2d7f0d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 7304,
+          "sha256": "0397fd8e8519a87f3d57c974e3040c0a6a1b15dd13770e63c90e1cb5340d808c"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 7304,
+          "sha256": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 7304,
+          "sha256": "3a55f0fe6eadcac603a6cd8a1b1a52dd71c5ee1c4f38f2f9a5baf1f2da362f17"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 7304,
+          "sha256": "8b124a35e6e1bf82fd5cbc90d47438b238709de8040511b18c3eae52cc188ea0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 7304,
+          "sha256": "0ba73bae76e58353971baf47ce10a53711c6fd2bf12275e4175eb58f7f2d7f0d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 7304,
+          "sha256": "0397fd8e8519a87f3d57c974e3040c0a6a1b15dd13770e63c90e1cb5340d808c"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_core__joint_spatial_risk.npz",
+          "bytes": 2324,
+          "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_core__temporal_risk.npz",
+          "bytes": 2324,
+          "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_joint__joint_spatial_risk.npz",
+          "bytes": 2325,
+          "sha256": "e51af62698b31c6dcba5a63560492b7a80b22992f9a5366406cbb3f8ef7b31b4"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_joint__temporal_risk.npz",
+          "bytes": 2325,
+          "sha256": "e51af62698b31c6dcba5a63560492b7a80b22992f9a5366406cbb3f8ef7b31b4"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue14__joint_spatial_risk.npz",
+          "bytes": 2324,
+          "sha256": "4c300211c4499a8d21d9fce2ae502e8d1dd2e6a73ab19a893d2f1c7a6dd48b1d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue14__temporal_risk.npz",
+          "bytes": 2324,
+          "sha256": "4c300211c4499a8d21d9fce2ae502e8d1dd2e6a73ab19a893d2f1c7a6dd48b1d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue28__joint_spatial_risk.npz",
+          "bytes": 2324,
+          "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue28__temporal_risk.npz",
+          "bytes": 2324,
+          "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 3497,
+          "sha256": "1aa86117f8fa23a21e970b5c4650e9363b07ecebc719abf01c37a8b8f137758e"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 3502,
+          "sha256": "b153b12d7e6d271ed2ee492ab7bcf9e1ffbe4ad5cf2daf8887b917e56264bd0d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 3497,
+          "sha256": "f84e56e0f5302083d2658f90a7f514c35f133e04df307cc6b3f04f25c9060b13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 3500,
+          "sha256": "9406e0fc8ea07cc4681777d22c8e916d2308dac8d88c9dfbb2bc313a2a26b2cc"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 3495,
+          "sha256": "f808be5d3689e158a3ed9b1c0de582bc8be50284618e2b0548438d0def18e3a7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+          "bytes": 3497,
+          "sha256": "54e68f5034480ddf2fb5038299d6cdff677eb4f2bb70b2699de4aff4e1f97493"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 3497,
+          "sha256": "1aa86117f8fa23a21e970b5c4650e9363b07ecebc719abf01c37a8b8f137758e"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 3502,
+          "sha256": "b153b12d7e6d271ed2ee492ab7bcf9e1ffbe4ad5cf2daf8887b917e56264bd0d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 3497,
+          "sha256": "f84e56e0f5302083d2658f90a7f514c35f133e04df307cc6b3f04f25c9060b13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 3500,
+          "sha256": "9406e0fc8ea07cc4681777d22c8e916d2308dac8d88c9dfbb2bc313a2a26b2cc"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 3495,
+          "sha256": "f808be5d3689e158a3ed9b1c0de582bc8be50284618e2b0548438d0def18e3a7"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+          "bytes": 3497,
+          "sha256": "54e68f5034480ddf2fb5038299d6cdff677eb4f2bb70b2699de4aff4e1f97493"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 3498,
+          "sha256": "91aa569b708e92e70a8acdc34c3dfe350c54f88df72923166fa6b1e245774bbd"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 3497,
+          "sha256": "db45ad90caca4f5b1d0703b93b10cc8f52ab167c37fd438bbf5c13987b231a13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 3503,
+          "sha256": "62e322c3efc20266c33bf2007c1a57f0061dba2dad92fbb4988ca6e4652aa841"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 3498,
+          "sha256": "d3945deed2d35022d6bf38afdeedf29b4a62d66edd1aef2843dd4fae7d77ad4c"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 3499,
+          "sha256": "448f7f45da00c3d19637c89089cf1f4934640207b31b21f59879fcdec4078afa"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+          "bytes": 3498,
+          "sha256": "d5d4bdf4bc1133936afbecbdb3f0f36415a8e7b213f9e34c1f4e5e235e36a1e3"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 3498,
+          "sha256": "91aa569b708e92e70a8acdc34c3dfe350c54f88df72923166fa6b1e245774bbd"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 3497,
+          "sha256": "db45ad90caca4f5b1d0703b93b10cc8f52ab167c37fd438bbf5c13987b231a13"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 3503,
+          "sha256": "62e322c3efc20266c33bf2007c1a57f0061dba2dad92fbb4988ca6e4652aa841"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 3498,
+          "sha256": "d3945deed2d35022d6bf38afdeedf29b4a62d66edd1aef2843dd4fae7d77ad4c"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 3499,
+          "sha256": "448f7f45da00c3d19637c89089cf1f4934640207b31b21f59879fcdec4078afa"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+          "bytes": 3498,
+          "sha256": "d5d4bdf4bc1133936afbecbdb3f0f36415a8e7b213f9e34c1f4e5e235e36a1e3"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 3498,
+          "sha256": "29df5bfd7962b88831af518e2a123c3901668919a3302383e689bcaa24f6e1a0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 3500,
+          "sha256": "f8fe44f978d2de45448eff01bdb43c069219bc77244d42a8cdb444e28e96dca3"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 3499,
+          "sha256": "8cb6b53a0535cf92c34847d4d1aa6a73511f73d8160947fe43c280d8415f6840"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 3501,
+          "sha256": "dc4cf39cd22198117ef74add98013c3e7839bf9c20b6d8fb318c3084f1985569"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 3501,
+          "sha256": "72311a2725578c4226934334443c3dca75c31e5904dec8fa7e44901cb36cfd2d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+          "bytes": 3498,
+          "sha256": "0cbe0aa15e7aa97d3e211df4ea2d99a60adaf4355521506374f675305a5d92ff"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 3498,
+          "sha256": "29df5bfd7962b88831af518e2a123c3901668919a3302383e689bcaa24f6e1a0"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 3500,
+          "sha256": "f8fe44f978d2de45448eff01bdb43c069219bc77244d42a8cdb444e28e96dca3"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 3499,
+          "sha256": "8cb6b53a0535cf92c34847d4d1aa6a73511f73d8160947fe43c280d8415f6840"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 3501,
+          "sha256": "dc4cf39cd22198117ef74add98013c3e7839bf9c20b6d8fb318c3084f1985569"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 3501,
+          "sha256": "72311a2725578c4226934334443c3dca75c31e5904dec8fa7e44901cb36cfd2d"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+          "bytes": 3498,
+          "sha256": "0cbe0aa15e7aa97d3e211df4ea2d99a60adaf4355521506374f675305a5d92ff"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+          "bytes": 3492,
+          "sha256": "6a5dc683391c0151f8ca8fce3c7a9ee3bb968d31ba56d6e04835e93f2cb94a55"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+          "bytes": 3495,
+          "sha256": "0cbcdf69546dbe5699f3fa3720245be142e5acf79cf73c5f2a55c7dcece26adf"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+          "bytes": 3502,
+          "sha256": "882ef36e41f3de656393945e282c3f81e484d09c6d649f66305f3e3c020ec267"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+          "bytes": 3496,
+          "sha256": "de55a246778aee016df11f57807137ec545d2feae0e75562783bc4316f488e5a"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+          "bytes": 3498,
+          "sha256": "c4d7910a73b69fbd3a4c6953d617f18cc44c59a02049d26d111c60bd4e81a35e"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+          "bytes": 3492,
+          "sha256": "ae8537860f8ea447f245c034d1880c5c9ec6550ec248e39608a70f880ed9c9e6"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+          "bytes": 3492,
+          "sha256": "6a5dc683391c0151f8ca8fce3c7a9ee3bb968d31ba56d6e04835e93f2cb94a55"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+          "bytes": 3495,
+          "sha256": "0cbcdf69546dbe5699f3fa3720245be142e5acf79cf73c5f2a55c7dcece26adf"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+          "bytes": 3502,
+          "sha256": "882ef36e41f3de656393945e282c3f81e484d09c6d649f66305f3e3c020ec267"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+          "bytes": 3496,
+          "sha256": "de55a246778aee016df11f57807137ec545d2feae0e75562783bc4316f488e5a"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+          "bytes": 3498,
+          "sha256": "c4d7910a73b69fbd3a4c6953d617f18cc44c59a02049d26d111c60bd4e81a35e"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+          "bytes": 3492,
+          "sha256": "ae8537860f8ea447f245c034d1880c5c9ec6550ec248e39608a70f880ed9c9e6"
+        }
+      ]
+    }
+  ],
+  "storage_history": [
+    {
+      "path": "artifacts/nov29/manifests/exp37_39.json",
+      "sha256": "95281799f8a7f6fa0e6850ac6b96378d3da16ddaec71b164ee431f87d0fbed12",
+      "scope": "Exact storage manifest before the frozen Exp40 extension"
     }
   ]
 }

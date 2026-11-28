@@ -1,0 +1,1859 @@
+{
+  "finalized_at_utc": "2026-11-28T16:44:33.698452+00:00",
+  "scope": "Retrospective release capture of the completed v2 primary quotation and conditional-law interface experiments, their frozen decisions, scored trajectories, diagnostics and independent audits. Original decision-freeze manifests remain unchanged.",
+  "capture_after_execution": true,
+  "preregistration": false,
+  "code_records": [
+    {
+      "path": "code/src/aicdr/nov29_contract.py",
+      "sha256": "0304d05c1990a6658d6d21e2f2fc80cbf9f0b530c60ca88070e141b89974afdd",
+      "bytes": 4216
+    },
+    {
+      "path": "code/src/aicdr/spatial_contract.py",
+      "sha256": "9af4986086ade1a2e90626c9674322aa3ad2f68ff53d59f2f84175f50185c204",
+      "bytes": 26451
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/network.py",
+      "sha256": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+      "bytes": 7165
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/run.py",
+      "sha256": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+      "bytes": 28487
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/settlement_admission.py",
+      "sha256": "1617f435e725ba8480bcdca2b6e96c0221455c96d5e4bffc27fab2e81d054830",
+      "bytes": 10694
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/audit.py",
+      "sha256": "9392eb40797dce609dd617e2e7008fbf549092233a685f08cfd9834fc02edd42",
+      "bytes": 9897
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/audit_queue_interface.py",
+      "sha256": "28312acead9a3bf4d6a722bd1715bbb08f2ca22877a5583db14a1a98714d37b4",
+      "bytes": 2812
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/joint_scenario_diagnostic.py",
+      "sha256": "aa38f6a50b17483dbc37710cfed00402d847afac9fd5d9916d1398deab8c8d6f",
+      "bytes": 5870
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/run.py",
+      "sha256": "bb4ab694872bc708a654fb2be826d40bc9c3862b21f308a68d9cada9cb867d39",
+      "bytes": 16864
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/run_queue_interface.py",
+      "sha256": "a14845e8a86ad663e9653550a45df1b37c8b13440f04c3dedc9993e1346a7d11",
+      "bytes": 6471
+    }
+  ],
+  "input_records": [
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_core/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json",
+      "sha256": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+      "bytes": 7731
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_joint/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json",
+      "sha256": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+      "bytes": 7732
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized32_core/all_cohort_jobs.csv",
+      "sha256": "773ac52996772ad3525b0f3dafa74405bc64a6b55166fa58b67558a83467141e",
+      "bytes": 10987
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized32_core/protocol_freeze.json",
+      "sha256": "4a43ea139aa67ba17cb193b6be2ee34ad370c9822468688494126a908ce137af",
+      "bytes": 7746
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized32_joint/all_cohort_jobs.csv",
+      "sha256": "773ac52996772ad3525b0f3dafa74405bc64a6b55166fa58b67558a83467141e",
+      "bytes": 10987
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized32_joint/protocol_freeze.json",
+      "sha256": "d557a91111fb50b2441eaf16c66703e7ea18dca1ae4b6fdac34a3c67a6ea2b83",
+      "bytes": 7747
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized64_core/all_cohort_jobs.csv",
+      "sha256": "4913e83714cc989ffa449a8da3cd6d66d464d31f672bc291a3a4bf8c22b88715",
+      "bytes": 21504
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized64_core/protocol_freeze.json",
+      "sha256": "e12fa87779ea4c9e2d3e2a15128b7e300dfa63a2166c484ace78394e82c1b300",
+      "bytes": 7747
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized64_joint/all_cohort_jobs.csv",
+      "sha256": "4913e83714cc989ffa449a8da3cd6d66d464d31f672bc291a3a4bf8c22b88715",
+      "bytes": 21504
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/normalized64_joint/protocol_freeze.json",
+      "sha256": "fdb1399ee83faf9f19ad6bb037b15c4349aa63da40c66b18a1e555a5fdd5d3d1",
+      "bytes": 7748
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/settlement_protocol.json",
+      "sha256": "67dc6be78162d690a388bb198d33b642c06f656462fff0e70e0cc37aa48b26c0",
+      "bytes": 1493
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+      "sha256": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+      "bytes": 851
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+      "sha256": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+      "bytes": 18035390
+    }
+  ],
+  "protocol_records": [
+    {
+      "path": "experiments/exp37_capacity_quotation/protocol.json",
+      "sha256": "a8067d35bc92d1435ef5d4a6099e31e443ba745205ab9592e02d90cfa9977d90",
+      "bytes": 2132
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/protocol.json",
+      "sha256": "b98e5e0dbf482de3cc04f907368a52993463fa0f0dd9ccadfd828bb3e996315f",
+      "bytes": 4105
+    }
+  ],
+  "output_records": [
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/accuracy_domain_certificates.csv",
+      "sha256": "8e11cea0a9b5e9bae8bac77d19cbd740de781d6b772f41041fb4320a9d86052f",
+      "bytes": 1960
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/all_decisions_frozen.json",
+      "sha256": "a4fca6ca55981bb40ce8e776a742065276d2e9a7ce414232ef7afc8b44e27aec",
+      "bytes": 287
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/all_offer_results.csv",
+      "sha256": "1a3dba48105a86f1363139389fc44e7958c9d7d3d3a10b6bc46859bcacf1bbfd",
+      "bytes": 53727
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/capacity_results.csv",
+      "sha256": "4a1ad58ad581ed453b8857909876ddf0dc2a25ae70ca9c5354e5cab0e3a90a89",
+      "bytes": 13471
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/accuracy_domain_certificates.csv",
+      "sha256": "57a9f2fbe4bb562d930be9a5e6ef4e4bdb9f2091277a9ccef4272bc2707dc9dd",
+      "bytes": 1169
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_results.csv",
+      "sha256": "f1b17dd03026edf80edd36ab9b58ac41442ed2827fed9eeb04aaecff1e774fc3",
+      "bytes": 7316
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+      "sha256": "19115e0c79ac4eed38709ae98bde0f3ef97b38858f9bd8ee8fc248309c5fc5e9",
+      "bytes": 5205
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+      "sha256": "573ead53a04a16848da2ca35930b7e2c6a5355f6d510586a0eb5943162ebef53",
+      "bytes": 5223
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day114_nominal_temporal_risk.npz",
+      "sha256": "daa6824edd6a00132a4585c1c339e75f3babafbbf3dd0b51ef2441751d922f0f",
+      "bytes": 5236
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+      "sha256": "6c1088fae3fa05616b752fa14309490bf8f39defb5576a50d0272f8e474aaa12",
+      "bytes": 5162
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_congested_temporal_risk.npz",
+      "sha256": "6c1088fae3fa05616b752fa14309490bf8f39defb5576a50d0272f8e474aaa12",
+      "bytes": 5162
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+      "sha256": "9092cba2cd6d2cdc526d96e03902d688660bd5e092f018dfea3b36b3541993a6",
+      "bytes": 5200
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/capacity_trajectories/day61_nominal_temporal_risk.npz",
+      "sha256": "8e1082fee5226d7e704abab7e4598fb5ec7040871df99c7389ba82e813db476f",
+      "bytes": 5173
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/closed_contract_results.csv",
+      "sha256": "0abf74dbab99303c5bf055a6e220ddbc56e6e8ccc4f98088642bb7015d77df8e",
+      "bytes": 24212
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/closed_contract_summary.json",
+      "sha256": "13ad48f5a1d496d4238b65dcad292e5e8923aa17d02f515faee07429d517cdeb",
+      "bytes": 744
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/decisions_frozen.json",
+      "sha256": "d1c007996d3a1de5841aa37237076af14376766af3ba3863bd3676314cd7ed26",
+      "bytes": 2020
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/planning_results.csv",
+      "sha256": "e28a646ec79e8964cc5c3ade56a7ef8f693d2edb150c6595c58f038cf15f3a27",
+      "bytes": 14955
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/protocol_freeze.json",
+      "sha256": "c0410a126db371323fb5d8650cb8ca021ba81644594d1bcf27a1a501e89baa71",
+      "bytes": 12173
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/quantity_capped_scenario_audit.csv",
+      "sha256": "2bb56429ecd818ffe36ec6341e92cf4ab3d7edd3b6d1dbca93d838fb563b2be6",
+      "bytes": 7436
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/scenario_network_audit.csv",
+      "sha256": "a5df19590a6683feb8a555a9e62400d0f79431208974282570e22d918b088b5f",
+      "bytes": 10245
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/scored_results.csv",
+      "sha256": "354eb247e0be27347047d303cf7bf602ec7215ba191cbc5e94d4403c08f5417a",
+      "bytes": 19017
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/scoring_manifest.json",
+      "sha256": "809b0947efc9462a58ef762d81ac979545d6a2585093de479471c842ef3c2045",
+      "bytes": 454
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/settlement_protocol_freeze.json",
+      "sha256": "e82fee56f2c0a010d16315044cd4b902c4642c0f10a94e6dbb778431f853d583",
+      "bytes": 2775
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/strict_closed_contract_results.csv",
+      "sha256": "53874ab3998c8022a339f2a7a2492ee7afcfb53b70473eff1e923a6046b111e2",
+      "bytes": 24439
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "a0afd236868a702197269f94cb25d37a329af752b6fb15a85acf145deb8edaef",
+      "bytes": 5009
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "d7af0bb668dc1e918d20246f70c8743f5a9cc2b818abd75ff4c9e46cd6d158eb",
+      "bytes": 2039
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "a0afd236868a702197269f94cb25d37a329af752b6fb15a85acf145deb8edaef",
+      "bytes": 5009
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "d7af0bb668dc1e918d20246f70c8743f5a9cc2b818abd75ff4c9e46cd6d158eb",
+      "bytes": 2039
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "bytes": 5026
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "bytes": 2042
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "bytes": 5026
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "bytes": 2042
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "bytes": 5026
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "bytes": 2042
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "bytes": 5026
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "bytes": 2042
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/accuracy_domain_certificates.csv",
+      "sha256": "64779e4d3e8dab711df8ba1325f33e0cc8b00db37657b0fc5e263ead509583f6",
+      "bytes": 1147
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_results.csv",
+      "sha256": "8553df3223c5cd155d9798f8cb7ad61d0921d95cc46a824a9ba55c58b303d535",
+      "bytes": 7289
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+      "sha256": "aa9279d0454f42ba28b958c56a1fbba26028e413d185aa7c24f34b23fef4b9fa",
+      "bytes": 5203
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+      "sha256": "17ca1881b95e8c68c36d90b56939c157e3eafc6b1dd737d95cf6885d34672dd8",
+      "bytes": 5216
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day114_nominal_temporal_risk.npz",
+      "sha256": "36f34ea0f35f9d64138d4ce2f34879005855a46dc8513a445712cf56beca56bb",
+      "bytes": 5229
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+      "sha256": "5b5be61106b8219195a5159f0a4e3a4b364cc5d2e6879c7e9b3ae50a043389bd",
+      "bytes": 5162
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_congested_temporal_risk.npz",
+      "sha256": "5b5be61106b8219195a5159f0a4e3a4b364cc5d2e6879c7e9b3ae50a043389bd",
+      "bytes": 5162
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+      "sha256": "8a61416bbddb0a1df1a39ba2798c084e8f040302b69b692e391b3fc7d780ab13",
+      "bytes": 5200
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/capacity_trajectories/day61_nominal_temporal_risk.npz",
+      "sha256": "c28c25c9ddd2eaf3bb9e6fde9643d9d24654855d81185a2dbd85dfd5e0983042",
+      "bytes": 5173
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/closed_contract_results.csv",
+      "sha256": "17c43b854251f720d89d62d38dbd3015e8f0efb3a924e959163c9954c122575f",
+      "bytes": 32720
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/closed_contract_summary.json",
+      "sha256": "9f6f89110a20355976de64f6d8766f4bb9d0fa42f73b67def763723d24e7bdc4",
+      "bytes": 748
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/decisions_frozen.json",
+      "sha256": "2f9b9b98020522566dd87eeeb0e72bae80b7f3076365e683155e938d44fdf988",
+      "bytes": 3052
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/planning_results.csv",
+      "sha256": "b83acac1e637b80e6f08a39826bd97616fc96ad5ad4d93c2908d7339d526c752",
+      "bytes": 17717
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/protocol_freeze.json",
+      "sha256": "dfb9946c1a90b1ae9cbe0aca2d1282873591a9e9ef66eccd69f9044a0d020d8a",
+      "bytes": 12173
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/quantity_capped_scenario_audit.csv",
+      "sha256": "608aa550624995c0e9c8a7f31917aae14382fd332e706afd5c5ac95249cfae3d",
+      "bytes": 14890
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/scenario_network_audit.csv",
+      "sha256": "bc965abc107b9a0735237f7e54fc4ff9f52d1a959ec8b9825f3bfceadf671cc9",
+      "bytes": 21867
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/scored_results.csv",
+      "sha256": "11560fdef50d2dbc085807770f27bbbdb8cbd56cf9734c8a32991732344f7e5a",
+      "bytes": 25788
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/scoring_manifest.json",
+      "sha256": "0f5b114b00744a152518f8360780468513ffd63104be215bdaa702715f7dc15a",
+      "bytes": 454
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/settlement_protocol_freeze.json",
+      "sha256": "6e7d9b5a50feda8e8beb57c0b63c46a8e14b46a71d34dfdc5a1fd628e9d389c1",
+      "bytes": 2775
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/strict_closed_contract_results.csv",
+      "sha256": "92b5a8be8ce983343bdbeedcd2538b2b248ddeb80c9b46907510e1a9ed8ad93a",
+      "bytes": 32955
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "60244d1846a6162b0b1fbe78c2197fb460261a103355836463c6cfc0e8576338",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "ada95d12017e45cfd129ab80eced4bf50ba507afd07e2ebd1e2176c5bfa1ba20",
+      "bytes": 2032
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "60244d1846a6162b0b1fbe78c2197fb460261a103355836463c6cfc0e8576338",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "ada95d12017e45cfd129ab80eced4bf50ba507afd07e2ebd1e2176c5bfa1ba20",
+      "bytes": 2032
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "bytes": 2040
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "bytes": 2040
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "bytes": 2040
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "bytes": 2040
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84",
+      "bytes": 4954
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6",
+      "bytes": 2002
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84",
+      "bytes": 4954
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6",
+      "bytes": 2002
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_capacity_25pct.npz",
+      "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84",
+      "bytes": 4954
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6",
+      "bytes": 2002
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "d81298d81b1d94dc5ee14a938b234ad56d4714a3ab0e5d0a84cfaa25ded88b84",
+      "bytes": 4954
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_congested_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "acb1186c996730afaa07fa978b44f1b1af84abc12ad3407b7a895d942fb66af6",
+      "bytes": 2002
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892",
+      "bytes": 4967
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9",
+      "bytes": 2007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892",
+      "bytes": 4967
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9",
+      "bytes": 2007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892",
+      "bytes": 4967
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9",
+      "bytes": 2007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "ec2b2763fec73e0adc9c1143687537258eaff480951153083472d45124959892",
+      "bytes": 4967
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "c9a7b17f7aa7cf0529ce65638a107d8f2d1c19069516aa4435db3e0cc405eea9",
+      "bytes": 2007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_rerun_checks.csv",
+      "sha256": "92f241c44ac802dbe7904481146c164e04f228271e5d3e9cb85e40b10f6be831",
+      "bytes": 3538
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_congested_joint_spatial_risk.npz",
+      "sha256": "c77d17973621c48f817d492332ad6ac01ad84f81c0cec501e80975c64bd3d728",
+      "bytes": 3381
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_nominal_joint_spatial_risk.npz",
+      "sha256": "45575afeeaedeb9213f966ac7a343a5bf3a5c8e7c6439ff2be66bfd2c2aa9a6f",
+      "bytes": 3399
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day114_nominal_temporal_risk.npz",
+      "sha256": "9ecabbd67371bf41d988c66752c4db7eb672c3553ca83d281db8baee3df74508",
+      "bytes": 3412
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_congested_joint_spatial_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_congested_temporal_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_nominal_joint_spatial_risk.npz",
+      "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46",
+      "bytes": 3386
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue14_day61_nominal_temporal_risk.npz",
+      "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387",
+      "bytes": 3359
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_congested_joint_spatial_risk.npz",
+      "sha256": "56e19ae18c393213a23e602a24803da64f03de691681ebd0ed9b7ff26e32b6ba",
+      "bytes": 3381
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_nominal_joint_spatial_risk.npz",
+      "sha256": "5a12429300a1648c3bb618b0703f70e56a8a95bfcdbedf80fcc91a5d47238578",
+      "bytes": 3394
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day114_nominal_temporal_risk.npz",
+      "sha256": "bea3e7c00d51edab1fc241ba3dd20a67f3f21141a37b7cdba3b3e514c39655eb",
+      "bytes": 3407
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_congested_joint_spatial_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_congested_temporal_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_nominal_joint_spatial_risk.npz",
+      "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46",
+      "bytes": 3386
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/capacity_witnesses/closing_queue28_day61_nominal_temporal_risk.npz",
+      "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387",
+      "bytes": 3359
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/independent_audit/summary.json",
+      "sha256": "dbf192e6b09107c50633a85eba22f47dba7945abf6ad3144c204e908e4fca94b",
+      "bytes": 622
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/interface_identity_audit.csv",
+      "sha256": "79167631574826ab85bfbe03aa357ab231f71c5930d91dfb087cb50e18e67e1f",
+      "bytes": 3314
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/interface_limit_audit.json",
+      "sha256": "bcef6b982bb2a61ce129a3fc2ad8199f5496eeb0a8a306f816a5145576be88ef",
+      "bytes": 314
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/summary.json",
+      "sha256": "a2340946f8dd34af72a3e108eb708a51b132fd59a19fe82f014b2a29f89757f3",
+      "bytes": 572
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/queue_interface/results/unchanged_contract_limits_audit.csv",
+      "sha256": "951e057f0da1d06a878a6c66e8ab18e44921fca87c0e5b71ff577ca80a75102a",
+      "bytes": 4313
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/accuracy_domain_certificates.csv",
+      "sha256": "4e753de6f1450c26f55c5a87470078f1f163fadb589b56319e00a5daf71c0c97",
+      "bytes": 3083
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/all_decisions_frozen.json",
+      "sha256": "8c05b5ce8132811df0617ec7805de72b3f4c3ebdb2a37af7e0c988c458a0dcf3",
+      "bytes": 656
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/all_offer_results.csv",
+      "sha256": "c5279dfd404147cadf04cf4c295e23780f6b2f4cc7be43738be27c4f31093367",
+      "bytes": 162299
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/capacity_results.csv",
+      "sha256": "946c10a80eb6df8c05b896d8ed11f880997c997de9ea2dfc5be781eb28acebb6",
+      "bytes": 19357
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/accuracy_domain_certificates.csv",
+      "sha256": "bb9c85ce8c4d417943469e49b7bc507d12b5cb3a697a0346380a37f2e4b3b832",
+      "bytes": 1157
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_results.csv",
+      "sha256": "3b3e189032b70fee26c91d187be58782481d8229bfb36f3d57b7bad1e645dcfc",
+      "bytes": 7921
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+      "sha256": "9bd5bb2cad38dc3d44f0acf3feb69990811b9889536de181f586cc4cd1c978b5",
+      "bytes": 5213
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+      "sha256": "97acfc13a3786ac4002d77cb41f6101c47dd575102ade3e88a711a48731ef779",
+      "bytes": 5223
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day114_nominal_temporal_risk.npz",
+      "sha256": "02eb95d4edb5254b9654016478eb6a4ae61d6a1e77034d63d64b5ca5f9dedb23",
+      "bytes": 5223
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+      "sha256": "478fb269e5f41bd7522d9f5e5b8340ba257a13569b613ef86ea7168ca0dfc55f",
+      "bytes": 5161
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_congested_temporal_risk.npz",
+      "sha256": "478fb269e5f41bd7522d9f5e5b8340ba257a13569b613ef86ea7168ca0dfc55f",
+      "bytes": 5161
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+      "sha256": "455aef16f63c76e6293802a792107ccaa08e1d61d6a812c394ba70ff506b0cb7",
+      "bytes": 5199
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day61_nominal_temporal_risk.npz",
+      "sha256": "d07eba3e18c14e2770c08d424325b32d1796b351133d834399a6b46a0d377f57",
+      "bytes": 5172
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_congested_joint_spatial_risk.npz",
+      "sha256": "085d61eb65d6e1ea562b3d2208cad13a1084f063707ee67b4d8c1a8160070c9e",
+      "bytes": 4999
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_nominal_joint_spatial_risk.npz",
+      "sha256": "f9e83ce3c038a59c3b0d2f9346fc17801dade5c1d0df233079a0d26b9de324af",
+      "bytes": 5022
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/capacity_trajectories/day88_nominal_temporal_risk.npz",
+      "sha256": "4c4d335f609d17857da4d2071c218c5cc32e8afed354a85d395abf5f187f11f8",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/closed_contract_results.csv",
+      "sha256": "9aaf107c18e8af46b4e55fe568ee1983de93db6a8b580d72d7f16645dbb458d8",
+      "bytes": 75372
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/closed_contract_summary.json",
+      "sha256": "002be135dbe8ae5e5634eb6e5a7f04c31ca9f890bdd43ca8bc0e5e6936d245a4",
+      "bytes": 749
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/decisions_frozen.json",
+      "sha256": "8e1f1385ef2462d466e92697361c1ff4873042c64b91700c541e55ac3b09f42c",
+      "bytes": 6684
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/planning_results.csv",
+      "sha256": "0e5675d4ee74285202148a99bda37f37cd7ffe378b5435a4a4800e2c77b28162",
+      "bytes": 38676
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/protocol_freeze.json",
+      "sha256": "3881cfa67cdd81b34cb4532b6322e6cd2066fc7d6d28ebb590ed2b74c6e262c3",
+      "bytes": 10097
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/quantity_capped_scenario_audit.csv",
+      "sha256": "330fba3497c6d97d7b05f610d7169453b0d204c2e7d78e51d66b64193e30ee78",
+      "bytes": 43982
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/scenario_network_audit.csv",
+      "sha256": "066c41e9f57053b2dc97a90c303b18f4b37f16bbf2d4136c20c804084e41fd2a",
+      "bytes": 63272
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/scored_results.csv",
+      "sha256": "4e95e14a61d7bca7cf9f549019d56bfdcb9dd53205ec2885fc6d99949e37e859",
+      "bytes": 60026
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/scoring_manifest.json",
+      "sha256": "63496978e2c5d0bbaf4692502ae212bb601ed7fff68b0c1d998605a95211f268",
+      "bytes": 454
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/settlement_protocol_freeze.json",
+      "sha256": "8af6b67159788f039d96d0def8e70244491b90e09a880c63b7dbca619d273b30",
+      "bytes": 2699
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/strict_closed_contract_results.csv",
+      "sha256": "6d66869474c455367ae13ec058ecd0ec751216a17535e78f91818145a8d23756",
+      "bytes": 75734
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f",
+      "bytes": 5008
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f",
+      "bytes": 5008
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f",
+      "bytes": 5008
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "5e52d8bb26139eedb863268cae956ba08512f51d61aa12615af62da71a220b5f",
+      "bytes": 5008
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "7db2c4914546105dc6b200235c410c9626dbab4a3bd66ead401465b1243a8591",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "bytes": 5025
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "20600a5567dee7dcd281a84da2269caec520b25327369b7b12ff7f3a9bfd306b",
+      "bytes": 4953
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_congested_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "fefc1331c1fe3df69fb71dd11baca3c8274decdabe8e3cd3af92b437a1e2697e",
+      "bytes": 2003
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "545e65242786d184af2c7bdacd8bf30c0da2a2acdbe875bee2d487065a26eecf",
+      "bytes": 4966
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day61_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "e73dc99e019925493e219929af28aee74a3ea78d69773e1919be6e7c7647500a",
+      "bytes": 2005
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189",
+      "bytes": 4805
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350",
+      "bytes": 1935
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189",
+      "bytes": 4805
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350",
+      "bytes": 1935
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189",
+      "bytes": 4805
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350",
+      "bytes": 1935
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "008845a3eded2fbead300e293b7e5beebfc9f0987416f64267cf02cb6e85a189",
+      "bytes": 4805
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "8840a8e22a7a734cae5180784e38e21070108a6f6f335fb76296bba8d3a3e350",
+      "bytes": 1935
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "9cc0c59d92bd139f220c467058342e0158c5287999f5de01e53922da869f5476",
+      "bytes": 4745
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "ea214967b37aad9ec0a224aeb4b0fb6e4463c6f42242d6f14cd7dfa2ff3566a2",
+      "bytes": 1936
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/accuracy_domain_certificates.csv",
+      "sha256": "da590a14e7030e4a7a1c0ab15e251f72621d6a0555f8f26c8c22471d262e4c08",
+      "bytes": 1159
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_results.csv",
+      "sha256": "310d40b67d9e798f94c654ae2f72e122bc9b1370f2acb99a461135a15575408c",
+      "bytes": 7873
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_congested_joint_spatial_risk.npz",
+      "sha256": "bb1668eb1bd4c1238b4eb848fdd187e2f08e308b39f56b27221be4471c58e80e",
+      "bytes": 5205
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_nominal_joint_spatial_risk.npz",
+      "sha256": "d90dd00c59e37f8fc8cbf7a66fb24bc6b7b7c1f15f320788622600648acd0f3b",
+      "bytes": 5228
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day114_nominal_temporal_risk.npz",
+      "sha256": "450f517fe6eda6105717aeae0f99f8ce17bf4cc042cf80fcea003aa83e4e26ae",
+      "bytes": 5224
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_congested_joint_spatial_risk.npz",
+      "sha256": "171b1ee7130eac73a67db6fd89d9f4be8d1028d01aa6747eb6679a2d4c8438b8",
+      "bytes": 5163
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_congested_temporal_risk.npz",
+      "sha256": "171b1ee7130eac73a67db6fd89d9f4be8d1028d01aa6747eb6679a2d4c8438b8",
+      "bytes": 5163
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_nominal_joint_spatial_risk.npz",
+      "sha256": "cb00c50c3aaacb53fb4bdc5efdf20b1436907e8c3d00224eaca3a56ed9f1603f",
+      "bytes": 5201
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day61_nominal_temporal_risk.npz",
+      "sha256": "fc34a0d5d6514b9f3dcb62e449c7a0e5fe611cf4349c6213d06647ee6752eb5d",
+      "bytes": 5174
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_congested_joint_spatial_risk.npz",
+      "sha256": "7be13162158905b32cea4a3772b9bd28f72e84747fe40edc71f7c85ea4ee4851",
+      "bytes": 5130
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_nominal_joint_spatial_risk.npz",
+      "sha256": "a4354ff32d7b30b615c05510b80f41ae93a7fdde1004dfcee68ff0c76ee9a926",
+      "bytes": 5152
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/capacity_trajectories/day88_nominal_temporal_risk.npz",
+      "sha256": "42fe4f069f5eac29f0a690abcb1935527ad03475c3112f2b268ff0174ab7e00b",
+      "bytes": 5151
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/closed_contract_results.csv",
+      "sha256": "c483c83bd31c474a3205fd43dec6e90e949ca848d20a1fd7aed45163559ac810",
+      "bytes": 58526
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/closed_contract_summary.json",
+      "sha256": "5ebe27aeab421246ab159df9bab42a926eae1e4926c0867b5447cc70a6f6649c",
+      "bytes": 747
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/decisions_frozen.json",
+      "sha256": "3df06fe6a408969d7ff857b0a2f52ca828b73c844f7643432a4c955af3a3c1b8",
+      "bytes": 4648
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/planning_results.csv",
+      "sha256": "f7159cb6d8b191b1fcd274f0981ea56c10c2f3481ca770b3c2babdfaef131de3",
+      "bytes": 33508
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/protocol_freeze.json",
+      "sha256": "899365b90745bb2b5722df20207fb9e4f1b446774a38e64e54619115a372397b",
+      "bytes": 10100
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/quantity_capped_scenario_audit.csv",
+      "sha256": "61b1e4efee4ced9d38f3a592626c98e169107cd43d765132652fef8a2256d38c",
+      "bytes": 29086
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/scenario_network_audit.csv",
+      "sha256": "64a21b759151cdedab81d7951a5938df11c14e386507c08ace92e6c2324d783f",
+      "bytes": 40131
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/scored_results.csv",
+      "sha256": "31a5fd25ba2a5449a2b7ef249984060c003d9560be7675a5dd1c0e24e1365d9d",
+      "bytes": 46600
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/scoring_manifest.json",
+      "sha256": "7f19ed1ac3afd92c0937e426cae8ce3c4733d87fd2542326abfb1a0baf6ac7cc",
+      "bytes": 454
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/settlement_protocol_freeze.json",
+      "sha256": "d441e9bf3aba1798f6f02959f9419764690cae84f52629eeb9b83a6419850347",
+      "bytes": 2703
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/strict_closed_contract_results.csv",
+      "sha256": "41efd177fe4304191ddc481e78cd9ebafa4fe7a2d509a114b5787eaef8757b93",
+      "bytes": 58896
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "a4052f89e0ba3813365f5833272ad9996c0617b8e4fbfc96691b2ac79a56537a",
+      "bytes": 5007
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "78019325ce55f0d0fe03efdf43548067880dedc2c1e1bf7c157468f2a19a088d",
+      "bytes": 2037
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "bytes": 2041
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840",
+      "bytes": 4984
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c",
+      "bytes": 2064
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840",
+      "bytes": 4984
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c",
+      "bytes": 2064
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "c8e0738900c016952a0eca163fecec70c2e90dd837013d3f584f3428b04a52f6",
+      "bytes": 4926
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "9eca7bd24ba89f66917141c1ed5b97103cb499f43d01061e1462e22605a6dbf0",
+      "bytes": 2047
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "996aaf81baf849bcb051158d602978dd0be7b1325b036f94a11851c8b34e6840",
+      "bytes": 4984
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_congested_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "17d81f947d0dfd6cfade9df1e02e7fab0e58a06d46387d9f62e1e3c7d26d1c8c",
+      "bytes": 2064
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct.npz",
+      "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_25pct_realized.npz",
+      "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3",
+      "bytes": 2071
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct.npz",
+      "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_50pct_realized.npz",
+      "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3",
+      "bytes": 2071
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct.npz",
+      "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6",
+      "bytes": 4946
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_capacity_75pct_realized.npz",
+      "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1",
+      "bytes": 2067
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3",
+      "bytes": 2071
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct.npz",
+      "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6",
+      "bytes": 4946
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_25pct_realized.npz",
+      "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1",
+      "bytes": 2067
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct.npz",
+      "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_50pct_realized.npz",
+      "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3",
+      "bytes": 2071
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct.npz",
+      "sha256": "dbcd67d7555005be8b71b8d8264139dddcaf9af8a331ee46f44c9eee1ae173d6",
+      "bytes": 4946
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_capacity_75pct_realized.npz",
+      "sha256": "df09a7169db99b0b66bcdbc323d6a63b792d0ebede95be7e572813a8f32fd2d1",
+      "bytes": 2067
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "b60e61ab83823657d37cc0f03d3d5945024877af6b0cf991b3ef46000f82b142",
+      "bytes": 4947
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day88_nominal_temporal_risk_fixed_10pct_reference_realized.npz",
+      "sha256": "00b7ecbe96c187cb558356695de9fd81e9ddad939258170f682ceda61acd2dd3",
+      "bytes": 2071
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_rerun_checks.csv",
+      "sha256": "a19b31693df2e4f52b67611c99e5a60fac3494bf3638fa5aa321adb8c1df759e",
+      "bytes": 4314
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_congested_joint_spatial_risk.npz",
+      "sha256": "530e636f402c816dc6e86f45d7e803ebe43f14daa80b61f34f71e7cd5b5086c6",
+      "bytes": 3390
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_joint_spatial_risk.npz",
+      "sha256": "8e10537750339661e1abd80e058195f449a5fea7cadc5d015f2be291513f420c",
+      "bytes": 3400
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day114_nominal_temporal_risk.npz",
+      "sha256": "975677a965b966af02c93da5d3c56b76385c44dd023af20fc73b6bb99a5b686a",
+      "bytes": 3400
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_congested_joint_spatial_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_congested_temporal_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_joint_spatial_risk.npz",
+      "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46",
+      "bytes": 3386
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day61_nominal_temporal_risk.npz",
+      "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387",
+      "bytes": 3359
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_congested_joint_spatial_risk.npz",
+      "sha256": "4e2e489aaf1458047cc8dc9897ad407ab68f253dd143e5d23f31a1d40294e369",
+      "bytes": 3311
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_joint_spatial_risk.npz",
+      "sha256": "c685efe3c23061e215b294b2a9bd60e1890bbf39bb7888dd88d80210aff6b49f",
+      "bytes": 3334
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_core_day88_nominal_temporal_risk.npz",
+      "sha256": "ea5535a3b9293aeeb9c933bcafc19f393a22797a10df29b888cf2ab5558eba9f",
+      "bytes": 3259
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_congested_joint_spatial_risk.npz",
+      "sha256": "f207ff508f844177ef582d10a7fdf96b588cee2070db67e6a38afc73c0d1d634",
+      "bytes": 3383
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_joint_spatial_risk.npz",
+      "sha256": "9af5747d48c820f4e2dd99be035731d5cdcca2e506250864de78ff642a48b91f",
+      "bytes": 3406
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day114_nominal_temporal_risk.npz",
+      "sha256": "0f75090015ae56b061899e8142c63f83ce91214830fde86368e8b45bd0df618e",
+      "bytes": 3402
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_joint_spatial_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_congested_temporal_risk.npz",
+      "sha256": "fb99980f2fbc08b95e3c968db0b9cd138cdb2f1af379f8a905bb3216db68ba93",
+      "bytes": 3346
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_joint_spatial_risk.npz",
+      "sha256": "acf77216cf2c4f4172c1b2e5ba1e8f2ac4699da3952027fd094cb7d209c5ba46",
+      "bytes": 3386
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day61_nominal_temporal_risk.npz",
+      "sha256": "331f57a2fc97f03b913952bd7ecd31418e0190ee5137f9736e6083c0249fb387",
+      "bytes": 3359
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_congested_joint_spatial_risk.npz",
+      "sha256": "5d8ea7e9f34521ec776e088a343b9c8b6a501cdece3de12e849dc545e7c90213",
+      "bytes": 3312
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_joint_spatial_risk.npz",
+      "sha256": "b6123d38be2fe40388a845b66ff2b211b7ec4bec658f9547110694452aa0e774",
+      "bytes": 3334
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/capacity_witnesses/closing_joint_day88_nominal_temporal_risk.npz",
+      "sha256": "af2feb53ca60e9764a258a596f6e5ea075b67e95e6a4059d97a9d85515133a5e",
+      "bytes": 3333
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/independent_audit/summary.json",
+      "sha256": "3404f09eae216beb5a3ab8282493f0d0c1fb96bf764c7d05ad148cb04a99ee59",
+      "bytes": 622
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/joint_scenario_diagnostic/leave_one_day_out_coverage.csv",
+      "sha256": "1a01442db58fe6e9b8beb9b9898fcace8f8c5bf474e1bb045feb44e6fcfe5dfb",
+      "bytes": 2296
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/joint_scenario_diagnostic/paired_scenario_accuracy_certificates.csv",
+      "sha256": "208a841358858badc368d501acbecea10e3c38b96cf59bf91a0a59ea7e2e5229",
+      "bytes": 1001
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/joint_scenario_diagnostic/protocol_freeze.json",
+      "sha256": "1836b57f9d56d89bf09e187cf626c39e59754d5244248f4b181b5e6eced11951",
+      "bytes": 774
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/joint_scenario_diagnostic/same_window_validation_block_support.csv",
+      "sha256": "165c0d8d6ed822a778f37b63b354a6f6b72e52a99d52d367165f9f84e251548a",
+      "bytes": 173
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/joint_scenario_diagnostic/summary.json",
+      "sha256": "ca58934e88b5b027661cafce2eb38efc6b9cb25acbbc1515bf1b2338d24f26cd",
+      "bytes": 671
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/accuracy_domain_certificates.csv",
+      "sha256": "4854f609a6777aa17401eb4d603fb6c34e22a9367f30b0ac1aa3d14408ab3985",
+      "bytes": 607
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/all_cohort_jobs.csv",
+      "sha256": "773ac52996772ad3525b0f3dafa74405bc64a6b55166fa58b67558a83467141e",
+      "bytes": 10987
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/capacity_results.csv",
+      "sha256": "4ad77fadfefed53e72330f8f0069ee89bb75abce295001677d33171aa59bc66a",
+      "bytes": 1320
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/closed_contract_results.csv",
+      "sha256": "bef0ec771b0199e5b852ff8a4e95eb543b572a72f849de7f9a1feb70e839fefc",
+      "bytes": 6251
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/decisions_frozen.json",
+      "sha256": "1866e2d67ab1efc6119e2ef632382537a94c8843e46aa72848e8696738b32e0c",
+      "bytes": 455
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/planning_results.csv",
+      "sha256": "aacd7ebd317d5c303a689359f1f014a4ad9f2da7c0951359de0034d70b404a67",
+      "bytes": 6315
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_core/protocol_freeze.json",
+      "sha256": "d26fd76b189c45700e92818d021910d32078416af9074330f1c435d0817b7cc6",
+      "bytes": 10122
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/accuracy_domain_certificates.csv",
+      "sha256": "5a347a0c272043c4e22a0df7089771b62ce958b364ab334f9ce5b5eddd8d5afe",
+      "bytes": 624
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/all_cohort_jobs.csv",
+      "sha256": "773ac52996772ad3525b0f3dafa74405bc64a6b55166fa58b67558a83467141e",
+      "bytes": 10987
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/capacity_results.csv",
+      "sha256": "32c881303532ce319de22cef65841aa4afd06a69d93bc78f15b301e6a36274ce",
+      "bytes": 1388
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/closed_contract_results.csv",
+      "sha256": "f2ed94db3ca89abdff90864cafc86a42bbfa2f04bf239c4ae785993ea51d67b2",
+      "bytes": 6267
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/decisions_frozen.json",
+      "sha256": "50694fd355da75a06bc3e598d92301e3690a0d207eb88cee2c50ca714eedb4ee",
+      "bytes": 455
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/planning_results.csv",
+      "sha256": "2a1b1ce25676ddba361c0f8c7c053004c55fda93bcda53b9f1854fbf288439e1",
+      "bytes": 6331
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized32_joint/protocol_freeze.json",
+      "sha256": "f5d4d2a717b3baeee1ba3247a01b466c62abc481a26941b7d97ccf0c37419b64",
+      "bytes": 10125
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/accuracy_domain_certificates.csv",
+      "sha256": "3edb968f00a9ac0e4f085885869ea2d7a4a3a349d4ecb59e2bf375f0df729579",
+      "bytes": 629
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/all_cohort_jobs.csv",
+      "sha256": "4913e83714cc989ffa449a8da3cd6d66d464d31f672bc291a3a4bf8c22b88715",
+      "bytes": 21504
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/capacity_results.csv",
+      "sha256": "cb1fab27aba974fa7a24ac670a7a68b455725a9753beb074237adf96a08f6a03",
+      "bytes": 1396
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/closed_contract_results.csv",
+      "sha256": "ba42509c3c48ceb3e3464eb4f2945b674cc85349e219d2bd973e4f61271222c0",
+      "bytes": 6315
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/decisions_frozen.json",
+      "sha256": "07502690c9090570cc1987f00db17c5a076d4b5f80d4f36c176a94d9a07b87fe",
+      "bytes": 455
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/planning_results.csv",
+      "sha256": "e57a0f42796a4d4451564c8be9aacd7f7f18f5a20f3ae5381d20bd8413c2de27",
+      "bytes": 6363
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_core/protocol_freeze.json",
+      "sha256": "12f3fefb12dbeec6a914b88e9326f7d7b9b40cdd22c93f835d760f236583c886",
+      "bytes": 10123
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/accuracy_domain_certificates.csv",
+      "sha256": "9510a1db9410cdba9f7968ace3f19f2d616643061f8e4b23ab930202002a2238",
+      "bytes": 631
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/all_cohort_jobs.csv",
+      "sha256": "4913e83714cc989ffa449a8da3cd6d66d464d31f672bc291a3a4bf8c22b88715",
+      "bytes": 21504
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/capacity_results.csv",
+      "sha256": "9dfb2981979ee6a430cf4be4d67f1a48a8ee40697c59eb367a43c2603046726b",
+      "bytes": 1404
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/closed_contract_results.csv",
+      "sha256": "e2723e0f70387a04051e12cdd6a2cb2d8e71152e63b7186eda73544116defba5",
+      "bytes": 6347
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/decisions_frozen.json",
+      "sha256": "d1c8e8e047da8c14446d1f20841294bea050336bdb8196665124ebef2973b756",
+      "bytes": 455
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/planning_results.csv",
+      "sha256": "f8b603b2c1824b18209d022949fd8b1a7e3d43037903e15473cbbda8240bfe4f",
+      "bytes": 6395
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/normalized64_joint/protocol_freeze.json",
+      "sha256": "0a06729bbb88958ec542a55464bf80ce77c98c226e26c67affa057a15055050c",
+      "bytes": 10126
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/results/summary.json",
+      "sha256": "3b8a79a01d36a379b2c983055032ea034d9e037610cbd266a38e6f777da7c4e7",
+      "bytes": 923
+    }
+  ]
+}

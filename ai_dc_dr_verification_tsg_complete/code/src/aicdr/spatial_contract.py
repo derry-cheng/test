@@ -51,6 +51,10 @@ class SpatialContractResult:
     migrated_task_energy_mwh: float | None = None
     exact_risk_rows: bool = False
     relaxed: bool = False
+    maximizes_response: bool = False
+    robust_response_mwh: float | None = None
+    response_upper_bound_mwh: float | None = None
+    schedule_cost: float | None = None
 
     def scalar_dict(self) -> dict[str, Any]:
         return {k: v for k, v in asdict(self).items() if not isinstance(v, np.ndarray)}
@@ -116,6 +120,7 @@ def solve_spatial_contract(
     continuous_relaxation=False, tracking_target_mw=None,
     tracking_weight_per_mw=0.,
     reservation_runtime_slots=None,
+    maximize_response=False,
 ) -> SpatialContractResult:
     """Solve a finite-scenario, nonpreemptive spatial contract MILP exactly.
 
@@ -131,6 +136,12 @@ def solve_spatial_contract(
     ``network_matrix`` maps flattened site/slot power into linear network rows.
     These optional rows support a fixed, documented affine dispatch policy.
     General redispatch and AC validation remain separate from those rows.
+
+    ``maximize_response`` replaces the cost objective by the largest common
+    signed service quantity over all frozen scenarios.  The task set, risk
+    budgets, and all physical rows are unchanged.  Its solver dual bound is
+    reported as an upper bound on that quantity.  A separate cost solve at a
+    frozen fraction of this capacity can then form an ex-ante offer frontier.
     """
     began = time.monotonic()
     release = _int_vector(release, "release")
@@ -190,7 +201,7 @@ def solve_spatial_contract(
     references = None if baseline_scenarios_mw is None else np.asarray(baseline_scenarios_mw, float)
     estimate = None if estimated_baseline_mw is None else np.asarray(estimated_baseline_mw, float)
     risk_on = mean_false_credit_budget_mwh is not None or tail_false_credit_budget_mwh is not None
-    if minimum_response_mwh > 0 or risk_on:
+    if minimum_response_mwh > 0 or risk_on or maximize_response:
         if references is None or references.shape != (ns, nr, nt) or not event.any():
             raise ValueError("service/risk requires frozen no-event scenario profiles and event mask")
     if risk_on and (estimate is None or estimate.shape != (nr, nt)):
@@ -283,7 +294,8 @@ def solve_spatial_contract(
     nf = len(risk_entries)
     ntail = 1 + ns if tail_false_credit_budget_mwh is not None else 0
     ntrack = nr * nt if tracking_target_mw is not None and tracking_weight_per_mw > 0 else 0
-    extra = 4 * nf + ntail + ntrack
+    nquote = int(bool(maximize_response))
+    extra = 4 * nf + ntail + ntrack + nquote
     nv = nx + extra
     mats = [sparse.hstack([a, sparse.csc_matrix((a.shape[0], extra))], format="csc") for a in mats]
     var_lower = np.zeros(nv)
@@ -330,7 +342,23 @@ def solve_spatial_contract(
         row = sparse.lil_matrix((1, nv)); row[0, nu] = 1; row[0, nu+1:nu+1+ns] = 1 / count
         mats.append(row.tocsc()); lower.append(np.asarray([-np.inf])); upper.append(np.asarray([tail_false_credit_budget_mwh]))
     objective = np.r_[c, np.zeros(extra)]
+    if maximize_response:
+        quote = nv - 1
+        var_lower[quote] = minimum_response_mwh
+        # Nonnegative event demand bounds service by the reference energy.
+        var_upper[quote] = max(0., min(float(references[s].reshape(-1)[participant_cells].sum() * dt_h)
+                                      for s in range(ns)))
+        objective[:] = 0.
+        objective[quote] = -1.
+        for s in range(ns):
+            row = sparse.lil_matrix((1, nv))
+            row[0, :nx] = np.asarray(blocks[s][participant_cells].sum(axis=0)) * dt_h
+            row[0, quote] = 1.
+            available = float((references[s] - fixed[s]).reshape(-1)[participant_cells].sum() * dt_h)
+            mats.append(row.tocsc()); lower.append(np.asarray([-np.inf])); upper.append(np.asarray([available]))
     if ntrack:
+        if maximize_response:
+            raise ValueError("capacity quotation and tracking have distinct objectives")
         target = np.asarray(tracking_target_mw, float)
         if target.shape != (nr, nt):
             raise ValueError("tracking target must be site-by-slot")
@@ -352,13 +380,18 @@ def solve_spatial_contract(
                 elapsed_seconds=time.monotonic() - began, objective=None,
                 mip_gap=float(result.mip_gap) if getattr(result, "mip_gap", None) is not None else None,
                 candidate_blocks=nx, binary_variables=int(integer.sum()), constraints=matrix.shape[0],
-                exact_risk_rows=bool(risk_on), relaxed=bool(continuous_relaxation))
+                exact_risk_rows=bool(risk_on), relaxed=bool(continuous_relaxation),
+                maximizes_response=bool(maximize_response),
+                response_upper_bound_mwh=(-float(result.mip_dual_bound) if maximize_response
+                    and getattr(result, "mip_dual_bound", None) is not None else None))
     if result.x is None or not np.isfinite(result.x).all():
         return SpatialContractResult(**info)
     weights = result.x[:nx]
     product = np.asarray(matrix @ result.x).reshape(-1)
     residual = float(max(np.max(np.maximum(lb - product, 0)), np.max(np.maximum(product - ub, 0))))
-    info.update(objective=float(objective @ result.x), max_constraint_violation=residual)
+    info.update(objective=float(objective @ result.x), max_constraint_violation=residual,
+                schedule_cost=float(c @ weights),
+                robust_response_mwh=float(result.x[-1]) if maximize_response else None)
     if continuous_relaxation:
         profiles = np.stack([fixed[s] + np.asarray(blocks[s] @ weights).reshape(nr, nt) for s in range(ns)])
         info.update(success=residual < 1e-6, optimal=result.status == 0 and residual < 1e-6,

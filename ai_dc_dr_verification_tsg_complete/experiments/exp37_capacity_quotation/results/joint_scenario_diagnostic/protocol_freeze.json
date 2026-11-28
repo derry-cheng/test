@@ -1,0 +1,16 @@
+{
+  "version": "same-day-paired-scenario-diagnostic-v1",
+  "alternatives": [
+    "existing five comonotonic marginal quantiles",
+    "all sixteen empirical same-day runtime/energy pairs"
+  ],
+  "scenarios_selected_for_test_performance": false,
+  "independent_task_resampling": false,
+  "accuracy_and_risk_budgets_unchanged": true,
+  "forecast_and_task_identity_unchanged": true,
+  "optimization_rule": "do not solve a scale MILP if the all-baseline variance floor already exceeds the source accuracy budget",
+  "source_sha256": "b58451024475b9205bca9b253d6c989d73832a46f0cc75dc8c2b632bcae5b422",
+  "code_sha256": "aa38f6a50b17483dbc37710cfed00402d847afac9fd5d9916d1398deab8c8d6f",
+  "heldout_scoring_labels_read": false,
+  "frozen_utc": "2026-11-28T16:29:10.109505+00:00"
+}

@@ -1,136 +1,70 @@
 # AI Data-Center Demand-Response Verification
 
-This repository contains a retrospective public-trace study of demand-response
-verification, executable GPU-task contracts, and power-system validation.
-**Experiments 33–36 are the current evidence chain. Experiments 1–32 are
-historical records.** The current revision corrects Slurm runtime units and
-the interpretation of retained-window DCGM counters, rebuilds the forecasting
-comparison, and checks saved execution profiles through settlement and network
-validation.
+This project studies verifiable demand response using public GPU-workload records, exact task scheduling, and electrical-network models. **Experiments 33–40 form the current evidence.** Experiments 1–32 retain the historical aggregate study and its original input semantics.
+
+The current deliverables are the [manuscript PDF](paper/main.pdf), [November 29 review](reports/review/tsg_review_20261129.md), and [C1–C5 revision record](reports/review/tsg_resolution.md). [Project structure](PROJECT_STRUCTURE.md) maps the authoritative files; [experiment instructions](experiments/README.md) contain reconstruction commands.
 
 ## Current evidence
 
-| Stage | Current evidence | Scope and denominator |
-|---|---|---|
-| [Exp34: independent verification](experiments/exp34_independent_verification/README.md) | State-conditioned work curves, matched-information baselines, declaration validation, and independent paired replay | 16 validation days, **65 main evaluation days**, and a separate four-day retrospective extension; primary results are under `results/state_v4/` |
-| [Exp33: spatial contracts](experiments/exp33_spatial_contract/README.md) | Exact destination/start MILP, original false-credit risk, MSE admission, resource reservations, and full-recovery settlement | **200 retained scheduling cells; 135 feasible integer optima; 10 strict realized admissions**; eight additional exact quote-domain infeasibility certificates |
-| [Exp35: network transfer](experiments/exp35_network_transfer/README.md) | Same saved realized profiles revalued on RTS-24, without rescheduling | **200 declared transfer cells** from the original 100-cell Exp33 protocol and two background patterns; **96 evaluable**, with 104 unavailable cells retained |
-| [Exp36: current AC audit](experiments/exp36_current_ac/protocol.json) | Fixed non-reference active dispatch, explicit loss balancing, and constrained reactive correction | Planned: **4,480/5,040 certified**, 560 unavailable parent trajectories; realized: **896/1,008 certified**, 112 unavailable; zero remaining numerical unknowns or limit violations in the corrective layers |
+| Experiment | Evidence and denominator |
+|---|---|
+| [33: spatial contracts](experiments/exp33_spatial_contract/README.md) | 200 retained scheduling cells, 135 feasible integer optima, ten strict realized admissions; original credit, full recovery and procurement ledgers |
+| [34: independent verification](experiments/exp34_independent_verification/README.md) | Corrected units and causal forecasts; 16 validation days, 65 main evaluation days and a separate four-day extension |
+| [35: network transfer](experiments/exp35_network_transfer/README.md) | 200 RTS-24 transfer cells from fixed schedules; 96 evaluable and 104 unavailable |
+| [36: peak-snapshot AC](experiments/exp36_current_ac/README.md) | Planned domain: 4,480/5,040 certified; realized peak domain: 896/1,008 certified; unavailable parent trajectories remain explicit |
+| [37: original capacity quotation](experiments/exp37_capacity_quotation/README.md) | Original piecewise-linear cost model: 40 capacity cells and 160 paired offers, eight strict admissions; a separate conditional-curve interface has 24 capacity cells, 48 offers and eight strict admissions |
+| [38: conditional queue and settlement](experiments/exp38_conditional_queue/README.md) | Four causal distribution models, common absolute-risk-budget comparisons, separate gate/settlement information domains, and all 65 original evaluation days |
+| [39: full-horizon AC](experiments/exp39_full_horizon_ac/README.md) | 51,072 realized event/recovery time–contingency cells: 45,276 certified and 5,796 unavailable; 364 distinct electrical inputs independently verified |
+| [40: native-cost contracts](experiments/exp40_exact_value_contract/README.md) | Eight economic capacity comparisons with 16 optimal bound solves; 40 original and eight additional quotations, 24 strict admissions; new-native-Pg AC certificates cover every planning and actual slot/topology |
 
-The scheduling cells include repeated cohorts, estimators, requests, and
-network conditions; they are not 200 independent observation days. Exp33's ten
-strict realized admissions satisfy the declared workload, risk, accuracy,
-quantity, seconds-level runtime, N−1 DC, and complete-recovery economic
-conditions. Exp36 adds a separately scoped AC check. Missing parent
-trajectories remain in the network denominators.
+A feasible capacity witness satisfies its specified workload, network, risk and accuracy conditions. A **strict complete contract** additionally passes purchased quantity, independently replayed runtime and credit, and complete-recovery economic settlement. Exp40's 24 admissions share one complete day/network condition. The additional eight largest planning quotations remain in the ledger with zero actual complete admissions.
 
-The current comparisons do not establish universal superiority over every
-baseline or F1 above 0.9 across the evaluation population. Detailed findings
-and review-item status are recorded in
-[`reports/review/tsg_resolution.md`](reports/review/tsg_resolution.md),
-[`Exp34/RESULTS.md`](experiments/exp34_independent_verification/RESULTS.md), and
-[`Exp33/reports/reconstruction_findings.md`](experiments/exp33_spatial_contract/reports/reconstruction_findings.md).
+### Generation cost and accepted service
 
-## Verify the checked-in revision
+Exp40 integrates the original quadratic generation costs, resource costs and the unchanged USD 10/MWh price into the integer schedule/quantity problem. Tangent and secant cost bounds certify economic capacity; the resulting native active-generation plans receive new complete-horizon AC verification. The conditional-14-day case's predeclared 50% quotation supplies **0.786334 MWh**, compared with **0.461483 MWh** for the fixed request, a **70.4% increase**. Its worst fixed-topology native-AC margin is **USD 1.634202** after the complete recovery, resource cost and payment. The spatial and fixed-site controls have the same physical schedule in this accepted condition.
 
-Run from this directory. Prepare a Python environment with:
+The earlier Exp37 quotation of **0.977903 MWh**, **111.9%** quantity increase and **USD 0.368742** margin are retained under its ten-segment piecewise-linear (PWL) generation-cost model. Exp39 supplies that dispatch's physical AC certificates. The current native-cost economic acceptance comes from Exp40's new generation plans and full cost ledger. [Complete results](experiments/exp40_exact_value_contract/final_results/all_contract_results.csv) retain all 48 quantities; [fixed-topology costs](experiments/exp40_exact_value_contract/ac_native/all_offers/all_offer_fixed_topology_values.csv) retain all 336 offer/topology pairs.
 
-```bash
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt pytest
-```
+### Forecast and settlement performance
 
-The current release audit reads saved evidence and writes the revision audit;
-it does not train models or rerun experiments:
+Exp38 selects its history window using the 16 validation days, separately for each information policy. Gate forecasting selects 28 days. Its joint calibration at the original absolute risk budgets gives **F1 = 0.408176 and nRMSE = 0.206989**, compared with 0.374603 and 0.220749 for the previous joint reference. False-credit risk increases in that comparison, so the evidence supports improvements in specific metrics.
+
+Common-meter settlement selects 14 days and provides every comparator with the same measured nonresponsive carry-in load. Its joint method gives **F1 = 0.620294 and nRMSE = 0.136779**. The mean-only comparator gives F1 = 0.621344; the paired tail-risk difference has a confidence interval crossing zero. These are settlement scores under the stated meter interface. The broad F1 > 0.9 and all-metric-superiority targets remain open. Complete tables and paired intervals are in [Exp38 results](experiments/exp38_conditional_queue/RESULTS.md).
+
+Exp38's marginal task-age power curves feed the separate Exp37 execution interface and Exp40 native-cost contract experiment. Those curves precede queue waiting and spatial placement. Exp39 retains the complete realized horizons of the original closing schedules; Exp40 independently certifies its new native generation. Its selected task cohort has uncapped F1 = 0.896655, with a separate population and metric scope from the 65-day aggregate comparisons.
+
+## Verify saved evidence
+
+Run from this project directory after installing `requirements.txt` and `pytest`:
 
 ```bash
-PYTHONPATH=code/src:vendor .venv/bin/python -m aicdr.revision_release --root .
+python code/scripts/run_revision_checks.py
 ```
 
-The combined check runs both maintained test directories and then the current
-release audit with a single numerical thread:
+The helper restores losslessly compressed inputs, runs `tests/` and `code/tests/`, and invokes the current saved-evidence auditor with one numerical thread. To audit existing results without running tests or reconstructing experiments:
 
 ```bash
-.venv/bin/python code/scripts/run_revision_checks.py
+python code/scripts/run_revision_checks.py --audit-only
 ```
 
-Current audit outputs are
-`reports/reproducibility/nov27_revision_audit.json` and the corresponding
-Markdown report. Code/data/documentation integrity and scientific outcomes
-have distinct status fields. No fixed historical check count or PDF page
-count is used as a release certificate.
-
-## Reconstruct experiments
-
-The current reconstruction has separate runner interfaces. Its dependency
-order and actual commands are listed in
-[`experiments/README.md`](experiments/README.md). Exp34 creates the corrected
-manifests and state-conditioned curves; Exp33 freezes decisions before
-independent scoring; Exp35 and Exp36 consume saved profiles. Use a separate
-reconstruction workspace and fresh generated-output locations, retaining the
-committed protocols and hashes. Several drivers intentionally reject changes
-to an existing frozen run.
-
-The MIT source files must be restored and hash-verified before calibration.
-The existing download utility also supports the older BurstGPT inputs:
+The direct audit interface is:
 
 ```bash
-.venv/bin/python code/scripts/download_public_inputs.py
+PYTHONPATH=code/src:vendor python -m aicdr.nov29_release --root . --strict
 ```
 
-See [`DATA.md`](DATA.md) for runtime units, reconstructed telemetry, temporal
-availability, and native-versus-benchmark power scales.
+Current release records are `reports/reproducibility/nov29_revision_audit.json` and `.md`. Evidence/code integrity, manuscript/source integrity, and scientific performance have separate status fields. `--strict` checks integrity; the optional `--require-scientific-targets` also requires the declared performance targets.
 
-## Repository layout
+## Reconstruct and interpret the data
 
-Core implementation is in `code/src/aicdr/`; checks and input utilities are in
-`code/scripts/`. Each current experiment owns its protocol, driver, frozen
-inputs, results, and diagnostics. `results/` is a cross-experiment index;
-`reports/` contains review and reproducibility records; `paper/` contains
-LaTeX, figures, and the compiled manuscript. Tests are in `tests/` and
-`code/tests/`. [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) maps the
-authoritative artifacts.
+Use the dependency order and actual commands in [experiments/README.md](experiments/README.md). Retain the committed results and frozen protocols in a separate reconstruction checkout. Drivers that freeze results may reject an existing output domain.
 
-Large raw CSVs are excluded from Git. Compact manifests, forecasts, decision
-witnesses, and results remain with the source. Region assignment, task
-replication, admission gates, and transmission networks are declared
-benchmark components. The public inputs contain no observed utility
-intervention, actual cross-site migrations, or facility-wide electricity
-measurements.
+[DATA.md](DATA.md) documents Slurm minute conversion, GPU-only energy reconstruction, label availability, benchmark replication, and the two information policies. The workload release contains scheduler and GPU telemetry records; the utility intervention, geographical mapping, task replication and transmission cases are declared experimental components. Current evaluation is retrospective public-trace replay.
 
-## Historical pipeline
-
-`run_all.py`, `run_all.sh`, `configs/default.yaml`, and Experiments 1–32 retain
-the older aggregate-study interfaces. Their commands remain available for
-historical reconstruction:
-
-```bash
-PYTHONPATH=code/src:vendor python run_all.py --config configs/default.yaml --stage audit
-./run_all.sh --stage data --force-preprocess
-./run_all.sh --stage all --force-preprocess
-```
-
-These commands do not regenerate Exp33–36. The normal workload loader rejects
-caches lacking the corrected schema and minute-unit marker. Explicit
-archive-only code can request `load_workload(..., allow_legacy=True)`; that
-opt-in does not promote historical quantities to current evidence. Rebuilding
-the older aggregate stage requires its raw inputs and does not reproduce the
-new telemetry semantics. See [`ARCHIVE_STATUS.md`](ARCHIVE_STATUS.md).
-
-## Lossless storage of large generated results
-
-Generated CSVs larger than 10 MiB are tracked as deterministic gzip archives.
-`artifacts/compact_results.json` records the compressed and original hashes,
-byte counts, and exact destination paths. Restore them before standalone
-experiments or the read-only release audit:
+Large generated CSVs and NPZ witnesses are stored losslessly. `artifacts/compact_results.json` records 22 gzip files, three bundles and every original member hash. Direct readers can restore all 532 original files with:
 
 ```bash
 python code/scripts/restore_compact_artifacts.py
 ```
 
-The helper verifies every original byte hash and refuses to overwrite an
-existing modified result. `code/scripts/run_revision_checks.py` and CI perform
-this step automatically. Scientific source code, frozen input identities,
-original metrics and result denominators are unchanged by this storage step.
-The uncompressed copies stay outside Git; the tracked compressed files retain
-the complete results, including earlier diagnostic versions.
+The historical `run_all.py`/`run_all.sh` experiment stages remain scoped to Experiments 1–32. See [ARCHIVE_STATUS.md](ARCHIVE_STATUS.md) for their source and unit boundary. Their prior audit totals are retained as historical records.

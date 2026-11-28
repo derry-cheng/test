@@ -1,0 +1,19 @@
+{
+  "version": "nov29-full-horizon-realized-ac-v1",
+  "purpose": "Close the temporal coverage gap between peak-snapshot AC checks and the complete realized event/recovery power trajectories.",
+  "source_directories": {"core": "closing_core", "joint": "closing_joint"},
+  "days": [61, 88, 114],
+  "regimes": ["nominal", "congested"],
+  "methods": ["joint_spatial_risk", "temporal_risk", "spatial_cost"],
+  "roles": ["no_event", "event"],
+  "domain_rule": "All slots of all 36 predeclared realized parent trajectories, with intact operation and every connected single-line outage. Unavailable parents retain every protocol-defined slot and outage.",
+  "physical_model": "Unchanged Exp36 float64 case9, native generator/voltage/branch bounds, data-center power factor 0.95, preventive all-outage DC active plan, fixed nonreference Pg and reference-only bounded loss balancing.",
+  "reactive_policy": "Native voltage power flow followed, only if no admissible witness exists, by the existing predeclared bounded Q/V corrective feasibility algorithms 560 and 565. The same policy applies to every method and no-event profile.",
+  "deduplication": "Byte-identical complete electrical inputs share a solve; every original slot/outage row is retained. No interpolation or peak-envelope assumption is used.",
+  "economic_scope": "This is a full-horizon AC feasibility audit of existing realized schedules. The dispatch economic ledger remains DC; no claim of an AC global economic optimum is made.",
+  "numerical_scope": "A verified feasible point is a physical certificate. Numerical unknowns and converged violations are retained as separate outcomes.",
+  "workers": 2,
+  "threads_per_worker": 1,
+  "protocol_frozen_before_new_ac_solves": true,
+  "retrospective_source_already_inspected": true
+}

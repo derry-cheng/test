@@ -1,0 +1,206 @@
+{
+  "protocol": {
+    "version": "native-dispatch-complete-horizon-ac-v1",
+    "scope": "Independent feasible-point AC and native-cost evaluation of the eight frozen Exp40 maximum-quantity schedules, followed by separately frozen realized evaluation.",
+    "planning_information": "Only the original five planning scenarios, accepted declarations, issued references, frozen schedules and exported native quadratic preventive Pg are read before the new quotations are frozen.",
+    "parent_domain": "Four estimator suites by spatial and fixed-site methods. Every scenario, both no-event/event roles, every saved 15-minute slot, intact operation and all six connected single-line outages are retained.",
+    "physical_protocol": "Exact Exp39/Exp36 native bus/gen/branch bounds, power factor 0.95, fixed nonreference active outputs, reference loss balancing, native-voltage PF then the unchanged bounded Q/V corrective algorithm chain.",
+    "dispatch_source": "New native quadratic preventive generation supplied with each frozen profile. No old PWL dispatch certificate is reused.",
+    "topology_cost_rule": "Integrate each no-event/event pair over its complete horizon under one fixed topology. Native polynomial gencost is evaluated on saved AC feasible generation; no time-varying favorable topology selection.",
+    "economic_interpretation": "Cost differences between saved feasible AC schedules. They do not supply an AC global optimum or a lower bound on AC optimal savings.",
+    "price_per_mwh_usd": 10.0,
+    "strict_margin_usd": 0.01,
+    "quantity_rule": "For an unchanged frozen schedule take max(0,min(physical quantity, closed payable quantity, native DC fixed-schedule economic capacity, minimum scenario/outage AC saving minus resource cost and strict margin divided by price)).",
+    "unavailable_policy": "Any unverified planning state sets the schedule's verified AC quotation to zero; all rows and numerical outcome categories remain in the output.",
+    "realized_policy": "Read actual outcomes only after the additional quotations are frozen, retain their declared quantities, and evaluate their new native Pg with the same full-horizon AC protocol.",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "retrospective": true,
+    "roles": [
+      "no_event",
+      "event"
+    ],
+    "layer": "planned"
+  },
+  "physical_protocol": {
+    "version": "current-profile-ac-v2-float-inputs",
+    "scope": "Independent AC snapshot verification of frozen November closing-contract task trajectories.",
+    "source_experiment": "exp33_spatial_contract",
+    "source_directories": {
+      "core": "closing_core",
+      "joint": "closing_joint"
+    },
+    "days": [
+      61,
+      88,
+      114
+    ],
+    "regimes": [
+      "nominal",
+      "congested"
+    ],
+    "methods": [
+      "joint_spatial_risk",
+      "temporal_risk",
+      "spatial_cost"
+    ],
+    "parent_cells": 36,
+    "layers": {
+      "planned": 5,
+      "realized": 1
+    },
+    "roles": [
+      "no_event",
+      "event"
+    ],
+    "snapshots": [
+      "event_peak",
+      "recovery_peak"
+    ],
+    "snapshot_rule": "For each complete role/scenario profile, select the earliest slot with maximum total nodal active demand within the event, and within the complete post-event recovery. Snapshot selection is frozen before AC solves and shared by intact and every contingency. It never depends on an AC result.",
+    "network": "PYPOWER case9",
+    "numeric_representation": "Every bus, generator, branch, and cost matrix is float64 before assigning SCED Pg or solving AC equations. The upstream case9 generator array otherwise has integer dtype.",
+    "outage_rule": "Intact plus every single active line removal that leaves the complete bus graph connected. Parallel circuits are retained. The domain is determined from topology alone.",
+    "native_load_rule": "Use the source protocol's event/recovery background factors for both native Pd and native Qd.",
+    "site_bus_rule": "Use the source protocol's internal site-bus mapping and already-scaled returned MW without any further replication.",
+    "data_center_power_factor": 0.95,
+    "power_factor_scope": "A common lagging benchmark load assumption; no measured facility power-factor claim.",
+    "dispatch_rule": "At each selected load, compute one preventive all-connected-outage DC SCED generation vector. Keep every nonreference active-generator output fixed across the intact and outage AC checks. The original reference generator alone balances AC losses.",
+    "reactive_rule": "Use the public case's generator voltage setpoints. AC power flow determines generator reactive outputs and load-bus voltage magnitudes. Check all native Q, P, voltage, and apparent-power limits without changing setpoints, limits, or task schedules.",
+    "reference_rule": "The original public-case reference generator supplies loss compensation; its final P and Q limits are checked. No reference-generator switching is permitted.",
+    "solver_attempts": [
+      {
+        "algorithm": "Newton",
+        "initialization": "native_voltage_and_DC_angles",
+        "maximum_iterations": 50
+      },
+      {
+        "algorithm": "Newton",
+        "initialization": "flat_load_bus_voltage_and_zero_angles",
+        "maximum_iterations": 50
+      }
+    ],
+    "retry_rule": "Use the second initialization only after numerical nonconvergence or an exception. A converged limit violation is retained without searching for a favorable result.",
+    "pf_tolerance_pu": 1e-09,
+    "physical_tolerance": {
+      "voltage_pu": 1e-06,
+      "apparent_loading_fraction": 1e-06,
+      "generator_mw_or_mvar": 1e-05,
+      "nonreference_active_plan_mw": 1e-06,
+      "power_balance_mva": 1e-05
+    },
+    "maximum_seconds_per_attempt": 15,
+    "workers": 2,
+    "threads_per_worker": 1,
+    "retention_rule": "Keep every declared parent, scenario, role, snapshot, and outage. Missing trajectories, unavailable DC dispatch, nonconvergence, and converged physical-limit violations remain explicit outcomes. No method-dependent denominator exclusion.",
+    "claim_scope": "Each certified cell is a feasible AC witness for that frozen snapshot and contingency. The panel supplies neither all-slot AC certification nor a global AC-infeasibility proof.",
+    "deduplication": "Byte-identical electrical inputs share a solver result identified by a case hash; every declared cell remains in the ledger."
+  },
+  "reactive_protocol": {
+    "version": "fixed-active-reactive-recourse-v1",
+    "amendment_scope": "Additional corrective reactive-control feasibility layer. The complete native-voltage PF results remain unchanged.",
+    "known_native_setpoint_results": true,
+    "domain": "Exactly the frozen planned and realized Exp36 parent/snapshot/outage domains; no omitted cell or changed load.",
+    "active_generation": "Use linear equality rows Pg_i = Pg_i_DC for every original nonreference generator. Original reference generator active power is free only within its native P limits to balance physical losses.",
+    "reactive_controls": "Generator Q and voltage setpoints may respond to the contingency within the public case's unchanged Q and bus-voltage bounds. No shunt, transformer, line rating, load, task, or nonreference active-power changes.",
+    "feasibility_algorithm": "Retain an existing same-input native-voltage AC witness if it already meets all recourse constraints. For each remaining electrical input, solve AC OPF with exact nonreference Pg equality rows and the unchanged native cost, which only selects a loss-compensating reference-P solution.",
+    "comparison_rule": "The same recourse capability, solver chain, limits, and denominator apply to every method and no-event reference.",
+    "solver_attempts": [
+      {
+        "algorithm": 560,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      },
+      {
+        "algorithm": 565,
+        "initialization": "native_case",
+        "maximum_iterations": 100
+      }
+    ],
+    "retry_rule": "Second algorithm only after no accepted feasible witness; every numerical and physical attempt is logged.",
+    "maximum_seconds_per_attempt": 15,
+    "constraint_tolerance_pu": 1e-08,
+    "physical_checks": "Reuse the unchanged independent P/Q/V/S, nonreference-Pg, and AC-balance tolerances of the frozen PF protocol.",
+    "workers": 2,
+    "threads_per_worker": 1,
+    "interpretation": "A converged, independently checked result supplies a local feasible AC witness under corrective reactive control. Numerical nonconvergence is retained as unknown. This layer neither proves global infeasibility nor certifies untested time intervals."
+  },
+  "frozen_at_utc": "2026-11-28T17:10:51.292349+00:00",
+  "source_sha256": {
+    "experiments/exp40_exact_value_contract/export_planning_ac.py": "d179042eed8d62f0a28a75bc06de1638c8b45eaddbbe7becd5193c370bc08bb6",
+    "experiments/exp40_exact_value_contract/native_network.py": "04f459e20ad538b6d437ab00627cd3d6a157f76cb725bb15455c30888a208aac",
+    "experiments/exp40_exact_value_contract/results/all_decisions_frozen.json": "537964eac5133bb25ee69d7cff4e4e35cc0d067549f5f9d8e8f698daccc229fe",
+    "experiments/exp40_exact_value_contract/results/closing_core/decisions_frozen.json": "9356b92a3b8bce4206d351d8356187a55ebb010ee80797104c78505c478ee766",
+    "experiments/exp40_exact_value_contract/results/closing_core/protocol_freeze.json": "8628f712026415c1ebf47f2887b5a1d4e01db26bb05f27885ed35f45395dede8",
+    "experiments/exp40_exact_value_contract/results/closing_core/planning_results.csv": "bbaaf13cb0bc5e566659c5a993a9a73ca8034e3626919de0e08d1a8ce9a05212",
+    "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653",
+    "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653",
+    "experiments/exp40_exact_value_contract/results/closing_joint/decisions_frozen.json": "989a50a389183ad36491afe0928aaf9d529ada26db1b66102db9f6ebfde73bce",
+    "experiments/exp40_exact_value_contract/results/closing_joint/protocol_freeze.json": "4b7290dd6a9aa0393ebccf7b79409d9f040c9be350c11a836df0ea5cf7a44676",
+    "experiments/exp40_exact_value_contract/results/closing_joint/planning_results.csv": "4ecf446f3bf41f411e08b22c0ace6699a017839141f98250c3fb36ed53bba4ca",
+    "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27",
+    "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27",
+    "experiments/exp40_exact_value_contract/results/closing_queue14/decisions_frozen.json": "dac152659c68bae8d3a33ee5ad64dd24626a572cfbbc1598ff6ce705ddc4908a",
+    "experiments/exp40_exact_value_contract/results/closing_queue14/protocol_freeze.json": "aa3fc6d65c5440ee200e39b870687d48611bf81dc2609af38a7d251dd65a9e53",
+    "experiments/exp40_exact_value_contract/results/closing_queue14/planning_results.csv": "04830301d2cae164d58712d411b60fc51d430594c18e04d0f73c050f1bf73ccb",
+    "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb",
+    "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb",
+    "experiments/exp40_exact_value_contract/results/closing_queue28/decisions_frozen.json": "92b9c3fd2d6bd2bb6c396c80842a962204a0ec8d2f12e3641816ca9764caf2fe",
+    "experiments/exp40_exact_value_contract/results/closing_queue28/protocol_freeze.json": "dc357fcda28e3da040f4df4e5b02d531994429ebe45c696197a416b6e184d6b7",
+    "experiments/exp40_exact_value_contract/results/closing_queue28/planning_results.csv": "60d579c4888b86c48c5651056201536955de63e1546b72b4b93602dad3aa523e",
+    "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641",
+    "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/protocol.json": "47f55a03a0d3b316528e5f6d1b9bee098ec012051ec64b2cbad30853adf637ab",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/dispatch_inputs_frozen.json": "4ed3b2af86b573814e4f1abfc35a030e57e4ad05477ee70caffa8da7b4cdf8a0",
+    "experiments/exp40_exact_value_contract/ac_native/protocol.json": "0e42b27d64ee487a29eb10a5ef22a3a9a0b03b4b20808cfd0ddd0cc5df1dba84",
+    "experiments/exp40_exact_value_contract/ac_native/run.py": "6e5d564651ad3cd8d2769a34541dad684a1ec6a4f88e3520bf48dad825c89648",
+    "experiments/exp39_full_horizon_ac/run.py": "d2343a4c692883ad849b4ccb51389746da73c271104ce0e6b29f02bf36873b05",
+    "experiments/exp36_current_ac/run.py": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+    "experiments/exp36_current_ac/reactive_recourse.py": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+    "experiments/exp36_current_ac/protocol.json": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+    "experiments/exp36_current_ac/reactive_protocol.json": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+    "code/src/aicdr/ac_common_domain.py": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+    "vendor/pypower/runpf.py": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+    "vendor/pypower/runopf.py": "f7c26a447aa8fb015c48fdcc40aea7e17bac76426da9690ba9dedaacdd0ad61c",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__joint_spatial_risk.npz": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__temporal_risk.npz": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__joint_spatial_risk.npz": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__temporal_risk.npz": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__joint_spatial_risk.npz": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__temporal_risk.npz": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__joint_spatial_risk.npz": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9",
+    "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__temporal_risk.npz": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9"
+  },
+  "connected_outages": [
+    -1,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "declared_parents": 40,
+  "declared_cells": 60480,
+  "unique_cases": 301,
+  "candidate_trajectory_signatures": {
+    "closing_core__joint_spatial_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_core__temporal_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_joint__joint_spatial_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_joint__temporal_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_queue14__joint_spatial_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_queue14__temporal_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_queue28__joint_spatial_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f",
+    "closing_queue28__temporal_risk": "bb740b3f20ff233473e83502dadf622124c0fbd5cdd7620cabfd8cdf0704c97f"
+  },
+  "distinct_physical_trajectory_sets": 1,
+  "canonical_scenario_role_slot_outage_cells": 7560,
+  "heldout_labels_read": false,
+  "ac_solver_called_before_freeze": false,
+  "input_hashes": {
+    "parent_manifest.csv": "62ed2b8186237d66a67048c02af6a721c744f90174b9c2a3886cdadb62778e6f",
+    "common_domain_manifest.csv": "24c042b07e5d3420d598d64b29cbf8e09df19e95f0098152aae20877216627a9",
+    "frozen_electrical_inputs.npz": "2247533cc65f3aeeca82fb62b66f214a700494f2574a2d154e87b448f59e1912",
+    "source_dispatch_snapshot.json": "4ed3b2af86b573814e4f1abfc35a030e57e4ad05477ee70caffa8da7b4cdf8a0"
+  }
+}

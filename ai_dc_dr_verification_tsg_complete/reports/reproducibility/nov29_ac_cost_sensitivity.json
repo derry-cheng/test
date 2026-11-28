@@ -1,0 +1,544 @@
+{
+  "scope": "retrospective feasible-dispatch cost evaluation; no optimization, no new decisions",
+  "finalized_at_utc": "2026-11-28T16:54:33.089206+00:00",
+  "parent_id": "joint/day114_nominal_joint_spatial_risk",
+  "identical_core_parent_confirmed": true,
+  "capacity_offer_same_physical_trajectories": {
+    "true_reference_mw": true,
+    "returned_meter_mw": true,
+    "event_mask": true
+  },
+  "full_horizon_slots": 108,
+  "interval_hours": 0.25,
+  "fixed_topologies": [
+    -1,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "electrical_rows_evaluated": 1512,
+  "unique_electrical_cases_evaluated": 70,
+  "all_selected_rows_certified": true,
+  "topology_policy": "Each topology is held fixed for all 108 baseline and event slots; no per-slot selection.",
+  "dispatch_policy": "Saved nonreference active outputs fixed; original reference unit supplies saved AC loss recourse.",
+  "native_cost": "Sum_i (a_i P_i^2 + b_i P_i + c_i) USD/hour from each frozen gencost; unchanged commitment, no startup/shutdown charges.",
+  "original_ledger_cost": "Ten equal-width chord segments per generator, exactly matching solve_n1_sced; original lossless DC ledger reproduced.",
+  "estimator_scope": "Cost evaluates feasible points; differences are neither AC optimal savings nor a certified lower bound on AC optimal savings.",
+  "resource_cost_usd": 9.800000000000002,
+  "payments_usd": {
+    "fixed_10pct_request": 4.614830155642289,
+    "capacity_25pct_offer": 9.77902951504394
+  },
+  "original_dc_pwl_saving_usd": 19.947771546794684,
+  "same_dc_dispatch_native_saving_usd": 12.833367710391826,
+  "pwl_minus_native_dc_saving_usd": 7.1144038364028575,
+  "results_by_fixed_topology": [
+    {
+      "outage": -1,
+      "branch_buses": null,
+      "topology": "intact",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 65874.77059408813,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66337.41030124211,
+          "loss_mwh": 34.572578587588474
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 65860.91906523448,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66316.39240512336,
+          "loss_mwh": 34.53543978217747
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 13.851528853649938,
+          "event_only_saving_usd": 55.81052429851218,
+          "recovery_cost_usd": 41.95899544486224,
+          "saving_after_resource_cost_usd": 4.051528853649936,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -0.563301301992353,
+            "capacity_25pct_offer": -5.727500661394004
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 21.017896118743693,
+          "event_only_saving_usd": 58.195387299809454,
+          "recovery_cost_usd": 37.17749118106576,
+          "saving_after_resource_cost_usd": 11.21789611874369,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 6.603065963101401,
+            "capacity_25pct_offer": 1.4388666036997506
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 1.0181611432581121,
+      "pwl_loss_balancing_effect_on_saving_usd": 1.0701245719487815
+    },
+    {
+      "outage": 1,
+      "branch_buses": [
+        4,
+        5
+      ],
+      "topology": "line_4_5_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 65958.72119226065,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66434.65647801594,
+          "loss_mwh": 40.47552033733779
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 65944.35186503813,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66413.07662784969,
+          "loss_mwh": 40.40897774669384
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 14.369327222520724,
+          "event_only_saving_usd": 56.23897970044743,
+          "recovery_cost_usd": 41.86965247792671,
+          "saving_after_resource_cost_usd": 4.569327222520721,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -0.0455029331215675,
+            "capacity_25pct_offer": -5.209702292523218
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 21.579850166248434,
+          "event_only_saving_usd": 58.648857720560045,
+          "recovery_cost_usd": 37.06900755431161,
+          "saving_after_resource_cost_usd": 11.779850166248432,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 7.165020010606143,
+            "capacity_25pct_offer": 2.000820651204492
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 1.5359595121288976,
+      "pwl_loss_balancing_effect_on_saving_usd": 1.632078619453523
+    },
+    {
+      "outage": 2,
+      "branch_buses": [
+        5,
+        6
+      ],
+      "topology": "line_5_6_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 66437.12274183455,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66986.1982515652,
+          "loss_mwh": 75.07544089471367
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 66422.30329883982,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66964.34127560588,
+          "loss_mwh": 75.02502121722313
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 14.819442994718202,
+          "event_only_saving_usd": 58.1971374833347,
+          "recovery_cost_usd": 43.3776944886165,
+          "saving_after_resource_cost_usd": 5.019442994718199,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 0.4046128390759103,
+            "capacity_25pct_offer": -4.75958652032574
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 21.85697595931879,
+          "event_only_saving_usd": 60.661442284000145,
+          "recovery_cost_usd": 38.80446632468136,
+          "saving_after_resource_cost_usd": 12.056975959318786,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 7.442145803676497,
+            "capacity_25pct_offer": 2.2779464442748463
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 1.9860752843263754,
+      "pwl_loss_balancing_effect_on_saving_usd": 1.9092044125238772
+    },
+    {
+      "outage": 4,
+      "branch_buses": [
+        6,
+        7
+      ],
+      "topology": "line_6_7_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 66133.12641689884,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66637.67910564788,
+          "loss_mwh": 53.324015294141425
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 66121.58416621294,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66619.28799755762,
+          "loss_mwh": 53.435433102604335
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 11.54225068589733,
+          "event_only_saving_usd": 54.493218996272276,
+          "recovery_cost_usd": 42.95096831037495,
+          "saving_after_resource_cost_usd": 1.7422506858973268,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -2.872579469744962,
+            "capacity_25pct_offer": -8.036778829146613
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 18.391108090270563,
+          "event_only_saving_usd": 56.72484083301106,
+          "recovery_cost_usd": 38.333732742740494,
+          "saving_after_resource_cost_usd": 8.591108090270561,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 3.976277934628272,
+            "capacity_25pct_offer": -1.1879214247733785
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": -1.291117024494497,
+      "pwl_loss_balancing_effect_on_saving_usd": -1.5566634565243476
+    },
+    {
+      "outage": 5,
+      "branch_buses": [
+        7,
+        8
+      ],
+      "topology": "line_7_8_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 66258.91487432357,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66781.96018974356,
+          "loss_mwh": 62.21764553406885
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 66241.96166979417,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66757.53451324072,
+          "loss_mwh": 61.98931093853349
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 16.953204529413597,
+          "event_only_saving_usd": 57.717543581035784,
+          "recovery_cost_usd": 40.76433905162219,
+          "saving_after_resource_cost_usd": 7.153204529413594,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 2.5383743737713056,
+            "capacity_25pct_offer": -2.625824985630345
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 24.425676502852866,
+          "event_only_saving_usd": 60.19250108078336,
+          "recovery_cost_usd": 35.76682457793049,
+          "saving_after_resource_cost_usd": 14.625676502852864,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 10.010846347210574,
+            "capacity_25pct_offer": 4.846646987808924
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 4.119836819021771,
+      "pwl_loss_balancing_effect_on_saving_usd": 4.477904956057955
+    },
+    {
+      "outage": 7,
+      "branch_buses": [
+        8,
+        9
+      ],
+      "topology": "line_8_9_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 66684.93183335829,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 67266.98949111032,
+          "loss_mwh": 92.6604680438536
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 66667.85436642004,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 67242.79255596013,
+          "loss_mwh": 92.49179716380313
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 17.077466938236284,
+          "event_only_saving_usd": 60.29659900379295,
+          "recovery_cost_usd": 43.219132065556664,
+          "saving_after_resource_cost_usd": 7.277466938236282,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 2.662636782593993,
+            "capacity_25pct_offer": -2.5015625768076575
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 24.19693515018264,
+          "event_only_saving_usd": 62.79417345188335,
+          "recovery_cost_usd": 38.59723830170071,
+          "saving_after_resource_cost_usd": 14.396935150182637,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 9.782104994540347,
+            "capacity_25pct_offer": 4.617905635138698
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 4.244099227844458,
+      "pwl_loss_balancing_effect_on_saving_usd": 4.2491636033877285
+    },
+    {
+      "outage": 8,
+      "branch_buses": [
+        9,
+        4
+      ],
+      "topology": "line_9_4_out",
+      "slots_per_role": 108,
+      "roles": {
+        "no_event": {
+          "native_dc_usd": 65407.17868836845,
+          "native_ac_usd": 66192.57491948266,
+          "pwl_dc_usd": 65784.0403993563,
+          "pwl_ac_usd": 66707.06081589696,
+          "loss_mwh": 57.835197907418554
+        },
+        "event": {
+          "native_dc_usd": 65394.34532065806,
+          "native_ac_usd": 66179.07060849508,
+          "pwl_dc_usd": 65764.0926278095,
+          "pwl_ac_usd": 66686.4859437202,
+          "loss_mwh": 57.828736041865746
+        }
+      },
+      "cost_evaluations": {
+        "native_dc": {
+          "full_horizon_saving_usd": 12.833367710391826,
+          "event_only_saving_usd": 54.038870819509725,
+          "recovery_cost_usd": 41.2055031091179,
+          "saving_after_resource_cost_usd": 3.0333677103918237,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -1.581462445250465,
+            "capacity_25pct_offer": -6.745661804652116
+          }
+        },
+        "native_ac": {
+          "full_horizon_saving_usd": 13.504310987587019,
+          "event_only_saving_usd": 55.920415778259326,
+          "recovery_cost_usd": 42.41610479067231,
+          "saving_after_resource_cost_usd": 3.704310987587016,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": -0.9105191680552727,
+            "capacity_25pct_offer": -6.074718527456923
+          }
+        },
+        "pwl_dc": {
+          "full_horizon_saving_usd": 19.94777154679491,
+          "event_only_saving_usd": 56.2303965770144,
+          "recovery_cost_usd": 36.28262503021949,
+          "saving_after_resource_cost_usd": 10.147771546794909,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 5.53294139115262,
+            "capacity_25pct_offer": 0.3687420317509691
+          }
+        },
+        "pwl_ac": {
+          "full_horizon_saving_usd": 20.57487217676328,
+          "event_only_saving_usd": 58.27579493787346,
+          "recovery_cost_usd": 37.70092276111018,
+          "saving_after_resource_cost_usd": 10.774872176763276,
+          "net_after_resource_and_payment_usd": {
+            "fixed_10pct_request": 6.160042021120987,
+            "capacity_25pct_offer": 0.9958426617193368
+          }
+        }
+      },
+      "native_loss_balancing_effect_on_saving_usd": 0.6709432771951924,
+      "pwl_loss_balancing_effect_on_saving_usd": 0.6271006299683677
+    }
+  ],
+  "verification": {
+    "original_frozen_input_and_output_hashes_match": true,
+    "all_input_bytes_unchanged_after_calculation": true,
+    "maximum_nonreference_pg_deviation_mw": 1.4210854715202004e-14,
+    "maximum_lossless_dispatch_balance_error_mw": 0.0,
+    "maximum_loss_vs_branch_balance_error_mw": 2.819939126652571e-08,
+    "maximum_native_slack_analytical_cost_error_usd_per_hour": 3.694822225952521e-13
+  },
+  "source_sha256": {
+    "experiments/exp39_full_horizon_ac/results/input_freeze.json": "feee94454f4f9035319e1ff8638cac6febfd06126702a8ca7b244611967a8a0c",
+    "experiments/exp39_full_horizon_ac/results/summary.json": "c80f89cef4788226e9a537f55affe23fda0a4fd5f83343174765243f05d29271",
+    "experiments/exp39_full_horizon_ac/results/independent_verification.json": "111cbc7d622f27b9c36613eb89355016b12196bdcf5a270534fd621ffe4eefb0",
+    "experiments/exp39_full_horizon_ac/results/ac_cell_results.csv": "ef55c199dacffbd2c20c3241c9b2e69238acef76ec8e1bf2302188616d65e229",
+    "experiments/exp39_full_horizon_ac/results/ac_witnesses.npz": "d2ea84a6df22c0722cd1bc331d11b2db6f9dab71d1d9d262430f6bca89c98604",
+    "experiments/exp39_full_horizon_ac/results/frozen_electrical_inputs.npz": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17",
+    "experiments/exp33_spatial_contract/results/closing_joint/strict_closed_contract_results.csv": "f64fbd729a0f93875cacacb06f4257fe93bf4b7a5a0622b921921a25c3031378",
+    "experiments/exp37_capacity_quotation/results/closing_joint/strict_closed_contract_results.csv": "41efd177fe4304191ddc481e78cd9ebafa4fe7a2d509a114b5787eaef8757b93",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+    "code/src/aicdr/optimization.py": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+    "experiments/exp33_spatial_contract/network.py": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+    "experiments/exp39_full_horizon_ac/run.py": "d2343a4c692883ad849b4ccb51389746da73c271104ce0e6b29f02bf36873b05"
+  },
+  "diagnostic_source_sha256": "a8d49b6a57d0b257c8d2601290790ef36fdc255a3208937a5459d577094ac241"
+}

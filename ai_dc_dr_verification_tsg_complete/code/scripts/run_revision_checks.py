@@ -7,10 +7,52 @@ interpreter and resolves the project independently of the caller's cwd.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+
+
+def _source_hashes(root: Path) -> dict[str, str]:
+    # Load through the same explicitly configured source root as pytest.
+    sys.path.insert(0, str(root / "code/src"))
+    from aicdr.nov29_release import test_source_hashes
+    return test_source_hashes(root)
+
+
+def run_current_tests(root: Path, environment: dict[str, str]) -> int:
+    """Persist actual output and the exact source bytes tested in this run."""
+    output = root / "reports/reproducibility"
+    output.mkdir(parents=True, exist_ok=True)
+    log_path = output / "nov29_pytest.log"
+    command = [sys.executable, "-m", "pytest", "-q", "tests", "code/tests"]
+    before = _source_hashes(root)
+    started = datetime.now(timezone.utc).isoformat()
+    with log_path.open("w") as log:
+        process = subprocess.Popen(command, cwd=root, env=environment,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   text=True, bufsize=1)
+        assert process.stdout is not None
+        for line in process.stdout:
+            print(line, end="", flush=True)
+            log.write(line)
+            log.flush()
+        returncode = process.wait()
+    after = _source_hashes(root)
+    manifest = dict(command=command, cwd=str(root), started_at_utc=started,
+                    completed_at_utc=datetime.now(timezone.utc).isoformat(),
+                    returncode=returncode, log_sha256=hashlib.sha256(log_path.read_bytes()).hexdigest(),
+                    source_sha256=before, source_unchanged_during_tests=before == after,
+                    source_changes=sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k)),
+                    test_roots=["tests", "code/tests"], numerical_threads=1)
+    (output / "nov29_pytest_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    if before != after and returncode == 0:
+        print("Source changed during pytest; rerun against the final source bytes.", flush=True)
+        return 1
+    return returncode
 
 
 def main() -> int:
@@ -43,11 +85,12 @@ def main() -> int:
                        cwd=project_root, env=environment, check=True)
         if not args.audit_only:
             print("Running current regression tests with one numerical thread.", flush=True)
-            subprocess.run([sys.executable, "-m", "pytest", "-q", "tests", "code/tests"],
-                           cwd=project_root, env=environment, check=True)
+            code = run_current_tests(project_root, environment)
+            if code:
+                return code
         if not args.tests_only:
             print("Auditing current saved evidence and documentation.", flush=True)
-            subprocess.run([sys.executable, "-m", "aicdr.revision_release", "--root", str(project_root), "--strict"],
+            subprocess.run([sys.executable, "-m", "aicdr.nov29_release", "--root", str(project_root), "--strict"],
                            cwd=project_root, env=environment, check=True)
     except subprocess.CalledProcessError as error:
         return int(error.returncode)

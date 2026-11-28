@@ -1,67 +1,35 @@
-# Implementation and executable interfaces
+# Implementation and verification interfaces
 
-Reusable code is under `code/src/aicdr/`; experiment-specific orchestration
-and immutable protocols are beside their evidence in `experiments/`. Current
-scientific stages are Exp33–36. `run_all.py` and `pipeline.py` retain the older
-Exp1–32 aggregate orchestration and do not dispatch the current experiments. Its audit-only entry now delegates to the current saved-evidence audit.
+Reusable modules are in `code/src/aicdr/`; each experiment owns its orchestration and protocols. Current evidence spans Exp33–40. The [experiment guide](../experiments/README.md) holds reconstruction commands, and [project structure](../PROJECT_STRUCTURE.md) identifies authoritative outputs.
 
-## Current implementation
-
-| Component | Responsibility |
+| Module | Responsibility |
 |---|---|
-| `calibration_contract.py` | Corrected source-frame construction, issuer manifests, causal submission forecasts, and declaration binding |
-| `verification_rebuild.py` | Paired task replay, credit metrics, finite risk fitting, and confidence intervals |
-| `state_conditioned.py` | Conditional running-service and pending-work curves using allowed gate observations |
-| `spatial_contract.py` | Exact task destination/start decisions, full reservation occupancy, transmission constraints, original false-credit disjunctions, and same-profile network rows |
-| `optimization.py` | Shared DC dispatch and complete finite non-islanding N−1 factors |
-| `revision_release.py` | Current saved-evidence/code/documentation audit; scientific results have separate status fields |
-| `data.py` | Historical aggregate preprocessing plus corrected minute conversion and default rejection of incompatible cached schemas |
+| `calibration_contract.py` | Source units, causal submission forecasts, authenticated declarations and issuer binding |
+| `verification_rebuild.py` | Paired replay, credit metrics, finite validation-risk fitting and paired intervals |
+| `state_conditioned.py` | Original conditional workload curves and gate-observation interface |
+| `nov29_conditional_queue.py` | Joint duration–power laws, survival conditioning, coupled FCFS prediction and exact marginal service curves |
+| `nov29_credit_calibration.py` | Exact positive-part credit graph and fractional overlap objective; records solver certification status |
+| `spatial_contract.py` | Integer task destinations/starts, uninterrupted resource occupancy, exact original credit risk, network rows and quantity optimization |
+| `nov29_contract.py` | Accuracy-variance exclusion and physical service-capacity bounds under fixed contracts |
+| `nov29_value_contract.py` | Native quadratic cost envelopes, exact payout constraints, feasible economic quantities and global quotation upper bounds |
+| `optimization.py` | Shared DC dispatch and finite non-islanding N−1 factors |
+| `nov29_release.py` | Current saved-evidence, manuscript/source and scientific-outcome audit |
+| `revision_release.py` | Retained November 27 audit foundation, imported by the current auditor |
+| `data.py` | Historical aggregate loader with corrected minute conversion and explicit legacy-cache handling |
 
-The spatial optimizer uses one integer destination/start choice per task. Its
-resource reservation can cover the complete declared allocation, independently
-of the finite runtime/power scenarios used for credit. The fixed baseline's
-accuracy is checked separately from event execution. Experiment 33's drivers
-freeze plans before opening measurement labels, and its settlement audit
-preserves all original uncapped metrics.
+Exp40 owns `native_network.py` for native quadratic preventive dispatch and its primal/dual certificates. Its `ac_native/` adapter consumes the newly frozen generation plans and reuses the unchanged full-horizon physical solver. The original ten-segment dispatcher remains available for the earlier piecewise-linear ledgers. New cost certificates, observed contract margins and aggregate forecast accuracy retain separate output fields.
 
 ## Current checks
 
 From the project root:
 
 ```bash
-python -m pip install -r requirements.txt pytest
-PYTHONPATH=code/src:vendor python -m aicdr.revision_release --root .
 python code/scripts/run_revision_checks.py
+python code/scripts/run_revision_checks.py --audit-only
 ```
 
-The helper resolves the repository from its own location, uses the invoking
-Python interpreter for both `pytest` and the audit, and clamps numerical
-backends to one thread. It runs `tests/` and `code/tests/`, not the vendored
-package test suites. It does not reconstruct experiments. The audit's
-`--strict` mode fails on code/data/documentation-integrity failures while
-preserving separate scientific outcome reporting.
+The helper restores lossless generated inputs, uses the invoking interpreter, limits numerical backends to one thread, and runs the maintained `tests/` and `code/tests/` roots. Its current auditor is `aicdr.nov29_release`. Direct invocation and outcome semantics are described in the [project README](../README.md).
 
-`code/scripts/download_public_inputs.py` restores public CSVs and verifies
-their recorded transport hashes. See `DATA.md` before interpreting raw DCGM
-counters or running a data reconstruction.
+`download_public_inputs.py` restores and hash-verifies source CSVs; `restore_compact_artifacts.py` restores exact result bytes from per-file gzip archives and checked NPZ bundles. `package_nov29_artifacts.py` packages the frozen Exp37–39 storage extension; `package_exp40_artifacts.py` appends its independent native-cost extension while retaining every earlier archive. Their manifests and unit boundaries are documented in [DATA.md](../DATA.md). Experiment-produced metrics and solver witnesses stay outside `code/`.
 
-## Historical code boundary
-
-Existing runtime, coupling, risk, and aggregate experiment modules remain
-available for their original protocols. Historical commands and numerical
-certificates retain their original evidence scope. The normal workload loader
-requires the corrected schema and minute-unit marker; explicitly labeled
-archive checks can opt in with the Python keyword `allow_legacy=True`.
-Changing that opt-in does not update the underlying historical quantities.
-
-Generated scientific output belongs to experiment result directories, not to
-`code/`. Core tests are under `code/tests/`; additional independent formulation,
-settlement, unit, and archive-invariant tests are under `tests/`.
-
-### Compact artifact restoration
-
-Large generated CSVs are stored losslessly as `.csv.gz` with both byte hashes
-in `artifacts/compact_results.json`. From the project root, run
-`python code/scripts/restore_compact_artifacts.py` before direct readers.
-The combined revision-check helper and CI restore and verify these files
-automatically; all experiment paths and original file contents stay unchanged.
+Historical aggregate modules and `run_all.py` retain their Exp1–32 scope. Tests that intentionally read older workload caches explicitly opt into `allow_legacy=True`. Their checks preserve archive semantics rather than updating the underlying measurements.

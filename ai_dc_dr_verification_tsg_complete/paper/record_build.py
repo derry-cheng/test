@@ -51,17 +51,35 @@ def main() -> None:
     if not 150 <= words <= 200 or not 30 <= len(citations) <= 35:
         raise RuntimeError(f"Abstract/reference counts require review: {words}/{len(citations)}")
     def version(command):
-        return subprocess.check_output(command, text=True).splitlines()[0]
+        return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT).splitlines()[0]
+    font_process = subprocess.run(["pdffonts", str(pdf)], text=True,
+                                  capture_output=True, check=True)
+    font_rows = [line.split() for line in font_process.stdout.splitlines()[2:] if line.strip()]
+    all_fonts_embedded = bool(font_rows) and all(row[-5] == "yes" for row in font_rows)
+    if not all_fonts_embedded or font_process.stderr.strip():
+        raise RuntimeError("PDF font embedding/type validation failed: " + font_process.stderr.strip())
+    external_fonts = []
+    for name in ("ps2pk35.map", "utmr8a.pfb", "utmb8a.pfb", "utmri8a.pfb", "utmbi8a.pfb"):
+        resolved = Path(subprocess.check_output(["kpsewhich", name], text=True).strip())
+        external_fonts.append({"name": name, "resolved_path": str(resolved),
+            "sha256": hashlib.sha256(resolved.read_bytes()).hexdigest()})
     manifest = {
         "built_utc": datetime.now(timezone.utc).isoformat(),
         "pdf": {**record(pdf), "pages": len(reader.pages)},
         "inputs": [record(p) for p in sorted(inputs)],
         "toolchain": {"pdflatex": version(["pdflatex", "--version"]),
                       "bibtex": version(["bibtex", "--version"]),
+                      "pdftoppm": version(["pdftoppm", "-v"]),
+                      "result_figure_backend": "Matplotlib PGF with pdfLaTeX and embedded Times-compatible Type 1 fonts",
                       "class": "IEEEtran journal 10pt"},
+        "fonts": {"all_embedded": all_fonts_embedded,
+                  "font_count": len(font_rows),
+                  "type_warnings": font_process.stderr.strip(),
+                  "font_names": [row[0] for row in font_rows],
+                  "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/reproducibility/nov27_visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/reproducibility/nov29_visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

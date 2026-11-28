@@ -1,0 +1,288 @@
+{
+  "selected": "ConditionalQueue14",
+  "validation": {
+    "EmpiricalQueue14": {
+      "mae_mw": 5.449495037412845e-05,
+      "rmse_mw": 0.00013247923605577306,
+      "nrmse": 0.07139462222111281,
+      "false_credit_mwh": 0.0004153890595953814,
+      "under_credit_mwh": 0.00655996458829306,
+      "paid_credit_mwh": 0.00399057458566251,
+      "true_response_mwh": 0.010135150114360189,
+      "overlap_mwh": 0.0035751855260671285,
+      "precision": 0.8959074562626126,
+      "recall": 0.35275111722337055,
+      "f1": 0.5061949885036884,
+      "zero_credit_pair": 0,
+      "mean_no_event_mw": 0.0018555912467115249
+    },
+    "ResidualQueue14": {
+      "mae_mw": 0.00011083203580297847,
+      "rmse_mw": 0.00024112814029979678,
+      "nrmse": 0.12994679767277603,
+      "false_credit_mwh": 0.012121830575005151,
+      "under_credit_mwh": 0.0020646700077760916,
+      "paid_credit_mwh": 0.020192310681589252,
+      "true_response_mwh": 0.010135150114360189,
+      "overlap_mwh": 0.008070480106584097,
+      "precision": 0.3996808603951662,
+      "recall": 0.7962861936449542,
+      "f1": 0.5322226058346432,
+      "zero_credit_pair": 0,
+      "mean_no_event_mw": 0.0018555912467115249
+    },
+    "ConditionalQueue14": {
+      "mae_mw": 3.632433523641456e-05,
+      "rmse_mw": 7.526491500487122e-05,
+      "nrmse": 0.04056115005837387,
+      "false_credit_mwh": 0.0028378746328285103,
+      "under_credit_mwh": 0.0018116402774325533,
+      "paid_credit_mwh": 0.011161384469756147,
+      "true_response_mwh": 0.010135150114360189,
+      "overlap_mwh": 0.008323509836927635,
+      "precision": 0.745741700725545,
+      "recall": 0.8212517568076574,
+      "f1": 0.7816773948880477,
+      "zero_credit_pair": 0,
+      "mean_no_event_mw": 0.0018555912467115249
+    },
+    "ConditionalQueue28": {
+      "mae_mw": 5.594743050900415e-05,
+      "rmse_mw": 0.00011671748024052526,
+      "nrmse": 0.06290042618349906,
+      "false_credit_mwh": 0.005589013909802555,
+      "under_credit_mwh": 0.001572257195349977,
+      "paid_credit_mwh": 0.014151906828812767,
+      "true_response_mwh": 0.010135150114360189,
+      "overlap_mwh": 0.008562892919010212,
+      "precision": 0.6050699048962416,
+      "recall": 0.8448708526652908,
+      "f1": 0.7051404325394991,
+      "zero_credit_pair": 0,
+      "mean_no_event_mw": 0.0018555912467115249
+    }
+  },
+  "basis_names": [
+    "EmpiricalQueue14",
+    "ResidualQueue14",
+    "ConditionalQueue14",
+    "ZeroPending"
+  ],
+  "fits": {
+    "SettlementProjection": {
+      "weights": [
+        0.04975718116659113,
+        0.0,
+        0.9502428188334089,
+        0.0
+      ],
+      "objective": 0.0016357160755002204,
+      "calibration_mean_false_mwh": 0.0001635838836627387,
+      "calibration_tail_false_mwh": 0.0005122633073476336,
+      "total_budget": null,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 16,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "SettlementMean": {
+      "weights": [
+        0.21731788074466268,
+        2.5486393079883237e-17,
+        0.7826821192553373,
+        6.940603786663765e-17
+      ],
+      "objective": 0.0017433468493863093,
+      "calibration_mean_false_mwh": 0.0001226879127470545,
+      "calibration_tail_false_mwh": 0.0004011971561299531,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 13,
+      "maximum_violation_mwh": 4.607859233063394e-19,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "SettlementJoint": {
+      "weights": [
+        0.24389715947162646,
+        3.7471974827441216e-17,
+        0.7561028405283735,
+        4.5049507714016524e-17
+      ],
+      "objective": 0.0017802008507264583,
+      "calibration_mean_false_mwh": 0.00011711340906996688,
+      "calibration_tail_false_mwh": 0.0003841974805107249,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": 0.00038419748051072514,
+      "solver_success": true,
+      "iterations": 12,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "SettlementCommonMean": {
+      "weights": [
+        0.04975718116659113,
+        0.0,
+        0.9502428188334089,
+        0.0
+      ],
+      "objective": 0.0016357160755002204,
+      "calibration_mean_false_mwh": 0.0001635838836627387,
+      "calibration_tail_false_mwh": 0.0005122633073476336,
+      "total_budget": 0.0006317678702642926,
+      "tail_budget": null,
+      "solver_success": true,
+      "iterations": 16,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "SettlementCommonJoint": {
+      "weights": [
+        0.04975718116658999,
+        4.564845963198931e-18,
+        0.95024281883341,
+        0.0
+      ],
+      "objective": 0.0016357160755002204,
+      "calibration_mean_false_mwh": 0.00016358388366273876,
+      "calibration_tail_false_mwh": 0.0005122633073476339,
+      "total_budget": 0.0006317678702642926,
+      "tail_budget": 0.0024622820698500985,
+      "solver_success": true,
+      "iterations": 16,
+      "maximum_violation_mwh": 0.0,
+      "guarantee": "constraints checked on the finite calibration scenarios only"
+    },
+    "SettlementF1": {
+      "success": true,
+      "weights": [
+        0.04315983507832689,
+        0.0,
+        0.9568401649216731,
+        0.0
+      ],
+      "calibration_f1": 0.7819900237851096,
+      "calibration_mean_false_mwh": 0.00016537900819137895,
+      "calibration_tail_false_mwh": 0.0005167257675534139,
+      "total_budget": null,
+      "tail_budget": null,
+      "iterations": [
+        {
+          "iteration": 0,
+          "f1": 0.6949085244867976,
+          "dinkelbach_residual": 36.714494675198154,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -36.714494675198104
+        },
+        {
+          "iteration": 1,
+          "f1": 0.7816773948880477,
+          "dinkelbach_residual": 3.9833691877987327,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -19.165596898570353
+        },
+        {
+          "iteration": 2,
+          "f1": 0.7819900237851096,
+          "dinkelbach_residual": 0.014143537934188544,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -17.092080830929014
+        },
+        {
+          "iteration": 3,
+          "f1": 0.7819900237851096,
+          "dinkelbach_residual": 0.0,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -17.084767548973716
+        }
+      ],
+      "elapsed_seconds": 0.036675202999958856,
+      "binary_variables": 0,
+      "variables": 1061,
+      "maximum_constraint_violation_scaled": 8.881784197001252e-16,
+      "maximum_positive_part_error_scaled": 3.7470027081099033e-16,
+      "claim": "Global finite-validation F1 optimum within the logged MILP gaps; no out-of-sample optimality claim."
+    },
+    "SettlementF1Mean": {
+      "success": true,
+      "weights": [
+        0.21731788074463929,
+        0.0,
+        0.7826821192553607,
+        0.0
+      ],
+      "calibration_f1": 0.7741371321036533,
+      "calibration_mean_false_mwh": 0.00012268791274705853,
+      "calibration_tail_false_mwh": 0.0004011971561299663,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": null,
+      "iterations": [
+        {
+          "iteration": 0,
+          "f1": 0.7741371321036533,
+          "dinkelbach_residual": 32.93842939649091,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -32.93842939649088
+        },
+        {
+          "iteration": 1,
+          "f1": 0.7741371321036533,
+          "dinkelbach_residual": 0.0,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -16.91319908277315
+        }
+      ],
+      "elapsed_seconds": 0.021275034999916898,
+      "binary_variables": 0,
+      "variables": 1061,
+      "maximum_constraint_violation_scaled": 1.2878587085651816e-13,
+      "maximum_positive_part_error_scaled": 4.3021142204224816e-16,
+      "claim": "Global finite-validation F1 optimum within the logged MILP gaps; no out-of-sample optimality claim."
+    },
+    "SettlementF1Joint": {
+      "success": true,
+      "weights": [
+        0.24389715947160778,
+        0.0,
+        0.7561028405283922,
+        0.0
+      ],
+      "calibration_f1": 0.7713102287619398,
+      "calibration_mean_false_mwh": 0.00011711340906996962,
+      "calibration_tail_false_mwh": 0.00038419748051073474,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": 0.00038419748051072514,
+      "iterations": [
+        {
+          "iteration": 0,
+          "f1": 0.7713102287619398,
+          "dinkelbach_residual": 32.50125166802852,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -32.50125166802849
+        },
+        {
+          "iteration": 1,
+          "f1": 0.7713102287619398,
+          "dinkelbach_residual": 0.0,
+          "mip_gap": 0.0,
+          "nodes": 0,
+          "solver_objective": -16.85143744258902
+        }
+      ],
+      "elapsed_seconds": 0.017860139000049458,
+      "binary_variables": 0,
+      "variables": 1061,
+      "maximum_constraint_violation_scaled": 2.531308496145357e-14,
+      "maximum_positive_part_error_scaled": 5.828670879282072e-16,
+      "claim": "Global finite-validation F1 optimum within the logged MILP gaps; no out-of-sample optimality claim."
+    }
+  }
+}

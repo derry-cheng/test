@@ -1,0 +1,1229 @@
+{
+  "finalized_at_utc": "2026-11-28T17:23:18.420336+00:00",
+  "scope": "Retrospective finalization after all native-cost planning, AC verification, fixed-rule quotations and actual scoring. Original forty actual outcomes were independently inspected before the eight additional quotations were finalized; their function used only planning inputs.",
+  "capture_after_execution": true,
+  "preregistration": false,
+  "original_frozen_files_unchanged": true,
+  "code_records": [
+    {
+      "path": "code/scripts/package_exp40_artifacts.py",
+      "sha256": "35ef44ddd993201630352583aa9380c014953f193fda2423ce997a5a4bfb3001",
+      "bytes": 3127
+    },
+    {
+      "path": "code/src/aicdr/ac_common_domain.py",
+      "sha256": "966708656f6dd7d71d2eaa4794785f2605fbf85ebc923c85d9967936afd00d14",
+      "bytes": 30919
+    },
+    {
+      "path": "code/src/aicdr/nov29_value_contract.py",
+      "sha256": "b86015fc99d70380608925ff0887cef05a7090dd4da1551ac4951366237fbc7f",
+      "bytes": 13001
+    },
+    {
+      "path": "code/src/aicdr/optimization.py",
+      "sha256": "9aae1bc5c643474f452f046766265c9f72dc86d440c4d9f550153e6c67291e8a",
+      "bytes": 73347
+    },
+    {
+      "path": "code/src/aicdr/spatial_contract.py",
+      "sha256": "9af4986086ade1a2e90626c9674322aa3ad2f68ff53d59f2f84175f50185c204",
+      "bytes": 26451
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/network.py",
+      "sha256": "0363e3ebe37bea937ec6aa30df7e0c3037ee50321618f4185af9753e4d003b91",
+      "bytes": 7165
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/run.py",
+      "sha256": "2667a990baba769d1b5c1c272a0619457164494f60bf27cf3847758845c4722f",
+      "bytes": 28487
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/run_variant.py",
+      "sha256": "efb907bac2ed57e1c4774a534a9c40f4eaf10c74a1f4fc37afa795a3e8a34127",
+      "bytes": 16485
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/settlement_admission.py",
+      "sha256": "1617f435e725ba8480bcdca2b6e96c0221455c96d5e4bffc27fab2e81d054830",
+      "bytes": 10694
+    },
+    {
+      "path": "experiments/exp36_current_ac/reactive_recourse.py",
+      "sha256": "03c78214a87532a63a7d530c0df64e946d5eb17115f012f368657f5a8c6133b4",
+      "bytes": 12799
+    },
+    {
+      "path": "experiments/exp36_current_ac/run.py",
+      "sha256": "51ed129367d33065915cf798cf91b348e7eaa7b32792090fffaf3e37d50093ba",
+      "bytes": 26513
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/run.py",
+      "sha256": "bb4ab694872bc708a654fb2be826d40bc9c3862b21f308a68d9cada9cb867d39",
+      "bytes": 16864
+    },
+    {
+      "path": "experiments/exp37_capacity_quotation/run_queue_interface.py",
+      "sha256": "a14845e8a86ad663e9653550a45df1b37c8b13440f04c3dedc9993e1346a7d11",
+      "bytes": 6471
+    },
+    {
+      "path": "experiments/exp39_full_horizon_ac/run.py",
+      "sha256": "d2343a4c692883ad849b4ccb51389746da73c271104ce0e6b29f02bf36873b05",
+      "bytes": 20078
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/extend_offer_values.py",
+      "sha256": "aa5138090eda6b9dba6dd385fbab4244d3ada489b0ce0b307ae224cb25d797b1",
+      "bytes": 13655
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/run.py",
+      "sha256": "6e5d564651ad3cd8d2769a34541dad684a1ec6a4f88e3520bf48dad825c89648",
+      "bytes": 16841
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/export_planning_ac.py",
+      "sha256": "d179042eed8d62f0a28a75bc06de1638c8b45eaddbbe7becd5193c370bc08bb6",
+      "bytes": 6777
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/finalize_evidence.py",
+      "sha256": "cdb69b60534cce8a6616676c2b3a92e7c214b137bf65687697dc76e451d32fe4",
+      "bytes": 3980
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/finalize_score.py",
+      "sha256": "5916c2d6250eb3a58f1df2d8970ee2e930f07ebeefce59c3207991ba31c9227b",
+      "bytes": 6800
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/freeze_ac_quotes.py",
+      "sha256": "83adc2ee0c1bc9e4132170b80d735316afed2756978e8b60262555895562a467",
+      "bytes": 4604
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/native_network.py",
+      "sha256": "04f459e20ad538b6d437ab00627cd3d6a157f76cb725bb15455c30888a208aac",
+      "bytes": 7049
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/run.py",
+      "sha256": "2d63329702894f6515cc67fd4e01744316481a675b1b151c512c002bceee58b5",
+      "bytes": 10924
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/score.py",
+      "sha256": "b0e605c71e2875f674728c5b459831ce4975ce995bf15000110ffd5eaa2780cb",
+      "bytes": 16331
+    },
+    {
+      "path": "reports/reproducibility/audit_exp40_ac.py",
+      "sha256": "f99125fe6e09095145abc1b61fdfa89a2c583407aad4572e9e343f70c7ecf45a",
+      "bytes": 14609
+    },
+    {
+      "path": "reports/reproducibility/audit_exp40_native_value.py",
+      "sha256": "ca5a121c016ac3bdbacbfd6e36bf1a26ba8de43412803ca608fdd21e75723854",
+      "bytes": 16675
+    },
+    {
+      "path": "reports/reproducibility/audit_exp40_scoring.py",
+      "sha256": "23b0ce59a3583114d0877142e615f6075b8cdccb086f01cf9ebc25266472de39",
+      "bytes": 12508
+    },
+    {
+      "path": "tests/test_nov29_value_contract.py",
+      "sha256": "3d85aab75eebf2660254ad243cd41f1373ef418cd0ebcf60287cbbe7fa0c8cd6",
+      "bytes": 1744
+    },
+    {
+      "path": "vendor/pypower/runopf.py",
+      "sha256": "f7c26a447aa8fb015c48fdcc40aea7e17bac76426da9690ba9dedaacdd0ad61c",
+      "bytes": 1349
+    },
+    {
+      "path": "vendor/pypower/runpf.py",
+      "sha256": "3367a51438e79eb601d4bf79891cea1fa7bd184532a3280f4bc918ec20ec7229",
+      "bytes": 13774
+    }
+  ],
+  "input_records": [
+    {
+      "path": "artifacts/compact_results.json",
+      "sha256": "e1636298c39594362ca1dd4b34d419c6b1d982e2b7fda1389fa1321f1419bff7",
+      "bytes": 160341
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_core/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json",
+      "sha256": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+      "bytes": 7731
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_joint/all_cohort_jobs.csv",
+      "sha256": "1ff7bee9c06936ecac858c8049c19d448d4226ee9c1cbf3a2cbde4cdfd2bbe30",
+      "bytes": 6463
+    },
+    {
+      "path": "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json",
+      "sha256": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+      "bytes": 7732
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/scoring_labels.csv",
+      "sha256": "b20d5d84ca866d313306132ed38e2a6fc93d008ac498d17b0cd21cae827d7479",
+      "bytes": 14087767
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/online_v3/training_scenarios.json",
+      "sha256": "67a95632435167aefe78cc39958b47353da0c9f94a7234950fb67dfb435b1d7c",
+      "bytes": 851
+    },
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/pending_job_curves.csv",
+      "sha256": "0452533289a87af55febdd381fe7e601fb877135f33f4bf7bd182c8bff6abb95",
+      "bytes": 18035390
+    },
+    {
+      "path": "experiments/exp36_current_ac/protocol.json",
+      "sha256": "7bf683084dec5cdd43bd9f737e922b7de1b51c008a87e72c17e77de80433e5b4",
+      "bytes": 3744
+    },
+    {
+      "path": "experiments/exp36_current_ac/reactive_protocol.json",
+      "sha256": "20923dba453fa3777d460bbb4e206140e6d5a79308f1873bf6fe27505ae4cbf7",
+      "bytes": 2111
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window14/pending_job_curves.csv",
+      "sha256": "3e6fd77028bce37a8bfe73bfcf162e1f9043553ea3687fbecf1f7a243e62bfc0",
+      "bytes": 17991390
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/service_curves/window28/pending_job_curves.csv",
+      "sha256": "d74dfa5a10ff549f43f042e3dcc360b8ac072b59e6e21f665dcaba339231734f",
+      "bytes": 17960046
+    }
+  ],
+  "protocol_records": [
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/exposure_scope.json",
+      "sha256": "078aa73897ee6008b32bb2fc365e0e183dd838d89c9f3f74028c734cabbbbd82",
+      "bytes": 1285
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/protocol.json",
+      "sha256": "47f55a03a0d3b316528e5f6d1b9bee098ec012051ec64b2cbad30853adf637ab",
+      "bytes": 1305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/protocol.json",
+      "sha256": "a3add867b3b9c27f434fef16ce7cc79b04a8584078c2183f99dbe5ee322a71ea",
+      "bytes": 2274
+    }
+  ],
+  "output_records": [
+    {
+      "path": "artifacts/nov29/exp40_npz.tar.gz",
+      "sha256": "8f99a1128ad873bd7b2cfb458cd6343bfb96ddd183048edcddb8fb7dc2150689",
+      "bytes": 380568
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/all_offer_fixed_topology_values.csv",
+      "sha256": "114f9bc8ef77be250c0ca801dcad02ee7f1724d7f963860fe02508210e4616db",
+      "bytes": 90293
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/all_offer_worst_topology_values.csv",
+      "sha256": "6c850f83f53b16c32e3098525aa3c5752cfe02db7e320b0dca4bc53de7d41dc7",
+      "bytes": 14998
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/byte_identity_bridge.csv",
+      "sha256": "6f49c5f75a0c6ceb899dcbc6bf0a6f6a9f203a1e911b4d25cac0cc6a72f320bd",
+      "bytes": 13609
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/independent_offer_bridge.json",
+      "sha256": "d777ea9ae60a6a676351cbb3cd8f2ef785cdc66c14be88de866ac33808ee85d8",
+      "bytes": 27653
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_fixed_and_half.csv",
+      "sha256": "f19fd5b78c4d6c51d634ff1e2552de0e423a56525df64f7603123604e078d82d",
+      "bytes": 1004
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_worst_topology_slots.csv",
+      "sha256": "2abfef17092b1ce1594ede9d138a7d64c2bfb2aad49346e3bf0961ccd4e0b9c5",
+      "bytes": 42056
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_cell_results.csv",
+      "sha256": "127770f8cac76e0c116b3f11caf03d901044bc82e682077ba6d933cba13273ec",
+      "bytes": 33848152
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/ac_witnesses.npz",
+      "sha256": "85a0559a134bf48d1db3fd976c2fcf1a3d8f0186da0b3a49019cdf29d75e75ad",
+      "bytes": 546944
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/common_domain_manifest.csv",
+      "sha256": "24c042b07e5d3420d598d64b29cbf8e09df19e95f0098152aae20877216627a9",
+      "bytes": 22225678
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/fixed_topology_values.csv",
+      "sha256": "8738510014c2ba02854de4f6881772062858cde5a2305ba231779c20dac8abdf",
+      "bytes": 63342
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/frozen_electrical_inputs.npz",
+      "sha256": "2247533cc65f3aeeca82fb62b66f214a700494f2574a2d154e87b448f59e1912",
+      "bytes": 638520
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/independent_verification.json",
+      "sha256": "71d3f6bc19bcf4c149246ba614e60858ef7b4ca8f9f8c2f4063852c2de12a06c",
+      "bytes": 277
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/input_freeze.json",
+      "sha256": "96fbc04e36c92d53da4835eba6db222964e0b84fe61da1c61b3558915853dc38",
+      "bytes": 17310
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/parent_manifest.csv",
+      "sha256": "62ed2b8186237d66a67048c02af6a721c744f90174b9c2a3886cdadb62778e6f",
+      "bytes": 10556
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/quotation_bounds.csv",
+      "sha256": "f06d65a30a49feaf593ce6fdb1a7d1d74a979885196bb39741fd6e6895776937",
+      "bytes": 1817
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/solver_attempts.json",
+      "sha256": "97f18ca78f86a9fc9ce73b82b1061e59d54f1c9e32d3c629778567b0f6543262",
+      "bytes": 88075
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/source_dispatch_snapshot.json",
+      "sha256": "4ed3b2af86b573814e4f1abfc35a030e57e4ad05477ee70caffa8da7b4cdf8a0",
+      "bytes": 14214
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/summary.json",
+      "sha256": "5dd7f1735e413ce6abc0234614f2f99e9e181fea2def3628bba1283334990742",
+      "bytes": 1036
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/summary_by_domain.csv",
+      "sha256": "f3bc1ffd56bf81331fda45f73c62b3ce020522b384b8c5ddcfecab911a93089c",
+      "bytes": 3665
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/unique_case_results.csv",
+      "sha256": "695511ee6a7a2cd2e9ef1b4195f7b52c3c5db7c62d3f0aa68da5dc47e7dd8abb",
+      "bytes": 77600
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/valuation_summary.json",
+      "sha256": "26fa3c44dbc32670e6c9dfbef3027f0465e7f3951b24a4d6fb4a1704f42e2c5a",
+      "bytes": 6473
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/protocol.json",
+      "sha256": "0e42b27d64ee487a29eb10a5ef22a3a9a0b03b4b20808cfd0ddd0cc5df1dba84",
+      "bytes": 2202
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_cell_results.csv",
+      "sha256": "374b9897b30aa0951063fa7270f6003881dcc986e9d8a32b03a070b7756fee0e",
+      "bytes": 6795856
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/ac_witnesses.npz",
+      "sha256": "955ef869acaeb8c1d5e597f80f7835f2fdb9f8e18509ee411ccfc2092b9d28e2",
+      "bytes": 127253
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/common_domain_manifest.csv",
+      "sha256": "b7e5b8e6b72b046624ffb88961ee88461577336ff6d71c9bbab7fb1a25162a97",
+      "bytes": 4476622
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/fixed_topology_values.csv",
+      "sha256": "416e1b23b6fd17124f8bb4bb55fc789ee1abbd2d6f90896395b3057c28c66d10",
+      "bytes": 15067
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/frozen_electrical_inputs.npz",
+      "sha256": "60a29416605dd39f508d8125f79ccb19110512e5d834e092519d829413cd8339",
+      "bytes": 148334
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/independent_verification.json",
+      "sha256": "ed2a853c7c0dd3ee31ac13a7bcf19cc94aaac9a7b00eb462cf625a11208602c4",
+      "bytes": 275
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/input_freeze.json",
+      "sha256": "ae9ae7b27ee032e05e34dc324a7e3e04012da09e8275d943d7e740b483ae196f",
+      "bytes": 26094
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/parent_manifest.csv",
+      "sha256": "ef4c44d2fc9905fd7d417cb1e533c566e346a2264ec77b7a2b380915a6444777",
+      "bytes": 2196
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/quotation_bounds.csv",
+      "sha256": "905e2f56514a3a4dbcae1338b936e5653a81a996b79c0ba3a26c960bffa8e305",
+      "bytes": 1357
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/solver_attempts.json",
+      "sha256": "3de26f0f7aac528a6c8fb819da4f835304d7c5d7f6cd2924466ae0a445208f22",
+      "bytes": 20949
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/source_dispatch_snapshot.json",
+      "sha256": "4823e69e1adc62d3c45c1e2a507b08663154aa4c7406c267a7c5e2eb65176602",
+      "bytes": 26658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/summary.json",
+      "sha256": "0d675429bd4057061a6837026d37f6e26e713666ab7f8295a87af08c573e3fe2",
+      "bytes": 1035
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/summary_by_domain.csv",
+      "sha256": "1358f79c7fbc8c8c4de61c69b35c28c2e0db68d9f84dde8aeae916f44908784c",
+      "bytes": 3609
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/unique_case_results.csv",
+      "sha256": "026f8ab7956e42ec3a28936a5bcece1f692b24206af30588ee661789ab82a862",
+      "bytes": 18448
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/valuation_summary.json",
+      "sha256": "cdc9a598f752ba8ce9d6d91c3fafaadbc021555fd5175aafdec4ea7d8d506f30",
+      "bytes": 5086
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+      "sha256": "db4619f60622ce113a076b2fd46f782fd7e40641f72307ae8808205e9c7c2b63",
+      "bytes": 78959
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/final_results/capacity_bounds.csv",
+      "sha256": "a660c99e2b745f747457125d07850a09fdaa30564c4a6ad8e9288c2f02710819",
+      "bytes": 7979
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/final_results/summary.json",
+      "sha256": "837698b3542ef96b13c4924fe910fb5c227ef3f423a8e90792caa2c7278c4949",
+      "bytes": 14317
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/dispatch_inputs_frozen.json",
+      "sha256": "4ed3b2af86b573814e4f1abfc35a030e57e4ad05477ee70caffa8da7b4cdf8a0",
+      "bytes": 14214
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/exposure_scope.json",
+      "sha256": "078aa73897ee6008b32bb2fc365e0e183dd838d89c9f3f74028c734cabbbbd82",
+      "bytes": 1285
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__joint_spatial_risk.npz",
+      "sha256": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735",
+      "bytes": 8760
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_core__temporal_risk.npz",
+      "sha256": "ec270e0b2ab1060f6b9952d6e1287592e52b8de1081ec3b91659b5e318279735",
+      "bytes": 8760
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__joint_spatial_risk.npz",
+      "sha256": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f",
+      "bytes": 8759
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_joint__temporal_risk.npz",
+      "sha256": "22d199ee3924369b17c5c393549a0f4708ecd2d653b4883dac266aa5aea8668f",
+      "bytes": 8759
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__joint_spatial_risk.npz",
+      "sha256": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13",
+      "bytes": 8761
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue14__temporal_risk.npz",
+      "sha256": "564281af4e62433c3011a1fbd722f4c548178cde2a669819b15b0fc5c41f2d13",
+      "bytes": 8761
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__joint_spatial_risk.npz",
+      "sha256": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9",
+      "bytes": 8759
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/inputs/closing_queue28__temporal_risk.npz",
+      "sha256": "6f4a3ca18892bb53e511c5eff04347acedc6fa2ff264f7b11c163e6b115e8fd9",
+      "bytes": 8759
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/protocol.json",
+      "sha256": "47f55a03a0d3b316528e5f6d1b9bee098ec012051ec64b2cbad30853adf637ab",
+      "bytes": 1305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/quotation_results.csv",
+      "sha256": "1819dc7cae038e173cf7f2c788fab7ba0e6cf92d7234a0a797497e8b97991dea",
+      "bytes": 7929
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/planning_ac_quotation/quotes_frozen.json",
+      "sha256": "47a8c970a7dda0a8a0e3074bd06d3181db01ed088542e0e70c3624948d19d5df",
+      "bytes": 5543
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/all_decisions_frozen.json",
+      "sha256": "537964eac5133bb25ee69d7cff4e4e35cc0d067549f5f9d8e8f698daccc229fe",
+      "bytes": 464
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_bounds.csv",
+      "sha256": "431aea3176efbcefd017fc2dd82ae07fcf85430d1f254b018e9f0e55a0dfd08d",
+      "bytes": 2549
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_joint_spatial_risk_feasible.npz",
+      "sha256": "1812128107a7f55bb6e3f33a3c172f6075de4303475f118e85624dd225212c6f",
+      "bytes": 4659
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_joint_spatial_risk_upper.npz",
+      "sha256": "f3a47e87b600171c6cdcae88d4be22d52b571178895f617d816e1b3ad7a821a0",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_temporal_risk_feasible.npz",
+      "sha256": "1a0f7e29c27064f6fd8b907acb60c149d33c595997b29fee6359ef74e5607367",
+      "bytes": 4659
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/capacity_temporal_risk_upper.npz",
+      "sha256": "6c7a1033e318fc203ed2d999f5ef0654ccc7c3243282ee7f57d26029abcfec09",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/decisions_frozen.json",
+      "sha256": "9356b92a3b8bce4206d351d8356187a55ebb010ee80797104c78505c478ee766",
+      "bytes": 2246
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/planning_results.csv",
+      "sha256": "bbaaf13cb0bc5e566659c5a993a9a73ca8034e3626919de0e08d1a8ce9a05212",
+      "bytes": 6185
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/protocol_freeze.json",
+      "sha256": "8628f712026415c1ebf47f2887b5a1d4e01db26bb05f27885ed35f45395dede8",
+      "bytes": 10769
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "8f4c600d087c8e1913cd5bf8c23cd7bc01cb2c9345a84fd083b94afde40dd205",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "af731f26ca04681a41f2ddfc1ae0e2d6d1260504a5f22237d7c84043971e0ad8",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "5b0a73016e724ee2387eb38ec5d8e0c06a2059699f179067f2d91053fac521c6",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "fc112f222923d77b33db476491025d9977e7219f8b30e6093919a4b386b717ae",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "b748f26f1d3ab3a14f8b8f0589a9c3c55f5822cc4063ae6084c7768a6c30a653",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "8f4c600d087c8e1913cd5bf8c23cd7bc01cb2c9345a84fd083b94afde40dd205",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "af731f26ca04681a41f2ddfc1ae0e2d6d1260504a5f22237d7c84043971e0ad8",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "5b0a73016e724ee2387eb38ec5d8e0c06a2059699f179067f2d91053fac521c6",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "fc112f222923d77b33db476491025d9977e7219f8b30e6093919a4b386b717ae",
+      "bytes": 7305
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_bounds.csv",
+      "sha256": "b909c06cfe24d5f99b826fa82752c2d4d77fb4fd3d8942f68ced81131def738a",
+      "bytes": 2473
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_joint_spatial_risk_feasible.npz",
+      "sha256": "fb2609edffda0c33a47e3957f5fb8156cad787b0d7d0698962ac517c53c58cb9",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_joint_spatial_risk_upper.npz",
+      "sha256": "fb2609edffda0c33a47e3957f5fb8156cad787b0d7d0698962ac517c53c58cb9",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_temporal_risk_feasible.npz",
+      "sha256": "3672c187d3ae6290c06894dd9d5e50579e50bb67bc808bb843a04b4f0dc8e480",
+      "bytes": 4653
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/capacity_temporal_risk_upper.npz",
+      "sha256": "d554531bdfb8a9e547b13cca8b4c4808d0dbcb4ab0156db72d08cc2c2e21db6b",
+      "bytes": 4652
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/decisions_frozen.json",
+      "sha256": "989a50a389183ad36491afe0928aaf9d529ada26db1b66102db9f6ebfde73bce",
+      "bytes": 2246
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/planning_results.csv",
+      "sha256": "4ecf446f3bf41f411e08b22c0ace6699a017839141f98250c3fb36ed53bba4ca",
+      "bytes": 6299
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/protocol_freeze.json",
+      "sha256": "4b7290dd6a9aa0393ebccf7b79409d9f040c9be350c11a836df0ea5cf7a44676",
+      "bytes": 10772
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "414b152e80c3d0a02b604ae4c5c02ac7b9c8865045b231a9bfaaa53975c7d580",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "4569face473ee6c4bcae845e0264db73cf419cdec5f7bda0cf2a83d733ab0151",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "505173d53de7411a5751fbbf04e644580a402086254e85514027c9003c6d0e47",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "ae96c539e7e7520c939c7dd71b83822effa8e8d1a5abfcb5ed6f1ce2a9fbe2c4",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "a0b015fb9f8c450d64bbe81a19696c59a251761ede2629b161955b7001e21d27",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "414b152e80c3d0a02b604ae4c5c02ac7b9c8865045b231a9bfaaa53975c7d580",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "4569face473ee6c4bcae845e0264db73cf419cdec5f7bda0cf2a83d733ab0151",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "505173d53de7411a5751fbbf04e644580a402086254e85514027c9003c6d0e47",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "ae96c539e7e7520c939c7dd71b83822effa8e8d1a5abfcb5ed6f1ce2a9fbe2c4",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_bounds.csv",
+      "sha256": "8aca3937b60d8eeb155164ab652a51ee3de645b49be039b16fca2b2c9e495bf0",
+      "bytes": 2564
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_joint_spatial_risk_feasible.npz",
+      "sha256": "b41f1d0a25fe4fe6ec30c0b31f25ec1e5cfc0ee3d3e846d4b6ecee7716672685",
+      "bytes": 4660
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_joint_spatial_risk_upper.npz",
+      "sha256": "f7230bfb6137bf8871e83c5cb8dbd5bc196fa8b8f812fca8704de0a8dd3cb69b",
+      "bytes": 4659
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_temporal_risk_feasible.npz",
+      "sha256": "9997868d90b21273743016eeb9111b576621b01f4ca9b002f56228b71807f1b3",
+      "bytes": 4660
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/capacity_temporal_risk_upper.npz",
+      "sha256": "a88240fb0a428aca0a4ca1f266887ae1cf99f9e80174b3fdefb2344ed4463729",
+      "bytes": 4659
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/decisions_frozen.json",
+      "sha256": "dac152659c68bae8d3a33ee5ad64dd24626a572cfbbc1598ff6ce705ddc4908a",
+      "bytes": 2246
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/planning_results.csv",
+      "sha256": "04830301d2cae164d58712d411b60fc51d430594c18e04d0f73c050f1bf73ccb",
+      "bytes": 6220
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/protocol_freeze.json",
+      "sha256": "aa3fc6d65c5440ee200e39b870687d48611bf81dc2609af38a7d251dd65a9e53",
+      "bytes": 11081
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "fa7dd85f7e0b452efa0cbadb9dbea0163839368a1ff769a544c1ae474a7f8394",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "9a8bca8acf57d666c38e6b950db6c5772f39396ccdecae324aab68f285949f9b",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "5e97acad938e65a57dcdcf3e84e798acb5cad9dd30941bcb92551178b0746536",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "4eb1d4030b332297c69c600c75c564171a9821f9703f762c9b34f3dc17bec63b",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "0cdd32766cb4d5e8816c48dcab666bf8ecbe08456affe8bc77729741227c50cb",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "fa7dd85f7e0b452efa0cbadb9dbea0163839368a1ff769a544c1ae474a7f8394",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "9a8bca8acf57d666c38e6b950db6c5772f39396ccdecae324aab68f285949f9b",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "5e97acad938e65a57dcdcf3e84e798acb5cad9dd30941bcb92551178b0746536",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "4eb1d4030b332297c69c600c75c564171a9821f9703f762c9b34f3dc17bec63b",
+      "bytes": 7306
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_bounds.csv",
+      "sha256": "044cac457475393c80bfec0c8d3c7a966881edababb5f9552107328e707cd13c",
+      "bytes": 2579
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_joint_spatial_risk_feasible.npz",
+      "sha256": "610ea7fb148793207fc23bf630d1f15dbe669e5f8ce66d5dee7442e23fa1e969",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_joint_spatial_risk_upper.npz",
+      "sha256": "7bb3d383a0cfdd99b7abb879a8de227ae294dbd3ece54127eb87af3b213586a0",
+      "bytes": 4657
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_temporal_risk_feasible.npz",
+      "sha256": "74d4a47a5e9193aeeb6becc03760d9748b5b07a4bde67038ea7cd0af587e9907",
+      "bytes": 4658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/capacity_temporal_risk_upper.npz",
+      "sha256": "4df5d01c0c7e512ca53815f2b0602d30d98c0ae0acc03accdb84526ead598ef5",
+      "bytes": 4657
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/decisions_frozen.json",
+      "sha256": "92b9c3fd2d6bd2bb6c396c80842a962204a0ec8d2f12e3641816ca9764caf2fe",
+      "bytes": 2246
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/planning_results.csv",
+      "sha256": "60d579c4888b86c48c5651056201536955de63e1546b72b4b93602dad3aa523e",
+      "bytes": 6223
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/protocol_freeze.json",
+      "sha256": "dc357fcda28e3da040f4df4e5b02d531994429ebe45c696197a416b6e184d6b7",
+      "bytes": 11081
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "3a55f0fe6eadcac603a6cd8a1b1a52dd71c5ee1c4f38f2f9a5baf1f2da362f17",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "8b124a35e6e1bf82fd5cbc90d47438b238709de8040511b18c3eae52cc188ea0",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "0ba73bae76e58353971baf47ce10a53711c6fd2bf12275e4175eb58f7f2d7f0d",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "0397fd8e8519a87f3d57c974e3040c0a6a1b15dd13770e63c90e1cb5340d808c",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "e3b573134bcd3e4ca34de31a1776599a154bf43c4254d04142aec40a99449641",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "3a55f0fe6eadcac603a6cd8a1b1a52dd71c5ee1c4f38f2f9a5baf1f2da362f17",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "8b124a35e6e1bf82fd5cbc90d47438b238709de8040511b18c3eae52cc188ea0",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "0ba73bae76e58353971baf47ce10a53711c6fd2bf12275e4175eb58f7f2d7f0d",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "0397fd8e8519a87f3d57c974e3040c0a6a1b15dd13770e63c90e1cb5340d808c",
+      "bytes": 7304
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_core__joint_spatial_risk.npz",
+      "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_core__temporal_risk.npz",
+      "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_joint__joint_spatial_risk.npz",
+      "sha256": "e51af62698b31c6dcba5a63560492b7a80b22992f9a5366406cbb3f8ef7b31b4",
+      "bytes": 2325
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_joint__temporal_risk.npz",
+      "sha256": "e51af62698b31c6dcba5a63560492b7a80b22992f9a5366406cbb3f8ef7b31b4",
+      "bytes": 2325
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue14__joint_spatial_risk.npz",
+      "sha256": "4c300211c4499a8d21d9fce2ae502e8d1dd2e6a73ab19a893d2f1c7a6dd48b1d",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue14__temporal_risk.npz",
+      "sha256": "4c300211c4499a8d21d9fce2ae502e8d1dd2e6a73ab19a893d2f1c7a6dd48b1d",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue28__joint_spatial_risk.npz",
+      "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/ac_inputs/closing_queue28__temporal_risk.npz",
+      "sha256": "5691002ecabd2b0425196c5c7e876d68e38d4fc418a73dad5bbb394ca7215bf7",
+      "bytes": 2324
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/actual_dispatch_inputs_frozen.json",
+      "sha256": "4823e69e1adc62d3c45c1e2a507b08663154aa4c7406c267a7c5e2eb65176602",
+      "bytes": 26658
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "1aa86117f8fa23a21e970b5c4650e9363b07ecebc719abf01c37a8b8f137758e",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "b153b12d7e6d271ed2ee492ab7bcf9e1ffbe4ad5cf2daf8887b917e56264bd0d",
+      "bytes": 3502
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "f84e56e0f5302083d2658f90a7f514c35f133e04df307cc6b3f04f25c9060b13",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "9406e0fc8ea07cc4681777d22c8e916d2308dac8d88c9dfbb2bc313a2a26b2cc",
+      "bytes": 3500
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "f808be5d3689e158a3ed9b1c0de582bc8be50284618e2b0548438d0def18e3a7",
+      "bytes": 3495
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+      "sha256": "54e68f5034480ddf2fb5038299d6cdff677eb4f2bb70b2699de4aff4e1f97493",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "1aa86117f8fa23a21e970b5c4650e9363b07ecebc719abf01c37a8b8f137758e",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "b153b12d7e6d271ed2ee492ab7bcf9e1ffbe4ad5cf2daf8887b917e56264bd0d",
+      "bytes": 3502
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "f84e56e0f5302083d2658f90a7f514c35f133e04df307cc6b3f04f25c9060b13",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "9406e0fc8ea07cc4681777d22c8e916d2308dac8d88c9dfbb2bc313a2a26b2cc",
+      "bytes": 3500
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "f808be5d3689e158a3ed9b1c0de582bc8be50284618e2b0548438d0def18e3a7",
+      "bytes": 3495
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_core__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+      "sha256": "54e68f5034480ddf2fb5038299d6cdff677eb4f2bb70b2699de4aff4e1f97493",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "91aa569b708e92e70a8acdc34c3dfe350c54f88df72923166fa6b1e245774bbd",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "db45ad90caca4f5b1d0703b93b10cc8f52ab167c37fd438bbf5c13987b231a13",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "62e322c3efc20266c33bf2007c1a57f0061dba2dad92fbb4988ca6e4652aa841",
+      "bytes": 3503
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "d3945deed2d35022d6bf38afdeedf29b4a62d66edd1aef2843dd4fae7d77ad4c",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "448f7f45da00c3d19637c89089cf1f4934640207b31b21f59879fcdec4078afa",
+      "bytes": 3499
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+      "sha256": "d5d4bdf4bc1133936afbecbdb3f0f36415a8e7b213f9e34c1f4e5e235e36a1e3",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "91aa569b708e92e70a8acdc34c3dfe350c54f88df72923166fa6b1e245774bbd",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "db45ad90caca4f5b1d0703b93b10cc8f52ab167c37fd438bbf5c13987b231a13",
+      "bytes": 3497
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "62e322c3efc20266c33bf2007c1a57f0061dba2dad92fbb4988ca6e4652aa841",
+      "bytes": 3503
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "d3945deed2d35022d6bf38afdeedf29b4a62d66edd1aef2843dd4fae7d77ad4c",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "448f7f45da00c3d19637c89089cf1f4934640207b31b21f59879fcdec4078afa",
+      "bytes": 3499
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_joint__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+      "sha256": "d5d4bdf4bc1133936afbecbdb3f0f36415a8e7b213f9e34c1f4e5e235e36a1e3",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "29df5bfd7962b88831af518e2a123c3901668919a3302383e689bcaa24f6e1a0",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "f8fe44f978d2de45448eff01bdb43c069219bc77244d42a8cdb444e28e96dca3",
+      "bytes": 3500
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "8cb6b53a0535cf92c34847d4d1aa6a73511f73d8160947fe43c280d8415f6840",
+      "bytes": 3499
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "dc4cf39cd22198117ef74add98013c3e7839bf9c20b6d8fb318c3084f1985569",
+      "bytes": 3501
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "72311a2725578c4226934334443c3dca75c31e5904dec8fa7e44901cb36cfd2d",
+      "bytes": 3501
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+      "sha256": "0cbe0aa15e7aa97d3e211df4ea2d99a60adaf4355521506374f675305a5d92ff",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "29df5bfd7962b88831af518e2a123c3901668919a3302383e689bcaa24f6e1a0",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "f8fe44f978d2de45448eff01bdb43c069219bc77244d42a8cdb444e28e96dca3",
+      "bytes": 3500
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "8cb6b53a0535cf92c34847d4d1aa6a73511f73d8160947fe43c280d8415f6840",
+      "bytes": 3499
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "dc4cf39cd22198117ef74add98013c3e7839bf9c20b6d8fb318c3084f1985569",
+      "bytes": 3501
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "72311a2725578c4226934334443c3dca75c31e5904dec8fa7e44901cb36cfd2d",
+      "bytes": 3501
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue14__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+      "sha256": "0cbe0aa15e7aa97d3e211df4ea2d99a60adaf4355521506374f675305a5d92ff",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_100pct.npz",
+      "sha256": "6a5dc683391c0151f8ca8fce3c7a9ee3bb968d31ba56d6e04835e93f2cb94a55",
+      "bytes": 3492
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_25pct.npz",
+      "sha256": "0cbcdf69546dbe5699f3fa3720245be142e5acf79cf73c5f2a55c7dcece26adf",
+      "bytes": 3495
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_50pct.npz",
+      "sha256": "882ef36e41f3de656393945e282c3f81e484d09c6d649f66305f3e3c020ec267",
+      "bytes": 3502
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_economic_capacity_75pct.npz",
+      "sha256": "de55a246778aee016df11f57807137ec545d2feae0e75562783bc4316f488e5a",
+      "bytes": 3496
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz",
+      "sha256": "c4d7910a73b69fbd3a4c6953d617f18cc44c59a02049d26d111c60bd4e81a35e",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_joint_spatial_risk_planning_ac_quantity.npz",
+      "sha256": "ae8537860f8ea447f245c034d1880c5c9ec6550ec248e39608a70f880ed9c9e6",
+      "bytes": 3492
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_100pct.npz",
+      "sha256": "6a5dc683391c0151f8ca8fce3c7a9ee3bb968d31ba56d6e04835e93f2cb94a55",
+      "bytes": 3492
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_25pct.npz",
+      "sha256": "0cbcdf69546dbe5699f3fa3720245be142e5acf79cf73c5f2a55c7dcece26adf",
+      "bytes": 3495
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_50pct.npz",
+      "sha256": "882ef36e41f3de656393945e282c3f81e484d09c6d649f66305f3e3c020ec267",
+      "bytes": 3502
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_economic_capacity_75pct.npz",
+      "sha256": "de55a246778aee016df11f57807137ec545d2feae0e75562783bc4316f488e5a",
+      "bytes": 3496
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_fixed_10pct_reference.npz",
+      "sha256": "c4d7910a73b69fbd3a4c6953d617f18cc44c59a02049d26d111c60bd4e81a35e",
+      "bytes": 3498
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/realized_trajectories/closing_queue28__day114_nominal_temporal_risk_planning_ac_quantity.npz",
+      "sha256": "ae8537860f8ea447f245c034d1880c5c9ec6550ec248e39608a70f880ed9c9e6",
+      "bytes": 3492
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/scenario_value_audit.csv",
+      "sha256": "e03ad49dc72c73bed20506d617f576f7185816f30203a4d0d2ff3f6c43c82c27",
+      "bytes": 81600
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/scored_results.csv",
+      "sha256": "489ebf7f5172ab3ed44d622a9fc4ba2dcdaf39011f48d9169e26229edb75a4ca",
+      "bytes": 74963
+    },
+    {
+      "path": "experiments/exp40_exact_value_contract/scoring/scoring_manifest.json",
+      "sha256": "0306e65280a5130dacb3458851c9681cc6c1535ab3df93b8a05aafc22359e930",
+      "bytes": 20732
+    },
+    {
+      "path": "reports/reproducibility/nov29_exp40_independent_planned_ac.json",
+      "sha256": "4a0eef07175c6d721ef3d3762b54df4d34aedf79d4702e44ce5480081a1cbfd6",
+      "bytes": 4089
+    },
+    {
+      "path": "reports/reproducibility/nov29_exp40_independent_planning.json",
+      "sha256": "f495e686c8d04dcf2aea8cf092d189444462d16df84cb656d2a0da27679ed894",
+      "bytes": 62942
+    },
+    {
+      "path": "reports/reproducibility/nov29_exp40_independent_realized_ac.json",
+      "sha256": "4383321ea125b473885ac1cf2c4573c9da3aa0a728c275de66c4f756666f9574",
+      "bytes": 4036
+    },
+    {
+      "path": "reports/reproducibility/nov29_exp40_independent_scoring.json",
+      "sha256": "c880d82e2999d41c8a34ac6b75926cbbffeb3cc469c2ee02cc49d028c2923c9a",
+      "bytes": 33458
+    },
+    {
+      "path": "reports/reproducibility/nov29_exp40_storage_roundtrip.json",
+      "sha256": "6eb92f676c9df6fc1986de61b5e40567f86ff065789943c56f159c1c28f3dac0",
+      "bytes": 1564
+    },
+    {
+      "path": "reports/review/nov29_exp40_independent_review.md",
+      "sha256": "8961e8e4104b4536edf739d5b8313b64db9752e4e55be25fead6264bdd329f4e",
+      "bytes": 9149
+    }
+  ],
+  "final_counts": {
+    "finalized_at_utc": "2026-11-28T17:16:25.252794+00:00",
+    "scope": "Retrospective native-quadratic schedule/quantity optimization and new-Pg complete-horizon AC valuation. All predeclared commercial quantities remain visible.",
+    "capacity_comparisons": 8,
+    "capacity_bound_solves": 16,
+    "all_capacity_bounds_optimal": true,
+    "original_offer_cells": 40,
+    "additional_planning_ac_offer_cells": 8,
+    "total_contract_cells": 48,
+    "planned_native_dc_admitted": 42,
+    "planned_ac_admitted": 48,
+    "strict_realized_native_dc_admitted": 24,
+    "strict_realized_native_ac_admitted": 24,
+    "additional_planning_ac_realized_admitted": 0,
+    "independent_complete_day_regimes": [
+      {
+        "day": 114,
+        "regime": "nominal"
+      }
+    ],
+    "unique_realized_load_and_generation_pairs": 1,
+    "realized_minimum_ac_saving_usd": 19.29754241320279,
+    "price_per_mwh_usd": 10.0,
+    "original_risk_accuracy_and_task_limits_changed": false,
+    "retrospective_exposure_disclosed": true,
+    "no_actual_dependent_requotation": true,
+    "source_sha256": "See source records above",
+    "output_sha256": "See output records above"
+  }
+}

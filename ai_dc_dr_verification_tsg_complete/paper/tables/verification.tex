@@ -1,13 +1,14 @@
 \begin{table*}[!t]
 \centering
-\caption{Matched gate-state verification on 65 evaluation days. Credit columns are kWh/day; the tail averages the worst seven days. $F_1$ pools credited-energy overlap across days. Bold numbers are column bests.}
+\caption{Verification on the same 65 days and uncapped credit target. The gate-time and common-meter information policies are distinct; every comparator within a policy receives identical observations. Excess, tail, and omitted credit are kWh/day; the tail uses the worst seven days. Bold values are best within each information policy.}
 \label{tab:verification}
 \footnotesize
 \setlength{\tabcolsep}{8pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Method & nRMSE & False credit & Tail false credit & Under-credit & Pooled $F_1$\\
+Method & nRMSE & Excess credit & Tail excess & Under-credit & Pooled $F_1$\\
 \midrule
+\multicolumn{6}{@{}l}{\textit{A. Gate-time reference}}\\
 History with gate state & 0.208 & 0.581 & 3.726 & 0.673 & 0.332\\
 Declaration ridge with state & 0.219 & 0.894 & 5.492 & 0.445 & 0.447\\
 Extra trees with state & 0.222 & 0.754 & 4.818 & 0.541 & 0.407\\
@@ -15,8 +16,20 @@ Physical boosting with state & 0.250 & 0.761 & 5.231 & 0.587 & 0.371\\
 Conditional workload curve & 0.221 & \textbf{0.524} & \textbf{3.647} & 0.597 & 0.409\\
 Meter persistence & 0.239 & 1.430 & 6.951 & \textbf{0.222} & \textbf{0.480}\\
 Unconstrained pooled forecast & \textbf{0.197} & 0.795 & 4.844 & 0.475 & 0.445\\
-Mean-only risk pool & 0.204 & 0.612 & 4.099 & 0.592 & 0.395\\
-\textbf{Joint-risk pool (proposed)} & 0.221 & 0.573 & 4.118 & 0.626 & 0.375\\
+Mean-only reference pool & 0.204 & 0.612 & 4.099 & 0.592 & 0.395\\
+Joint reference pool & 0.221 & 0.573 & 4.118 & 0.626 & 0.375\\
+Empirical queue, 14-day history & 0.210 & 0.710 & 4.425 & 0.593 & 0.375\\
+Forecast-residual queue, 14-day history & 0.215 & 0.666 & 4.179 & 0.608 & 0.372\\
+Conditional queue, selected 28-day history & 0.207 & 0.863 & 5.110 & 0.432 & 0.461\\
+Conditional queue + mean risk & 0.205 & 0.649 & 4.306 & 0.567 & 0.407\\
+\textbf{Conditional queue + joint risk} & 0.207 & 0.652 & 4.350 & 0.565 & 0.408\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{B. Common-meter settlement}}\\
+Empirical queue & 0.146 & 0.467 & 3.187 & 0.415 & 0.564\\
+Forecast-residual queue & 0.141 & \textbf{0.466} & \textbf{2.994} & 0.388 & 0.583\\
+Conditional queue, selected 14-day history & 0.139 & 0.594 & 3.735 & \textbf{0.261} & \textbf{0.629}\\
+Conditional queue + mean risk & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
+\textbf{Conditional queue + joint risk} & \textbf{0.137} & 0.557 & 3.512 & 0.292 & 0.620\\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -1,116 +1,160 @@
 {
   "generator": {
-    "path": "paper/figures/build_revision_results.py",
-    "sha256": "3fec421d6cd61675368137c33ea966c700e0a891543dfc4311302f85aa42555c"
+    "path": "paper/figures/build_nov29_results.py",
+    "sha256": "ba4b2666489bc77d6575e4fa04a81c1ed454e3ed271c3543b541a695abfe8980"
   },
   "artifacts": [
     {
       "path": "paper/tables/verification.tex",
-      "sha256": "c9bc482352133bbb0a15b835f1efe0153e49c370df04aaa43e42341547c7e410",
+      "sha256": "be566b6750f00cadfca1b01a203ffff89f52995094ec76320d62445c90518caf",
       "sources": [
         {
           "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
           "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
         },
         {
-          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
-          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+          "path": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+          "sha256": "bdef9e3afda5ef8cd73d1ee8be9ad03ac4323e3b2b79a2f9bbc472ac03ed2aab"
+        },
+        {
+          "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+          "sha256": "e3c43a4d068e96d4299b6c188ea688074c8653564ce37d20dea0b1d8abe79b00"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
-      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+      "selection": "Fourteen gate-time rows and five common-meter rows; 65 identical evaluation days",
+      "units": "native kWh; dimensionless nRMSE and pooled F1"
     },
     {
       "path": "paper/figures/fig_verification_frontier.pdf",
-      "sha256": "c422852a3e4e0dc82421652c2aa5feea54cbd81b0bb9ac8b0261554847091e48",
+      "sha256": "3be3a3f1550c2bde1f84048f0aa3e5dd8b78b6168a1cc75e8d5a0b1dabd8e97b",
       "sources": [
         {
-          "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
-          "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+          "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+          "sha256": "e3c43a4d068e96d4299b6c188ea688074c8653564ce37d20dea0b1d8abe79b00"
         },
         {
-          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
-          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+          "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/SettlementJoint_paired_intervals.csv",
+          "sha256": "1d39b022954fc2115a5f1bc10a61bc00001d7cf8343330a1ed0e36fea03daa76"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
-      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+      "selection": "Common-meter information domain; primary seven-day block intervals, 2000 replicates",
+      "units": "native kWh/day and pooled credit F1"
     },
     {
       "path": "paper/figures/fig_verification_frontier.png",
-      "sha256": "ca2b624e2390a9aa58d909f394b6e01f67ecd84f8087528bd4f366f31a8baba7",
+      "sha256": "7ae53cdad51a3d3a520c611c4d97ea02dbd0bbd460e1838526e6c64f10bd5bd2",
       "sources": [
         {
-          "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
-          "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+          "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+          "sha256": "e3c43a4d068e96d4299b6c188ea688074c8653564ce37d20dea0b1d8abe79b00"
         },
         {
-          "path": "experiments/exp34_independent_verification/results/state_v4/paired_confidence_intervals.csv",
-          "sha256": "84257a3024c1fbb5351d232129058e1310eae7e1bc71992ad5e6174ead5846a2"
+          "path": "experiments/exp38_conditional_queue/results/settlement_conditioned/SettlementJoint_paired_intervals.csv",
+          "sha256": "1d39b022954fc2115a5f1bc10a61bc00001d7cf8343330a1ed0e36fea03daa76"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "65-day evaluation_retrospective; primary Joint_0.75 vs TotalOnly_0.75; block_length=7",
-      "units": "nRMSE dimensionless; false/tail/under MWh converted to kWh/day; pooled F1"
+      "selection": "Common-meter information domain; primary seven-day block intervals, 2000 replicates",
+      "units": "native kWh/day and pooled credit F1"
     },
     {
       "path": "paper/tables/execution.tex",
-      "sha256": "3f8474968f0202f2e85593eb4220181251b982c00a17fe0602fef7efc799f706",
+      "sha256": "4ab965a10c7ff26923b4e35a2bebf3cfa2c85491a43984ed1e6f1ffed22d18ab",
       "sources": [
         {
           "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
           "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "sha256": "db4619f60622ce113a076b2fd46f782fd7e40641f72307ae8808205e9c7c2b63"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "closing_joint; all five methods and six day-network cells retained",
-      "units": "counts and seconds"
+      "selection": "Original six-case physical/risk controls; all six predeclared conditional14 spatial native-cost quotation rules",
+      "units": "counts, seconds, benchmark MWh and USD"
     },
     {
       "path": "paper/figures/fig_contract_execution.pdf",
-      "sha256": "d96685c4ac13e683929c0e3419d9e83367ad67f87b4edc5c41b5a5f8c6277203",
+      "sha256": "b1ca93d76e1d33c692f164e7265d5ce6159aee7eee7dfa634516ac4d54bb2a27",
       "sources": [
         {
-          "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
-          "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+          "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_fixed_and_half.csv",
+          "sha256": "f19fd5b78c4d6c51d634ff1e2552de0e423a56525df64f7603123604e078d82d"
         },
         {
-          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
-          "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974"
+          "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_worst_topology_slots.csv",
+          "sha256": "2abfef17092b1ce1594ede9d138a7d64c2bfb2aad49346e3bf0961ccd4e0b9c5"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "closing_joint nominal day114; exact same admitted plan for full profile and cash ledger",
-      "units": "benchmark MW with K=10000; USD; x-axis hours from gate"
+      "selection": "Frozen conditional14 spatial 50% economic-capacity offer; native-cost AC policy, its worst fixed topology over all 108 slots",
+      "units": "benchmark MW with K=10000 and USD"
     },
     {
       "path": "paper/figures/fig_contract_execution.png",
-      "sha256": "ab291f8728f9673a822d5c9273718070893b6352ac0b9ef99cc7fd7c6de72376",
+      "sha256": "6a30d6efb6ddf20adf4074799c74191047295eb989c4f94cf7748e292a215498",
       "sources": [
         {
-          "path": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
-          "sha256": "063098841522ef4f28107c9308fd095276f9a0db3fd8e51b3132930779648aaf"
+          "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_fixed_and_half.csv",
+          "sha256": "f19fd5b78c4d6c51d634ff1e2552de0e423a56525df64f7603123604e078d82d"
         },
         {
-          "path": "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz",
-          "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974"
+          "path": "experiments/exp40_exact_value_contract/ac_native/all_offers/paper_queue14_worst_topology_slots.csv",
+          "sha256": "2abfef17092b1ce1594ede9d138a7d64c2bfb2aad49346e3bf0961ccd4e0b9c5"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "closing_joint nominal day114; exact same admitted plan for full profile and cash ledger",
-      "units": "benchmark MW with K=10000; USD; x-axis hours from gate"
+      "selection": "Frozen conditional14 spatial 50% economic-capacity offer; native-cost AC policy, its worst fixed topology over all 108 slots",
+      "units": "benchmark MW with K=10000 and USD"
     },
     {
       "path": "paper/tables/network.tex",
-      "sha256": "abb03ca44af4801cdfc4c01e326786a1856e01324e77b5729e06032ddcf06157",
+      "sha256": "fe1992b77b91cbf49ac978d5e75005f64c0552e312569776625964f5d554e7f9",
       "sources": [
         {
           "path": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
           "sha256": "7f96be293847d73ba3839601958c7ad4f101ca2473906f2e6ef80608a9919dd5"
         },
         {
-          "path": "experiments/exp36_current_ac/results/realized_reactive/summary.csv",
-          "sha256": "2adc4fcf64afcc2c67b81dd63bbdd973311bd007b1856aceec57d095ddfe72d4"
+          "path": "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv",
+          "sha256": "3b472597b39922a7b7a0dc27ca97cb8277ee2caea1ce6e99f6c0d76c848a3f8b"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/planned/results/summary_by_domain.csv",
+          "sha256": "f3bc1ffd56bf81331fda45f73c62b3ce020522b384b8c5ddcfecab911a93089c"
+        },
+        {
+          "path": "experiments/exp40_exact_value_contract/ac_native/realized/results/summary_by_domain.csv",
+          "sha256": "1358f79c7fbc8c8c4de61c69b35c28c2e0db68d9f84dde8aeae916f44908784c"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "all estimators, scenarios, roles, connected outages; missing parents retained",
-      "units": "complete-domain certified counts and apparent loading ratio"
+      "selection": "Original planned-peak/full-realized domain plus both full-horizon native-cost dispatch domains",
+      "units": "certified/declared cells and branch loading ratio"
     },
     {
       "path": "paper/tables/integrity.tex",
@@ -119,10 +163,14 @@
         {
           "path": "experiments/exp34_independent_verification/results/paired_v3/declaration_attack_audit.csv",
           "sha256": "d24537da290e191ab927927f0a949e9fb553216cd3a746842da9de1a3d952b6f"
+        },
+        {
+          "path": "paper/figures/build_revision_results.py",
+          "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
         }
       ],
-      "selection": "all eight fixed-work post-issuance changes",
-      "units": "unchecked extra credit MWh converted to native kWh"
+      "selection": "All eight fixed-work declaration changes",
+      "units": "native kWh"
     }
   ],
   "data_table_source": {
@@ -131,6 +179,666 @@
   },
   "framework_diagram_source": {
     "path": "paper/figures/build_contract_diagrams.mjs",
-    "sha256": "246339dbdfa1b4260ffdb360e42dd8a122ea8e1401d4d89d4211d07750457e82"
-  }
+    "sha256": "c2301f8b6fc2d66905e3ea1123d3da8c58e4a01811c3d2593ddbe944e3893656"
+  },
+  "verification_rows": [
+    {
+      "label": "History with gate state",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "HistoricalState",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Declaration ridge with state",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "DeclarationRidgeState",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Extra trees with state",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "ExtraTreesState",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Physical boosting with state",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "PhysicalHGBState",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Conditional workload curve",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "ConditionalWorkCurve",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Meter persistence",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "MeterPersistence",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Unconstrained pooled forecast",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "SingleProjection",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Mean-only reference pool",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "TotalOnly_0.75",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Joint reference pool",
+      "csv": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "method": "Joint_0.75",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Empirical queue, 14-day history",
+      "csv": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "method": "EmpiricalQueue14",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Forecast-residual queue, 14-day history",
+      "csv": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "method": "ResidualQueue14",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Conditional queue, selected 28-day history",
+      "csv": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "method": "ConditionalQueue28",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Conditional queue + mean risk",
+      "csv": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "method": "QueueCommonMean",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "\\textbf{Conditional queue + joint risk}",
+      "csv": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "method": "QueueCommonJoint",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Empirical queue",
+      "csv": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "method": "EmpiricalQueue14",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Forecast-residual queue",
+      "csv": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "method": "ResidualQueue14",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Conditional queue, selected 14-day history",
+      "csv": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "method": "ConditionalQueue14",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "Conditional queue + mean risk",
+      "csv": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "method": "SettlementMean",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    },
+    {
+      "label": "\\textbf{Conditional queue + joint risk}",
+      "csv": "experiments/exp38_conditional_queue/results/settlement_conditioned/summary_metrics.csv",
+      "method": "SettlementJoint",
+      "split": "evaluation_retrospective",
+      "columns": [
+        "nrmse",
+        "mean_false_credit_mwh",
+        "tail90_false_credit_mwh",
+        "mean_under_credit_mwh",
+        "f1"
+      ],
+      "factors": [
+        1.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1.0
+      ],
+      "decimals": 3
+    }
+  ],
+  "numeric_tables": [
+    {
+      "path": "paper/tables/execution.tex",
+      "rows": [
+        {
+          "label": "Fixed request",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "fixed_10pct_reference"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        },
+        {
+          "label": "Capacity 25\\%",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "economic_capacity_25pct"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        },
+        {
+          "label": "\\textbf{Capacity 50\\%}",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "economic_capacity_50pct"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        },
+        {
+          "label": "Capacity 75\\%",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "economic_capacity_75pct"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        },
+        {
+          "label": "Capacity 100\\%",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "economic_capacity_100pct"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        },
+        {
+          "label": "AC-valued maximum",
+          "csv": "experiments/exp40_exact_value_contract/final_results/all_contract_results.csv",
+          "filters": {
+            "suite": "closing_queue14",
+            "method": "joint_spatial_risk",
+            "offer": "planning_ac_quantity"
+          },
+          "columns": [
+            "service_commitment_mwh",
+            "realized_payment_usd",
+            "realized_ac_minimum_margin_usd",
+            "strict_native_ac_admitted"
+          ],
+          "factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "decimals": 3,
+          "value_maps": {
+            "strict_native_ac_admitted": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "execution_controls": [
+    {
+      "label": "Fixed-site risk",
+      "csv": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+      "filters": {
+        "evidence_suite": "closing_joint",
+        "method": "temporal_risk"
+      },
+      "denominator": 6
+    },
+    {
+      "label": "Spatial cost",
+      "csv": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+      "filters": {
+        "evidence_suite": "closing_joint",
+        "method": "spatial_cost"
+      },
+      "denominator": 6
+    },
+    {
+      "label": "Mean-only risk",
+      "csv": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+      "filters": {
+        "evidence_suite": "closing_joint",
+        "method": "mean_risk_only"
+      },
+      "denominator": 6
+    },
+    {
+      "label": "Tail-only risk",
+      "csv": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+      "filters": {
+        "evidence_suite": "closing_joint",
+        "method": "tail_risk_only"
+      },
+      "denominator": 6
+    },
+    {
+      "label": "\\textbf{Joint spatial risk}",
+      "csv": "experiments/exp33_spatial_contract/results/all_contract_cells.csv",
+      "filters": {
+        "evidence_suite": "closing_joint",
+        "method": "joint_spatial_risk"
+      },
+      "denominator": 6
+    }
+  ],
+  "network_domains": [
+    {
+      "label": "Fixed-site risk",
+      "planned_csv": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+      "realized_csv": "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv",
+      "method": "temporal_risk",
+      "decimals": 3
+    },
+    {
+      "label": "Spatial cost",
+      "planned_csv": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+      "realized_csv": "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv",
+      "method": "spatial_cost",
+      "decimals": 3
+    },
+    {
+      "label": "\\textbf{Joint spatial risk}",
+      "planned_csv": "experiments/exp36_current_ac/results/planned_reactive/summary.csv",
+      "realized_csv": "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv",
+      "method": "joint_spatial_risk",
+      "decimals": 3
+    },
+    {
+      "label": "Native-cost fixed site",
+      "planned_csv": "experiments/exp40_exact_value_contract/ac_native/planned/results/summary_by_domain.csv",
+      "realized_csv": "experiments/exp40_exact_value_contract/ac_native/realized/results/summary_by_domain.csv",
+      "method": "temporal_risk",
+      "decimals": 3
+    },
+    {
+      "label": "\\textbf{Native-cost spatial}",
+      "planned_csv": "experiments/exp40_exact_value_contract/ac_native/planned/results/summary_by_domain.csv",
+      "realized_csv": "experiments/exp40_exact_value_contract/ac_native/realized/results/summary_by_domain.csv",
+      "method": "joint_spatial_risk",
+      "decimals": 3
+    }
+  ]
 }

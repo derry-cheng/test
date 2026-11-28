@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-11-28T16:27:45.170626+00:00",
+  "information_domain": "Post-event settlement with identically observed nonresponsive carry-in load for every comparator; not a decision-time forecast.",
+  "identity": "With new starts paused and gate-active jobs unmodified in both arms, b0=c_met+b_new0 and event meter m=c_met. Credit [c_met+b_new_hat-m]+ equals [b_new_hat]+.",
+  "gates": [
+    "nonresponsive job identities locked at the gate",
+    "same nonpreemptive jobs and service in both arms",
+    "a meter of the locked nonresponsive cohort",
+    "no controlled jobs are admitted during the event"
+  ],
+  "prediction_inputs": "Pending load scenarios were frozen from the gate-causal queue model. Pending future duration/power/start times, no-event future truth and event meter are absent from that prediction code.",
+  "comparators": [
+    "EmpiricalQueue14",
+    "ResidualQueue14",
+    "ConditionalQueue14",
+    "ConditionalQueue28"
+  ],
+  "selection": "Forest history window selected by 16-day validation MSE for this explicitly distinct settlement target; all candidates retained.",
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "calibration_days": [
+    40,
+    56
+  ],
+  "risk_factor": 0.75,
+  "risk_metric": "Original upperceil(10%*N) mean for direct comparability with Exp34; no interpolation.",
+  "no_observed_utility_trial": "Public-trace constant-power admission replay; cohort meter is the actual event-meter array in that replay.",
+  "gate_forecasts_unchanged": true,
+  "evaluation_outcomes_previously_seen": true,
+  "absolute_comparison_budgets": "Frozen state-v4 Joint_0.75 mean and tail budgets are also evaluated for both constraints."
+}

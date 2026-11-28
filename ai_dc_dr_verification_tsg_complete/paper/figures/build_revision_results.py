@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+import subprocess
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
 import pandas as pd
@@ -23,8 +24,19 @@ C = {"blue":"#305C88", "teal":"#227969", "gold":"#976B21", "purple":"#78618B", "
 
 
 def save(fig, name):
-    fig.savefig(FIG/(name+".pdf"), bbox_inches="tight", pad_inches=.03)
-    fig.savefig(FIG/(name+".png"), bbox_inches="tight", pad_inches=.03)
+    # PGF delegates text to the same embedded Type 1 Times-compatible fonts
+    # as the manuscript.  Matplotlib's Type 42 path mislabels these CFF OTF
+    # system fonts as TrueType and produces reader-dependent PDF rendering.
+    pdf = FIG / (name + ".pdf")
+    with plt.rc_context({
+        "pgf.texsystem": "pdflatex",
+        "pgf.rcfonts": False,
+        "pgf.preamble": r"\usepackage{times}\pdfmapfile{=ps2pk35.map}",
+    }):
+        fig.savefig(pdf, backend="pgf", bbox_inches="tight", pad_inches=.03)
+    subprocess.run(["pdftoppm", "-f", "1", "-singlefile", "-r", "300",
+                    "-png", str(pdf), str(FIG / name)], check=True,
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     plt.close(fig)
 
 

@@ -1,69 +1,34 @@
 # Current regression and release checks
 
-The maintained test roots are `tests/` and `code/tests/`. Run from the project
-root with one numerical thread:
-
-```bash
-env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 HIGHS_NUM_THREADS=1 \
-  PYTHONPATH=code/src:vendor python -m pytest -q tests code/tests
-```
-
-The combined entry point uses the invoking interpreter, resolves the repository
-relative to the script, sets single-thread backend limits, runs both test
-directories, and then audits the saved current evidence:
+The maintained roots are `tests/` and `code/tests/`. Run from the project root:
 
 ```bash
 python code/scripts/run_revision_checks.py
 ```
 
-The audit can also be run directly without tests or experiment reconstruction:
-
-```bash
-PYTHONPATH=code/src:vendor python -m aicdr.revision_release --root .
-```
-
-Its code/data/documentation failures and scientific outcome checks remain
-separate. Passing the software tests does not imply universal experimental
-superiority or certification of every declared contract. Current test counts
-belong to the actual run log, not to a fixed historical release total.
+The helper restores and verifies compact generated inputs, runs both maintained suites with one numerical thread, and invokes the current `aicdr.nov29_release` auditor. `--tests-only` and `--audit-only` select the two stages independently. Test counts and source hashes belong to the actual saved run record rather than a fixed README total.
 
 ## Coverage
 
-The current suites cover corrected integer-minute runtime conversion and
-legacy-cache rejection; information-timed calibration and feature exclusion;
-issuer-owned declaration canonicalization; nonpreemptive paired replay;
-conditional work-curve shapes and future-suffix invariance; original credit,
-under-credit, and continuous-overlap F1; finite risk budgets; exact spatial
-assignment against independent enumeration; both false-credit disjunction
-kinks; full resource reservations; transfer/network constraints; and
-procurement caps that cannot use held-out truth to choose a payment.
+Current checks cover source-unit conversion and legacy-cache rejection, causal feature and label availability, declaration canonicalization, paired task replay, exact original-credit metrics, integer task/network formulations and independent enumeration, runtime and transfer reservations, procurement ceilings and full-recovery accounting.
 
-The eight quote-domain certificates and complete 200-row scheduling index are
-saved-evidence checks in the current release audit. Exp36 also provides its
-own independent electrical-witness verifier:
+The November 29 additions cover negative-release FIFO order, active-task resource release, conditional survival and task-age curve integration, common-meter cancellation, exact fractional-credit optimization against enumeration, zero-service denominators, maximum-quantity witnesses, baseline-independent accuracy exclusions and the release auditor's current-source/manuscript bindings.
+
+`test_nov29_value_contract.py` checks the native-cost quantity formulation with an independent integer example and quadratic-envelope bounds. `test_compact_artifact_restore.py` checks legacy compatibility, byte-exact restoration, refusal to overwrite changed results and rejection of unsafe or altered bundles. The Exp40 release checks reconcile all 48 quotations, 24 strict admissions, one independent accepted condition and every planned/actual fixed-topology result. Scientific targets, including aggregate F1 > 0.9 and all-metric superiority, retain their measured status after an integrity pass.
+
+Independent reconstruction checks have different costs and write timestamped
+records. Run them in a reconstruction copy:
 
 ```bash
 python experiments/exp36_current_ac/verify.py
+python experiments/exp39_full_horizon_ac/run.py --stage verify
+python experiments/exp37_capacity_quotation/audit.py
+python reports/reproducibility/audit_exp40_native_value.py
+python reports/reproducibility/audit_exp40_scoring.py
 ```
 
-## Historical invariants
+The AC verifiers inspect stored electrical inputs and witnesses. The capacity auditor also reruns its maximum-quantity optimization. Exp40's independent AC audit reconstructs nodal/branch equations and native costs from its frozen inputs. Use the release helper's `--audit-only` option for the published saved-evidence check; this preserves scientific freeze records.
 
-`tests/run_tests.py` remains a deterministic regression entry point for the
-older aggregate/declaration study:
+## Historical tests
 
-```bash
-PYTHONPATH=code/src:vendor python tests/run_tests.py
-```
-
-Retained historical tests identify their input scope. Archive-only cached
-checks must explicitly request `allow_legacy=True`; the ordinary workload
-loader rejects incompatible schema or runtime-unit markers. An archive test
-does not certify old numerical quantities as current Exp33–36 evidence.
-
-### Compact artifact restoration
-
-Large generated CSVs are stored losslessly as `.csv.gz` with both byte hashes
-in `artifacts/compact_results.json`. From the project root, run
-`python code/scripts/restore_compact_artifacts.py` before direct readers.
-The combined revision-check helper and CI restore and verify these files
-automatically; all experiment paths and original file contents stay unchanged.
+`tests/run_tests.py` remains the deterministic entry point for the older aggregate/declaration study. Historical cache tests explicitly request `allow_legacy=True`; their results retain the archive's input semantics. Current evidence and scientific-performance conclusions come from the scoped Exp33–40 records described in the [result index](../results/README.md).

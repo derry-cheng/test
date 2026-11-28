@@ -1,0 +1,514 @@
+{
+  "created_at_utc": "2026-11-28T16:50:37.225708+00:00",
+  "scope": "Retrospective exact-array bridge from strict Exp37 quotations to already certified Exp39 realized full-horizon electrical inputs.",
+  "no_new_ac_solve": true,
+  "no_frozen_experiment_modified": true,
+  "admitted_offers": 16,
+  "primary_offers": 8,
+  "conditional_interface_offers": 8,
+  "independent_day_regimes": [
+    {
+      "day": 114,
+      "regime": "nominal"
+    }
+  ],
+  "unique_physical_profile_pairs": 1,
+  "unique_canonical_parents": 1,
+  "role_slot_outage_exposures": 24192,
+  "distinct_canonical_role_slot_outage_rows": 1512,
+  "unique_electrical_cases": 70,
+  "maximum_active_load_residual_mw": 0.0,
+  "maximum_reactive_load_residual_mvar": 0.0,
+  "maximum_complete_input_residual": 0.0,
+  "maximum_certified_loading": 0.7643173382874191,
+  "maximum_nodal_balance_residual_mva": 1.288103770603681e-07,
+  "source_sha256": {
+    "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk.npz": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_realized.npz": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+    "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk.npz": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_realized.npz": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+    "experiments/exp37_capacity_quotation/queue_interface/results/all_offer_results.csv": "1a3dba48105a86f1363139389fc44e7958c9d7d3d3a10b6bc46859bcacf1bbfd",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/decisions_frozen.json": "d1c007996d3a1de5841aa37237076af14376766af3ba3863bd3676314cd7ed26",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/protocol_freeze.json": "c0410a126db371323fb5d8650cb8ca021ba81644594d1bcf27a1a501e89baa71",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/decisions_frozen.json": "2f9b9b98020522566dd87eeeb0e72bae80b7f3076365e683155e938d44fdf988",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/protocol_freeze.json": "dfb9946c1a90b1ae9cbe0aca2d1282873591a9e9ef66eccd69f9044a0d020d8a",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+    "experiments/exp37_capacity_quotation/results/all_offer_results.csv": "c5279dfd404147cadf04cf4c295e23780f6b2f4cc7be43738be27c4f31093367",
+    "experiments/exp37_capacity_quotation/results/closing_core/decisions_frozen.json": "8e1f1385ef2462d466e92697361c1ff4873042c64b91700c541e55ac3b09f42c",
+    "experiments/exp37_capacity_quotation/results/closing_core/protocol_freeze.json": "3881cfa67cdd81b34cb4532b6322e6cd2066fc7d6d28ebb590ed2b74c6e262c3",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+    "experiments/exp37_capacity_quotation/results/closing_joint/decisions_frozen.json": "3df06fe6a408969d7ff857b0a2f52ca828b73c844f7643432a4c955af3a3c1b8",
+    "experiments/exp37_capacity_quotation/results/closing_joint/protocol_freeze.json": "899365b90745bb2b5722df20207fb9e4f1b446774a38e64e54619115a372397b",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+    "experiments/exp37_capacity_quotation/retrospective_finalization.json": "80196e4ce579f8d0b664adf1304fc845b001ed8a73f0a0ce95344f4eda4ac683",
+    "experiments/exp39_full_horizon_ac/results/ac_cell_results.csv": "ef55c199dacffbd2c20c3241c9b2e69238acef76ec8e1bf2302188616d65e229",
+    "experiments/exp39_full_horizon_ac/results/ac_witnesses.npz": "d2ea84a6df22c0722cd1bc331d11b2db6f9dab71d1d9d262430f6bca89c98604",
+    "experiments/exp39_full_horizon_ac/results/common_domain_manifest.csv": "13f5207696863eab5102611fe615f5467156f7c88ee95cf70f9099ca6973b8ae",
+    "experiments/exp39_full_horizon_ac/results/frozen_electrical_inputs.npz": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17",
+    "experiments/exp39_full_horizon_ac/results/input_freeze.json": "feee94454f4f9035319e1ff8638cac6febfd06126702a8ca7b244611967a8a0c",
+    "experiments/exp39_full_horizon_ac/results/parent_manifest.csv": "5145b58b35141db4d8bce8b12dfeb5cf232283bf07ec4ab469f23010dd15ab05",
+    "experiments/exp39_full_horizon_ac/results/solver_attempts.json": "569bc481227dc6031a43ec614c65212a19b326e17e90f3677bc7cdc633d1d839",
+    "experiments/exp39_full_horizon_ac/results/summary.json": "c80f89cef4788226e9a537f55affe23fda0a4fd5f83343174765243f05d29271",
+    "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv": "3b472597b39922a7b7a0dc27ca97cb8277ee2caea1ce6e99f6c0d76c848a3f8b",
+    "experiments/exp39_full_horizon_ac/results/unique_case_results.csv": "0a7dcbda226ab42884690e431d7265baa1692acdb582389481a5be117c5d1fcb",
+    "vendor/pypower/case9.py": "3368aed6d8a6fc79721c398fd946192dc2f92b284c4ad08061e34b5d98e2d692"
+  },
+  "input_binding": {
+    "experiments/exp39_full_horizon_ac/results/input_freeze.json": {
+      "sha256": "feee94454f4f9035319e1ff8638cac6febfd06126702a8ca7b244611967a8a0c",
+      "expected_sha256": "feee94454f4f9035319e1ff8638cac6febfd06126702a8ca7b244611967a8a0c",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/summary.json": {
+      "sha256": "c80f89cef4788226e9a537f55affe23fda0a4fd5f83343174765243f05d29271",
+      "expected_sha256": null,
+      "matches": true,
+      "captured_at_audit": true
+    },
+    "experiments/exp39_full_horizon_ac/results/parent_manifest.csv": {
+      "sha256": "5145b58b35141db4d8bce8b12dfeb5cf232283bf07ec4ab469f23010dd15ab05",
+      "expected_sha256": "5145b58b35141db4d8bce8b12dfeb5cf232283bf07ec4ab469f23010dd15ab05",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/common_domain_manifest.csv": {
+      "sha256": "13f5207696863eab5102611fe615f5467156f7c88ee95cf70f9099ca6973b8ae",
+      "expected_sha256": "13f5207696863eab5102611fe615f5467156f7c88ee95cf70f9099ca6973b8ae",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/frozen_electrical_inputs.npz": {
+      "sha256": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17",
+      "expected_sha256": "a7ece36c8d8d0cd5dfb7e63b0ca4cdb1b9849dbe4740acfa7c7d4a193faceb17",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/ac_cell_results.csv": {
+      "sha256": "ef55c199dacffbd2c20c3241c9b2e69238acef76ec8e1bf2302188616d65e229",
+      "expected_sha256": "ef55c199dacffbd2c20c3241c9b2e69238acef76ec8e1bf2302188616d65e229",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/unique_case_results.csv": {
+      "sha256": "0a7dcbda226ab42884690e431d7265baa1692acdb582389481a5be117c5d1fcb",
+      "expected_sha256": "0a7dcbda226ab42884690e431d7265baa1692acdb582389481a5be117c5d1fcb",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/ac_witnesses.npz": {
+      "sha256": "d2ea84a6df22c0722cd1bc331d11b2db6f9dab71d1d9d262430f6bca89c98604",
+      "expected_sha256": "d2ea84a6df22c0722cd1bc331d11b2db6f9dab71d1d9d262430f6bca89c98604",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/solver_attempts.json": {
+      "sha256": "569bc481227dc6031a43ec614c65212a19b326e17e90f3677bc7cdc633d1d839",
+      "expected_sha256": "569bc481227dc6031a43ec614c65212a19b326e17e90f3677bc7cdc633d1d839",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp39_full_horizon_ac/results/summary_by_domain.csv": {
+      "sha256": "3b472597b39922a7b7a0dc27ca97cb8277ee2caea1ce6e99f6c0d76c848a3f8b",
+      "expected_sha256": "3b472597b39922a7b7a0dc27ca97cb8277ee2caea1ce6e99f6c0d76c848a3f8b",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "vendor/pypower/case9.py": {
+      "sha256": "3368aed6d8a6fc79721c398fd946192dc2f92b284c4ad08061e34b5d98e2d692",
+      "expected_sha256": null,
+      "matches": true,
+      "captured_at_audit": true
+    },
+    "experiments/exp37_capacity_quotation/retrospective_finalization.json": {
+      "sha256": "80196e4ce579f8d0b664adf1304fc845b001ed8a73f0a0ce95344f4eda4ac683",
+      "expected_sha256": null,
+      "matches": true,
+      "captured_at_audit": true
+    },
+    "experiments/exp37_capacity_quotation/results/all_offer_results.csv": {
+      "sha256": "c5279dfd404147cadf04cf4c295e23780f6b2f4cc7be43738be27c4f31093367",
+      "expected_sha256": "c5279dfd404147cadf04cf4c295e23780f6b2f4cc7be43738be27c4f31093367",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/decisions_frozen.json": {
+      "sha256": "8e1f1385ef2462d466e92697361c1ff4873042c64b91700c541e55ac3b09f42c",
+      "expected_sha256": "8e1f1385ef2462d466e92697361c1ff4873042c64b91700c541e55ac3b09f42c",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/protocol_freeze.json": {
+      "sha256": "3881cfa67cdd81b34cb4532b6322e6cd2066fc7d6d28ebb590ed2b74c6e262c3",
+      "expected_sha256": "3881cfa67cdd81b34cb4532b6322e6cd2066fc7d6d28ebb590ed2b74c6e262c3",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": {
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "expected_sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "expected_sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_realized.npz": {
+      "sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "expected_sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_joint_spatial_risk.npz": {
+      "sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "expected_sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/protocol_freeze.json": {
+      "sha256": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+      "expected_sha256": "68c6374b800462d37733f031834a39265b7da1b1d3049dc8417e9e2975732b6e",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost_realized.npz": {
+      "sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "expected_sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_spatial_cost.npz": {
+      "sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "expected_sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk_realized.npz": {
+      "sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "expected_sha256": "67d94cc8a08c58be0ef1443085d82b888d4a243a9b5baeb1a17383074acfb81a",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_core/trajectories/day114_nominal_temporal_risk.npz": {
+      "sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "expected_sha256": "13f22c787051c1fb803fda3d5d0420df710e322bf9b2eb53d089ffa5f2b591a9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_realized.npz": {
+      "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "expected_sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk.npz": {
+      "sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "expected_sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/protocol_freeze.json": {
+      "sha256": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+      "expected_sha256": "ad404b9b731fef915c721c0d5f29d09775e2a6d863deaec7735bc9006005b89f",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost_realized.npz": {
+      "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "expected_sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_spatial_cost.npz": {
+      "sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "expected_sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk_realized.npz": {
+      "sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "expected_sha256": "ed67ddb1d902ae85becc48856b1cb2a1ef88916ca8ee21f677b8c95696b16974",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp33_spatial_contract/results/closing_joint/trajectories/day114_nominal_temporal_risk.npz": {
+      "sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "expected_sha256": "98c2aead4255adb239a954940ab0d7c893bc2a84ae56b197b9ffd6c298229f66",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": {
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "expected_sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": {
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "expected_sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": {
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "expected_sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "expected_sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": {
+      "sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "expected_sha256": "c34f60443212c3711746a1b2d617fb4fb3a1e9511a1703f615eb4eb57991af56",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_core/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": {
+      "sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "expected_sha256": "e893625a9ea5f089fc8a60e186e99f044288fbe756e4ba0fa3209275f73965e9",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/decisions_frozen.json": {
+      "sha256": "3df06fe6a408969d7ff857b0a2f52ca828b73c844f7643432a4c955af3a3c1b8",
+      "expected_sha256": "3df06fe6a408969d7ff857b0a2f52ca828b73c844f7643432a4c955af3a3c1b8",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/protocol_freeze.json": {
+      "sha256": "899365b90745bb2b5722df20207fb9e4f1b446774a38e64e54619115a372397b",
+      "expected_sha256": "899365b90745bb2b5722df20207fb9e4f1b446774a38e64e54619115a372397b",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": {
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "expected_sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "expected_sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": {
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "expected_sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": {
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "expected_sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": {
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "expected_sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "expected_sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": {
+      "sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "expected_sha256": "8b4e639473b0c7d49be2ffaca42851969be8107e5657660fcdec57df5c4dd855",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/results/closing_joint/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": {
+      "sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "expected_sha256": "ac4b50b48e887493acaf9c8c01d230a61439e635461cd0752d5bc07ee5840e6f",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/all_offer_results.csv": {
+      "sha256": "1a3dba48105a86f1363139389fc44e7958c9d7d3d3a10b6bc46859bcacf1bbfd",
+      "expected_sha256": "1a3dba48105a86f1363139389fc44e7958c9d7d3d3a10b6bc46859bcacf1bbfd",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/decisions_frozen.json": {
+      "sha256": "d1c007996d3a1de5841aa37237076af14376766af3ba3863bd3676314cd7ed26",
+      "expected_sha256": "d1c007996d3a1de5841aa37237076af14376766af3ba3863bd3676314cd7ed26",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/protocol_freeze.json": {
+      "sha256": "c0410a126db371323fb5d8650cb8ca021ba81644594d1bcf27a1a501e89baa71",
+      "expected_sha256": "c0410a126db371323fb5d8650cb8ca021ba81644594d1bcf27a1a501e89baa71",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": {
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "expected_sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "expected_sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": {
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "expected_sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": {
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "expected_sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": {
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "expected_sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "expected_sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": {
+      "sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "expected_sha256": "287ea743baf75bee14dfd08f1fcd6de08397b50fefbc7de85a8adc35ea590a65",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue14/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": {
+      "sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "expected_sha256": "8fdf567cfb6334bc76b74c7660b7a13aa9c9473fb86e477ed598c3d67b84dfe8",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/decisions_frozen.json": {
+      "sha256": "2f9b9b98020522566dd87eeeb0e72bae80b7f3076365e683155e938d44fdf988",
+      "expected_sha256": "2f9b9b98020522566dd87eeeb0e72bae80b7f3076365e683155e938d44fdf988",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/protocol_freeze.json": {
+      "sha256": "dfb9946c1a90b1ae9cbe0aca2d1282873591a9e9ef66eccd69f9044a0d020d8a",
+      "expected_sha256": "dfb9946c1a90b1ae9cbe0aca2d1282873591a9e9ef66eccd69f9044a0d020d8a",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference.npz": {
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "expected_sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "expected_sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct.npz": {
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "expected_sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_joint_spatial_risk_capacity_25pct_realized.npz": {
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "expected_sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference.npz": {
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "expected_sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_fixed_10pct_reference_realized.npz": {
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "expected_sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct.npz": {
+      "sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "expected_sha256": "42170f0c9c4fb4f5135fc25c65580dbcb272326f8873dba7945a11b36ecb5332",
+      "matches": true,
+      "captured_at_audit": false
+    },
+    "experiments/exp37_capacity_quotation/queue_interface/results/closing_queue28/trajectories/day114_nominal_temporal_risk_capacity_25pct_realized.npz": {
+      "sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "expected_sha256": "c28efaf44bcfc6b38e5c810b01a091849d6714e08ed173272886ffd8660de95d",
+      "matches": true,
+      "captured_at_audit": false
+    }
+  },
+  "script_sha256": "fa9c9227c5ea92c792a9e8f14dd77fb9a02758c8003a5164b207b87a9704f936",
+  "errors": [],
+  "passed": true,
+  "counting_rule": "Commercial quantity and estimator variants retain 16 rows; identical paired loads form one independent physical day/regime and one canonical AC domain.",
+  "certificate_scope": "Realized no-event and event trajectories across their complete 108-slot horizon; the conditional forecast remains distinct from the realized physical meter.",
+  "output_sha256": {
+    "candidate_mappings.csv": "c86594040166c032a0a4834f06bb59dfb0066b088af333f08a2239e9cdfe9ef2",
+    "canonical_ac_domain.csv": "be770980c33e438c90ca8ad7fa74305ab0848cd0567b53a58b93d0c88e248f4c"
+  }
+}
