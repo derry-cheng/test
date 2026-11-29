@@ -1,0 +1,55 @@
+name: Measured-power archive index
+on:
+  push:
+    branches: [revision/tsg-20261129-round2]
+    paths: [.github/workflows/revision-measurement-index.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect central directories without downloading archives
+        shell: python
+        run: |
+          import urllib.request as U, urllib.parse, io,zipfile,json,pathlib,hashlib
+          out=pathlib.Path('measurement-index');out.mkdir()
+          manifest=[]
+          class Remote(io.RawIOBase):
+            def __init__(self,url,size):self.url=url;self.size=size;self.pos=0;self.total=0
+            def seekable(self):return True
+            def readable(self):return True
+            def tell(self):return self.pos
+            def seek(self,n,w=0):self.pos=n if w==0 else self.pos+n if w==1 else self.size+n;return self.pos
+            def read(self,n=-1):
+              n=self.size-self.pos if n<0 else min(n,self.size-self.pos)
+              if n<=0:return b''
+              if self.total+n>16*1024*1024:raise ValueError('Metadata byte budget exceeded')
+              req=U.Request(self.url,headers={'Range':f'bytes={self.pos}-{self.pos+n-1}'})
+              with U.urlopen(req,timeout=30) as response:
+                if response.status!=206:raise ValueError('Server did not honor Range')
+                data=response.read(n)
+              self.pos+=len(data);self.total+=len(data);return data
+          for name,url,size in [
+            ('lisa_power','https://zenodo.org/api/records/13685426/files/prom_table_cleaned.zip/content',10242740338),
+            ('lisa_joined','https://zenodo.org/api/records/13685426/files/prom_slurm_joined.zip/content',6895904211)]:
+            r=Remote(url,size);record={'name':name,'url':url,'archive_bytes':size}
+            try:
+              with zipfile.ZipFile(r) as z:record['members']=[dict(name=i.filename,size=i.file_size,compressed=i.compress_size,method=i.compress_type,offset=i.header_offset,crc=i.CRC) for i in z.infolist()]
+            except Exception as e:record['error']=str(e)
+            record['bytes_retrieved']=r.total;manifest.append(record)
+          for name,url in {
+            'lisa_nodes':'https://zenodo.org/api/records/13685426/files/node_hardware_info.parquet/content',
+            'mit_gpu_index':'https://mit-supercloud-dataset.s3.us-west-2.amazonaws.com/?list-type=2&prefix=datacenter-challenge/202201/gpu/&max-keys=1000'}.items():
+            try:
+              with U.urlopen(url,timeout=30) as response:data=response.read(1048576)
+              (out/(name+'.parquet' if name=='lisa_nodes' else name+'.xml')).write_bytes(data)
+              manifest.append(dict(name=name,url=url,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+            except Exception as e:manifest.append(dict(name=name,url=url,error=str(e)))
+          (out/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps(manifest,indent=2)[:12000])
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurement-index
+          path: measurement-index/
+          retention-days: 1
