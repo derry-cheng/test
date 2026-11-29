@@ -1,0 +1,23 @@
+name: Parquet reader dependency
+on:
+  push:
+    branches: [revision/tsg-20261129-round2]
+    paths: [.github/workflows/revision-parquet-dependency.yml]
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip download --only-binary=:all: --no-deps --dest wheelhouse pyarrow==21.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parquet-wheel
+          path: wheelhouse/
+          compression-level: 0
+          retention-days: 1
