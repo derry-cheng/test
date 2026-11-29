@@ -1,0 +1,31 @@
+name: Revision workbench snapshot
+on:
+  push:
+    branches: [revision/tsg-20261129-round2]
+    paths: [.github/workflows/revision-workbench.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the exact research revision
+        run: |
+          git rev-parse HEAD > SOURCE_COMMIT.txt
+          du -sh ai_dc_dr_verification_tsg_complete
+          tar -czf "$RUNNER_TEMP/research-source.tar.gz" ai_dc_dr_verification_tsg_complete README.md SOURCE_COMMIT.txt .github/workflows/verify.yml
+          sha256sum "$RUNNER_TEMP/research-source.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-source
+          path: ${{ runner.temp }}/research-source.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
