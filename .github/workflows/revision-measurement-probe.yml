@@ -1,0 +1,45 @@
+name: Independent measurement source inspection
+on:
+  push:
+    branches: [revision/tsg-20261129-round2]
+    paths: [.github/workflows/revision-measurement-probe.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Retrieve metadata only with explicit byte bounds
+        shell: python
+        run: |
+          import urllib.request, urllib.parse, json, pathlib, hashlib, time
+          out=pathlib.Path('measurement-metadata');out.mkdir()
+          targets={
+            'mit_2022_root':'https://mit-supercloud-dataset.s3.us-west-2.amazonaws.com/?list-type=2&prefix=datacenter-challenge/202201/&delimiter=/&max-keys=100',
+            'mit_hpca_header':'https://mit-supercloud-dataset.s3.us-west-2.amazonaws.com/2022-hpca/nvidia_smi.csv',
+            'eagle_datacard':'https://data.nlr.gov/system/files/295/1773549035-datacard_0.md',
+            'eagle_zip_header':'https://data.nlr.gov/system/files/295/1773547999-esif.hpc.eagle.job-anon-energy-metrics.zip',
+            'hpc_zenodo':'https://zenodo.org/api/records/13685426',
+            'frontier_landing':'https://doi.ccs.ornl.gov/dataset/2cfa2292-3f9d-549c-b2d2-c9aff1557218'}
+          records=[]
+          for key,url in targets.items():
+            start=time.time();record={'name':key,'url':url,'maximum_response_bytes':1048576}
+            try:
+              headers={'User-Agent':'Academic-reproducibility-source-inspection/1.0'}
+              if key.endswith('header'):headers['Range']='bytes=0-65535'
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=25) as response:
+                data=response.read(1048576);record.update(status=response.status,headers=dict(response.headers),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                (out/(key+'.txt' if not key.startswith('eagle_zip') else key+'.bin')).write_bytes(data)
+            except Exception as error:record['error']=str(error)
+            record['elapsed_seconds']=time.time()-start;records.append(record)
+          (out/'manifest.json').write_text(json.dumps(records,indent=2))
+          print(json.dumps(records,indent=2))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurement-metadata
+          path: measurement-metadata/
+          retention-days: 1
