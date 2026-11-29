@@ -1,0 +1,65 @@
+name: Independent SURF Lisa power sample
+on:
+  push:
+    branches: [revision/tsg-20261129-round2]
+    paths: [.github/workflows/revision-independent-power.yml]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      ARROW_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pyarrow
+      - name: Freeze a hash-selected four-shard sample before reading power values
+        shell: python
+        run: |
+          import urllib.request as U,io,zipfile,json,pathlib,hashlib,time
+          import pyarrow.parquet as pq
+          out=pathlib.Path('independent-power');out.mkdir();manifest=[]
+          class Remote(io.RawIOBase):
+            def __init__(self,url,size):self.url=url;self.size=size;self.pos=0;self.total=0
+            def seekable(self):return True
+            def readable(self):return True
+            def tell(self):return self.pos
+            def seek(self,n,w=0):self.pos=n if w==0 else self.pos+n if w==1 else self.size+n;return self.pos
+            def read(self,n=-1):
+              n=self.size-self.pos if n<0 else min(n,self.size-self.pos)
+              if n<=0:return b''
+              if self.total+n>600*1024*1024:raise ValueError('600 MiB transfer budget exceeded')
+              req=U.Request(self.url,headers={'Range':f'bytes={self.pos}-{self.pos+n-1}'})
+              with U.urlopen(req,timeout=90) as response:
+                if response.status!=206:raise ValueError('Server did not honor Range')
+                data=response.read(n)
+              self.pos+=len(data);self.total+=len(data);return data
+          url='https://zenodo.org/api/records/13685426/files/prom_table_cleaned.zip/content'
+          r=Remote(url,10242740338)
+          with zipfile.ZipFile(r) as z:
+            choices=[i for i in z.infolist() if i.filename.endswith('.snappy.parquet')]
+            choices.sort(key=lambda i:hashlib.sha256(('TSG-independent-power-20261129|'+i.filename).encode()).hexdigest())
+            selected=choices[:4]
+            protocol={'dataset_doi':'10.5281/zenodo.13685426','license':'CC-BY-4.0','seed_string':'TSG-independent-power-20261129','selection':'Four smallest SHA-256 ranks among all non-CRC power parquet shards, before reading any power values','all_shards':len(choices),'selected':[i.filename for i in selected],'columns':'Identity/time plus columns containing power, energy, gpu or cpu; no filtering on measured values','timestamp':'Use corrected timestamp; never timestamp_seconds','maximum_download_bytes':600*1024*1024,'frozen_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+            (out/'sampling_protocol.json').write_text(json.dumps(protocol,indent=2))
+            for k,i in enumerate(selected):
+              raw=z.read(i);par=pq.ParquetFile(io.BytesIO(raw));names=par.schema_arrow.names
+              keep=[n for n in names if any(t in n.lower() for t in ('time','node','host','instance','power','energy','gpu','cpu'))]
+              table=par.read(columns=keep,use_threads=False);path=out/f'power_shard_{k}.parquet';pq.write_table(table,path,compression='zstd')
+              manifest.append({'member':i.filename,'zip_crc':i.CRC,'source_bytes':len(raw),'source_sha256':hashlib.sha256(raw).hexdigest(),'rows':table.num_rows,'original_columns':names,'retained_columns':keep,'output':path.name,'output_sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+              print(json.dumps(manifest[-1]),flush=True);del raw,table,par
+          for name,url in {'node_hardware_info.parquet':'https://zenodo.org/api/records/13685426/files/node_hardware_info.parquet/content','source_metadata.json':'https://zenodo.org/api/records/13685426'}.items():
+            with U.urlopen(url,timeout=30) as response:data=response.read(1048576)
+            (out/name).write_bytes(data)
+          (out/'source_manifest.json').write_text(json.dumps({'transfer_bytes':r.total,'shards':manifest},indent=2))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-power-sample
+          path: independent-power/
+          compression-level: 0
+          retention-days: 1
