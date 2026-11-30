@@ -1,0 +1,195 @@
+name: Assemble verified TSG revision
+on:
+  push:
+    branches: [revision/tsg-20261130-delivery]
+    paths: [.github/workflows/publish-tsg-revision.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      HIGHS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: revision/tsg-20261130-delivery
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Retrieve immutable GitHub artifacts
+        run: |
+          set -euo pipefail
+          gh run download 46350387924 --repo derry-cheng/test --name tsg-nov30-author-approved-evidence --dir "$RUNNER_TEMP/tsg-evidence"
+          gh run download 46253981089 --repo derry-cheng/test --name independent-power-sample --dir "$RUNNER_TEMP/tsg-power"
+          echo "6b2453fbd8c25c9c037392a8b6a7fab8f494bbb0d22b386c87c8eb58dc3aa91f  $RUNNER_TEMP/tsg-evidence/revision.zip" | sha256sum -c -
+      - name: Restore original evidence before lossless relocation
+        run: python ai_dc_dr_verification_tsg_complete/code/scripts/restore_compact_artifacts.py
+      - name: Apply approved files and recorded directory migration
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import hashlib, json, os, shutil, zipfile
+          p=Path('ai_dc_dr_verification_tsg_complete')
+          archive=Path(os.environ['RUNNER_TEMP'])/'tsg-evidence/revision.zip'
+          receipts=[]
+          with zipfile.ZipFile(archive) as z:
+              assert sum(x.file_size for x in z.infolist()) < 100_000_000
+              for item in z.infolist():
+                  parts=PurePosixPath(item.filename).parts
+                  assert parts and not PurePosixPath(item.filename).is_absolute() and '..' not in parts
+                  if item.is_dir(): continue
+                  rel=item.filename
+                  if rel=='README_EVIDENCE_BUNDLE.txt': rel='reports/revision_20261130/source_bundle_README.txt'
+                  target=p/rel
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  data=z.read(item)
+                  target.write_bytes(data)
+                  receipts.append({'archive_path':item.filename,'repository_path':rel,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)})
+          sample=p/'data/external/surf_lisa_sample'
+          shutil.copytree(Path(os.environ['RUNNER_TEMP'])/'tsg-power',sample,dirs_exist_ok=True)
+          migration=json.loads((p/'reports/revision_20261130/storage_migration.json').read_text())
+          for move in migration['moves']:
+              old=p/move['original']; dest=p/move['storage']
+              assert old.is_dir() and not old.is_symlink() and not dest.exists()
+              before={str(x.relative_to(old)):hashlib.sha256(x.read_bytes()).hexdigest() for x in old.rglob('*') if x.is_file()}
+              assert len(before)==move['files'], move['original']
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.move(str(old),str(dest))
+              old.symlink_to(move['compatibility_link'],target_is_directory=True)
+              after={str(x.relative_to(dest)):hashlib.sha256(x.read_bytes()).hexdigest() for x in dest.rglob('*') if x.is_file()}
+              assert before==after
+          out=p/'reports/publication_20261130'; out.mkdir(parents=True,exist_ok=True)
+          (out/'source_archive.json').write_text(json.dumps({'source_archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'files':receipts,'lossless_relocations':len(migration['moves']),'run_id':os.environ['GITHUB_RUN_ID']},indent=2)+'\n')
+          print('Archive files:',len(receipts),'verified migrations:',len(migration['moves']))
+          PY
+      - name: Update repository entry points without changing scientific records
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('ai_dc_dr_verification_tsg_complete')
+          Path('README.md').write_text('''# AI data-center demand-response verification
+
+          The November 30, 2026 revision includes the updated 10-page IEEE manuscript, certified calibration implementation, Experiments 41–43, frozen predictions, independent measured-power inputs, and lossless result-directory organization.
+
+          | Entry | Contents |
+          |---|---|
+          | [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Revised manuscript |
+          | [Chinese review and revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261130/review_and_actions_zh.md) | C1–C5 and M1–M5, implemented changes and remaining scientific targets |
+          | [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Evidence, verification and directory roles |
+          | [Publication receipts](ai_dc_dr_verification_tsg_complete/reports/publication_20261130/) | Source archive hashes and checks performed during publication |
+
+          The main settlement credit-overlap F1 is 0.618962. The requested F1 > 0.9 and all-metric superiority remain unmet. Exp43 retains all 48 offers, with eight strict admissions on one independent day/network condition. Historical results and unsuccessful cells remain available.
+
+          Code, protocols, numerical results, reports and manuscript files have separate directories. Original result bytes are preserved; 44 legacy result directories have relative compatibility links. All numerical work uses bounded CPU parallelism.
+          '''.replace('\n          ','\n'))
+          (p/'README.md').write_text('''# AI Data-Center Demand-Response Verification
+
+          ## Current revision
+
+          The November 30 revision is documented in [the Chinese review and action report](reports/revision_20261130/review_and_actions_zh.md). The [10-page manuscript](paper/main.pdf) and its [source/hash manifest](paper/build_manifest.json) are the authoritative paper assets. Experiments 33–40 remain the original task-execution and network evidence; Experiments 41–43 add certified recalibration, independent measured-power validation and a multiday native-cost extension.
+
+          | Evidence | Authoritative location |
+          |---|---|
+          | Exp41: certified trajectory calibration, 16 method records on 65 evaluation days | `experiments/exp41_certified_recalibration/` and `results/exp41_certified_recalibration/` |
+          | Exp42: 4,215 evaluation windows across 53 dates, including 1,474 GPU-node windows | `experiments/exp42_independent_power/` and `results/exp42_independent_power/` |
+          | Exp43: all 48 offers across three dates and two network conditions | `experiments/exp43_multiday_native_value/` and `results/exp43_multiday_native_value/` |
+          | Measured-power input and source receipts | `data/external/surf_lisa_sample/` |
+          | Historical results with original path compatibility | `results/legacy/` |
+          | C1–C5 and M1–M5 implementation status | `reports/revision_20261130/` |
+          | Repository publication checks | `reports/publication_20261130/` |
+
+          The revised common-meter credit-overlap F1 is 0.618962, compared with 0.620294 for the original joint calibration. Average unsupported credit improves, while missed credit increases. Exp43 has eight complete admissions, all on nominal day 114. The scientific targets remain explicitly open; publication does not change the experimental conclusions.
+
+          ## Verify a clean checkout
+
+          Use Python 3.13 and run from this directory:
+
+          ```bash
+          python -m pip install -r requirements-revision.txt 'pytest>=9,<10'
+          PYTHONPATH=code/src:vendor OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 HIGHS_NUM_THREADS=1 python -m pytest -q tests code/tests
+          python code/scripts/verify_nov30_delivery.py
+          ```
+
+          The delivery verifier checks 297 SHA-256 bindings, 44 compatibility links, the 10-page manuscript, and the frozen experiment receipts. `remote_repository_modified: false` in the original revision receipts records the pre-publication state; the publication directory records the later GitHub transfer. Numerical records and these historical receipts are preserved unchanged.
+
+          ## Reproduction and storage
+
+          The experiment runners and protocols are under `experiments/`; frozen numerical outputs are under `results/`. Read each protocol before rerunning into a separate working copy. Historical reconstruction and data semantics remain documented in `DATA.md`, `ARCHIVE_STATUS.md`, and `experiments/README.md`.
+
+          This checkout includes the already restored historical outputs and all eight measured-power source files. The legacy `restore_compact_artifacts.py` targets the pre-migration layout and should not be run over the migrated checkout. Original gzip/NPZ backing archives are retained as provenance. Relative compatibility links preserve historical readers. New verification uses the commands above rather than the November 29 manuscript audit.
+
+          [Project structure](PROJECT_STRUCTURE.md) describes the directory layout. No raw scientific result is removed during publication, and numerical files are transferred byte-for-byte from the approved evidence archive.
+          '''.replace('\n          ','\n'))
+          (p/'PROJECT_STRUCTURE.md').write_text('''# Project structure
+
+          | Directory | Responsibility |
+          |---|---|
+          | `code/src/aicdr/` | Reusable methods and mathematical models |
+          | `code/scripts/`, `code/tests/`, `tests/` | Verification entry points and regression tests |
+          | `experiments/` | Protocols, runners, frozen configurations and compatibility links |
+          | `results/exp41_certified_recalibration/` | Certified calibration results and prediction receipts |
+          | `results/exp42_independent_power/` | Independent measured-power results and retained earlier clock interpretation |
+          | `results/exp43_multiday_native_value/` | Capacity bounds, all offers, replay outcomes and AC checks |
+          | `results/legacy/` | 44 losslessly relocated historical result directories |
+          | `data/external/surf_lisa_sample/` | Public measured-power inputs and exact source metadata |
+          | `reports/revision_20261130/` | Original review, revision and pre-publication audit records |
+          | `reports/publication_20261130/` | Transfer manifest and checks from GitHub publication |
+          | `paper/` | LaTeX, bibliography, figures, editable PPTX diagrams and compiled PDF |
+          | `artifacts/`, `audit/` | Original compressed evidence and historical run records |
+
+          The complete relocation map is `reports/revision_20261130/storage_migration.json`. Relative symlinks preserve old experiment paths. `experiments/exp36_current_ac/results/` retains its original location because it mixes historical scripts and immutable result bytes. Scientific evidence and original protocol denominators remain unchanged.
+
+          `paper/build_manifest.json` binds the delivered PDF to its sources and figures. `reports/publication_20261130/source_archive.json` binds the transferred files to the approved ZIP. New overview documents describe the published layout; pre-publication overview copies remain in the original revision report directory.
+          '''.replace('\n          ','\n'))
+          (p/'results/README.md').write_text('''# Numerical results
+
+          Experiments 41–43 have their frozen outputs in the corresponding directories here; protocols and runners stay in `../experiments/`. The `legacy/` directory contains 44 historical result directories moved without changing bytes. Relative symlinks preserve old reader paths. The complete migration manifest is `../reports/revision_20261130/storage_migration.json`.
+
+          Current metrics and their populations are documented in the project README and the manuscript. Historical and revised methods, all offers, unavailable outcomes, and the superseded clock interpretation remain explicitly retained. Do not overwrite frozen results when reproducing an experiment.
+          '''.replace('\n          ','\n'))
+          PY
+      - name: Install recorded numerical environment
+        run: python -m pip install -r ai_dc_dr_verification_tsg_complete/requirements-revision.txt 'pytest==9.0.2'
+      - name: Verify preserved evidence and run all unit tests
+        working-directory: ai_dc_dr_verification_tsg_complete
+        env:
+          PYTHONPATH: code/src:vendor
+        run: |
+          set -euo pipefail
+          python code/scripts/verify_nov30_delivery.py | tee reports/publication_20261130/delivery_recheck.json
+          python -m pytest -q tests code/tests | tee reports/publication_20261130/unit_tests.log
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          p=Path('.')
+          m=json.loads((p/'reports/publication_20261130/source_archive.json').read_text())
+          for item in m['files']:
+              assert hashlib.sha256((p/item['repository_path']).read_bytes()).hexdigest()==item['sha256'],item['repository_path']
+          files=[x for x in p.rglob('*') if x.is_file() and not x.is_symlink() and '__pycache__' not in x.parts and '.pytest_cache' not in x.parts]
+          assert all(x.stat().st_size<100_000_000 for x in files)
+          total=sum(x.stat().st_size for x in files)
+          assert total<4_000_000_000
+          receipt={'archive_files_verified':len(m['files']),'sha256_checks':297,'legacy_directory_links':44,'project_bytes':total,'maximum_file_bytes':max(x.stat().st_size for x in files),'scientific_targets_all_met':False,'main_branch_modified_by_this_workflow':False}
+          (p/'reports/publication_20261130/checks.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,indent=2))
+          PY
+      - name: Commit verified files to the delivery branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config pack.threads 2
+          git add -A README.md ai_dc_dr_verification_tsg_complete
+          git diff --cached --stat | tail -6
+          git commit -m 'Publish verified November 30 TSG manuscript, methods, experiments and preserved evidence' -m 'Transfer the approved archive byte-for-byte, include measured-power inputs, restore and relocate 44 historical result directories, and retain all scientific outcomes. Verify 297 SHA-256 bindings and the full unit-test suite. Publication does not assert that outstanding scientific targets are satisfied.'
+          git push origin HEAD:refs/heads/revision/tsg-20261130-delivery
