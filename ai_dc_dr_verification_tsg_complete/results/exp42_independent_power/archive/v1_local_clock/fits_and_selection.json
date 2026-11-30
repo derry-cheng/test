@@ -1,0 +1,127 @@
+{
+  "selected": {
+    "ridge": {
+      "parameter": 0.1,
+      "validation_mse_w2": 10280.634739789602
+    },
+    "extra_trees": {
+      "parameter": 5,
+      "validation_mse_w2": 10991.469935755464
+    }
+  },
+  "calibration_fits": {
+    "projection": {
+      "weights": [
+        0.40236781731366517,
+        2.5194287142283724e-09,
+        0.2668637223007527,
+        0.3307684539779556,
+        3.88819327435779e-09
+      ],
+      "objective": 0.08536401802497945,
+      "calibration_mse_mw2": 1.007339087662124e-08,
+      "calibration_mean_false_mwh": 2.8820424033479802e-05,
+      "calibration_tail_false_mwh": 0.00021061197147511827,
+      "total_budget": null,
+      "tail_budget": null,
+      "tail_count": 225,
+      "effective_tail_fraction": 0.10008896797153025,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 10,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 4.440892098500626e-15,
+        "dual_residual_inf": 1.8844995008926446e-13,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 8.115632626736917e-11,
+        "primal_objective": 0.0853640180249724,
+        "dual_objective": 0.08536401794380444,
+        "primal_dual_gap": 8.116796124113534e-11,
+        "simplex_residual": 4.440892098500626e-15,
+        "minimum_weight": 2.5194287142283724e-09
+      },
+      "elapsed_seconds": 0.0035024069998144114,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "mean_calibrated": {
+      "weights": [
+        0.6178905597078523,
+        0.00014579665012905,
+        0.12646456848095092,
+        0.2297737818727719,
+        0.025725293288295942
+      ],
+      "objective": 0.08707118120885618,
+      "calibration_mse_mw2": 1.0274844866712655e-08,
+      "calibration_mean_false_mwh": 2.1615318014480783e-05,
+      "calibration_tail_false_mwh": 0.0001876060636586717,
+      "total_budget": 2.161531802510985e-05,
+      "tail_budget": null,
+      "tail_count": 225,
+      "effective_tail_fraction": 0.10008896797153025,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 66,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 2.166145403531172e-14,
+        "dual_residual_inf": 1.9569472431424373e-10,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 1.4860799797087698e-11,
+        "primal_objective": 0.08707118120884427,
+        "dual_objective": 0.08707118100896905,
+        "primal_dual_gap": 1.9987522748010633e-10,
+        "simplex_residual": 0.0,
+        "minimum_weight": 0.00014579665012905
+      },
+      "elapsed_seconds": 0.6562487129999681,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "joint_calibrated": {
+      "weights": [
+        0.4763784620054588,
+        9.39905990410772e-14,
+        0.32245904002494574,
+        0.13589023571307202,
+        0.06527226225642956
+      ],
+      "objective": 0.09549174941555139,
+      "calibration_mse_mw2": 1.1268514997428257e-08,
+      "calibration_mean_false_mwh": 1.7192150420623813e-05,
+      "calibration_tail_false_mwh": 0.0001579589786005394,
+      "total_budget": 2.161531802510985e-05,
+      "tail_budget": 0.00015795897860633869,
+      "tail_count": 225,
+      "effective_tail_fraction": 0.10008896797153025,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 55,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 1.687538997430238e-14,
+        "dual_residual_inf": 2.0924217913886878e-10,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 2.8745205261562486e-11,
+        "primal_objective": 0.09549174941554295,
+        "dual_objective": 0.09549174920312176,
+        "primal_dual_gap": 2.1242119174758045e-10,
+        "simplex_residual": 0.0,
+        "minimum_weight": 9.39905990410772e-14
+      },
+      "elapsed_seconds": 0.6920924020000712,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    }
+  },
+  "basis_names": [
+    "last_observation",
+    "historical_2h_mean",
+    "ridge",
+    "extra_trees",
+    "zero"
+  ],
+  "protocol_sha256": "7b27927ffb8dcbbf2a9bd1aecb75b1e2fe8e36acfdff6c1d10846bf089360ad3"
+}

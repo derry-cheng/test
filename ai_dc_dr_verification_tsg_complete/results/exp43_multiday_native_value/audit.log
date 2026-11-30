@@ -1,0 +1,46 @@
+{
+  "ac": [
+    {
+      "layer": "planned",
+      "declared_cells": 60480,
+      "distinct_witnesses": 301,
+      "checked_witnesses": 301,
+      "maximum_balance_residual_mva": 1.1069608507281362e-07,
+      "maximum_apparent_loading": 0.7086773023887615,
+      "source_and_output_hashes_match": true,
+      "domain_complete": true
+    },
+    {
+      "layer": "realized",
+      "declared_cells": 12096,
+      "distinct_witnesses": 70,
+      "checked_witnesses": 70,
+      "maximum_balance_residual_mva": 8.523786953410116e-08,
+      "maximum_apparent_loading": 0.7031174360005256,
+      "source_and_output_hashes_match": true,
+      "domain_complete": true
+    }
+  ],
+  "scale": [
+    {
+      "suite": "normalized32_core",
+      "day": 88,
+      "jobs": 32,
+      "variance_floor_mw2": 0.8467528303814422,
+      "accuracy_budget_mw2": 0.18600408455885506,
+      "ratio": 4.552334602703385,
+      "decomposition_error": 0.0,
+      "all_common_baselines_excluded": true
+    },
+    {
+      "suite": "normalized64_core",
+      "day": 88,
+      "jobs": 64,
+      "variance_floor_mw2": 0.8890524117999705,
+      "accuracy_budget_mw2": 0.07032976884707967,
+      "ratio": 12.641196272563706,
+      "decomposition_error": 2.220446049250313e-16,
+      "all_common_baselines_excluded": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "purpose": "Remove the single-day selection in native quadratic economic quotation by evaluating all original small-cohort day/network combinations.",
+  "days": [
+    61,
+    88,
+    114
+  ],
+  "regimes": [
+    "nominal",
+    "congested"
+  ],
+  "suites": [
+    "closing_core",
+    "closing_queue14"
+  ],
+  "methods": [
+    "joint_spatial_risk",
+    "temporal_risk"
+  ],
+  "offers": [
+    "fixed_10pct_reference",
+    "economic_capacity_50pct"
+  ],
+  "constraints": "unchanged source job identity, reservations, uncertainty, risk budgets, MSE budget, power, network, transfer, price and costs; original 32/64 cohorts retain analytic domain checks",
+  "price_usd_per_mwh": 10,
+  "segments": 24,
+  "solver_limit_seconds": 30,
+  "threads": 1,
+  "workers_max": 4,
+  "selection": "All 24 capacity comparisons and 48 offers declared; no unsuccessful condition removed.",
+  "scope": "Retrospective extension on previously examined dates. Native-DC and actual AC admission are separately labeled; no AC status inferred from DC feasibility.",
+  "code_family": "existing native quadratic tangent/secant solver, with explicit day/regime arguments and complete denominator",
+  "frozen_at_utc": "2026-11-30T02:13:47.135189+00:00"
+}

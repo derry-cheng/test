@@ -1,15 +1,14 @@
 # AI data-center demand-response verification
 
-A retrospective public-trace study of workload verification, executable demand-response contracts, and power-system feasibility. The project is in [`ai_dc_dr_verification_tsg_complete/`](ai_dc_dr_verification_tsg_complete/).
+The November 30, 2026 revision includes the updated 10-page IEEE manuscript, certified calibration implementation, Experiments 41–43, frozen predictions, independent measured-power inputs, and lossless result-directory organization.
 
 | Entry | Contents |
 |---|---|
-| [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Current IEEE journal manuscript |
-| [November 29 review](ai_dc_dr_verification_tsg_complete/reports/review/tsg_review_20261129.md) | Critical review and corresponding revision advice |
-| [Review-resolution record](ai_dc_dr_verification_tsg_complete/reports/review/tsg_resolution.md) | C1–C5 and editorial-item status with evidence |
-| [Project overview](ai_dc_dr_verification_tsg_complete/README.md) | Current results, information domains, and verification commands |
-| [Project structure](ai_dc_dr_verification_tsg_complete/PROJECT_STRUCTURE.md) | Authoritative files and directory roles |
+| [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Revised manuscript |
+| [Chinese review and revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261130/review_and_actions_zh.md) | C1–C5 and M1–M5, implemented changes and remaining scientific targets |
+| [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Evidence, verification and directory roles |
+| [Publication receipts](ai_dc_dr_verification_tsg_complete/reports/publication_20261130/) | Source archive hashes and checks performed during publication |
 
-Current evidence spans Experiments 33–40. The November 29 additions cover conditional queue prediction, common-meter settlement, capacity quotation with native quadratic generation costs, and complete-horizon AC verification of the new dispatch. Exp40 retains 48 quotations with 24 strict admissions on one independent day/network condition. Its predeclared 50% quotation raises purchased service by 70.4% to 0.786334 MWh with a minimum native-AC margin of USD 1.634202. The earlier Exp37 111.9% quantity increase belongs to its original piecewise-linear cost model. Aggregate settlement F1 is 0.620294; the requested F1 > 0.9 and all-metric superiority remain unachieved.
+The main settlement credit-overlap F1 is 0.618962. The requested F1 > 0.9 and all-metric superiority remain unmet. Exp43 retains all 48 offers, with eight strict admissions on one independent day/network condition. Historical results and unsuccessful cells remain available.
 
-Source code, experiments, result records, reports, and manuscript assets have separate directories. Numerical work is limited to 20 CPU cores; current drivers use one to four single-thread workers. Hash-verified lossless restoration preserves all original result and witness bytes.
+Code, protocols, numerical results, reports and manuscript files have separate directories. Original result bytes are preserved; 44 legacy result directories have relative compatibility links. All numerical work uses bounded CPU parallelism.

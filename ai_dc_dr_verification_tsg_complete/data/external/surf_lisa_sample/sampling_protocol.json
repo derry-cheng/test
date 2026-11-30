@@ -1,0 +1,17 @@
+{
+  "dataset_doi": "10.5281/zenodo.13685426",
+  "license": "CC-BY-4.0",
+  "seed_string": "TSG-independent-power-20261129",
+  "selection": "Four smallest SHA-256 ranks among all non-CRC power parquet shards, before reading any power values",
+  "all_shards": 200,
+  "selected": [
+    "prom_table_cleaned.parquet/part-00116-826e06f0-20aa-4cc4-aac0-0de99fa14035-c000.snappy.parquet",
+    "prom_table_cleaned.parquet/part-00015-826e06f0-20aa-4cc4-aac0-0de99fa14035-c000.snappy.parquet",
+    "prom_table_cleaned.parquet/part-00152-826e06f0-20aa-4cc4-aac0-0de99fa14035-c000.snappy.parquet",
+    "prom_table_cleaned.parquet/part-00193-826e06f0-20aa-4cc4-aac0-0de99fa14035-c000.snappy.parquet"
+  ],
+  "columns": "Identity/time plus columns containing power, energy, gpu or cpu; no filtering on measured values",
+  "timestamp": "Use corrected timestamp; never timestamp_seconds",
+  "maximum_download_bytes": 629145600,
+  "frozen_utc": "2026-11-29T10:47:06Z"
+}

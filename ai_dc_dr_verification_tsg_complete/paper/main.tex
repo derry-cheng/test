@@ -22,29 +22,7 @@ Spatially Coupled Data Centers}
 \maketitle
 
 \begin{abstract}
-Artificial intelligence workloads offer temporal and spatial flexibility
-for demand response when completed computing work, credited reductions,
-and network limits remain consistent. Establishing this consistency requires
-a baseline that resolves small controllable loads within larger background
-demand, an executable task schedule, and a service quantity compatible with
-verification risk. This paper develops a workload contract linking these
-requirements through one accepted task population. Conditional duration--power
-distributions propagate resource release through a nonpreemptive queue;
-a separately declared common-meter rule removes unchanged carry-in load
-from settlement error. An exact mixed-integer formulation determines
-destinations, uninterrupted execution, and maximum common delivery under
-resource, transfer, and mean/tail credit-risk constraints. A variance bound
-screens incompatible accuracy requirements before optimization. Native-cost
-bounds and complete-cycle dispatch certify economic capacity and evaluate
-the returned schedule. On 65 public-trace
-evaluation days, common-meter joint calibration achieves credited-energy
-overlap of 0.620. At equal risk budgets, spatial scheduling increases
-representative available capacity by 33.3\%. Economic-capacity bounds close
-within 0.006\%, and an admitted offer increases procurement by 70.4\%
-with positive native-cost margin. Its new dispatch passes full-horizon
-alternating-current verification over all five planning scenarios and
-realized execution, with bounded reactive recourse and complete coverage
-of declared electrical inputs.
+Artificial intelligence workloads offer temporal and spatial flexibility for demand response when computing work, credited reductions, and network limits remain consistent. Verification must resolve small controllable loads within larger background demand, preserve executable task schedules, and constrain payment risk. This paper develops a contract linking these requirements through one accepted task population. Conditional duration--power distributions propagate resource release through nonpreemptive queues. Whole-trajectory calibration controls mean and tail credit loss, while a common-meter rule separates unchanged carry-in demand. An exact mixed-integer program determines destinations, uninterrupted execution, and deliverable capacity under resource, transfer, and credit-risk constraints. An analytic accuracy floor and native-cost bounds connect admission to statistical and electrical feasibility. On 65 public-trace evaluation days, coherent calibration reduces mean excess credit by 6.9\% relative to the pooled joint-risk reference, with credited-energy overlap of 0.619. Independent node-power measurements provide a separate chronological validation of risk calibration. Spatial scheduling increases representative physical capacity by 33.3\%. Economic-capacity bounds close within 0.006\%, and an admitted offer increases procurement by 70.4\% with positive native-cost margin. Full-horizon alternating-current verification checks all declared electrical inputs for the five planning scenarios and realized execution.
 \end{abstract}
 
 \noindent\textbf{Index Terms---}Baseline verification, data centers, demand
@@ -56,12 +34,9 @@ The growth of artificial intelligence (AI) is increasing both data-center
 electricity consumption and the value of controllable computing demand.
 The International Energy Agency estimates that data centers consumed
 485 TWh in 2025 and projects approximately 950 TWh in 2030 under its
-base case \cite{iea2026ai}. Geographic concentration can produce
-large local grid impacts.
-Computing work can move across time and sites, giving a data-center
-operator several ways to provide demand response (DR). A useful contract
-must establish how much of the resulting meter reduction corresponds to
-committed computing work and how the complete response affects the grid.
+base case \cite{iea2026ai}. Geographic concentration raises local grid impacts, while temporal and
+spatial workload movement offers demand response (DR). A contract must
+link metered reduction to committed work and complete-cycle grid effects.
 
 Historical baseline rules estimate a participant's consumption without
 an event \cite{caiso2017baseline}. Their payment incentives can also
@@ -70,10 +45,9 @@ encourage strategic changes to reference-day demand
 deadlines, and service requirements to this counterfactual problem.
 Existing studies quantify batch flexibility and the coupling between
 computation and power \cite{cao2022flexibility,li2024computation}.
-A settlement contract requires verification bounds on the individual
-schedule returned for execution. For nonpreemptive tasks, aggregate
-relaxations can allocate work across incompatible intervals or destinations.
-Verification must therefore account for the returned discrete decision.
+For nonpreemptive work, aggregate relaxations can allocate tasks across
+incompatible intervals or destinations. Credit verification therefore
+requires bounds on the returned discrete schedule.
 
 Spatial coordination and its remuneration are well established.
 Chen et al.\ couple internet data centers to optimal power flow and
@@ -89,24 +63,22 @@ coordination with risk-reflective prices \cite{ye2026harvesting}.
 A verifiable contract must additionally connect credit loss, delivered
 service, and security value on its returned workload schedule.
 
-The unresolved interface concerns the quantities crossing these layers.
-A risk bound
-evaluated against the same declaration model that generated the
-baseline can obscure counterfactual error. A different execution power
-scale can detach credit risk from delivered service. Public releases
-make these interfaces testable.
-BurstGPT records serving demand \cite{wang2024burstgpt}.
-The Supercloud releases combine scheduler and graphics processing unit (GPU) statistics
-\cite{samsi2021supercloud,li2022aienabling}. A contract should preserve
+The unresolved interface joins counterfactual error, executable service,
+and grid value. Shared declaration/scoring models can obscure baseline
+error; inconsistent execution scales detach credit from delivery. Public
+releases make these interfaces testable.
+The Supercloud release combines scheduler and graphics processing unit (GPU) statistics
+\cite{li2022aienabling}; independent node telemetry provides a complementary
+measurement boundary \cite{chu2024lisa}. A contract should preserve
 task identity, physical units, and information availability from its
 commitment through settlement.
 
 This paper develops an executable verification contract with three
 contributions. 1) A workload-to-credit construction propagates conditional
 duration--power distributions through resource-constrained queues and
-separates controllable work from unchanged metered carry-in demand.
-Its original false-credit bound retains the accepted task population and
-energy boundary. 2) A joint destination-and-start formulation determines
+calibrates complete queue trajectories under joint credit-risk limits,
+and separates controllable work from unchanged metered carry-in demand.
+The credit bound retains the accepted task population and energy boundary. 2) A joint destination-and-start formulation determines
 executable DR capacity under mean/tail credit-risk limits, uninterrupted
 task execution, and migration constraints. An analytic accuracy floor
 screens incompatible contracts, while exact capacity quotation links the
@@ -130,24 +102,26 @@ concludes.
 
 \section{Conclusion}\label{sec:conclusion}
 
-This paper develops a demand-response contract linking accepted computing
-work, original credit-risk limits, and complete-cycle grid value.
-Conditional service laws propagate resource release through nonpreemptive
-queues, while a separately specified common-meter policy removes unchanged
-carry-in demand from settlement error. Joint destination-and-start
-optimization provides an exact workload capacity with executable witnesses;
-an analytic variance floor screens incompatible accuracy requirements.
-The 65-day replay yields common-meter credit overlap of 0.620.
-Spatial capacity increases by 33.3\% in the matched comparison. Native
-generation-cost bounds close the economic-capacity gap to 0.006\%, and
-an admitted capacity-based offer increases procurement by 70.4\%
-with a positive minimum AC-policy margin. Full-horizon AC witnesses cover every
-available realized event and recovery interval while preserving preventive
-active generation and native reactive limits. These results connect
-verifiable workload commitments to physically supported electrical service.
-Future deployment can extend the same accounting boundary to independently
-metered facility components, measured service-release uncertainty, and
-operator-issued entitlements.
+This paper links accepted computing work, credit-risk limits, and
+complete-cycle grid value through executable demand-response contracts.
+Conditional queue laws and coherent calibration retain workload uncertainty;
+common metering separates carry-in demand. Joint destination-and-start
+optimization and native-cost bounds certify deliverable quantities.
+On the 65-day replay, coherent calibration reduces mean excess credit by
+6.9\%, with overlap 0.619; independent measured-power evaluation covers
+53 dates. The matched spatial capacity increases by 33.3\%. Economic
+bounds close within 0.006\%, and an admitted offer increases procurement
+by 70.4\% with positive AC-policy margin. Full-horizon witnesses verify
+all available event and recovery inputs under preventive active dispatch
+and bounded reactive recourse. Future deployment can extend this accounting
+to independently metered facility components and operator-issued entitlements.
+
+\section*{Acknowledgment}
+ChatGPT \cite{openai2026chatgpt} assisted with revision drafting and the
+implementation of calibration and evaluation code in Sections~\ref{sec:method}
+and~\ref{sec:experiments}. Numerical results were generated by the archived
+programs; the associated solver residuals, data partitions, and execution
+records are retained with the manuscript.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

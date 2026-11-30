@@ -1,0 +1,10 @@
+{
+  "recorded_at_utc": "2026-11-30T02:31:48.922509+00:00",
+  "reason": "Provider v3 metadata specifies Europe/Amsterdam local time. Exclude ambiguous fall-back clock readings and check true elapsed-time continuity. This corrects window identity; no forecast, tuning, risk, or split parameters change.",
+  "prior_evaluation_results_seen": true,
+  "prior_results": "results/exp42_independent_power/archive/v1_local_clock",
+  "time_rule": "timestamp tz_localize Europe/Amsterdam ambiguous=NaT, nonexistent=NaT; exclude any 16-bin history/target block with missing or non-900-second UTC steps",
+  "sample_grid": "All raw timestamps must be exact 30-second grid instants.",
+  "source": "https://zenodo.org/records/13685426",
+  "primary_uncertainty": "Paired whole-date resampling retained; supplementary circular seven-date block sensitivity added, without selecting a favorable interval."
+}
