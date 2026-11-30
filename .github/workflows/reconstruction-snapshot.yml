@@ -1,0 +1,26 @@
+name: Contract reconstruction snapshot
+on:
+  push:
+    branches: [revision/tsg-contract-reconstruction-20261130]
+    paths: [.github/workflows/reconstruction-snapshot.yml]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package research checkout
+        run: |
+          tar -czf /tmp/research-snapshot.tar.gz ai_dc_dr_verification_tsg_complete README.md .github/workflows/verify.yml
+          sha256sum /tmp/research-snapshot.tar.gz
+          du -sh ai_dc_dr_verification_tsg_complete /tmp/research-snapshot.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-snapshot
+          path: /tmp/research-snapshot.tar.gz
+          retention-days: 3
+          compression-level: 0
