@@ -1,0 +1,46 @@
+name: Publish TSG revision with complete test dependencies
+on:
+  push:
+    branches: [revision/tsg-20261130-delivery]
+    paths: [.github/workflows/retry-tsg-publication.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      HIGHS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: revision/tsg-20261130-delivery
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Supply the legacy plotting dependency
+        run: python -m pip install --no-deps 'PyYAML==6.0.3' 'seaborn==0.13.2'
+      - name: Execute the unchanged publication recipe with complete dependencies
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, subprocess, yaml
+          root=Path.cwd()
+          recipe=yaml.safe_load((root/'.github/workflows/publish-tsg-revision.yml').read_text())
+          for step in recipe['jobs']['publish']['steps']:
+              if 'run' not in step:
+                  continue
+              print('::group::'+step['name'],flush=True)
+              env=dict(os.environ)
+              env.update(step.get('env',{}))
+              subprocess.run(['bash','-e','-o','pipefail','-c',step['run']],cwd=root/step.get('working-directory','.'),env=env,check=True)
+              print('::endgroup::',flush=True)
+          PY
