@@ -1,0 +1,80 @@
+{
+  "version": "2026-12-01-unified-contract-v1",
+  "main_days": [
+    56,
+    120
+  ],
+  "validation_days": [
+    40,
+    55
+  ],
+  "scale_days": [
+    61,
+    88,
+    114
+  ],
+  "target_jobs": [
+    8,
+    32,
+    64
+  ],
+  "main_methods": [
+    "JointSpatial",
+    "JointFixed"
+  ],
+  "ablation_methods": [
+    "PooledSpatial",
+    "MeanSpatial",
+    "UncalibratedSpatial",
+    "CreditSpatial"
+  ],
+  "ablation_days": [
+    61,
+    88,
+    114
+  ],
+  "regimes": [
+    "nominal",
+    "congested"
+  ],
+  "scenario_draws": 8,
+  "scenario_indices": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112
+  ],
+  "calibration_draws": 128,
+  "coherent_groups": 4,
+  "forecast_selection": "Minimum matched-cohort validation MSE, separately for each predeclared task-count domain",
+  "model_candidates": [
+    "RequestJoint14",
+    "RequestTrajectory14",
+    "RequestTrajectory28",
+    "RequestTrajectory28Leaf20",
+    "RequestJoint14WithForecasts",
+    "RequestTrajectory14WithForecasts"
+  ],
+  "calibration_information": "Same submission fields and completed-history cutoff for every method. Calibration uses the identical cohort rule and reference execution as quotation.",
+  "reference_policy": "All accepted reserved pending tasks are eligible at gate zero. Unchanged original site capacity accommodates the no-event cohort at its origins. Each scenario uses that same accepted task population.",
+  "energy_rule": "Per-draw continuous duration times joint mean power determines energy; interval duration is its ceiling and interval average is energy divided by rounded runtime. All stages use this energy-conserving block.",
+  "budgets": "Original core-curve validation rates and original scale-specific validation MSE; no test-dependent relaxation. Calibration losses are normalized by each validation cohort's core event energy.",
+  "quotation": "Native quadratic all-connected-outage DC dispatch with Benders dual cuts; exact scheduling, credit and payment constraints. Maximize energy, then optimize margin at the common 50-percent spatial quote.",
+  "offer_fraction": 0.5,
+  "payment_usd_per_mwh": 10.0,
+  "minimum_dc_margin_usd": 0.01,
+  "replication": "10000 for target 8, 2500 for target32, 1250 for target64; independent decision count is reported separately",
+  "maximum_seconds_per_program": 20,
+  "workers": 2,
+  "threads": 1,
+  "all_outcomes_retained": true,
+  "previous_test_exposure": true,
+  "physical_claim": "Finite-scenario native-DC certificates; fresh full-horizon AC verification is a separate required admission stage",
+  "solver_acceleration": "Validate the fixed-site incumbent in the spatial master and use its objective as a certified lower bound; add exact cost cuts at that incumbent. All original domain constraints remain unchanged.",
+  "performance_pilot": "Initial unseeded pilot retained under diagnostics; final panel rerun with the certified seed mechanism.",
+  "memory_management": "Two single-thread workers; spawn a fresh worker after every three condition groups. Checkpoint-resume verifies all saved trajectory hashes; same mathematical programs and per-program time limit."
+}

@@ -1,0 +1,69 @@
+{
+  "version": "2026-12-01-causal-trajectory-v1",
+  "purpose": "Match statistical partition targets and submission-time information to physical occupied power, then calibrate complete queue paths.",
+  "training": "completed tasks before each weekly update; no future labels, allocated fields, completion states, or measured pending power",
+  "candidate_specs": [
+    {
+      "name": "RequestJoint14",
+      "window": 14,
+      "target": "log_pair",
+      "leaf": 5
+    },
+    {
+      "name": "RequestTrajectory14",
+      "window": 14,
+      "target": "occupied_power",
+      "leaf": 5
+    },
+    {
+      "name": "RequestTrajectory28",
+      "window": 28,
+      "target": "occupied_power",
+      "leaf": 5
+    },
+    {
+      "name": "RequestTrajectory28Leaf20",
+      "window": 28,
+      "target": "occupied_power",
+      "leaf": 20
+    },
+    {
+      "name": "RequestJoint14WithForecasts",
+      "window": 14,
+      "target": "log_pair",
+      "leaf": 5,
+      "with_forecasts": true
+    },
+    {
+      "name": "RequestTrajectory14WithForecasts",
+      "window": 14,
+      "target": "occupied_power",
+      "leaf": 5,
+      "with_forecasts": true
+    }
+  ],
+  "selection": "Lowest full-queue MSE on days40-55 for gate policy; lowest pending-credit MSE on days40-55 for common-meter policy. All trials retained.",
+  "samples_per_day": 128,
+  "forest_trees": 64,
+  "cpu_workers": 2,
+  "threads_per_worker": 1,
+  "evaluation_days": [
+    56,
+    120
+  ],
+  "extension_days": [
+    121,
+    124
+  ],
+  "previous_evaluation_exposure": true,
+  "same_information_controls": [
+    "request-aware joint duration-power forest",
+    "request-aware occupied-power forest"
+  ],
+  "comparison_domains": "Existing no-event/event reference, task identities, GPU power bounds, validation credit budgets, and 224-GPU queues remain unchanged. Rich-information results are explicitly identified.",
+  "all_metric_dominance_required_for_claim": true,
+  "f1_target": 0.9,
+  "validation_design_amendment": "Added request-plus-frozen-forecast candidates after inspecting validation-only results. No new evaluation metrics were computed before this amendment. Initial four candidates are retained.",
+  "numerical_zero_energy_tolerance_mwh": 1e-12,
+  "numerical_carry_policy": "Compute meter plus the calibrated pending increment, preserving exact zero pending credit. Pre-correction scores retained; selection and model fits unchanged."
+}

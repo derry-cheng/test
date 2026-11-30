@@ -1,0 +1,15 @@
+{
+  "version":"2026-12-01-high-frequency-metering-v1",
+  "source":"MIT Supercloud HPCA2022 public nvidia_smi.csv",
+  "sampling":"16 equally spaced fixed byte strata of 32MiB, independent of power values; range-boundary fragments discarded",
+  "primary_windows":"Nonoverlapping observed two-hour device windows aligned to a quarter-hour boundary within each downloaded trace segment",
+  "retained_sample_window_seconds":3600,
+  "maximum_sensor_gap_seconds":1,
+  "integration":"Piecewise-linear timestamp-weighted integration with interpolated endpoints; no constant-power assumption",
+  "comparisons":"Retained-last-hour mean extrapolated across the observed two-hour interval versus direct integration; full-window constant mean versus eight measured quarter-hour energies",
+  "population_unit":"Observed device window, clustered by anonymized job identity; no cross-dataset identity linkage",
+  "excluded_scope":"No claim that byte-range segments are complete job lifetimes or that these anonymized IDs match scheduler/DCGM labels",
+  "physical_boundary":"GPU device power only, watts and watt-hours",
+  "cpu_workers":1,
+  "retention":"All declared strata, device segments, excluded windows and signed reconstruction errors remain in the results"
+}

@@ -1,0 +1,17 @@
+{
+  "version": "2026-12-01-full-domain-native-dispatch-ac",
+  "parent_experiment": "exp45_unified_contract",
+  "selection": "Every predeclared offer, every returned planning scenario, both load roles, every event/recovery slot, every connected single-line outage and intact topology; no admission-based input selection",
+  "layers": ["planning", "realized"],
+  "planning_scenarios": 8,
+  "power_factor": 0.95,
+  "policy": "Freeze nonreference active generation at the native quadratic preventive dispatch. The original reference generator supplies losses within its native limits; voltage/reactive recourse remains within unchanged case bounds.",
+  "algorithms": "Native-voltage Newton power flow followed, only without a feasible witness, by AC OPF with exact nonreference Pg equalities and native quadratic costs. Every attempt is retained.",
+  "maximum_seconds_per_attempt": 10,
+  "maximum_iterations": 80,
+  "workers": 2,
+  "threads": 1,
+  "deduplication": "Identical float64 electrical inputs and shared Pg only. Slot multiplicity and exact membership remain in the compressed exposure ledger.",
+  "valuation": "Full-cycle baseline minus event native generation cost under each fixed topology; minimum over planning scenarios and topologies. Realized margin is scored after all quantities are frozen.",
+  "physical_tolerance": {"voltage_pu": 0.000001, "apparent_loading_fraction": 0.000001, "generator_mw_or_mvar": 0.00001, "nonreference_active_plan_mw": 0.000001, "power_balance_mva": 0.00001}
+}
