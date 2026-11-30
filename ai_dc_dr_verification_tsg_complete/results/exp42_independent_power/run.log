@@ -1,0 +1,22 @@
+     split group             method  windows  nodes  dates    nrmse     mae_w  mean_over_wh  tail_over_wh  mean_under_wh
+evaluation   all   last_observation     4215      9     53 0.242528 18.696963     18.635571    153.472670      18.758355
+evaluation   all historical_2h_mean     4215      9     53 0.262052 23.026628     23.307506    199.131418      22.745750
+evaluation   all              ridge     4215      9     53 0.232376 25.410354     26.472967    151.109333      24.347741
+evaluation   all        extra_trees     4215      9     53 0.261799 31.715826     38.575558    259.484959      24.856093
+evaluation   all         projection     4215      9     53 0.233347 23.630695     26.158548    171.931648      21.102842
+evaluation   all    mean_calibrated     4215      9     53 0.234289 23.074080     17.001488    138.598446      29.146672
+evaluation   all   joint_calibrated     4215      9     53 0.245654 30.321966     11.915627    108.794402      48.728305
+evaluation   CPU   last_observation     2741      6     53 0.186080  7.887596      8.061486     58.925697       7.713705
+evaluation   CPU historical_2h_mean     2741      6     53 0.204271  9.217516      9.144477     71.825242       9.290555
+evaluation   CPU              ridge     2741      6     53 0.183717 11.365685     10.411658     57.592436      12.319711
+evaluation   CPU        extra_trees     2741      6     53 0.182912 11.299049     11.307255     67.447644      11.290843
+evaluation   CPU         projection     2741      6     53 0.177786  9.408627      9.226714     57.245095       9.590540
+evaluation   CPU    mean_calibrated     2741      6     53 0.180799 10.020457      7.026373     52.669595      13.014540
+evaluation   CPU   joint_calibrated     2741      6     53 0.193251 13.526589      5.734830     46.278030      21.318349
+evaluation   GPU   last_observation     1474      3     53 0.185827 38.797693     38.298779    312.191892      39.296608
+evaluation   GPU historical_2h_mean     1474      3     53 0.200592 48.705580     49.644590    405.927365      47.766571
+evaluation   GPU              ridge     1474      3     53 0.177717 51.527340     56.340027    293.760734      46.714653
+evaluation   GPU        extra_trees     1474      3     53 0.201621 69.682165     89.282763    433.042067      50.081568
+evaluation   GPU         projection     1474      3     53 0.178867 50.077566     57.644407    319.443669      42.510725
+evaluation   GPU    mean_calibrated     1474      3     53 0.179451 47.348151     35.550870    274.528620      59.145432
+evaluation   GPU   joint_calibrated     1474      3     53 0.187932 61.554074     23.409226    222.047174      99.698922

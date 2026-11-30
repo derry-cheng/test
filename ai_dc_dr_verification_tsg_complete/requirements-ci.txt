@@ -1,0 +1,6 @@
+# Complete clean-checkout verification environment.
+# Keep the recorded November 30 numerical requirements unchanged.
+-r requirements-revision.txt
+pytest==9.0.2
+# Required by the retained historical visualization module.
+seaborn==0.13.2

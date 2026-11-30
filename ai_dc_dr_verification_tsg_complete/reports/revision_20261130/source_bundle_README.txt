@@ -1,0 +1,1 @@
+This is an evidence and revision-source subset, not a standalone reproduction package. The full TSG_revision_20261130.tar.gz contains original inputs, legacy code/results and the measured-power sample. All changes are local; GitHub was not modified.

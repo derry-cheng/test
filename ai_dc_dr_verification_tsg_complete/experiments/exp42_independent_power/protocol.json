@@ -1,0 +1,49 @@
+{
+  "purpose": "Independent measured-node power prediction and measurement sensitivity, not a utility intervention or a task-execution validation.",
+  "data_doi": "10.5281/zenodo.13685426",
+  "sampling": "Retain all four previously hash-selected shards and every eligible node, without outcome-based selection.",
+  "time_column": "timestamp; exclude the obsolete timestamp_seconds column",
+  "aggregation": "15-minute bins, exactly 30 unique samples at 30-second cadence, finite nonnegative node_power_usage; no gap filling.",
+  "features": "last 8 complete quarter-hour node-power bins; last-bin mean node_load1; hour and day-of-week sine/cosine; GPU-node indicator; hardware CPU and GPU counts; no future telemetry.",
+  "target": "next 8 complete quarter-hour node-power bins; targets only from a complete contiguous four-hour block (2h history + 2h future). Forecast origins at 00,02,...,22 local dataset time.",
+  "split": "global chronological: training target end <2022-09-01; validation origins >=2022-09-01 and target end <2022-10-01; evaluation origins >=2022-10-01 and target end <=2022-11-23. No online target reuse.",
+  "baselines": [
+    "last_observation",
+    "historical_2h_mean",
+    "ridge",
+    "extra_trees"
+  ],
+  "ridge_alpha_grid": [
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "extra_trees_leaf_grid": [
+    5,
+    20,
+    50
+  ],
+  "trees": 128,
+  "model_selection": "validation MSE only; all tuning trials recorded. Risk calibration uses fixed predictions of the selected ridge and forest, persistence, historical mean, and zero anchor.",
+  "primary": "joint convex risk-calibrated forecast; budgets 0.75 times unconstrained calibration mean and top-ceil10pct overprediction energy.",
+  "metrics": [
+    "nRMSE normalized by mean measured node power",
+    "MAE_W",
+    "mean_overprediction_Wh_per_node_window",
+    "tail_overprediction_Wh",
+    "mean_underprediction_Wh"
+  ],
+  "unit_of_uncertainty": "paired whole-date block bootstrap, preserving same-day nodes and forecast origins, 2000 replications.",
+  "excluded_claims": [
+    "DR credit F1",
+    "facility total power",
+    "cooling measurements",
+    "GPU job identity",
+    "causal response effects",
+    "C3 fully resolved"
+  ],
+  "cpu_cores_max": 4,
+  "threads_per_process": 1,
+  "frozen_at_utc": "2026-11-30T02:13:47.135189+00:00"
+}

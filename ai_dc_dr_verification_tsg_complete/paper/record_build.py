@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import shutil
 from datetime import datetime, timezone
 
 from pypdf import PdfReader
@@ -68,7 +69,7 @@ def main() -> None:
         "pdf": {**record(pdf), "pages": len(reader.pages)},
         "inputs": [record(p) for p in sorted(inputs)],
         "toolchain": {"pdflatex": version(["pdflatex", "--version"]),
-                      "bibtex": version(["bibtex", "--version"]),
+                      "bibtex": version([shutil.which("bibtex") or shutil.which("bibtex.original"), "--version"]),
                       "pdftoppm": version(["pdftoppm", "-v"]),
                       "result_figure_backend": "Matplotlib PGF with pdfLaTeX and embedded Times-compatible Type 1 fonts",
                       "class": "IEEEtran journal 10pt"},
@@ -79,7 +80,7 @@ def main() -> None:
                   "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/reproducibility/nov29_visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/revision_20261130/visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

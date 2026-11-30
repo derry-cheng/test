@@ -57,7 +57,7 @@ for(const [i,k] of cols.entries()){
  rect(s,'module-'+i,k.x,10,364,320,k.f,k.c,true);icon(s,k.icon,k.x+18,30,k.c);text(s,'title-'+i,k.title,k.x+88,21,258,66,28,true,k.c);
 }
 const body=[
- [['state','Jobs and gate state','Identity, resources and deadlines'],['curve','Conditional workload laws','Queue / accepted-start references'],['risk','Accuracy and false credit','Variance floor and credit budgets']],
+ [['state','Jobs and gate state','Identity, resources and deadlines'],['curve','Conditional queue laws','Coherent trajectory calibration'],['risk','Accuracy and false credit','Variance floor and credit budgets']],
  [['task','Joint destination and start','Max–min quote; least-cost offer'],['transfer','Execution constraints','Capacity, transfer and service'],['meter','Returned power profile','Same tasks, energy and risk loss']],
  [['network','Security dispatch and AC','Event, destination and recovery'],['value','Native-cost bounds','DC bounds / AC policy value'],['pay','Credit and payment checks','Common meter / frozen ceiling']]
 ];

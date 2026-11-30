@@ -1,0 +1,728 @@
+--- before/paper/build.sh
++++ after/paper/build.sh
+@@ -4,7 +4,8 @@
+ cd "$paper_dir"
+ mkdir -p build_revision
+ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build_revision main.tex > build_revision/compile_pass1.log
+-bibtex build_revision/main > build_revision/bibtex_pass.log
++bibtex_command="${BIBTEX:-$(command -v bibtex || command -v bibtex.original)}"
++"$bibtex_command" build_revision/main > build_revision/bibtex_pass.log
+ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build_revision main.tex > build_revision/compile_pass2.log
+ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build_revision main.tex > build_revision/compile_pass3.log
+ if rg -q 'undefined references|Citation .* undefined|Overfull' build_revision/compile_pass3.log; then
+--- before/paper/figures/build_contract_diagrams.mjs
++++ after/paper/figures/build_contract_diagrams.mjs
+@@ -57,7 +57,7 @@
+  rect(s,'module-'+i,k.x,10,364,320,k.f,k.c,true);icon(s,k.icon,k.x+18,30,k.c);text(s,'title-'+i,k.title,k.x+88,21,258,66,28,true,k.c);
+ }
+ const body=[
+- [['state','Jobs and gate state','Identity, resources and deadlines'],['curve','Conditional workload laws','Queue / accepted-start references'],['risk','Accuracy and false credit','Variance floor and credit budgets']],
++ [['state','Jobs and gate state','Identity, resources and deadlines'],['curve','Conditional queue laws','Coherent trajectory calibration'],['risk','Accuracy and false credit','Variance floor and credit budgets']],
+  [['task','Joint destination and start','Max–min quote; least-cost offer'],['transfer','Execution constraints','Capacity, transfer and service'],['meter','Returned power profile','Same tasks, energy and risk loss']],
+  [['network','Security dispatch and AC','Event, destination and recovery'],['value','Native-cost bounds','DC bounds / AC policy value'],['pay','Credit and payment checks','Common meter / frozen ceiling']]
+ ];
+--- before/paper/main.tex
++++ after/paper/main.tex
+@@ -22,29 +22,7 @@
+ \maketitle
+ 
+ \begin{abstract}
+-Artificial intelligence workloads offer temporal and spatial flexibility
+-for demand response when completed computing work, credited reductions,
+-and network limits remain consistent. Establishing this consistency requires
+-a baseline that resolves small controllable loads within larger background
+-demand, an executable task schedule, and a service quantity compatible with
+-verification risk. This paper develops a workload contract linking these
+-requirements through one accepted task population. Conditional duration--power
+-distributions propagate resource release through a nonpreemptive queue;
+-a separately declared common-meter rule removes unchanged carry-in load
+-from settlement error. An exact mixed-integer formulation determines
+-destinations, uninterrupted execution, and maximum common delivery under
+-resource, transfer, and mean/tail credit-risk constraints. A variance bound
+-screens incompatible accuracy requirements before optimization. Native-cost
+-bounds and complete-cycle dispatch certify economic capacity and evaluate
+-the returned schedule. On 65 public-trace
+-evaluation days, common-meter joint calibration achieves credited-energy
+-overlap of 0.620. At equal risk budgets, spatial scheduling increases
+-representative available capacity by 33.3\%. Economic-capacity bounds close
+-within 0.006\%, and an admitted offer increases procurement by 70.4\%
+-with positive native-cost margin. Its new dispatch passes full-horizon
+-alternating-current verification over all five planning scenarios and
+-realized execution, with bounded reactive recourse and complete coverage
+-of declared electrical inputs.
++Artificial intelligence workloads offer temporal and spatial flexibility for demand response when computing work, credited reductions, and network limits remain consistent. Verification must resolve small controllable loads within larger background demand, preserve executable task schedules, and constrain payment risk. This paper develops a contract linking these requirements through one accepted task population. Conditional duration--power distributions propagate resource release through nonpreemptive queues. Whole-trajectory calibration controls mean and tail credit loss, while a common-meter rule separates unchanged carry-in demand. An exact mixed-integer program determines destinations, uninterrupted execution, and deliverable capacity under resource, transfer, and credit-risk constraints. An analytic accuracy floor and native-cost bounds connect admission to statistical and electrical feasibility. On 65 public-trace evaluation days, coherent calibration reduces mean excess credit by 6.9\% relative to the pooled joint-risk reference, with credited-energy overlap of 0.619. Independent node-power measurements provide a separate chronological validation of risk calibration. Spatial scheduling increases representative physical capacity by 33.3\%. Economic-capacity bounds close within 0.006\%, and an admitted offer increases procurement by 70.4\% with positive native-cost margin. Full-horizon alternating-current verification checks all declared electrical inputs for the five planning scenarios and realized execution.
+ \end{abstract}
+ 
+ \noindent\textbf{Index Terms---}Baseline verification, data centers, demand
+@@ -56,12 +34,9 @@
+ electricity consumption and the value of controllable computing demand.
+ The International Energy Agency estimates that data centers consumed
+ 485 TWh in 2025 and projects approximately 950 TWh in 2030 under its
+-base case \cite{iea2026ai}. Geographic concentration can produce
+-large local grid impacts.
+-Computing work can move across time and sites, giving a data-center
+-operator several ways to provide demand response (DR). A useful contract
+-must establish how much of the resulting meter reduction corresponds to
+-committed computing work and how the complete response affects the grid.
++base case \cite{iea2026ai}. Geographic concentration raises local grid impacts, while temporal and
++spatial workload movement offers demand response (DR). A contract must
++link metered reduction to committed work and complete-cycle grid effects.
+ 
+ Historical baseline rules estimate a participant's consumption without
+ an event \cite{caiso2017baseline}. Their payment incentives can also
+@@ -70,10 +45,9 @@
+ deadlines, and service requirements to this counterfactual problem.
+ Existing studies quantify batch flexibility and the coupling between
+ computation and power \cite{cao2022flexibility,li2024computation}.
+-A settlement contract requires verification bounds on the individual
+-schedule returned for execution. For nonpreemptive tasks, aggregate
+-relaxations can allocate work across incompatible intervals or destinations.
+-Verification must therefore account for the returned discrete decision.
++For nonpreemptive work, aggregate relaxations can allocate tasks across
++incompatible intervals or destinations. Credit verification therefore
++requires bounds on the returned discrete schedule.
+ 
+ Spatial coordination and its remuneration are well established.
+ Chen et al.\ couple internet data centers to optimal power flow and
+@@ -89,24 +63,22 @@
+ A verifiable contract must additionally connect credit loss, delivered
+ service, and security value on its returned workload schedule.
+ 
+-The unresolved interface concerns the quantities crossing these layers.
+-A risk bound
+-evaluated against the same declaration model that generated the
+-baseline can obscure counterfactual error. A different execution power
+-scale can detach credit risk from delivered service. Public releases
+-make these interfaces testable.
+-BurstGPT records serving demand \cite{wang2024burstgpt}.
+-The Supercloud releases combine scheduler and graphics processing unit (GPU) statistics
+-\cite{samsi2021supercloud,li2022aienabling}. A contract should preserve
++The unresolved interface joins counterfactual error, executable service,
++and grid value. Shared declaration/scoring models can obscure baseline
++error; inconsistent execution scales detach credit from delivery. Public
++releases make these interfaces testable.
++The Supercloud release combines scheduler and graphics processing unit (GPU) statistics
++\cite{li2022aienabling}; independent node telemetry provides a complementary
++measurement boundary \cite{chu2024lisa}. A contract should preserve
+ task identity, physical units, and information availability from its
+ commitment through settlement.
+ 
+ This paper develops an executable verification contract with three
+ contributions. 1) A workload-to-credit construction propagates conditional
+ duration--power distributions through resource-constrained queues and
+-separates controllable work from unchanged metered carry-in demand.
+-Its original false-credit bound retains the accepted task population and
+-energy boundary. 2) A joint destination-and-start formulation determines
++calibrates complete queue trajectories under joint credit-risk limits,
++and separates controllable work from unchanged metered carry-in demand.
++The credit bound retains the accepted task population and energy boundary. 2) A joint destination-and-start formulation determines
+ executable DR capacity under mean/tail credit-risk limits, uninterrupted
+ task execution, and migration constraints. An analytic accuracy floor
+ screens incompatible contracts, while exact capacity quotation links the
+@@ -130,24 +102,26 @@
+ 
+ \section{Conclusion}\label{sec:conclusion}
+ 
+-This paper develops a demand-response contract linking accepted computing
+-work, original credit-risk limits, and complete-cycle grid value.
+-Conditional service laws propagate resource release through nonpreemptive
+-queues, while a separately specified common-meter policy removes unchanged
+-carry-in demand from settlement error. Joint destination-and-start
+-optimization provides an exact workload capacity with executable witnesses;
+-an analytic variance floor screens incompatible accuracy requirements.
+-The 65-day replay yields common-meter credit overlap of 0.620.
+-Spatial capacity increases by 33.3\% in the matched comparison. Native
+-generation-cost bounds close the economic-capacity gap to 0.006\%, and
+-an admitted capacity-based offer increases procurement by 70.4\%
+-with a positive minimum AC-policy margin. Full-horizon AC witnesses cover every
+-available realized event and recovery interval while preserving preventive
+-active generation and native reactive limits. These results connect
+-verifiable workload commitments to physically supported electrical service.
+-Future deployment can extend the same accounting boundary to independently
+-metered facility components, measured service-release uncertainty, and
+-operator-issued entitlements.
++This paper links accepted computing work, credit-risk limits, and
++complete-cycle grid value through executable demand-response contracts.
++Conditional queue laws and coherent calibration retain workload uncertainty;
++common metering separates carry-in demand. Joint destination-and-start
++optimization and native-cost bounds certify deliverable quantities.
++On the 65-day replay, coherent calibration reduces mean excess credit by
++6.9\%, with overlap 0.619; independent measured-power evaluation covers
++53 dates. The matched spatial capacity increases by 33.3\%. Economic
++bounds close within 0.006\%, and an admitted offer increases procurement
++by 70.4\% with positive AC-policy margin. Full-horizon witnesses verify
++all available event and recovery inputs under preventive active dispatch
++and bounded reactive recourse. Future deployment can extend this accounting
++to independently metered facility components and operator-issued entitlements.
++
++\section*{Acknowledgment}
++ChatGPT \cite{openai2026chatgpt} assisted with revision drafting and the
++implementation of calibration and evaluation code in Sections~\ref{sec:method}
++and~\ref{sec:experiments}. Numerical results were generated by the archived
++programs; the associated solver residuals, data partitions, and execution
++records are retained with the manuscript.
+ 
+ \bibliographystyle{IEEEtran}
+ \bibliography{references}
+--- before/paper/record_build.py
++++ after/paper/record_build.py
+@@ -7,6 +7,7 @@
+ from pathlib import Path
+ import re
+ import subprocess
++import shutil
+ from datetime import datetime, timezone
+ 
+ from pypdf import PdfReader
+@@ -68,7 +69,7 @@
+         "pdf": {**record(pdf), "pages": len(reader.pages)},
+         "inputs": [record(p) for p in sorted(inputs)],
+         "toolchain": {"pdflatex": version(["pdflatex", "--version"]),
+-                      "bibtex": version(["bibtex", "--version"]),
++                      "bibtex": version([shutil.which("bibtex") or shutil.which("bibtex.original"), "--version"]),
+                       "pdftoppm": version(["pdftoppm", "-v"]),
+                       "result_figure_backend": "Matplotlib PGF with pdfLaTeX and embedded Times-compatible Type 1 fonts",
+                       "class": "IEEEtran journal 10pt"},
+@@ -79,7 +80,7 @@
+                   "external_font_dependencies": external_fonts},
+         "abstract_words": words,
+         "unique_citations": len(citations),
+-        "visual_review": "See reports/reproducibility/nov29_visual_review.md for the separate rendered-page inspection."
++        "visual_review": "See reports/revision_20261130/visual_review.md for the separate rendered-page inspection."
+     }
+     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
+     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")
+--- before/paper/references.bib
++++ after/paper/references.bib
+@@ -349,3 +349,21 @@
+   url = {https://slurm.schedmd.com/slurm.conf.html},
+   note = {Accessed: Nov. 27, 2026}
+ }
++
++
++@misc{chu2024lisa,
++  author={Chu, Xiaoyu and Hofst{\"a}tter, Daniel and Ilager, Shashikant and Talluri, Sacheendra and Kampert, Duncan and Podareanu, Damian and Duplyakin, Dmitry and Brandic, Ivona and Iosup, Alexandru},
++  title={{Generic and ML Workloads in an HPC Datacenter}},
++  publisher={Zenodo}, year={2024}, note={Version 3},
++  doi={10.5281/zenodo.13685426}
++}
++@article{dinkelbach1967fractional,
++  author={Dinkelbach, Werner}, title={On nonlinear fractional programming},
++  journal={Management Science}, year={1967}, volume={13}, number={7},
++  pages={492--498}, doi={10.1287/mnsc.13.7.492}
++}
++@misc{openai2026chatgpt,
++  author={{OpenAI}}, title={{ChatGPT}}, year={2026},
++  howpublished={\url{https://openai.com/chatgpt/overview/}},
++  note={Accessed Nov. 30, 2026; drafting and implementation assistance}
++}
+--- before/paper/sections/experiments.tex
++++ after/paper/sections/experiments.tex
+@@ -45,7 +45,7 @@
+ with watts and seconds. Equation~(\ref{eq:reconstructed}) assumes constant
+ recorded mean GPU power over the scheduler duration; its aggregate is
+ 17.03 times the retained counter energy. The power bound uses the largest
+-listed V100 variant \cite{nvidia2018v100}. CPU and cooling demand and
++listed V100 variant \cite{nvidia2018v100}. Central processing unit (CPU) and cooling demand and
+ application accuracy are outside the labels. Completed work denotes
+ preservation of this reconstructed processing requirement.
+ 
+@@ -56,7 +56,9 @@
+ duration--power draws per day. Validation selects 28 days for the gate-time
+ reference and 14 days for common-meter settlement. All methods share task
+ identities, update gates, and observations within each information policy.
+-This is a retrospective evaluation of an inspected public release.
++The complete public-trace analysis is retrospective. Coherent calibration
++uses four equal-size whole-trajectory groups; its credit-overlap objective
++retains the pooled joint reference's validation MSE as its ceiling.
+ 
+ Comparators include declaration-feature ridge regression
+ \cite{hoerl1970ridge}, extremely randomized trees \cite{geurts2006extratrees},
+@@ -100,7 +102,9 @@
+ Power Grid Library (PGLib) cases \cite{babaeinejadsarookolaee2021pglib}.
+ HiGHS solves the sparse MILPs \cite{huangfu2018highs} with one thread
+ and a 60-second limit. Queue and AC calculations use four and two
+-single-thread workers, respectively; total concurrency remains below 20 CPUs.
++single-thread workers, respectively. Added calibration uses one worker;
++native-cost capacity programs use four single-thread workers and a
++30-second per-program limit. Total concurrency remains below 20 CPUs.
+ 
+ \subsection{Conditional queues and independent credit verification}
+ 
+@@ -126,45 +130,46 @@
+ validation budgets. The empirical and residual queues yield $F_1=0.375$
+ and 0.372; their nRMSEs are 0.210 and 0.215. Conditional workload curves attain the lowest
+ excess credit in this domain, while persistence recovers more credit.
+-The complete comparison exposes the balance between forecast error,
+-excess payment, and omitted response.
+-
+-\begin{figure*}[!t]
++
++\begin{figure}[!t]
+ \centering
+-\includegraphics[width=\textwidth]{figures/fig_verification_frontier.pdf}
+-\caption{Common-meter credit verification. (a) Credit overlap and mean
+-excess credit for equal-information service laws and joint calibration.
+-(b) Joint minus mean-only credit differences with seven-day moving-block
+-95\% intervals. Credit retains its original uncapped definition.}
++\includegraphics[width=\columnwidth]{figures/fig_verification_frontier.pdf}
++\caption{Common-meter credit verification on all 65 days. Markers locate
++uncapped credit overlap and mean excess for five reference
++families. Coherent calibration and the pooled joint reference share
++the original risk budgets; all methods retain the same meter information.}
+ \label{fig:verification}
+-\end{figure*}
+-
+-For common-meter settlement, all methods receive the same measured
+-carry-in profile. An independent replay checks identical starts for
+-6,233 active tasks and no event-time starts for 4,484 pending tasks.
+-The selected conditional queue reaches $F_1=0.629$; joint calibration
+-gives $F_1=0.620$, nRMSE 0.137, and mean/tail excess credit of
+-0.557/3.512 kWh/day. Its $F_1$ gain over the empirical queue is 0.057,
+-with interval $[0.018,0.087]$. Figure~\ref{fig:verification} separates
+-this service-law gain from the incremental tail constraint. Relative
+-to mean-only calibration, joint control changes tail excess by
+-$-0.024$ kWh/day with interval $[-0.057,0.018]$, and under-credit by
+-$0.0035$ kWh/day with interval $[0.0010,0.0057]$.
+-The joint risk limit therefore has a small aggregate effect in this
+-sample. Exact fractional optimization of validation credit overlap
+-returns the same constrained settlement solution, confirming that
+-changing the fitting objective alone does not improve this result.
++\end{figure}
++
++For common-meter settlement, every method receives the same carry-in
++profile. Independent replay verifies identical starts for 6,233 active
++tasks and no event-time starts for 4,484 pending tasks. The conditional
++queue yields $F_1=0.629$, while pooled joint calibration gives 0.620.
++Coherent joint credit calibration reduces nRMSE from 0.137 to 0.134 and
++mean excess from 0.557 to 0.518 kWh/day, a 6.9\% reduction. The paired
++mean-excess difference is $-0.0383$ kWh/day, with seven-day interval
++$[-0.0675,-0.0159]$. Tail excess is 3.404 kWh/day, under-credit is
++0.311 kWh/day, and $F_1=0.619$. The MSE control reaches nRMSE 0.134
++and mean excess 0.515 kWh/day; direct credit optimization increases
++its overlap by 0.00038. Figure~\ref{fig:verification} displays the resulting
++credit trade-off among representative same-information reference families.
++
++Whole-trajectory reweighting changes the reference family; numerical
++certification alone reproduces the pooled solution. Across nine fits,
++the largest scaled QP dual residual is $1.06\times10^{-10}$ and the
++largest recomputed risk-budget violation is $1.49\times10^{-12}$ MWh.
++The new family improves mean excess relative to pooled joint calibration,
++while its tail-difference interval $[-0.312,0.034]$ kWh/day spans zero.
++These paired results separate reference representation, fitting accuracy,
++and the incremental effect of tail control.
+ 
+ \subsection{Capacity quotation and coupled spatial execution}
+ 
+ This experiment checks positive service, original credit risk, and
+-physical feasibility on the same returned task blocks. The original
+-200-case panel includes destination, mean-risk, tail-risk, and fractional
+-relaxation controls, together with both scale cohorts. Its unified subset
+-crosses days 61, 88, and 114, two network regimes, five scheduling methods,
+-and core or joint reference curves. Across all 200 cases, 135 integer
+-solutions have proved optima with gaps below $1.4\times10^{-14}$.
+-Total solve time is 120.08 seconds, with a 7.89-second maximum.
++physical feasibility on the same returned task blocks. The 200-case panel includes destination, risk, relaxation, and scale
++controls. Its matched subset crosses three days, two regimes, five
++schedulers, and two reference laws. Of 200 cases, 135 have proved integer
++optima with gaps below $1.4\times10^{-14}$; total solve time is 120.08 seconds.
+ 
+ \input{tables/execution}
+ 
+@@ -181,20 +186,18 @@
+ four proved infeasible models, and 16 accuracy-screened larger-cohort
+ cells. On nominal day 88, spatial capacity is 0.588411 MWh against
+ 0.441308 MWh at fixed sites, a 33.3\% increase at equal risk budgets.
+-All 20 maxima have matching primal and dual bounds and saved executable
+-witnesses. The complete 160-offer panel returns 64 feasible integer
+-schedules. Native-cost economic admission is evaluated separately below.
+-Capacity solves take 9.55 seconds in total; offer solves take 29.52 seconds.
++All 20 maxima have matching bounds and executable witnesses. The
++160-offer panel yields 64 feasible schedules; capacity and offer solves
++take 9.55 and 29.52 seconds, respectively.
+ 
+ Equation~(\ref{eq:accuracyfloor}) explains the scale screen analytically.
+ For 32/64 tasks, the minimum MSE over every common reference is
+ 0.847/0.889 MW$^2$, exceeding unchanged budgets 0.186/0.070 MW$^2$.
+ Using all 16 paired validation-day energy/runtime residuals preserves
+ their observed dependence and gives floors 1.161/1.239 MW$^2$.
+-These certificates locate the incompatible accuracy domain before
+-integer optimization. Independent reconstruction verifies capacity
+-witnesses within $1.78\times10^{-15}$ MWh and full energy within
+-$1.42\times10^{-14}$ MWh.
++Independent reconstruction confirms this accuracy screen and verifies
++capacity and energy within $1.78\times10^{-15}$ and
++$1.42\times10^{-14}$ MWh, respectively.
+ 
+ The new conditional service laws also enter the spatial model through
+ their individual job-age curves. This separate interface keeps the
+@@ -225,7 +228,12 @@
+ conditional reference. Across all 48 offers, 24 satisfy complete planning
+ and realized admission, including every fixed-topology AC margin.
+ They share one independent day/network condition; estimator, scheduling,
+-and quantity variants remain paired comparisons. The 50\%-capacity
++and quantity variants remain paired comparisons.
++A matched extension crosses three dates, two branch-rating regimes, two
++reference laws, two scheduling methods, and fixed or 50\%-capacity offers.
++Of its 48 quotes, eight admit, all on nominal day 114. Exact trajectory equality permits reuse of 371 independently rechecked
++electrical witnesses. These remain one independent admitted condition.
++The extended programs finish in 32.03 seconds on four workers. The 50\%-capacity
+ offer purchases 0.786334 MWh against the fixed 0.461483-MWh request,
+ a 70.4\% increase at the same price. Realized signed service is
+ 2.789898 benchmark MWh, or 0.000278990 native MWh, and every task meets
+@@ -254,43 +262,50 @@
+ 
+ \input{tables/network}
+ 
+-Table~\ref{tab:ac} separates the two generation policies. For the original
+-state-conditioned plans, 4,480 of 5,040 planning peak cells and all
+-45,276 available realized full-horizon cells have AC witnesses.
+-The realized denominator is 51,072, retaining 5,796 unavailable-parent
+-cells and 364 distinct electrical inputs. Their maximum loading is
+-0.9982435. New native-cost dispatch receives separate full-horizon
+-certificates for all five planning scenarios and the realized execution:
+-60,480 planning and 12,096 realized exposure cells, representing
+-301 and 70 distinct electrical inputs. Maximum loading is 0.7086773;
+-nodal-balance residual is below $1.11\times10^{-7}$ MVA and nonreference
+-active-power deviation below $1.43\times10^{-14}$ MW.
+-Independent branch-equation and native-cost reconstruction verifies
+-every distinct input. No available cell remains numerically unknown.
++Table~\ref{tab:ac} separates the generation policies and complete declared
++denominators. The original plans retain 364 distinct realized inputs and
++5,796 unavailable-parent cells. Native-cost dispatch has 301 planning and
++70 realized inputs, covering 60,480 and 12,096 exposure cells. Maximum
++loading is 0.7086773; nodal residual is below $1.11\times10^{-7}$ MVA
++and nonreference active-power deviation below $1.43\times10^{-14}$ MW.
++Independent branch and cost reconstruction verifies every available input.
+ 
+ Cross-network transfer retains the original 100 decisions in two RTS-24
+ background regimes without workload reoptimization. Of 200 declared
+ cells, 96 have executable profiles and complete labels; all satisfy
+ 37 connected finite N--1 outages throughout recovery. The other
+-104 retain unavailable-profile status. Together, these checks identify
+-the workload, dispatch policy, uncertainty domain, and cost ledger
+-supporting each service and settlement result.
+-
+-\subsection{Integrity under fixed-work declaration changes}
+-
+-The integrity experiment fixes the completed population, independent
+-issuer record, and closed meter, then changes runtime, GPU requests,
+-queue allowance, release time, task identity, or injected predictions.
+-Table~\ref{tab:integrity} reports unchecked credit and validation outcomes.
+-Doubling runtime or GPU requests increases unchecked credit by
+-9.097 and 5.474 kWh; issuer comparison rejects both requests.
+-An injected doubled energy forecast adds 1.499 kWh before canonical
+-retrieval removes the change. No accepted request gains authorized credit.
+-
+-\input{tables/integrity}
+-
+-These controls test post-issuance record integrity at fixed work and
+-meter values. Canonical retrieval binds derived model inputs as well
+-as declared fields. The issuer supplies business entitlement, while
+-input and trajectory hashes ensure that statistical, scheduling, and
+-network checks evaluate the same accepted workload.
++104 retain unavailable-profile status. 
++
++\subsection{Independent metering and input integrity}
++
++This experiment evaluates the calibration rule against measured node
++power from an independent source. Four value-independent hash-selected SURF Lisa shards \cite{chu2024lisa}
++provide 2,548,716 30-second records across 12 nodes. Complete quarter-hour
++bins form contiguous two-hour histories and targets. Europe/Amsterdam
++timestamps are checked in Coordinated Universal Time (UTC); daylight-saving ambiguities are excluded. Training ends before September 2022,
++September selects models and calibration weights, and October 1--November 22
++provides 4,215 evaluation windows over 53 dates. Inputs are lagged power, load, calendar, and hardware features. Evaluation
++includes six CPU-only and three GPU-equipped nodes, with 1,474 GPU windows.
++
++Persistence, a two-hour historical mean, ridge regression, and an
++extremely randomized forest share this split. Validation selects ridge regularization from $\{0.1,1,10,100\}$ and
++leaf size from $\{5,20,50\}$ for 128 trees; all trials are retained. Mean-only and joint calibration use
++identical candidates and budgets, set at 0.75 of the unconstrained
++validation mean and tail overprediction. Table~\ref{tab:meter} reports
++prediction errors in the measured node-power boundary. These targets
++contain neither counterfactual intervention labels nor job-level DR credit.
++
++\input{tables/independent_meter}
++
++Joint calibration lowers mean and tail overprediction by 29.9\% and
++21.5\% relative to mean-only control. Underprediction increases from
++29.147 to 48.728 Wh; nRMSE rises from 0.234 to 0.246. The GPU subset
++shows the same risk--coverage trade-off, supporting the measured-power
++calibration comparison within its distinct observation boundary.
++
++At fixed work and meter, issuer validation rejects doubled runtime
++or GPU requests that would add 9.097 or 5.474 kWh of unchecked credit.
++Canonical retrieval removes a 1.499-kWh gain from doubled forecasts.
++Queue, release, identity, power, and raw-limit changes likewise obtain
++no additional authorized credit, preserving the certificates' accepted
++workload boundary.
+--- before/paper/sections/methodology.tex
++++ after/paper/sections/methodology.tex
+@@ -61,10 +61,8 @@
+  \nu+k^{-1}\sum_\omega u_\omega&\leq B_{\rm tail}.
+  \label{eq:tailrisk}
+ \end{align}
+-The budgets and $k$ in (\ref{eq:meanrisk})--(\ref{eq:tailrisk}) are fixed
+-before the scoring ledger is opened. Mean-only and tail-only controls
+-remove the corresponding rows while retaining the workload, objective,
+-positive service, and all other constraints.
++Budgets and $k$ are fixed before scoring. Mean-only and tail-only controls
++remove only the corresponding rows of (\ref{eq:meanrisk})--(\ref{eq:tailrisk}).
+ 
+ The baseline also retains an exact MSE admission
+ condition. For the common event-cell set $\mathcal A=\mathcal D\times\mathcal E$,
+@@ -73,9 +71,8 @@
+  (\widehat b_{dt}-b^{0,\omega}_{dt})^2\leq B_{\rm acc}.
+  \label{eq:accuracy}
+ \end{equation}
+-The budget is fixed around validation MSE on the same reference and power
+-scale. Equation~(\ref{eq:accuracy}) is independent of the event schedule
+-and is repeated with the realized no-event reference at admission.
++The budget uses validation MSE at the same power scale. Schedule-independent
++(\ref{eq:accuracy}) is repeated against the realized reference at admission.
+ 
+ The admissible accuracy domain can be screened before scheduling.
+ Let $\bar b^0=S^{-1}\sum_\omega b^{0,\omega}$ and let $\|\cdot\|_{\mathcal A}^2$
+@@ -181,18 +178,12 @@
+ occupation, consistent with workload flexibility models
+ \cite{cao2022flexibility,cao2024nonwire}.
+ 
+-For any realized resource occupancy within $L_j+\tau_j^{\rm close}$
+-seconds, the same assignment retains its reservation and completion deadline.
+-The closed-ledger check tests this seconds-level bound independently of
+-interval rounding.
+-Power and credit guarantees use the declared scenario domain. Independent
+-reconstruction checks completion, transfer, occupancy, energy, service,
+-and original false credit; solver status and bound gap record optimality.
+-For identical constraints and objective,
+-fixed-site scheduling is a subset of (\ref{eq:jointprogram}); hence its
+-global optimum cannot have lower cost than the spatial optimum. This
+-set-inclusion result links the value of spatial flexibility to equal
+-service and risk requirements.
++Realized occupancy within $L_j+\tau_j^{\rm close}$ retains reservation
++and deadline feasibility; admission checks this bound without interval
++rounding. Independent replay verifies completion, transfer, occupancy,
++energy, service, and credit. At identical constraints and objective,
++fixed-site scheduling is a subset of (\ref{eq:jointprogram}), so the spatial
++global optimum has no higher cost. Solver gaps quantify numerical optimality.
+ 
+ Procurement can also be determined by the workload's available service.
+ Let $\mathcal Z$ contain the unchanged assignment, capacity, transfer,
+@@ -203,16 +194,11 @@
+  \{q:Q^\omega(z)\geq q\ \text{for all }\omega\}.
+  \label{eq:capacityquote}
+ \end{equation}
+-Equation~(\ref{eq:capacityquote}) adds one continuous variable and one
+-row per scenario to the exact integer model. Its incumbent and dual
+-bound bracket available service. A predeclared fraction of $Q^\star$
+-defines a quantity for a subsequent cost-minimizing solve; the same
+-quantity and budgets apply to the fixed-site comparison. The resulting
+-offer still undergoes the accuracy, full-cycle value, and closed-meter
+-admission checks. Spatial set inclusion implies
+-$Q^\star_{\rm spatial}\geq Q^\star_{\rm fixed}$ whenever both domains
+-are feasible, connecting computational flexibility to a procurable
+-electrical service quantity.
++The incumbent and dual bound of (\ref{eq:capacityquote}) bracket service.
++A predeclared fraction of $Q^\star$ gives a subsequent cost-minimizing offer;
++its fixed-site control receives the same quantity and budgets. Accuracy,
++full-cycle value, and meter checks remain necessary. Set inclusion gives
++$Q^\star_{\rm spatial}\geq Q^\star_{\rm fixed}$ on feasible domains.
+ 
+ \subsection{Complete-cycle security and meter-backed settlement}
+ 
+@@ -232,12 +218,11 @@
+ remains the grid-value benchmark when congestion changes the marginal
+ regime.
+ 
+-The same saved load mapping enters AC verification. Nonreference active
+-generation remains at its native-cost preventive dispatch. Voltage and
+-reactive outputs adjust within the original bounds, and the reference
+-generator balances losses within its active-power limits. Each declared
+-scenario, event/recovery interval, and connected outage retains its own
+-status and feasible witness. Numerical unknowns remain in the denominator.
++AC verification fixes nonreference active generation at its preventive
++dispatch. Voltage and reactive outputs obey native bounds; the reference
++generator supplies bounded loss recourse. Every scenario, event/recovery
++interval, and connected outage retains its status and witness, including
++numerically unresolved cells.
+ 
+ Before commitment, set the contract ceiling to the mean calibrated
+ no-event profile, $b^{\rm con}=S^{-1}\sum_\omega b^{0,\omega}$.
+@@ -308,14 +293,11 @@
+  {r^{\rm en}}\right\}\right]_+.
+  \label{eq:acquote}
+ \end{equation}
+-Equation~(\ref{eq:acquote}) values the certified corrective policy;
+-the global capacity bounds belong to the preceding DC programs.
+-A positive quantity is frozen for independent realized verification.
+-Social surplus, payer balance, and operator surplus retain separate
+-ledger entries. Admission requires positive conservative margin after
+-resource cost and payment under the selected certified dispatch ledger,
+-and nonnegative operator surplus including
+-the operator's complete-cycle electricity-bill saving.
++Equation~(\ref{eq:acquote}) values a certified AC policy; global capacity
++bounds belong to the DC programs. A positive quote is frozen before
++realized verification. Admission requires positive margin after resource
++cost and payment, and nonnegative operator surplus including complete-cycle
++electricity-bill savings.
+ 
+ The issuer record also supplies an integrity property. Changed authenticated
+ fields are rejected; other inputs are retrieved from the matched issuer
+--- before/paper/sections/state_calibration.tex
++++ after/paper/sections/state_calibration.tex
+@@ -1,10 +1,8 @@
+-Nonpreemptive carry-in work can dominate the meter while pending tasks
+-supply the controllable response. Let $\xi_j$ contain authorized submission
+-features, $e_j$ the elapsed service of an active task, and $P_j^{\rm obs}$
+-its power observed at commitment. Future completion times remain outside
+-$\mathcal I_{t_c}$. Let $P_j=3600E_j/T_j$ be total mean task power in MW
+-for duration $T_j$ in seconds. With $\delta=3600\Delta t$ seconds, the occupied
+-fraction of age interval $k$ is
++Carry-in work can dominate the meter while pending tasks supply response.
++Let $\xi_j$ contain submission features, $e_j$ elapsed service, and
++$P_j^{\rm obs}$ power observed at commitment. Future completions remain
++outside $\mathcal I_{t_c}$. With mean task power $P_j=3600E_j/T_j$ in MW
++and $\delta=3600\Delta t$ seconds, the occupied fraction of age interval $k$ is
+ \begin{equation}
+  \phi_k(v)=\min\left\{1,\left[\frac{v-k\delta}{\delta}\right]_+\right\}.
+  \label{eq:occupiedfraction}
+@@ -22,14 +20,11 @@
+  \end{aligned}
+  \label{eq:conditionalwork}
+ \end{equation}
+-Equation~(\ref{eq:conditionalwork}) retains the dependence between power
+-and duration. Completed historical task pairs $(T_j,P_j)$ populate
+-extremely randomized tree leaves \cite{geurts2006extratrees}.
+-Conditional averaging gives nonnegative, nonincreasing age curves;
+-device and accepted runtime bounds preserve their physical domain.
+-For an active task, the conditional duration law is restricted to
+-$T_j>e_j$, and observed power replaces its pending-power prediction.
+-Every fitting label must be complete before the update gate.
++Completed pairs $(T_j,P_j)$ populate extremely randomized tree leaves
++\cite{geurts2006extratrees}. Equation~(\ref{eq:conditionalwork}) preserves
++their dependence and gives nonnegative, nonincreasing age curves within
++device and runtime bounds. Active-task duration is conditioned on
++$T_j>e_j$ with observed power. All fitting labels precede the update gate.
+ 
+ Queue release is uncertain even with known task identities. The reference
+ therefore propagates joint duration--power draws through the same
+@@ -41,17 +36,25 @@
+  \mathcal Q\bigl(\mathcal O_{t_c},T^{(m)},P^{(m)}\bigr).
+  \label{eq:queuebaseline}
+ \end{equation}
+-Original submission times retain the order of jobs already waiting at
+-the gate. Each sampled completion releases its reserved GPUs for the
+-next task. Equation~(\ref{eq:queuebaseline}) integrates queue nonlinearity
+-before averaging; the hard execution reservation $U_j$ remains unchanged.
+-Empirical and forecast-residual distributions use the same queue,
+-observations, and sampling budget. Validation alone selects the history
+-window. Individual age curves also supply the reference for a separately
+-declared task-start rule in the execution contract.
++Sampled completions release GPUs to waiting tasks in submission order.
++Equation~(\ref{eq:queuebaseline}) integrates queue nonlinearity before
++averaging; execution reservations remain $U_j$. Empirical and residual
++controls share the queue, observations, and sampling budget. Validation
++selects the history window. Individual age curves also supply the
++execution contract's declared task-start reference.
+ 
+-Candidate profiles include these queue references, conditional-work
+-curves, historical and regression estimates, and meter persistence.
++Calibration retains uncertainty in the entire queue trajectory. Partition
++the draws in (\ref{eq:queuebaseline}) into equal-size sets $\mathcal M_g$
++ordered by total event energy and define
++\begin{equation}
++ v^{(g)}=\frac{1}{|\mathcal M_g|}\sum_{m\in\mathcal M_g}\mathcal Q^{(m)},
++ \qquad G^{-1}\sum_{g=1}^{G}v^{(g)}=v^{\rm Q}.
++ \label{eq:coherentbasis}
++\end{equation}
++Equation~(\ref{eq:coherentbasis}) averages complete site--time profiles,
++preserving sampled duration--power and release dependence. Uniform weights
++recover the queue mean. Additional candidates include conditional-work,
++historical, regression, and persistence profiles.
+ With a zero-reference endpoint, their convex pool is
+ \begin{equation}
+  \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},\qquad
+@@ -61,27 +64,33 @@
+ 
+ Validation minimizes mean-square error (MSE) for (\ref{eq:referencepool}),
+ subject to mean-only or joint mean/tail false-credit budgets.
+-Both controls share the same absolute budgets and candidate information.
+-The zero endpoint's weight and under-credit cost remain observable;
+-completed work and positive service are enforced by the execution model.
++Controls share budgets and candidate information. With fixed validation
++observations, $[\widehat b-\max(b^0,m)]_+$ is convex in the weights.
++Its linear epigraph and the daily top-$k$ epigraph make calibration a QP.
++Primal/dual feasibility and complementarity certify the finite calibration
++solution. Scheduling separately enforces completed work and positive delivery.
+ 
+ A separately specified settlement policy conditions on metered work
+ whose nonresponsive identity is fixed at commitment. Write the no-event
+ and event loads as $b^0=c+b^{0,\rm new}$ and $m=c+p^{\rm new}$.
+-When the same carry-in trajectory $c$ is retained in both executions,
+-its closed meter yields
++When the same carry-in trajectory $c$ is retained in both executions
++and synchronized cohort metering gives $c^{\rm met}=c$,
+ \begin{equation}
+  \widehat b^{\rm met}=c^{\rm met}+\widehat b^{\rm new},\qquad
+  [\widehat b^{\rm met}-m]_+
+  =[\widehat b^{\rm new}-p^{\rm new}]_+.
+  \label{eq:commonmeter}
+ \end{equation}
+-Equation~(\ref{eq:commonmeter}) removes common background uncertainty
+-without observing the controlled work's counterfactual. The pending-work
+-prediction and cohort identities remain fixed before the event; all
+-comparators receive the same common meter at settlement. Its applicability
+-requires unchanged carry-in execution and identifiable cohort metering.
+-The event product that pauses every new start has $p^{\rm new}=0$.
+-The original uncapped credit loss then operates on the controlled-work
+-component. The separate payment ceiling retains its committed reference,
+-and all task and recovery obligations remain enforced.
++Equation~(\ref{eq:commonmeter}) removes common background uncertainty.
++Pending-work predictions and cohort identities are committed before the
++event; all comparators receive identical cohort metering. Pausing every
++new start gives $p^{\rm new}=0$, so uncapped credit is evaluated on
++controlled work. The committed payment ceiling and recovery obligations
++remain unchanged.
++
++For nonnegative common-meter candidate credits, (\ref{eq:f1}) has a concave
++numerator and positive affine denominator. Dinkelbach's procedure
++\cite{dinkelbach1967fractional} uses convex second-order cone subproblems
++under the same risk budgets and an MSE ceiling. The ratio residual and
++physical-unit constraints are checked at termination. Gate-time candidates
++retain their positive-part disjunction and use the QP objective.
+--- before/paper/sections/system_model.tex
++++ after/paper/sections/system_model.tex
+@@ -44,7 +44,7 @@
+ $\bar w_j=E_j/(R_j\Delta t)$ conserve task energy exactly. The discretized
+ power is an interval average; the nameplate is a resource and electrical
+ bound. Workload--power coupling and temporal flexibility have established
+-models in \cite{chen2021idccoupling,li2024computation}.
++models in \cite{li2024computation}.
+ 
+ \subsection{Service and verification loss}
+ 
+--- before/paper/tables/verification.tex
++++ after/paper/tables/verification.tex
+@@ -1,6 +1,6 @@
+ \begin{table*}[!t]
+ \centering
+-\caption{Verification on the same 65 days and uncapped credit target. The gate-time and common-meter information policies are distinct; every comparator within a policy receives identical observations. Excess, tail, and omitted credit are kWh/day; the tail uses the worst seven days. Bold values are best within each information policy.}
++\caption{Verification on the same 65 days and uncapped credit target. Gate-time and common-meter policies are distinct; comparators within each policy receive identical observations. Excess, tail, and under-credit are kWh/day; the tail uses the worst seven days. Bold values are best within each policy.}
+ \label{tab:verification}
+ \footnotesize
+ \setlength{\tabcolsep}{8pt}
+@@ -28,8 +28,12 @@
+ Empirical queue & 0.146 & 0.467 & 3.187 & 0.415 & 0.564\\
+ Forecast-residual queue & 0.141 & \textbf{0.466} & \textbf{2.994} & 0.388 & 0.583\\
+ Conditional queue, selected 14-day history & 0.139 & 0.594 & 3.735 & \textbf{0.261} & \textbf{0.629}\\
+-Conditional queue + mean risk & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
+-\textbf{Conditional queue + joint risk} & \textbf{0.137} & 0.557 & 3.512 & 0.292 & 0.620\\
++Pooled mean-risk calibration & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
++Pooled joint-risk calibration & 0.137 & 0.557 & 3.512 & 0.292 & 0.620\\
++Coherent unconstrained calibration & 0.139 & 0.597 & 3.737 & 0.263 & 0.627\\
++Coherent mean-risk calibration & 0.135 & 0.538 & 3.495 & 0.298 & 0.622\\
++Coherent joint MSE control & \textbf{0.134} & 0.515 & 3.394 & 0.313 & 0.619\\
++\textbf{Coherent joint credit calibration} & 0.134 & 0.518 & 3.404 & 0.311 & 0.619\\
+ \bottomrule
+ \end{tabular}
+ \end{table*}

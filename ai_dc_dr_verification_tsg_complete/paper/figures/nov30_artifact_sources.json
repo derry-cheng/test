@@ -1,0 +1,60 @@
+{
+  "inputs": [
+    {
+      "path": "experiments/exp34_independent_verification/results/state_v4/summary_metrics.csv",
+      "sha256": "874aac4d129f2c42a30ce458ffbdb2e559073dff921eb7bafdc91bb0f1a7305c"
+    },
+    {
+      "path": "experiments/exp38_conditional_queue/results/summary_metrics.csv",
+      "sha256": "bdef9e3afda5ef8cd73d1ee8be9ad03ac4323e3b2b79a2f9bbc472ac03ed2aab"
+    },
+    {
+      "path": "paper/figures/build_nov29_results.py",
+      "sha256": "ba4b2666489bc77d6575e4fa04a81c1ed454e3ed271c3543b541a695abfe8980"
+    },
+    {
+      "path": "results/exp41_certified_recalibration/summary_metrics.csv",
+      "sha256": "7854746154fafe5017ccda0cd9ed954d01b909a232a7dea8419d2d884ca62463"
+    },
+    {
+      "path": "results/exp41_certified_recalibration/paired_intervals.csv",
+      "sha256": "011e941113ea9f3f6a3d60dec5e022d5e7ff2b413705542cc661df5975372db0"
+    },
+    {
+      "path": "results/exp42_independent_power/summary_metrics.csv",
+      "sha256": "5b0dcc065cf80fefd819b9c21cb9939d4d32a2fbeffe0d9644de5157f5d39b66"
+    },
+    {
+      "path": "paper/figures/build_nov30_results.py",
+      "sha256": "321441b6a499ba595a4fccf2e55757a893f216cf8bdc5601621f90e97c81f7de"
+    },
+    {
+      "path": "paper/figures/build_revision_results.py",
+      "sha256": "11002668d8ec303a40315bd33acf8b1a7f834bb06f8bbc024488b07c35bf71dc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/tables/verification.tex",
+      "sha256": "480556895bc78c0ed196b5786b23babfc035fa38d13fa5b6387c283df4ba5044"
+    },
+    {
+      "path": "paper/tables/independent_meter.tex",
+      "sha256": "c4e0b07ae1535315475fe18c8dc8c403d634568fd563949576cc975efee277af"
+    },
+    {
+      "path": "paper/figures/fig_verification_frontier.pdf",
+      "sha256": "67b6b765a6f94282904182d4ffb3646e27b24d90b3abd1bbb0e1d9d00ba97eab"
+    },
+    {
+      "path": "paper/figures/fig_verification_frontier.png",
+      "sha256": "1b6e3a9065e1c02c62c215d476c5f1e91b96eba779739d96a2d1dba6c4c39fd4"
+    }
+  ],
+  "display_rounding": {
+    "verification": 3,
+    "meter_nrmse": 3,
+    "meter_energy_wh": 2
+  },
+  "scientific_status": "retrospective workload comparison; independent chronological measured-power evaluation"
+}

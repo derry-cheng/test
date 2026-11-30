@@ -1,0 +1,49 @@
+{
+  "purpose": "Certified convex calibration and coherent conditional scenario reweighting under the original budgets.",
+  "scope": "Retrospective methodological extension; all MIT evaluation dates have been examined previously.",
+  "calibration_days": [
+    40,
+    56
+  ],
+  "evaluation_days": [
+    56,
+    121
+  ],
+  "extension_days": [
+    121,
+    125
+  ],
+  "information_domains": [
+    "gate",
+    "common_meter_settlement"
+  ],
+  "tail_function": "mean of largest ceil((1-alpha)*N) losses; alpha=0.9; not interpolated CVaR at nominal 0.9",
+  "unchanged_budgets": "Exp38 selected fits, copied numerically; no retuning on evaluation outcomes.",
+  "posterior_recalibration": "For each day, rank the 128 joint pending-load trajectories by their whole-event total energy, with stable index tie breaking. Average each of four equal-count rank bands. Every candidate is a convex combination of complete scenario trajectories.",
+  "basis": [
+    "EmpiricalQueue14",
+    "ResidualQueue14",
+    "ConditionalQueue28",
+    "CQ14_rank_0_25",
+    "CQ14_rank_25_50",
+    "CQ14_rank_50_75",
+    "CQ14_rank_75_100",
+    "ZeroPending"
+  ],
+  "primary": "CoherentJointF1: maximum calibration energy-overlap F1 subject to original mean/tail bounds and an MSE cap equal to the previous SettlementJoint validation MSE.",
+  "controls": [
+    "ExactOriginalProjection",
+    "ExactOriginalMean",
+    "ExactOriginalJoint",
+    "CoherentProjection",
+    "CoherentMean",
+    "CoherentJointMSE",
+    "CoherentJointF1"
+  ],
+  "selection": "No candidate removal or test-driven reselection. The primary and every control are retained regardless of relative performance.",
+  "uncertainty": "paired seven-day moving-block bootstrap; 2000 replications; aggregate F1 reformed from summed energies",
+  "solver": "CLARABEL convex epigraph QP; F1 Dinkelbach SOCP, certified at numerical tolerance",
+  "cpu_cores_max": 4,
+  "threads_per_process": 1,
+  "frozen_at_utc": "2026-11-30T02:13:47.135189+00:00"
+}

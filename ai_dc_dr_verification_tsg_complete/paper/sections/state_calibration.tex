@@ -1,10 +1,8 @@
-Nonpreemptive carry-in work can dominate the meter while pending tasks
-supply the controllable response. Let $\xi_j$ contain authorized submission
-features, $e_j$ the elapsed service of an active task, and $P_j^{\rm obs}$
-its power observed at commitment. Future completion times remain outside
-$\mathcal I_{t_c}$. Let $P_j=3600E_j/T_j$ be total mean task power in MW
-for duration $T_j$ in seconds. With $\delta=3600\Delta t$ seconds, the occupied
-fraction of age interval $k$ is
+Carry-in work can dominate the meter while pending tasks supply response.
+Let $\xi_j$ contain submission features, $e_j$ elapsed service, and
+$P_j^{\rm obs}$ power observed at commitment. Future completions remain
+outside $\mathcal I_{t_c}$. With mean task power $P_j=3600E_j/T_j$ in MW
+and $\delta=3600\Delta t$ seconds, the occupied fraction of age interval $k$ is
 \begin{equation}
  \phi_k(v)=\min\left\{1,\left[\frac{v-k\delta}{\delta}\right]_+\right\}.
  \label{eq:occupiedfraction}
@@ -22,14 +20,11 @@ and active remaining-service fraction are
  \end{aligned}
  \label{eq:conditionalwork}
 \end{equation}
-Equation~(\ref{eq:conditionalwork}) retains the dependence between power
-and duration. Completed historical task pairs $(T_j,P_j)$ populate
-extremely randomized tree leaves \cite{geurts2006extratrees}.
-Conditional averaging gives nonnegative, nonincreasing age curves;
-device and accepted runtime bounds preserve their physical domain.
-For an active task, the conditional duration law is restricted to
-$T_j>e_j$, and observed power replaces its pending-power prediction.
-Every fitting label must be complete before the update gate.
+Completed pairs $(T_j,P_j)$ populate extremely randomized tree leaves
+\cite{geurts2006extratrees}. Equation~(\ref{eq:conditionalwork}) preserves
+their dependence and gives nonnegative, nonincreasing age curves within
+device and runtime bounds. Active-task duration is conditioned on
+$T_j>e_j$ with observed power. All fitting labels precede the update gate.
 
 Queue release is uncertain even with known task identities. The reference
 therefore propagates joint duration--power draws through the same
@@ -41,17 +36,25 @@ observed gate state by $\mathcal O_{t_c}$. Its candidate baseline is
  \mathcal Q\bigl(\mathcal O_{t_c},T^{(m)},P^{(m)}\bigr).
  \label{eq:queuebaseline}
 \end{equation}
-Original submission times retain the order of jobs already waiting at
-the gate. Each sampled completion releases its reserved GPUs for the
-next task. Equation~(\ref{eq:queuebaseline}) integrates queue nonlinearity
-before averaging; the hard execution reservation $U_j$ remains unchanged.
-Empirical and forecast-residual distributions use the same queue,
-observations, and sampling budget. Validation alone selects the history
-window. Individual age curves also supply the reference for a separately
-declared task-start rule in the execution contract.
+Sampled completions release GPUs to waiting tasks in submission order.
+Equation~(\ref{eq:queuebaseline}) integrates queue nonlinearity before
+averaging; execution reservations remain $U_j$. Empirical and residual
+controls share the queue, observations, and sampling budget. Validation
+selects the history window. Individual age curves also supply the
+execution contract's declared task-start reference.
 
-Candidate profiles include these queue references, conditional-work
-curves, historical and regression estimates, and meter persistence.
+Calibration retains uncertainty in the entire queue trajectory. Partition
+the draws in (\ref{eq:queuebaseline}) into equal-size sets $\mathcal M_g$
+ordered by total event energy and define
+\begin{equation}
+ v^{(g)}=\frac{1}{|\mathcal M_g|}\sum_{m\in\mathcal M_g}\mathcal Q^{(m)},
+ \qquad G^{-1}\sum_{g=1}^{G}v^{(g)}=v^{\rm Q}.
+ \label{eq:coherentbasis}
+\end{equation}
+Equation~(\ref{eq:coherentbasis}) averages complete site--time profiles,
+preserving sampled duration--power and release dependence. Uniform weights
+recover the queue mean. Additional candidates include conditional-work,
+historical, regression, and persistence profiles.
 With a zero-reference endpoint, their convex pool is
 \begin{equation}
  \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},\qquad
@@ -61,27 +64,33 @@ With a zero-reference endpoint, their convex pool is
 
 Validation minimizes mean-square error (MSE) for (\ref{eq:referencepool}),
 subject to mean-only or joint mean/tail false-credit budgets.
-Both controls share the same absolute budgets and candidate information.
-The zero endpoint's weight and under-credit cost remain observable;
-completed work and positive service are enforced by the execution model.
+Controls share budgets and candidate information. With fixed validation
+observations, $[\widehat b-\max(b^0,m)]_+$ is convex in the weights.
+Its linear epigraph and the daily top-$k$ epigraph make calibration a QP.
+Primal/dual feasibility and complementarity certify the finite calibration
+solution. Scheduling separately enforces completed work and positive delivery.
 
 A separately specified settlement policy conditions on metered work
 whose nonresponsive identity is fixed at commitment. Write the no-event
 and event loads as $b^0=c+b^{0,\rm new}$ and $m=c+p^{\rm new}$.
-When the same carry-in trajectory $c$ is retained in both executions,
-its closed meter yields
+When the same carry-in trajectory $c$ is retained in both executions
+and synchronized cohort metering gives $c^{\rm met}=c$,
 \begin{equation}
  \widehat b^{\rm met}=c^{\rm met}+\widehat b^{\rm new},\qquad
  [\widehat b^{\rm met}-m]_+
  =[\widehat b^{\rm new}-p^{\rm new}]_+.
  \label{eq:commonmeter}
 \end{equation}
-Equation~(\ref{eq:commonmeter}) removes common background uncertainty
-without observing the controlled work's counterfactual. The pending-work
-prediction and cohort identities remain fixed before the event; all
-comparators receive the same common meter at settlement. Its applicability
-requires unchanged carry-in execution and identifiable cohort metering.
-The event product that pauses every new start has $p^{\rm new}=0$.
-The original uncapped credit loss then operates on the controlled-work
-component. The separate payment ceiling retains its committed reference,
-and all task and recovery obligations remain enforced.
+Equation~(\ref{eq:commonmeter}) removes common background uncertainty.
+Pending-work predictions and cohort identities are committed before the
+event; all comparators receive identical cohort metering. Pausing every
+new start gives $p^{\rm new}=0$, so uncapped credit is evaluated on
+controlled work. The committed payment ceiling and recovery obligations
+remain unchanged.
+
+For nonnegative common-meter candidate credits, (\ref{eq:f1}) has a concave
+numerator and positive affine denominator. Dinkelbach's procedure
+\cite{dinkelbach1967fractional} uses convex second-order cone subproblems
+under the same risk budgets and an MSE ceiling. The ratio residual and
+physical-unit constraints are checked at termination. Gate-time candidates
+retain their positive-part disjunction and use the QP objective.

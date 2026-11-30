@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Verification on the same 65 days and uncapped credit target. The gate-time and common-meter information policies are distinct; every comparator within a policy receives identical observations. Excess, tail, and omitted credit are kWh/day; the tail uses the worst seven days. Bold values are best within each information policy.}
+\caption{Verification on the same 65 days and uncapped credit target. Gate-time and common-meter policies are distinct; comparators within each policy receive identical observations. Excess, tail, and under-credit are kWh/day; the tail uses the worst seven days. Bold values are best within each policy.}
 \label{tab:verification}
 \footnotesize
 \setlength{\tabcolsep}{8pt}
@@ -28,8 +28,12 @@ Conditional queue + mean risk & 0.205 & 0.649 & 4.306 & 0.567 & 0.407\\
 Empirical queue & 0.146 & 0.467 & 3.187 & 0.415 & 0.564\\
 Forecast-residual queue & 0.141 & \textbf{0.466} & \textbf{2.994} & 0.388 & 0.583\\
 Conditional queue, selected 14-day history & 0.139 & 0.594 & 3.735 & \textbf{0.261} & \textbf{0.629}\\
-Conditional queue + mean risk & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
-\textbf{Conditional queue + joint risk} & \textbf{0.137} & 0.557 & 3.512 & 0.292 & 0.620\\
+Pooled mean-risk calibration & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
+Pooled joint-risk calibration & 0.137 & 0.557 & 3.512 & 0.292 & 0.620\\
+Coherent unconstrained calibration & 0.139 & 0.597 & 3.737 & 0.263 & 0.627\\
+Coherent mean-risk calibration & 0.135 & 0.538 & 3.495 & 0.298 & 0.622\\
+Coherent joint MSE control & \textbf{0.134} & 0.515 & 3.394 & 0.313 & 0.619\\
+\textbf{Coherent joint credit calibration} & 0.134 & 0.518 & 3.404 & 0.311 & 0.619\\
 \bottomrule
 \end{tabular}
 \end{table*}

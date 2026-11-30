@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\centering
+\caption{Independent measured-power prediction over 53 dates. Mean overprediction ($O$), its worst-$\lceil0.1n\rceil$ tail ($T$), and mean underprediction ($U$) are Wh per two-hour node window. Bold numbers are column bests within each population.}
+\label{tab:meter}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & nRMSE & $O$ & $T$ & $U$\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{All nodes: 4,215 windows}}\\
+Persistence & 0.243 & 18.64 & 153.47 & \textbf{18.76}\\
+Historical mean & 0.262 & 23.31 & 199.13 & 22.75\\
+Ridge & \textbf{0.232} & 26.47 & 151.11 & 24.35\\
+Extra trees & 0.262 & 38.58 & 259.48 & 24.86\\
+Unconstrained pool & 0.233 & 26.16 & 171.93 & 21.10\\
+Mean risk & 0.234 & 17.00 & 138.60 & 29.15\\
+\textbf{Joint risk} & 0.246 & \textbf{11.92} & \textbf{108.79} & 48.73\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{GPU nodes: 1,474 windows}}\\
+Persistence & 0.186 & 38.30 & 312.19 & \textbf{39.30}\\
+Historical mean & 0.201 & 49.64 & 405.93 & 47.77\\
+Ridge & \textbf{0.178} & 56.34 & 293.76 & 46.71\\
+Extra trees & 0.202 & 89.28 & 433.04 & 50.08\\
+Unconstrained pool & 0.179 & 57.64 & 319.44 & 42.51\\
+Mean risk & 0.179 & 35.55 & 274.53 & 59.15\\
+\textbf{Joint risk} & 0.188 & \textbf{23.41} & \textbf{222.05} & 99.70\\
+\bottomrule
+\end{tabular}
+\end{table}

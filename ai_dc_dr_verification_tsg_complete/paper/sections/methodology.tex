@@ -61,10 +61,8 @@ $F_\omega(z)=\Delta t\sum_{d,t\in\mathcal E}f_{dt}^\omega(z)$ satisfy
  \nu+k^{-1}\sum_\omega u_\omega&\leq B_{\rm tail}.
  \label{eq:tailrisk}
 \end{align}
-The budgets and $k$ in (\ref{eq:meanrisk})--(\ref{eq:tailrisk}) are fixed
-before the scoring ledger is opened. Mean-only and tail-only controls
-remove the corresponding rows while retaining the workload, objective,
-positive service, and all other constraints.
+Budgets and $k$ are fixed before scoring. Mean-only and tail-only controls
+remove only the corresponding rows of (\ref{eq:meanrisk})--(\ref{eq:tailrisk}).
 
 The baseline also retains an exact MSE admission
 condition. For the common event-cell set $\mathcal A=\mathcal D\times\mathcal E$,
@@ -73,9 +71,8 @@ condition. For the common event-cell set $\mathcal A=\mathcal D\times\mathcal E$
  (\widehat b_{dt}-b^{0,\omega}_{dt})^2\leq B_{\rm acc}.
  \label{eq:accuracy}
 \end{equation}
-The budget is fixed around validation MSE on the same reference and power
-scale. Equation~(\ref{eq:accuracy}) is independent of the event schedule
-and is repeated with the realized no-event reference at admission.
+The budget uses validation MSE at the same power scale. Schedule-independent
+(\ref{eq:accuracy}) is repeated against the realized reference at admission.
 
 The admissible accuracy domain can be screened before scheduling.
 Let $\bar b^0=S^{-1}\sum_\omega b^{0,\omega}$ and let $\|\cdot\|_{\mathcal A}^2$
@@ -181,18 +178,12 @@ stage. The objective coefficients are derived from energy and resource
 occupation, consistent with workload flexibility models
 \cite{cao2022flexibility,cao2024nonwire}.
 
-For any realized resource occupancy within $L_j+\tau_j^{\rm close}$
-seconds, the same assignment retains its reservation and completion deadline.
-The closed-ledger check tests this seconds-level bound independently of
-interval rounding.
-Power and credit guarantees use the declared scenario domain. Independent
-reconstruction checks completion, transfer, occupancy, energy, service,
-and original false credit; solver status and bound gap record optimality.
-For identical constraints and objective,
-fixed-site scheduling is a subset of (\ref{eq:jointprogram}); hence its
-global optimum cannot have lower cost than the spatial optimum. This
-set-inclusion result links the value of spatial flexibility to equal
-service and risk requirements.
+Realized occupancy within $L_j+\tau_j^{\rm close}$ retains reservation
+and deadline feasibility; admission checks this bound without interval
+rounding. Independent replay verifies completion, transfer, occupancy,
+energy, service, and credit. At identical constraints and objective,
+fixed-site scheduling is a subset of (\ref{eq:jointprogram}), so the spatial
+global optimum has no higher cost. Solver gaps quantify numerical optimality.
 
 Procurement can also be determined by the workload's available service.
 Let $\mathcal Z$ contain the unchanged assignment, capacity, transfer,
@@ -203,16 +194,11 @@ maximum common scenario delivery is obtained from
  \{q:Q^\omega(z)\geq q\ \text{for all }\omega\}.
  \label{eq:capacityquote}
 \end{equation}
-Equation~(\ref{eq:capacityquote}) adds one continuous variable and one
-row per scenario to the exact integer model. Its incumbent and dual
-bound bracket available service. A predeclared fraction of $Q^\star$
-defines a quantity for a subsequent cost-minimizing solve; the same
-quantity and budgets apply to the fixed-site comparison. The resulting
-offer still undergoes the accuracy, full-cycle value, and closed-meter
-admission checks. Spatial set inclusion implies
-$Q^\star_{\rm spatial}\geq Q^\star_{\rm fixed}$ whenever both domains
-are feasible, connecting computational flexibility to a procurable
-electrical service quantity.
+The incumbent and dual bound of (\ref{eq:capacityquote}) bracket service.
+A predeclared fraction of $Q^\star$ gives a subsequent cost-minimizing offer;
+its fixed-site control receives the same quantity and budgets. Accuracy,
+full-cycle value, and meter checks remain necessary. Set inclusion gives
+$Q^\star_{\rm spatial}\geq Q^\star_{\rm fixed}$ on feasible domains.
 
 \subsection{Complete-cycle security and meter-backed settlement}
 
@@ -232,12 +218,11 @@ share a supporting dispatch subgradient. Exact dispatch value therefore
 remains the grid-value benchmark when congestion changes the marginal
 regime.
 
-The same saved load mapping enters AC verification. Nonreference active
-generation remains at its native-cost preventive dispatch. Voltage and
-reactive outputs adjust within the original bounds, and the reference
-generator balances losses within its active-power limits. Each declared
-scenario, event/recovery interval, and connected outage retains its own
-status and feasible witness. Numerical unknowns remain in the denominator.
+AC verification fixes nonreference active generation at its preventive
+dispatch. Voltage and reactive outputs obey native bounds; the reference
+generator supplies bounded loss recourse. Every scenario, event/recovery
+interval, and connected outage retains its status and witness, including
+numerically unresolved cells.
 
 Before commitment, set the contract ceiling to the mean calibrated
 no-event profile, $b^{\rm con}=S^{-1}\sum_\omega b^{0,\omega}$.
@@ -308,14 +293,11 @@ $\epsilon>0$ gives the AC-valued quotation
  {r^{\rm en}}\right\}\right]_+.
  \label{eq:acquote}
 \end{equation}
-Equation~(\ref{eq:acquote}) values the certified corrective policy;
-the global capacity bounds belong to the preceding DC programs.
-A positive quantity is frozen for independent realized verification.
-Social surplus, payer balance, and operator surplus retain separate
-ledger entries. Admission requires positive conservative margin after
-resource cost and payment under the selected certified dispatch ledger,
-and nonnegative operator surplus including
-the operator's complete-cycle electricity-bill saving.
+Equation~(\ref{eq:acquote}) values a certified AC policy; global capacity
+bounds belong to the DC programs. A positive quote is frozen before
+realized verification. Admission requires positive margin after resource
+cost and payment, and nonnegative operator surplus including complete-cycle
+electricity-bill savings.
 
 The issuer record also supplies an integrity property. Changed authenticated
 fields are rejected; other inputs are retrieved from the matched issuer

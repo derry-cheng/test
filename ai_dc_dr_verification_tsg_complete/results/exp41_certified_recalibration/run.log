@@ -1,0 +1,19 @@
+/opt/pyvenv/lib/python3.13/site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+                 method                    split information_domain  days    nrmse       f1  precision   recall  mean_false_credit_kwh  tail_false_credit_kwh  mean_under_credit_kwh
+ExactOriginalProjection evaluation_retrospective       common_meter    65 0.138030 0.627183   0.550408 0.728850               0.586527               3.689185               0.267132
+      ExactOriginalMean evaluation_retrospective       common_meter    65 0.136862 0.621344   0.554090 0.707181               0.560679               3.536265               0.288479
+  ExactOriginalJointMSE evaluation_retrospective       common_meter    65 0.136779 0.620294   0.554608 0.703629               0.556692               3.512149               0.291979
+     CoherentProjection evaluation_retrospective       common_meter    65 0.139157 0.626868   0.547536 0.733083               0.596815               3.736587               0.262962
+           CoherentMean evaluation_retrospective       common_meter    65 0.135092 0.621791   0.560831 0.697621               0.538190               3.494576               0.297898
+       CoherentJointMSE evaluation_retrospective       common_meter    65 0.133742 0.618579   0.565929 0.682030               0.515369               3.393792               0.313258
+        CoherentJointF1 evaluation_retrospective       common_meter    65 0.134043 0.618962   0.565209 0.684015               0.518386               3.404197               0.311303
+       EmpiricalQueue14 evaluation_retrospective       common_meter    65 0.145973 0.563563   0.549501 0.578364               0.467135               3.186812               0.415387
+        ResidualQueue14 evaluation_retrospective       common_meter    65 0.141094 0.582754   0.561490 0.605692               0.466021               2.994380               0.388464
+     ConditionalQueue14 evaluation_retrospective       common_meter    65 0.138589 0.628730   0.549242 0.735119               0.594365               3.734875               0.260956
+     ConditionalQueue28 evaluation_retrospective       common_meter    65 0.165597 0.603600   0.522736 0.714063               0.642286               4.155503               0.281700
+   SettlementProjection evaluation_retrospective       common_meter    65 0.138030 0.627183   0.550408 0.728850               0.586527               3.689186               0.267132
+         SettlementMean evaluation_retrospective       common_meter    65 0.136862 0.621344   0.554090 0.707181               0.560679               3.536265               0.288479
+        SettlementJoint evaluation_retrospective       common_meter    65 0.136779 0.620294   0.554608 0.703629               0.556692               3.512149               0.291979
+          GateExactMean evaluation_retrospective               gate    65 0.205057 0.407408   0.391762 0.424356               0.649080               4.306137               0.567113
+         GateExactJoint evaluation_retrospective               gate    65 0.206989 0.408176   0.391653 0.426156               0.652131               4.349527               0.565340
