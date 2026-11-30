@@ -1,0 +1,26 @@
+name: Stage TSG revision evidence
+on:
+  push:
+    branches: [revision/tsg-20261130-delivery]
+    paths: [.github/workflows/import-tsg-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve author-approved revision archive
+        env:
+          ARCHIVE_URL: 'https://sdmntprwestus3.oaiusercontent.com/files/00000000-2478-81fd-9e2b-72a71679149d/raw?se=2026-11-30T04%3A03%3A50Z&sp=r&sv=2026-06-06&sr=b&scid=78701543-b847-546f-a5b7-3ed611fd815f&skoid=b9a47e8b-72a2-4ed3-8028-a2a98c1a6142&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-11-29T20%3A14%3A25Z&ske=2026-11-30T20%3A14%3A25Z&sks=b&skv=2026-06-06&sig=1mdTtULIA%2BNZYl3brTP1mXbnX%2BQOswgrCFmkMI/wFTc%3D'
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 "$ARCHIVE_URL" -o revision.zip
+          echo '6b2453fbd8c25c9c037392a8b6a7fab8f494bbb0d22b386c87c8eb58dc3aa91f  revision.zip' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-nov30-author-approved-evidence
+          path: revision.zip
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
