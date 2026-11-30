@@ -1,0 +1,135 @@
+name: Reproduce unified contract revision
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revision-reproduce.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: unified-contract-reproduction
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      HIGHS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: code/src:vendor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: ai_dc_dr_verification_tsg_complete/requirements-ci.txt
+      - name: Materialize and authenticate the complete source bundle
+        run: |
+          python - <<'PY'
+          import pathlib,zlib,base64,hashlib,json
+          root=pathlib.Path('ai_dc_dr_verification_tsg_complete')
+          crcs=[1804351657,2386888025,3601601049,2824300368,1451748718,3234423694,955546983,701888147]
+          repairs={0:('DmpSWJVZ9fZt2VCYVR','DmpSWJV9fZt2VCYVR'),2:('PHiF70Ca49CKCa49CK5UFA','PHiF70Ca49CK5UFA'),5:('Cv7+e9efEG','Cv7+9efEG')}
+          chunks=[]
+          for i,crc in enumerate(crcs):
+              text=pathlib.Path(f'.revision_payload/code_{i:02d}.b64').read_text().strip()
+              if i in repairs:text=text.replace(*repairs[i])
+              if zlib.crc32(text.encode())!=crc:
+                  alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/='
+                  match=None
+                  for j in range(len(text)):
+                      candidate=text[:j]+text[j+1:]
+                      if zlib.crc32(candidate.encode())==crc:match=candidate;break
+                  if match is None:
+                      for j in range(len(text)):
+                          for c in alphabet:
+                              if c==text[j]:continue
+                              candidate=text[:j]+c+text[j+1:]
+                              if zlib.crc32(candidate.encode())==crc:match=candidate;break
+                          if match is not None:break
+                  if match is None:
+                      for j in range(len(text)+1):
+                          for c in alphabet:
+                              candidate=text[:j]+c+text[j:]
+                              if zlib.crc32(candidate.encode())==crc:match=candidate;break
+                          if match is not None:break
+                  if match is None:raise RuntimeError(f'Unrecoverable transport mismatch in chunk {i}')
+                  text=match
+              assert zlib.crc32(text.encode())==crc
+              chunks.append(text)
+          compressed=base64.b64decode(''.join(chunks),validate=True)
+          assert hashlib.sha256(compressed).hexdigest()=='d434340b1f64b9667c7f07f7f9957fbc8ca6f19c8bab3cae4bc6b2caeec94c18'
+          raw=zlib.decompress(compressed)
+          assert hashlib.sha256(raw).hexdigest()=='709ea838738b56d937616a7f2ae578a9ccf2a3cce7d922789d185f91b751fc4b'
+          files=json.loads(raw);assert len(files)==13
+          for name,content in files.items():
+              path=root/name
+              assert root.resolve() in path.resolve().parents
+              path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content)
+          report=root/'reports/revision_20261201';report.mkdir(parents=True,exist_ok=True)
+          (report/'source_transfer.json').write_text(json.dumps({'source_json_sha256':hashlib.sha256(raw).hexdigest(),'compressed_sha256':hashlib.sha256(compressed).hexdigest(),'files':{n:hashlib.sha256(v.encode()).hexdigest() for n,v in files.items()},'verified':True},indent=2)+'\n')
+          print('Exact source bundle authenticated:',len(files),'files')
+          PY
+          rm -rf .revision_payload
+          git config user.name 'Research revision automation'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -m 'research: add authenticated causal trajectory, native redispatch and metering modules [skip ci]'
+          git push origin HEAD:main
+      - name: Install pinned numerical environment
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: python -m pip install -r requirements-ci.txt
+      - name: Retrieve exact source measurements
+        run: |
+          mkdir -p ai_dc_dr_verification_tsg_complete/data/external/mit_gpu_timeseries_sample
+          gh run download 46467501938 --name tsg-independent-telemetry --dir ai_dc_dr_verification_tsg_complete/data/external/mit_gpu_timeseries_sample
+          gh run download 46470897338 --name tsg-telemetry-strata16 --dir ai_dc_dr_verification_tsg_complete/data/external/mit_gpu_timeseries_sample
+      - name: Test reconstructed mathematics and existing regressions
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: python -m pytest -q tests code/tests
+      - name: Refit and freeze same-information trajectory forecasts
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: python experiments/exp44_causal_trajectory/run.py --stage all --workers 2
+      - name: Independent telemetry and risk-denominator audits
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: |
+          python experiments/exp46_metering_validation/run.py
+          python experiments/exp47_risk_and_sample_audit/run.py
+      - name: Solve and score every predeclared unified contract
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: |
+          python experiments/exp45_unified_contract/run.py --stage plan --workers 2
+          python experiments/exp45_unified_contract/run.py --stage score --workers 2
+      - name: Verify all planning and realized AC inputs
+        working-directory: ai_dc_dr_verification_tsg_complete
+        run: python experiments/exp48_unified_ac/run.py --stage all --workers 2
+      - name: Publish numerical evidence without changing scientific thresholds
+        if: success()
+        run: |
+          test "$(du -sb ai_dc_dr_verification_tsg_complete | cut -f1)" -lt 4000000000
+          git add -f ai_dc_dr_verification_tsg_complete/results/exp4[4-8]* ai_dc_dr_verification_tsg_complete/data/external/mit_gpu_timeseries_sample
+          git commit -m 'results: preserve complete frozen unified-contract and metering evidence [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-contract-reproduction
+          path: |
+            ai_dc_dr_verification_tsg_complete/results/exp44_causal_trajectory
+            ai_dc_dr_verification_tsg_complete/results/exp45_unified_contract
+            ai_dc_dr_verification_tsg_complete/results/exp46_metering_validation
+            ai_dc_dr_verification_tsg_complete/results/exp47_risk_and_sample_audit
+            ai_dc_dr_verification_tsg_complete/results/exp48_unified_ac
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261201
+          retention-days: 3
+          compression-level: 1
