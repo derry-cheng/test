@@ -1,0 +1,53 @@
+{
+  "population": "All predeclared dates; no metric-based sample removal",
+  "test_days": 65,
+  "credit_zero_tolerance_mwh": 1e-12,
+  "both_zero_counts": {
+    "ConditionalQueue14": 7,
+    "EmpiricalQueue14": 7,
+    "PreviousCoherentJointCredit": 7,
+    "PreviousCoherentJointMSE": 7,
+    "RequestCoherentJointCredit": 7,
+    "RequestCoherentJointMSE": 7,
+    "RequestCoherentMean": 7,
+    "RequestCoherentProjection": 7,
+    "RequestPooledJoint": 7,
+    "ResidualQueue14": 7,
+    "SettlementJoint": 7,
+    "SettlementMean": 7
+  },
+  "measured_nodes_raw": 12,
+  "measured_nodes_test": 9,
+  "node_exclusions": [
+    {
+      "node": "r10n32",
+      "evaluation_status": "outside_evaluation_date_coverage",
+      "first_time": "2022-06-30 18:00:30",
+      "last_time": "2022-07-22 23:42:00"
+    },
+    {
+      "node": "r15n5",
+      "evaluation_status": "outside_evaluation_date_coverage",
+      "first_time": "2022-06-30 18:00:30",
+      "last_time": "2022-08-27 02:45:30"
+    },
+    {
+      "node": "r35n4",
+      "evaluation_status": "outside_evaluation_date_coverage",
+      "first_time": "2022-08-25 10:27:00",
+      "last_time": "2022-09-13 11:33:00"
+    }
+  ],
+  "target_window_overlap_pairs": 0,
+  "minimum_target_start_spacing_minutes": 120.0,
+  "primary_f1": 0.6341351013691875,
+  "f1_target_met": false,
+  "all_baseline_all_metric_dominance": false,
+  "sources_sha256": {
+    "results/exp44_causal_trajectory/frozen_predictions.npz": "44ba6e48a56518278a1b9a5555f980a0490808a15c8406ecd7d72eddb69cac35",
+    "results/exp41_certified_recalibration/frozen_predictions.npz": "96d1ba9bd536944ed6cb95af64d22383408a734797812fdc41eb71da3261718f",
+    "experiments/exp38_conditional_queue/results/settlement_conditioned/forecasts.npz": "c453f0d19bdd584d2a622428a368012e2d745e909c429a64e351a2bb13e6b1ea",
+    "results/exp42_independent_power/window_index.csv": "c3437802d3a94cc0005331b0a12d0b68a9dcacefc96dc103131655f1c9a01fdf",
+    "experiments/exp47_risk_and_sample_audit/run.py": "8cb447c70a0727aaa07d523e2a5a00387d21ac2837538c4ae253ca8b46f9abff"
+  }
+}

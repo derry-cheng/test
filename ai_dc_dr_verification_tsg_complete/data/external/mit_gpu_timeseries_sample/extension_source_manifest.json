@@ -1,0 +1,126 @@
+{
+  "source": "HPCA22_SuperCloud public high-frequency GPU telemetry",
+  "design": "16 equally spaced fixed byte strata; original strata 0,4,8,12 are retained, remaining strata added regardless of power values. Within-range windows only; no claim of scheduler-ID linkage.",
+  "files": [
+    {
+      "file": "nvidia_smi_stratum01.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 2758082011,
+      "range_end": 2791636442,
+      "raw_sha256": "1171068dd6379ed30186ea451fa7806fcebc61ca69eeb2f4f3cfaa7ceb805e2b",
+      "compressed_sha256": "9cd5586acac7b180dfddbd6583b6f4995f70440a69992087852e9e73b5e490e6"
+    },
+    {
+      "file": "nvidia_smi_stratum02.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 5516164023,
+      "range_end": 5549718454,
+      "raw_sha256": "8eb764d32bf27a58d7d50ed060e2d81b4d3fbea0a51c6950b2872d5eddc65fe7",
+      "compressed_sha256": "59a83b8f09c9e38cd6bf9d4decfd9b76f8938ab3b05c3dafd46979eb9ca6e212"
+    },
+    {
+      "file": "nvidia_smi_stratum03.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 8274246035,
+      "range_end": 8307800466,
+      "raw_sha256": "92770f03e5cda91e69c00994dfa748a62057e4eadf6a84889cff1769d7fd5b25",
+      "compressed_sha256": "6c8afc6a318f073459291fedc482ccb3c871fbe34eb9884d64dc556557677feb"
+    },
+    {
+      "file": "nvidia_smi_stratum05.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 13790410059,
+      "range_end": 13823964490,
+      "raw_sha256": "7059288855ec63db1135a176ce7cb68d84fcc6aab0f2ce39d9be317cf27c4443",
+      "compressed_sha256": "92670456fdc8f20888a73aa8bc44f1d7f4000196d0415e4b0e0e80d00ac31541"
+    },
+    {
+      "file": "nvidia_smi_stratum06.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 16548492071,
+      "range_end": 16582046502,
+      "raw_sha256": "30a7d1f6603f9b594d03b67e07bd710bc1c6aa2b706602342cf4d93deec17dbe",
+      "compressed_sha256": "1d26774179311e6a6a1aca5a46d508e912233b54a98e710f0f1b3ba2d8a0ada7"
+    },
+    {
+      "file": "nvidia_smi_stratum07.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 19306574083,
+      "range_end": 19340128514,
+      "raw_sha256": "d5efc112ef7abbd0d3267758d070cdd9aded149faaf2e81829c80eeca2fd936a",
+      "compressed_sha256": "dd2227ed3d278bbc255e78f002aa80d44a8c5aca9c7ffd31ba368ba5fe61e053"
+    },
+    {
+      "file": "nvidia_smi_stratum09.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 24822738106,
+      "range_end": 24856292537,
+      "raw_sha256": "54b1177525232d7f1f6b87a4c084a0d5791f377f8bd7bc5ce353fd10db02aac4",
+      "compressed_sha256": "bcd39428051d48ae59848bd338397ab516fefd01182206fe4b7e39375c0b9f1a"
+    },
+    {
+      "file": "nvidia_smi_stratum10.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 27580820118,
+      "range_end": 27614374549,
+      "raw_sha256": "089e7051bad2401b572950c4a2b9080cacc6183bcbad86917be5e8c2c99edf7d",
+      "compressed_sha256": "29474156e3ecc63742b1a170b0744d1d386c61745819e32bc50b8334117ac70c"
+    },
+    {
+      "file": "nvidia_smi_stratum11.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 30338902130,
+      "range_end": 30372456561,
+      "raw_sha256": "3a396b49b4552d02c93813dfe73e727b415841d3dd9bfcac83fa1c940f4d1d3a",
+      "compressed_sha256": "fd3b6cbd8c1a42a97eac87611611cd71075196b29d7ebf5c599381a361ab4a71"
+    },
+    {
+      "file": "nvidia_smi_stratum13.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 35855066154,
+      "range_end": 35888620585,
+      "raw_sha256": "00ac303fec9235ffb044e5a48d365bfd9585c9e8f3c2be3bcc586b51d9c8e7e6",
+      "compressed_sha256": "07b9b25cf76a0d8ec8be25bd88e1a96b9bc0c101d7622da39c370022b65d23cf"
+    },
+    {
+      "file": "nvidia_smi_stratum14.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 38613148166,
+      "range_end": 38646702597,
+      "raw_sha256": "2bef340b668570907e865d2091fd6e7ca68ea1acb99784d9aee75b9808be3ccd",
+      "compressed_sha256": "7e992a0c4a8f248159bedcd12a636a6e696451d8f0d767104a16d362ea56eeae"
+    },
+    {
+      "file": "nvidia_smi_stratum15.csv.gz",
+      "url": "https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/nvidia_smi.csv",
+      "source_bytes": 44162866622,
+      "etag": "\"b077705c9d5ebaeaaaf3ff9cd277613b-5265\"",
+      "range_start": 41371230178,
+      "range_end": 41404784609,
+      "raw_sha256": "5a8796535733095f07079f65430709caa510edac8ffec573fee12f91f1eac272",
+      "compressed_sha256": "32e2cb2ae267f39912f7677fe307b2e5ac233983da7681863eba33fc8f7971cb"
+    }
+  ]
+}
