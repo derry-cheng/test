@@ -1,0 +1,42 @@
+{
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 13.338543658740818,
+      "lower": 12.513993481568182,
+      "upper": 13.338543658740825,
+      "rows": 116182,
+      "columns": 4296,
+      "master_residual": 2.5579538487363607e-13
+    },
+    {
+      "iteration": 2,
+      "status": 1,
+      "master_objective": 4.912065328370019,
+      "lower": 12.513993481568182,
+      "upper": 12.91716539383862,
+      "rows": 116190,
+      "columns": 4296,
+      "master_residual": 2.5579538487363607e-13
+    }
+  ],
+  "feasible": true,
+  "quantity_mwh": 1.2507778970168435,
+  "objective_lower": 12.513993481568182,
+  "objective_upper": 12.91716539383862,
+  "absolute_gap": 0.40317191227043736,
+  "optimal": false,
+  "iterations": 2,
+  "status": 1,
+  "elapsed_seconds": 21.35636596400002,
+  "solver_threads": 1,
+  "seed_accepted": false,
+  "seed_validation_seconds": 0.0,
+  "master_variables": 4296,
+  "task_blocks": 493,
+  "unique_dispatches": 145,
+  "analytic_dispatches": 70,
+  "qp_dispatches": 75,
+  "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+}
