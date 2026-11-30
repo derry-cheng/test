@@ -1,0 +1,48 @@
+name: Revision telemetry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revision-telemetry.yml']
+permissions:
+  contents: read
+jobs:
+  telemetry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch bounded public measurement inputs
+        run: |
+          python - <<'PY'
+          import urllib.request, pathlib, json, hashlib, gzip
+          out=pathlib.Path('/tmp/telemetry');out.mkdir()
+          base='https://mit-supercloud-dataset.s3.amazonaws.com/2022-hpca/'
+          receipt={'source':'HPCA22_SuperCloud public data','selection':'Four fixed byte-range locations, independent of measured values','files':[]}
+          for name in ['scheduler_data.csv','nvidia_smi.csv']:
+              url=base+name
+              with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=60) as r:
+                  size=int(r.headers['Content-Length']);etag=r.headers.get('ETag')
+              print(name,'bytes',size,'etag',etag,flush=True)
+              if name=='scheduler_data.csv':
+                  if size>512*1024**2:raise RuntimeError('Scheduler input exceeds declared download bound')
+                  ranges=[(0,size-1)]
+              else:
+                  width=32*1024**2;ranges=[(int((size-width)*f),int((size-width)*f)+width-1) for f in [0.,.25,.5,.75]]
+              for k,(lo,hi) in enumerate(ranges):
+                  req=urllib.request.Request(url,headers={'Range':f'bytes={lo}-{hi}'})
+                  with urllib.request.urlopen(req,timeout=180) as r:
+                      if lo or hi<size-1:
+                          if r.status!=206:raise RuntimeError('Server did not honor the byte-range request')
+                      data=r.read(hi-lo+2)
+                  if len(data)!=hi-lo+1:raise RuntimeError('Unexpected source length')
+                  path=out/(name+'.gz' if name=='scheduler_data.csv' else f'nvidia_smi_range{k}.csv.gz')
+                  with gzip.open(path,'wb',compresslevel=6) as f:f.write(data)
+                  receipt['files'].append(dict(file=path.name,url=url,source_bytes=size,etag=etag,range_start=lo,range_end=hi,raw_sha256=hashlib.sha256(data).hexdigest(),compressed_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                  print(path.name,len(data),'header',repr(data[:500]),flush=True)
+          (out/'source_manifest.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-independent-telemetry
+          path: /tmp/telemetry
+          retention-days: 3
+          compression-level: 0
