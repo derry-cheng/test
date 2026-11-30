@@ -1,0 +1,25 @@
+name: Revision dependencies
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revision-dependencies.yml']
+permissions:
+  contents: read
+jobs:
+  wheels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Download recorded numerical dependencies
+        run: |
+          mkdir -p /tmp/tsg-wheels
+          python -m pip download --only-binary=:all: --no-deps --dest /tmp/tsg-wheels clarabel==0.11.1 cvxpy==1.7.3 osqp==1.0.5 scs==3.2.9 highspy==1.11.0 pyarrow==21.0.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-solver-wheels
+          path: /tmp/tsg-wheels
+          retention-days: 3
+          compression-level: 0
