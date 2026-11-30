@@ -13,7 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip download --only-binary=:all: --dest /tmp/wheels cvxpy==1.7.3 clarabel==0.11.1 highspy==1.11.0 osqp==1.0.5 scs==3.2.9
+      - run: |
+          python -m pip download --only-binary=:all: --dest /tmp/wheels cvxpy==1.7.3 clarabel==0.11.1 highspy==1.11.0 osqp==1.0.5 scs==3.2.9
       - uses: actions/upload-artifact@v4
         with:
           name: solver-wheels
