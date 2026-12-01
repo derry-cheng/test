@@ -1,0 +1,251 @@
+{
+  "selection": {
+    "gate": "Signature56",
+    "common_meter": "Signature56"
+  },
+  "validation_mse": {
+    "Signature14": {
+      "gate": 1.1360478157381051e-07,
+      "common_meter": 1.3513586191904755e-08
+    },
+    "Signature28": {
+      "gate": 8.785469530767947e-08,
+      "common_meter": 1.184051148895015e-08
+    },
+    "Signature56": {
+      "gate": 8.068449649346753e-08,
+      "common_meter": 7.7371235669975e-09
+    }
+  },
+  "fits": {
+    "PooledJoint": {
+      "weights": [
+        1.981576587222842e-11,
+        4.697501367706484e-14,
+        0.5657533711262455,
+        3.850099425150512e-13,
+        2.3256244236384625e-13,
+        2.3128753837007507e-13,
+        0.43424662885286935,
+        1.7400110687491743e-13
+      ],
+      "objective": 0.0012937053055439318,
+      "calibration_mse_mw2": 4.45451052657147e-09,
+      "calibration_mean_false_mwh": 0.0001226879127125568,
+      "calibration_tail_false_mwh": 0.00029229774306728057,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": 0.00038419748051072514,
+      "tail_count": 2,
+      "effective_tail_fraction": 0.125,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 33,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 5.773159728050814e-15,
+        "dual_residual_inf": 2.7096293958583928e-12,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 1.6341463262203725e-13,
+        "primal_objective": 0.0012937053055457337,
+        "dual_objective": 0.0012937053028101442,
+        "primal_dual_gap": 2.7355895326763857e-12,
+        "simplex_residual": 4.440892098500626e-16,
+        "minimum_weight": 4.697501367706484e-14
+      },
+      "elapsed_seconds": 0.018172434999996767,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "Projection": {
+      "weights": [
+        1.417283118323677e-07,
+        2.222579974550387e-09,
+        0.6058095370097187,
+        2.560536484709558e-08,
+        1.2853863513741222e-08,
+        1.1431604487996308e-08,
+        1.6611469016442033e-07,
+        1.6405511856579082e-07,
+        6.097224527574807e-08,
+        0.08714914328720906,
+        0.3070407251750147,
+        9.54427873021033e-09
+      ],
+      "objective": 0.001213415106058678,
+      "calibration_mse_mw2": 4.178053796236573e-09,
+      "calibration_mean_false_mwh": 0.00015626998854954426,
+      "calibration_tail_false_mwh": 0.00034465826247173545,
+      "total_budget": null,
+      "tail_budget": null,
+      "tail_count": 2,
+      "effective_tail_fraction": 0.125,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 10,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 4.6495721964080554e-14,
+        "dual_residual_inf": 2.248791430847774e-13,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 9.989719604627375e-11,
+        "primal_objective": 0.0012134151060594345,
+        "dual_objective": 0.0012134150063809468,
+        "primal_dual_gap": 9.967848768610565e-11,
+        "simplex_residual": 3.3306690738754696e-16,
+        "minimum_weight": 2.222579974550387e-09
+      },
+      "elapsed_seconds": 0.001479217999985849,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "Mean": {
+      "weights": [
+        0.03984955034057301,
+        1.9220275990057706e-13,
+        0.5341495392704266,
+        1.5835719562545194e-12,
+        1.0859704115502449e-12,
+        1.0304923635770214e-12,
+        2.6243757352214496e-11,
+        0.044884151177739216,
+        6.644433561544601e-12,
+        0.29336535788812107,
+        0.08775140128551669,
+        8.427750886230123e-13
+      ],
+      "objective": 0.0012769221059259212,
+      "calibration_mse_mw2": 4.396722296865987e-09,
+      "calibration_mean_false_mwh": 0.00012268791262175243,
+      "calibration_tail_false_mwh": 0.00029183911051322044,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": null,
+      "tail_count": 2,
+      "effective_tail_fraction": 0.125,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 25,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 2.930988785010413e-14,
+        "dual_residual_inf": 1.705891764652856e-11,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 6.778493706403198e-13,
+        "primal_objective": 0.0012769221059261149,
+        "dual_objective": 0.0012769220890540556,
+        "primal_dual_gap": 1.6872059305228504e-11,
+        "simplex_residual": 1.1102230246251565e-16,
+        "minimum_weight": 1.9220275990057706e-13
+      },
+      "elapsed_seconds": 0.015310404999922866,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "JointMSE": {
+      "weights": [
+        0.03984955023015299,
+        3.35419544857382e-13,
+        0.5341495391495729,
+        2.7839241516179755e-12,
+        1.898774791136968e-12,
+        1.798288641632532e-12,
+        4.586160290249792e-11,
+        0.04488415201773146,
+        1.1470723064781812e-11,
+        0.293365357652736,
+        0.08775140088418773,
+        1.4700177350139458e-12
+      ],
+      "objective": 0.0012769221063155907,
+      "calibration_mse_mw2": 4.3967222982077035e-09,
+      "calibration_mean_false_mwh": 0.00012268791252233467,
+      "calibration_tail_false_mwh": 0.00029183911038213573,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": 0.00038419748051072514,
+      "tail_count": 2,
+      "effective_tail_fraction": 0.125,
+      "solver_success": true,
+      "solver_status": "Solved",
+      "iterations": 26,
+      "maximum_violation_mwh": 0.0,
+      "certificate": {
+        "primal_residual_inf": 5.950795411990839e-14,
+        "dual_residual_inf": 3.3259299828114486e-11,
+        "dual_cone_violation": 0.0,
+        "primal_cone_violation": 0.0,
+        "complementarity_abs": 1.24072657267075e-12,
+        "primal_objective": 0.0012769221063155811,
+        "dual_objective": 0.0012769220735091569,
+        "primal_dual_gap": 3.28064242438586e-11,
+        "simplex_residual": 1.1102230246251565e-16,
+        "minimum_weight": 3.35419544857382e-13
+      },
+      "elapsed_seconds": 0.018224563000103444,
+      "guarantee": "Finite calibration population; no population or out-of-sample risk guarantee"
+    },
+    "JointCredit": {
+      "weights": [
+        0.05597616017202952,
+        1.7263825904948795e-15,
+        0.5976095173962646,
+        7.376019627207185e-14,
+        2.1014782371304046e-14,
+        2.5095734257610745e-14,
+        1.044507756015688e-12,
+        3.6421169110818886e-12,
+        3.4092875684306495e-13,
+        0.34641432241503545,
+        1.153706044063793e-11,
+        -1.5919253008085107e-14
+      ],
+      "objective": 0.7855491510430519,
+      "objective_kind": "calibration_credit_F1",
+      "calibration_mse_mw2": 4.4545105265700905e-09,
+      "mse_cap_mw2": 4.45451052657147e-09,
+      "calibration_mean_false_mwh": 0.00012268791274303687,
+      "calibration_tail_false_mwh": 0.0002770197111287926,
+      "total_budget": 0.00012268791274705403,
+      "tail_budget": 0.00038419748051072514,
+      "maximum_violation_mwh": 0.0,
+      "maximum_scaled_constraint_violation": 1.5919253008085107e-14,
+      "iterations": 2,
+      "solver_success": true,
+      "solver_status": "optimal_inaccurate",
+      "fractional_history": [
+        {
+          "iteration": 1,
+          "parameter": 0.0,
+          "ratio": 0.7855491509752351,
+          "residual": 1.5442316056456935,
+          "status": "optimal_inaccurate"
+        },
+        {
+          "iteration": 2,
+          "parameter": 0.7855491509752351,
+          "ratio": 0.7855491510430519,
+          "residual": 1.3331402648475432e-10,
+          "status": "optimal_inaccurate"
+        }
+      ],
+      "elapsed_seconds": 0.07388104300002851,
+      "guarantee": "Convex inner problems and numerical fractional stationarity on calibration only"
+    }
+  },
+  "budgets_mwh": [
+    0.00012268791274705403,
+    0.00038419748051072514
+  ],
+  "basis_names": [
+    "EmpiricalQueue14",
+    "ResidualQueue14",
+    "ConditionalQueue14",
+    "ConditionalQueue28",
+    "Signature14",
+    "Signature28",
+    "Signature56",
+    "rank0",
+    "rank1",
+    "rank2",
+    "rank3",
+    "zero_pending"
+  ]
+}

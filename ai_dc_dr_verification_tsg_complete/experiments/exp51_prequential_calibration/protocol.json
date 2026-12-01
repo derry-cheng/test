@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-01-prequential-calibration-v1",
+  "evaluation_days": [
+    56,
+    120
+  ],
+  "initial_calibration_days": [
+    40,
+    55
+  ],
+  "history_days": 28,
+  "families": [
+    "Pooled",
+    "Coherent"
+  ],
+  "methods": [
+    "Static",
+    "Expanding",
+    "Rolling28"
+  ],
+  "objective": "Exact constrained mean-square calibration, same original mean/tail credit budgets",
+  "label_gate": "Only source-day cohorts whose latest scorable scheduler completion precedes the current day 16:00 gate; initial calibration obeys the same rule",
+  "prior_test_exposure": true,
+  "selection": "All predeclared methods and all 65 days reported; no held-out objective selection",
+  "workers": 1,
+  "threads": 1
+}

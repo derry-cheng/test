@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-01-request-posterior-v1",
+  "candidate_specs": [
+    {"name": "Signature14", "window": 14, "target": "occupied_power", "leaf": 5},
+    {"name": "Signature28", "window": 28, "target": "occupied_power", "leaf": 5},
+    {"name": "Signature56", "window": 56, "target": "occupied_power", "leaf": 5}
+  ],
+  "prior_concentration": 4,
+  "posterior_law": "n/(n+4) empirical completed-request duration-power pairs plus 4/(n+4) conditional forest law",
+  "signature": "Requested GPUs, runtime limit, CPU request, memory request, user, partition and constraints; calendar excluded",
+  "prediction_protocol": "Unchanged completed-label gates, 128 joint draws, no-event FCFS mapping, physical boundaries and populations from exp44",
+  "selection": "Lowest validation MSE on days40-55 only; compare independent forecasts and the same calibration family",
+  "risk_budgets": "Unchanged original common-meter mean and tail budgets",
+  "test_days": [56,120],
+  "extension_days": [121,124],
+  "previous_test_exposure": true,
+  "workers": 1,
+  "all_trials_retained": true
+}

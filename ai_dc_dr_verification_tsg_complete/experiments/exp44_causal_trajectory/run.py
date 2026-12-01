@@ -82,6 +82,10 @@ def worker(configuration):
                 total[int(day)-40,:,reg]=z['total'];pending[int(day)-40,:,reg]=z['pending']
         audit.append(dict(method=name,gate=int(gate),history=len(ids),cutoff_seconds=cutoff,latest_completion=float(lab.time_end.max()),encoder_dimensions=x.shape[1],ancestor_backoffs=backoffs,unsupported_active_jobs=unsupported,training_identity_sha256=hashlib.sha256(ids.to_numpy(np.int64).tobytes()).hexdigest()))
         print(name,'gate',int(gate),'history',len(ids),'elapsed',round(time.monotonic()-start,1),flush=True)
+        # Completed gate models are not needed by the next chronological fit.
+        del model, active_model, encoder
+        import gc
+        gc.collect()
     np.savez_compressed(O/(name+'.npz'),days=np.arange(40,125),mean=total.mean(axis=1),scenarios=total,pending_mean=pending.mean(axis=1),pending_scenarios=pending)
     pd.DataFrame(audit).to_csv(O/(name+'_fit_audit.csv'),index=False)
     pd.concat(taskcurves).to_csv(O/(name+'_task_curves.csv.gz'),index=False)

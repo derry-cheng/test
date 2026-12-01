@@ -83,3 +83,56 @@ class TrajectoryServiceLaw(ConditionalServiceLaw):
                     parent[right] = n
             self.parents.append(parent)
         return self
+
+
+class SignatureServiceLaw(TrajectoryServiceLaw):
+    """Posterior predictive mixture for repeated, identical request signatures.
+
+    The empirical joint law shares its entire duration/power observation. A
+    concentration-four prior uses the forest distribution; the posterior mass
+    of a completed signature group is n/(n+4). Calendar coordinates are excluded
+    from identity matching. Only completed observations supplied to fit enter.
+    """
+    def __init__(self, *, prior_count=4., **kwargs):
+        if prior_count <= 0:
+            raise ValueError('Positive prior concentration is required')
+        super().__init__(**kwargs)
+        self.prior_count=float(prior_count)
+
+    def fit(self, features, durations, power_watts_per_gpu):
+        super().fit(features, durations, power_watts_per_gpu)
+        x=np.asarray(features,dtype=np.float32)
+        self.signature_columns=np.r_[np.arange(4),np.arange(8,x.shape[1])]
+        self.signature_groups={}
+        for i,row in enumerate(np.ascontiguousarray(x[:,self.signature_columns])):
+            self.signature_groups.setdefault(row.tobytes(),[]).append(i)
+        self.signature_groups={k:np.asarray(v,int) for k,v in self.signature_groups.items()}
+        return self
+
+    def sample(self, features, elapsed, n_samples, rng):
+        duration,power,audit=super().sample(features,elapsed,n_samples,rng)
+        x=np.asarray(features,dtype=np.float32);elapsed=np.asarray(elapsed,float)
+        count=0
+        for j,row in enumerate(np.ascontiguousarray(x[:,self.signature_columns])):
+            ix=self.signature_groups.get(row.tobytes())
+            if ix is None:continue
+            ix=ix[self.duration[ix]>elapsed[j]]
+            if not len(ix):continue
+            use=rng.random(n_samples)<len(ix)/(len(ix)+self.prior_count)
+            selected=rng.choice(ix,size=int(use.sum()),replace=True)
+            duration[use,j]=self.duration[selected];power[use,j]=self.power[selected]
+            count+=int(use.sum())
+        audit=dict(audit);audit['signature_posterior_draws']=count
+        return duration,power,audit
+
+    def expected_pending_power_curve(self, features, *args, **kwargs):
+        curve=super().expected_pending_power_curve(features,*args,**kwargs)
+        x=np.asarray(features,dtype=np.float32)
+        age=np.arange(curve.shape[1])*900.
+        for j,row in enumerate(np.ascontiguousarray(x[:,self.signature_columns])):
+            ix=self.signature_groups.get(row.tobytes())
+            if ix is None:continue
+            alpha=len(ix)/(len(ix)+self.prior_count)
+            empirical=(np.clip((self.duration[ix,None]-age)/900.,0,1)*self.power[ix,None]).mean(axis=0)
+            curve[j]=alpha*empirical+(1-alpha)*curve[j]
+        return curve

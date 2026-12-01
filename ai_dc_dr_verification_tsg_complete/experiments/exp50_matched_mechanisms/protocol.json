@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-01-matched-mechanisms-v1",
+  "days": [
+    56,
+    120
+  ],
+  "regimes": [
+    "nominal",
+    "congested"
+  ],
+  "methods": [
+    "MeanOnlySpatial",
+    "TailOnlySpatial",
+    "ServiceOnlySpatial",
+    "PooledSpatial"
+  ],
+  "source_experiment": "exp45_unified_contract",
+  "quantity_policy": "Exactly the frozen full-method 50-percent quote in each condition; all zero-quote conditions retained",
+  "information": "Same tasks, joint draws, time-indexed blocks, native quadratic dispatch, price, metering and accuracy checks; mean/tail controls use the identical Joint baseline. PooledSpatial substitutes only pooled calibrated baseline.",
+  "solver_seconds": 20,
+  "workers": 4,
+  "threads": 1,
+  "minimum_dc_margin_usd": 0.01,
+  "all_outcomes_retained": true,
+  "retrospective_extension": true,
+  "baseline_interpretation": "Matched component controls for economic spatial scheduling and mean/tail credit risk; not claimed as verbatim reproductions of published models"
+}

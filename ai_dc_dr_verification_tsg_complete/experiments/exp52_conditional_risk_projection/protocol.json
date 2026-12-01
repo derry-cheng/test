@@ -1,0 +1,20 @@
+{
+  "version": "2026-12-01-conditional-risk-projection-v1",
+  "prediction_source": "exp44_causal_trajectory",
+  "scenario_count": 128,
+  "trajectory_groups": 4,
+  "selection": "Minimum common-meter validation MSE among complete source-day cohorts available at day56; no evaluation labels used",
+  "calibration": "For each event, project the conditional queue law onto its mean/tail credit constraints by a certified convex QP; same declared absolute budgets",
+  "methods": [
+    "ConditionalMean",
+    "ConditionalMeanRisk",
+    "ConditionalJointRisk"
+  ],
+  "all_evaluation_days": [
+    56,
+    120
+  ],
+  "workers": 1,
+  "threads": 1,
+  "retrospective": true
+}
