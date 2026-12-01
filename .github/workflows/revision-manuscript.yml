@@ -1,0 +1,127 @@
+name: Build and publish reviewed manuscript
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revision-manuscript.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: manuscript-release-20261201
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+  HIGHS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: code/src:vendor
+jobs:
+  manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ai_dc_dr_verification_tsg_complete
+    steps:
+      - name: Require independently reproduced numerical release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run watch 46617045076 --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: ai_dc_dr_verification_tsg_complete/requirements-ci.txt
+      - name: Verify and unpack reviewed manuscript source
+        working-directory: .
+        run: |
+          cat .github/revision_payload/paper*.bin > /tmp/manuscript-source.tar.xz
+          echo 'da330c50d5c33c18bb9794fe0b02946032b3c37f4b8c5dd3a14ba302bb591434  /tmp/manuscript-source.tar.xz' | sha256sum -c -
+          python -c "import tarfile; tarfile.open('/tmp/manuscript-source.tar.xz').extractall('.', filter='data')"
+      - name: Install publication toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-extra texlive-fonts-recommended libreoffice-impress fonts-urw-base35 poppler-utils ripgrep
+          python -m pip install -r requirements-ci.txt -r paper/requirements-build.txt
+      - name: Generate source-bound tables and editable figures; build manuscript
+        run: |
+          python paper/generate_revision_assets.py
+          PAPER_PYTHON=python bash paper/build.sh
+          mkdir -p reports/revision_20261201
+          python -m pytest -q tests code/tests | tee reports/revision_20261201/tests.txt
+          python code/scripts/verify_current_delivery.py
+      - name: Render pages and archive retired builders
+        run: |
+          mkdir -p reports/revision_20261201/rendered
+          pdftoppm -r 135 -png paper/main.pdf reports/revision_20261201/rendered/page
+          python code/scripts/cleanup_revision.py
+          python code/scripts/verify_current_delivery.py
+          du -sb . | tee reports/revision_20261201/project_size.txt
+          test "$(du -sb . | cut -f1)" -lt 4000000000
+      - name: Publish manuscript and complete revision report to main
+        run: |
+          git config user.name 'Research revision automation'
+          git config user.email 'actions@users.noreply.github.com'
+          git add ../README.md README.md PROJECT_STRUCTURE.md paper code/scripts/verify_current_delivery.py code/scripts/cleanup_revision.py
+          git add -f reports/revision_20261201/review_and_actions_zh.md reports/revision_20261201/visual_review.md reports/revision_20261201/current_delivery_verification.json reports/revision_20261201/tests.txt reports/revision_20261201/project_size.txt reports/archive/retired_visual_builders_20261201.tar.gz reports/archive/retired_visual_builders_20261201.json
+          git commit -m 'paper: publish source-bound 10-page contract revision and C1-C5 M1-M5 report [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Preserve historical revisions as tags and retain only main branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from datetime import datetime,timezone
+          from pathlib import Path
+          repo=os.environ['GITHUB_REPOSITORY']
+          expected={'revision/tsg-20261129-round2':'e223a13574e39c62af22baed6e68021dfec6b0bd','revision/tsg-20261130-delivery':'fab9b5dc6970c1f870ebbaaa55cab9e659e56456','revision/tsg-contract-reconstruction-20261130':'8354f5a58fd50c4ddda581aa03927aafa550a0dc'}
+          def api(path,method='GET',fields=None):
+              args=['gh','api','--method',method,f'repos/{repo}/{path}']
+              for k,v in (fields or {}).items():args+=['-f',f'{k}={v}']
+              output=subprocess.check_output(args,text=True)
+              return json.loads(output) if output.strip() else None
+          branches=api('branches?per_page=100'); records=[]
+          for b in branches:
+              name=b['name'];sha=b['commit']['sha']
+              if name=='main':continue
+              if expected.get(name)!=sha:raise RuntimeError('Unreviewed branch change; preserved '+name)
+              tag='archive/'+name
+              probe=subprocess.run(['gh','api',f'repos/{repo}/git/ref/tags/{tag}'],text=True,capture_output=True)
+              if probe.returncode==0:
+                  assert json.loads(probe.stdout)['object']['sha']==sha
+              else:api('git/refs','POST',{'ref':'refs/tags/'+tag,'sha':sha})
+              api('git/refs/heads/'+name,'DELETE')
+              records.append({'branch':name,'preserved_commit':sha,'archive_tag':tag,'branch_deleted':True})
+          remaining=[b['name'] for b in api('branches?per_page=100')]
+          assert remaining==['main'],remaining
+          out={'verified_utc':datetime.now(timezone.utc).isoformat(),'repository':repo,'archived_branches':records,'remaining_branches':remaining,'scientific_results_deleted':False}
+          Path('reports/revision_20261201/git_branch_cleanup.json').write_text(json.dumps(out,indent=2)+'\n')
+          PY
+          git add -f reports/revision_20261201/git_branch_cleanup.json
+          git commit -m 'chore: archive historical branch heads and verify main-only delivery [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-release-20261201
+          path: |
+            ai_dc_dr_verification_tsg_complete/paper
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261201
+            ai_dc_dr_verification_tsg_complete/reports/archive/retired_visual_builders_20261201.*
+            ai_dc_dr_verification_tsg_complete/README.md
+            ai_dc_dr_verification_tsg_complete/PROJECT_STRUCTURE.md
+            ai_dc_dr_verification_tsg_complete/code/scripts/verify_current_delivery.py
+            ai_dc_dr_verification_tsg_complete/code/scripts/cleanup_revision.py
+          compression-level: 6
+          retention-days: 14
