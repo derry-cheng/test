@@ -1,14 +1,15 @@
-# AI data-center demand-response verification
+# Verifiable data-center demand-response contracts
 
-The November 30, 2026 revision includes the updated 10-page IEEE manuscript, certified calibration implementation, Experiments 41–43, frozen predictions, independent measured-power inputs, and lossless result-directory organization.
+The December 1, 2026 revision reconstructs the calibrated task-to-contract interface, native quadratic dispatch certificates and complete-cycle AC verification.
 
 | Entry | Contents |
 |---|---|
-| [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Revised manuscript |
-| [Chinese review and revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261130/review_and_actions_zh.md) | C1–C5 and M1–M5, implemented changes and remaining scientific targets |
-| [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Evidence, verification and directory roles |
-| [Publication receipts](ai_dc_dr_verification_tsg_complete/reports/publication_20261130/) | Source archive hashes and checks performed during publication |
+| [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Current ten-page IEEE manuscript |
+| [Chinese revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261201/review_and_actions_zh.md) | Every C1–C5/M1–M5 action and remaining scientific target |
+| [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Methods, experiments, results and reproduction |
+| [Numerical bindings](ai_dc_dr_verification_tsg_complete/paper/results_manifest.json) | Source hashes and displayed result values |
+| [Delivery verification](ai_dc_dr_verification_tsg_complete/reports/revision_20261201/current_delivery_verification.json) | Pages, references, baseline identities and complete denominators |
 
-The main settlement credit-overlap F1 is 0.618962. The requested F1 > 0.9 and all-metric superiority remain unmet. Exp43 retains all 48 offers, with eight strict admissions on one independent day/network condition. Historical results and unsuccessful cells remain available.
+The unified spatial method has 34 complete admissions across 17 dates and two network regimes, versus 30 fixed-site admissions, with 27.9% more admitted response energy under identical offers. The independent 520-offer mechanism panel and all 308 original contract offers remain available.
 
-Code, protocols, numerical results, reports and manuscript files have separate directories. Original result bytes are preserved; 44 legacy result directories have relative compatibility links. All numerical work uses bounded CPU parallelism.
+Credit F1 above 0.9 and all-baseline/all-metric superiority remain unmet. The revision report distinguishes implemented repairs from open scientific validation. Historical results are retained; cleanup removes only caches or archived obsolete builders. The active work branch is main, with historical branch heads preserved through archive tags.

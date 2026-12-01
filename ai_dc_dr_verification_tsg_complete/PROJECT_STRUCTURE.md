@@ -1,20 +1,16 @@
 # Project structure
 
-| Directory | Responsibility |
+| Directory | Role |
 |---|---|
-| `code/src/aicdr/` | Reusable methods and mathematical models |
-| `code/scripts/`, `code/tests/`, `tests/` | Verification entry points and regression tests |
-| `experiments/` | Protocols, runners, frozen configurations and compatibility links |
-| `results/exp41_certified_recalibration/` | Certified calibration results and prediction receipts |
-| `results/exp42_independent_power/` | Independent measured-power results and retained earlier clock interpretation |
-| `results/exp43_multiday_native_value/` | Capacity bounds, all offers, replay outcomes and AC checks |
-| `results/legacy/` | 44 losslessly relocated historical result directories |
-| `data/external/surf_lisa_sample/` | Public measured-power inputs and exact source metadata |
-| `reports/revision_20261130/` | Original review, revision and pre-publication audit records |
-| `reports/publication_20261130/` | Transfer manifest and checks from GitHub publication |
-| `paper/` | LaTeX, bibliography, figures, editable PPTX diagrams and compiled PDF |
-| `artifacts/`, `audit/` | Original compressed evidence and historical run records |
+| `code/src/aicdr/` | Reusable calibration, workload, optimization, metering and electrical methods |
+| `code/scripts/` | Verification and delivery utilities |
+| `experiments/expNN_*/` | Frozen protocols and runnable experiment entry points |
+| `results/expNN_*/` | Numerical outputs, frozen decisions, metrics and witnesses |
+| `results/legacy/` | Preserved historical numerical releases |
+| `data/` | Raw or processed physical inputs and source receipts |
+| `paper/` | Current LaTeX manuscript, generated tables, vector graphics and editable diagrams |
+| `reports/revision_20261201/` | C1–C5/M1–M5 actions, numerical validation and release receipts |
+| `reports/archive/` | Retired visualization builders and provenance snapshots |
+| `tests/`, `code/tests/` | Regression and certificate tests |
 
-The complete relocation map is `reports/revision_20261130/storage_migration.json`. Relative symlinks preserve old experiment paths. `experiments/exp36_current_ac/results/` retains its original location because it mixes historical scripts and immutable result bytes. Scientific evidence and original protocol denominators remain unchanged.
-
-`paper/build_manifest.json` binds the delivered PDF to its sources and figures. `reports/publication_20261130/source_archive.json` binds the transferred files to the approved ZIP. New overview documents describe the published layout; pre-publication overview copies remain in the original revision report directory.
+Experiments 44–47 establish the request-aware unified contract, metering transport and sample accounting. Experiments 48–53 add full-horizon AC verification, request-signature and strictly chronological calibration, 520 matched mechanism offers, and complete electrical checks for their controls. Compatibility links used by historical readers are retained. Result statuses and independent-condition counts must be read with their declared denominators.

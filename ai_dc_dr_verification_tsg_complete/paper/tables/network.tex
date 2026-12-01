@@ -1,21 +1,20 @@
 \begin{table}[!t]
 \centering
-\caption{AC certification with fixed preventive active power and bounded reactive recourse. Each dispatch policy uses its own new generation witnesses. Complete declared denominators include all estimators, roles, and connected outages.}
+\caption{Complete event/recovery AC verification. Inputs are distinct physical arrays within each panel; exposure counts repeated uses across methods, scenarios, intervals, and topologies. Declared cells without a returned parent profile retain unavailable status. Panels can share electrical inputs.}
 \label{tab:ac}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Method & Planning & Realized & Max. load\\
+Panel & Inputs & Certified & Exposure\\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Original dispatch: planned peaks / full realized}}\\
-Fixed-site risk & 1120/1680 & 11228/17024 & 0.998\\
-Spatial cost & 1680/1680 & 17024/17024 & 0.998\\
-\textbf{Joint spatial risk} & 1680/1680 & 17024/17024 & 0.998\\
+Full contract & 67,928 & 67,928 & 2,177,462\\
+Matched controls & 69,657 & 69,657 & 4,388,160\\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Native-cost dispatch: both full horizon}}\\
-Native-cost fixed site & 30240/30240 & 6048/6048 & 0.709\\
-\textbf{Native-cost spatial} & 30240/30240 & 6048/6048 & 0.709\\
+\multicolumn{4}{@{}l}{Declared exposure: 4,236,120 / 7,240,464}\\
+\multicolumn{4}{@{}l}{Maximum loading: 0.996000 p.u.}\\
+\multicolumn{4}{@{}l}{Maximum nodal residual: $3.54\times10^{-7}$ MVA}\\
+
 \bottomrule
 \end{tabular}
 \end{table}

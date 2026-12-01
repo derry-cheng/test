@@ -1,27 +1,20 @@
 \begin{table}[!t]
 \centering
-\caption{Physical/risk controls over six cases per method, and native-cost quotations for the 14-day conditional reference on nominal day 114. Net value is the minimum realized AC-policy margin across all seven fixed topologies. All six quantity rules are retained.}
+\caption{Matched contract comparison over 65 dates and two network regimes. All methods receive identical offered quantities and physical inputs. Admission applies both original risk budgets and all realized checks, including AC-policy value. MWh and net value sum admitted offers; every other offer remains in the denominator.}
 \label{tab:execution}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Method & Execution & Risk & \multicolumn{2}{r}{Max. s}\\
+Method & Offers & Admit & MWh & Net USD\\
 \midrule
-Fixed-site risk & 4/6 & 4/6 & \multicolumn{2}{r}{0.23}\\
-Spatial cost & 6/6 & 4/6 & \multicolumn{2}{r}{1.07}\\
-Mean-only risk & 6/6 & 4/6 & \multicolumn{2}{r}{1.05}\\
-Tail-only risk & 6/6 & 6/6 & \multicolumn{2}{r}{0.95}\\
-\textbf{Joint spatial risk} & 6/6 & 6/6 & \multicolumn{2}{r}{1.12}\\
-\midrule
-\multicolumn{5}{@{}l}{\textit{Native-cost offered quantities and admission}}\\
-Rule & MWh & Paid USD & Net USD & Admitted\\
-Fixed request & 0.461 & 4.615 & 4.883 & Yes\\
-Capacity 25\% & 0.393 & 3.932 & 5.566 & Yes\\
-\textbf{Capacity 50\%} & 0.786 & 7.863 & 1.634 & Yes\\
-Capacity 75\% & 1.180 & 11.795 & -2.297 & No\\
-Capacity 100\% & 1.573 & 15.727 & -6.229 & No\\
-AC-valued maximum & 1.573 & 15.727 & -6.230 & No\\
+Fixed-site joint & 130 & 30 & 7.925 & 681.1\\
+Service-only spatial & 130 & 26 & 7.823 & 526.4\\
+Mean-only spatial & 130 & 32 & 9.999 & 781.4\\
+Tail-only spatial & 130 & 28 & 7.960 & 564.5\\
+Pooled joint spatial & 130 & 36 & 10.745 & 845.4\\
+\textbf{Coherent joint spatial} & 130 & 34 & 10.136 & 819.6\\
+
 \bottomrule
 \end{tabular}
 \end{table}

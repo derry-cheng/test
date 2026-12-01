@@ -1,0 +1,74 @@
+{
+  "source_sha256": {
+    "results/exp44_causal_trajectory/summary_metrics.csv": "f1a051b75e3e427c4cc2635f90781bb285cc402a799419aa14922cc42f025a81",
+    "results/exp46_metering_transport/summary.json": "255692114336bdbc9d47acc11d33a9940815479829af24754070c82f23d52d15",
+    "results/exp48_unified_ac/admitted_offers.csv": "8a540fbad7acbd4b72e294da206d72c2c1dae4bdd260dbd5f9690e51e1e31780",
+    "results/exp48_unified_ac/summary.json": "f64436717b81bb6e38dce2c3ce1a98825a5c69f71a1f12137617a8fd32f2528e",
+    "results/exp51_prequential_calibration/summary.csv": "6f1d66f61a70ad8043aa28f9c13c18dee3bc8d7f1441a68fb27bd3809df4f747",
+    "results/exp53_matched_ac/admitted_offers.csv": "a9c92937bdc46a396c4b287239df71f8d4338f494f3e867785324899ceecba13",
+    "results/exp53_matched_ac/summary.json": "7b82fe6f548e066bdb0669d4c0afc62db8a551511aaf22943d199043a8bfd33b"
+  },
+  "scalar_bindings": {
+    "SpatialAdmissions": "34",
+    "FixedAdmissions": "30",
+    "SpatialEnergy": "10.136",
+    "FixedEnergy": "7.925",
+    "SpatialGain": "27.9",
+    "DistinctInputs": "67,928",
+    "SpatialDates": "17",
+    "CreditOverlap": "0.634",
+    "CreditExcessGain": "12.1"
+  },
+  "matched_methods": {
+    "JointFixed": {
+      "offers": 130,
+      "returned": 70,
+      "admitted": 30,
+      "energy": 7.924617719285466,
+      "margin": 681.1268581417984,
+      "minimum_margin": 4.417442691884644
+    },
+    "JointSpatial": {
+      "offers": 130,
+      "returned": 78,
+      "admitted": 34,
+      "energy": 10.135913628991565,
+      "margin": 819.5549932629262,
+      "minimum_margin": 4.417442691884705
+    },
+    "MeanOnlySpatial": {
+      "offers": 130,
+      "returned": 78,
+      "admitted": 32,
+      "energy": 9.998879921030866,
+      "margin": 781.4039865385747,
+      "minimum_margin": 4.417442691884646
+    },
+    "PooledSpatial": {
+      "offers": 130,
+      "returned": 78,
+      "admitted": 36,
+      "energy": 10.745227057058006,
+      "margin": 845.362587353099,
+      "minimum_margin": 4.105725329252575
+    },
+    "ServiceOnlySpatial": {
+      "offers": 130,
+      "returned": 78,
+      "admitted": 26,
+      "energy": 7.822808151594972,
+      "margin": 526.3763618140773,
+      "minimum_margin": 4.417442691884744
+    },
+    "TailOnlySpatial": {
+      "offers": 130,
+      "returned": 78,
+      "admitted": 28,
+      "energy": 7.959841859555672,
+      "margin": 564.4596914595436,
+      "minimum_margin": 4.417442691884644
+    }
+  },
+  "all_declared_conditions_retained": true,
+  "figure_scope": "one axis per result figure; original editable PowerPoint diagrams retained"
+}

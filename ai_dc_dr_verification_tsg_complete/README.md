@@ -1,39 +1,32 @@
-# AI Data-Center Demand-Response Verification
+# Verifiable data-center demand response
 
-## Current revision
+The December 1 revision reconstructs the calibrated workload-to-contract interface, native quadratic dispatch certificates and complete-cycle electrical verification. The current manuscript and numerical evidence retain one accepted task population, its calibrated baseline and its physical units through planning and realized scoring.
 
-The November 30 revision is documented in [the Chinese review and action report](reports/revision_20261130/review_and_actions_zh.md). The [10-page manuscript](paper/main.pdf) and its [source/hash manifest](paper/build_manifest.json) are the authoritative paper assets. Experiments 33–40 retain the task-execution and network evidence; Experiments 41–43 add certified recalibration, independent measured-power validation and a multiday native-cost extension.
-
-| Evidence | Authoritative location |
+| Entry | Location |
 |---|---|
-| Exp41: certified trajectory calibration, 16 method records on 65 evaluation days | `experiments/exp41_certified_recalibration/` and `results/exp41_certified_recalibration/` |
-| Exp42: 4,215 evaluation windows across 53 dates, including 1,474 GPU-node windows | `experiments/exp42_independent_power/` and `results/exp42_independent_power/` |
-| Exp43: all 48 offers across three dates and two network conditions | `experiments/exp43_multiday_native_value/` and `results/exp43_multiday_native_value/` |
-| Measured-power inputs and source receipts | `data/external/surf_lisa_sample/` |
-| Historical results with original path compatibility | `results/legacy/` |
-| C1–C5 and M1–M5 implementation status | `reports/revision_20261130/` |
-| Repository publication checks | `reports/publication_20261130/` |
+| Current ten-page manuscript | `paper/main.pdf` |
+| C1–C5 and M1–M5 revision report | `reports/revision_20261201/review_and_actions_zh.md` |
+| Source and numerical bindings | `paper/build_manifest.json`, `paper/results_manifest.json` |
+| Unified task contract | `experiments/exp45_unified_contract/`, `results/exp45_unified_contract/` |
+| Complete AC verification | `experiments/exp48_unified_ac/`, `results/exp48_unified_ac/` |
+| Matched mechanisms and AC controls | `experiments/exp50_matched_mechanisms/`, `experiments/exp53_matched_ac/` |
+| Strictly chronological calibration | `experiments/exp51_prequential_calibration/` |
+| Independent metering | `experiments/exp46_metering_transport/`, `results/exp46_metering_transport/` |
 
-The revised common-meter credit-overlap F1 is 0.618962, compared with 0.620294 for the original joint calibration. Average unsupported credit improves, while missed credit increases. Exp43 has eight complete admissions, all on nominal day 114. The scientific targets remain explicitly open; publication does not change the experimental conclusions.
+The unified spatial contract has 34 complete admissions across 17 dates and two network regimes, versus 30 fixed-site admissions; admitted response energy increases by 27.9% under identical offered quantities. Complete physical checks cover 67,928 distinct available electrical inputs in that panel. All 308 parent offers are retained. The separate 520-offer mechanism comparison includes every declared condition and its independent electrical witnesses.
 
-## Verify a clean checkout
+Credit-overlap F1 remains below 0.9, and all-baseline/all-metric superiority is not established. Rolling completed-cohort calibration improves mean/tail risk but remains above the original calibration budgets. These open scientific targets and the measurement boundaries are recorded in the revision report; no unsuccessful conditions or competing results were removed.
 
-Use Python 3.13 and run from this directory:
+## Reproduce and verify
+
+Use Python 3.13 from this directory:
 
 ```bash
 python -m pip install -r requirements-ci.txt
 PYTHONPATH=code/src:vendor OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 HIGHS_NUM_THREADS=1 python -m pytest -q tests code/tests
-python code/scripts/verify_nov30_delivery.py
+python code/scripts/verify_current_delivery.py
 ```
 
-`requirements-ci.txt` includes the unchanged recorded numerical environment, pytest, and seaborn required by the historical visualization module. The latter dependency was identified during clean-runner publication checks; no experimental outputs were regenerated to address it.
+Numerical reproduction is defined by each experiment protocol. `.github/workflows/revision-round2.yml` reproduces the latest numerical extension with bounded parallelism; the manuscript publication workflow rebuilds tables, figures and PDF from the released results. Read the protocol before rerunning a frozen directory. Historical experiment results remain byte-preserved under `results/legacy/`; compatibility links preserve their readers.
 
-The delivery verifier checks 297 SHA-256 bindings, 44 compatibility links, the 10-page manuscript, and frozen experiment receipts. The CI workflow additionally checks all 209 transferred archive files against their hashes and runs the regression test entry point. `remote_repository_modified: false` in the original revision receipts records the pre-publication state; the publication directory records the later GitHub transfer. Numerical records and historical receipts are preserved unchanged.
-
-## Reproduction and storage
-
-Experiment runners and protocols are under `experiments/`; frozen numerical outputs are under `results/`. Read each protocol before rerunning into a separate working copy. Historical reconstruction and data semantics remain documented in `DATA.md`, `ARCHIVE_STATUS.md`, and `experiments/README.md`.
-
-This checkout includes the restored historical outputs and all eight measured-power source files. The legacy `restore_compact_artifacts.py` targets the pre-migration layout and should not be run over the migrated checkout. Original gzip/NPZ backing archives are retained as provenance. Relative compatibility links preserve historical readers. Current verification uses the commands above rather than the November 29 manuscript audit.
-
-[Project structure](PROJECT_STRUCTURE.md) describes the directory layout. Original scientific records remain available, and numerical files are transferred byte-for-byte from the approved evidence archive.
+See `PROJECT_STRUCTURE.md` for directory roles and `DATA.md` for physical input semantics. Generated caches and LaTeX intermediate files are not part of the research release.

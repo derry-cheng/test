@@ -40,7 +40,7 @@ def main() -> None:
         if not path.suffix:
             path = path.with_suffix(".pdf")
         inputs.add(path)
-    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py"):
+    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py", "generate_revision_assets.py", "results_manifest.json"):
         inputs.add(PAPER / name)
     pdf = PAPER / "main.pdf"
     reader = PdfReader(str(pdf))
@@ -80,7 +80,7 @@ def main() -> None:
                   "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/revision_20261130/visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/revision_20261201/visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

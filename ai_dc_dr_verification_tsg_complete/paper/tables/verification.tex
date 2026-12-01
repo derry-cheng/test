@@ -1,39 +1,28 @@
 \begin{table*}[!t]
 \centering
-\caption{Verification on the same 65 days and uncapped credit target. Gate-time and common-meter policies are distinct; comparators within each policy receive identical observations. Excess, tail, and under-credit are kWh/day; the tail uses the worst seven days. Bold values are best within each policy.}
+\caption{Credit verification on the complete 65-day population. Excess, tail excess, and under-credit are kWh/day; the tail averages the worst seven dates. Panel A shares retrospective calibration information. Panel B admits a label only after its complete cohort finishes. Mean/tail calibration budgets are 0.1227/0.3842 kWh. Bold numbers identify column bests in Panel A; both-zero credit occurs on seven dates.}
 \label{tab:verification}
 \footnotesize
-\setlength{\tabcolsep}{8pt}
+\setlength{\tabcolsep}{7pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Method & nRMSE & Excess credit & Tail excess & Under-credit & Pooled $F_1$\\
+Reference & nRMSE & Excess & Tail excess & Under-credit & Pooled $F_1$\\
 \midrule
-\multicolumn{6}{@{}l}{\textit{A. Gate-time reference}}\\
-History with gate state & 0.208 & 0.581 & 3.726 & 0.673 & 0.332\\
-Declaration ridge with state & 0.219 & 0.894 & 5.492 & 0.445 & 0.447\\
-Extra trees with state & 0.222 & 0.754 & 4.818 & 0.541 & 0.407\\
-Physical boosting with state & 0.250 & 0.761 & 5.231 & 0.587 & 0.371\\
-Conditional workload curve & 0.221 & \textbf{0.524} & \textbf{3.647} & 0.597 & 0.409\\
-Meter persistence & 0.239 & 1.430 & 6.951 & \textbf{0.222} & \textbf{0.480}\\
-Unconstrained pooled forecast & \textbf{0.197} & 0.795 & 4.844 & 0.475 & 0.445\\
-Mean-only reference pool & 0.204 & 0.612 & 4.099 & 0.592 & 0.395\\
-Joint reference pool & 0.221 & 0.573 & 4.118 & 0.626 & 0.375\\
-Empirical queue, 14-day history & 0.210 & 0.710 & 4.425 & 0.593 & 0.375\\
-Forecast-residual queue, 14-day history & 0.215 & 0.666 & 4.179 & 0.608 & 0.372\\
-Conditional queue, selected 28-day history & 0.207 & 0.863 & 5.110 & 0.432 & 0.461\\
-Conditional queue + mean risk & 0.205 & 0.649 & 4.306 & 0.567 & 0.407\\
-\textbf{Conditional queue + joint risk} & 0.207 & 0.652 & 4.350 & 0.565 & 0.408\\
+\multicolumn{6}{@{}l}{\textit{A. Matched retrospective calibration, 65 dates}}\\
+Empirical service queue & 0.146 & 0.467 & 3.187 & 0.415 & 0.5636\\
+Forecast-residual queue & 0.141 & 0.466 & 2.994 & 0.388 & 0.5828\\
+Conditional service queue & 0.139 & 0.594 & 3.735 & \textbf{0.261} & 0.6287\\
+Pooled joint reference & 0.137 & 0.557 & 3.512 & 0.292 & 0.6203\\
+Request-aware pooled joint & 0.121 & \textbf{0.454} & 2.976 & 0.310 & \textbf{0.6386}\\
+\textbf{Coherent joint MSE} & \textbf{0.120} & 0.459 & \textbf{2.802} & 0.320 & 0.6308\\
+Coherent joint credit & 0.125 & 0.490 & 3.148 & 0.300 & 0.6341\\
 \midrule
-\multicolumn{6}{@{}l}{\textit{B. Common-meter settlement}}\\
-Empirical queue & 0.146 & 0.467 & 3.187 & 0.415 & 0.564\\
-Forecast-residual queue & 0.141 & \textbf{0.466} & \textbf{2.994} & 0.388 & 0.583\\
-Conditional queue, selected 14-day history & 0.139 & 0.594 & 3.735 & \textbf{0.261} & \textbf{0.629}\\
-Pooled mean-risk calibration & 0.137 & 0.561 & 3.536 & 0.288 & 0.621\\
-Pooled joint-risk calibration & 0.137 & 0.557 & 3.512 & 0.292 & 0.620\\
-Coherent unconstrained calibration & 0.139 & 0.597 & 3.737 & 0.263 & 0.627\\
-Coherent mean-risk calibration & 0.135 & 0.538 & 3.495 & 0.298 & 0.622\\
-Coherent joint MSE control & \textbf{0.134} & 0.515 & 3.394 & 0.313 & 0.619\\
-\textbf{Coherent joint credit calibration} & 0.134 & 0.518 & 3.404 & 0.311 & 0.619\\
+\multicolumn{6}{@{}l}{\textit{B. Completed-cohort update policy, same 65 dates}}\\
+Static coherent & 0.128 & 0.442 & 2.945 & 0.358 & 0.6107\\
+Expanding coherent & 0.111 & 0.260 & 1.719 & 0.455 & 0.5968\\
+Rolling pooled & 0.101 & 0.153 & 0.831 & 0.469 & 0.6241\\
+\textbf{Rolling coherent} & 0.101 & 0.150 & 0.822 & 0.473 & 0.6221\\
+
 \bottomrule
 \end{tabular}
 \end{table*}
