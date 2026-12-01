@@ -6,17 +6,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: revision-source-snapshot
+  cancel-in-progress: false
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect project size and export tracked revision
+      - name: Inspect size and export tracked source
         shell: bash
         run: |
           set -euo pipefail
@@ -25,11 +28,13 @@ jobs:
           du -sh ai_dc_dr_verification_tsg_complete/* | sort -h
           test "$(du -sb ai_dc_dr_verification_tsg_complete | cut -f1)" -lt 4000000000
           git archive --format=tar.gz HEAD > /tmp/revision-source.tar.gz
+          sha256sum /tmp/revision-source.tar.gz > /tmp/revision-source.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: tsg-revision-source
           path: |
             /tmp/revision-source.tar.gz
             /tmp/revision-commit.txt
-          retention-days: 3
+            /tmp/revision-source.sha256
+          retention-days: 7
           compression-level: 0
