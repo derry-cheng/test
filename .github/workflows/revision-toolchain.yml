@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: revision-audit-toolchain
   cancel-in-progress: false
@@ -19,17 +18,16 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - name: Build offline wheelhouse
         run: |
           mkdir -p /tmp/wheels
-          python -m pip download --only-binary=:all: --dest /tmp/wheels numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 scikit-learn==1.6.1 clarabel==0.11.1 cvxpy==1.8.2 highspy==1.14.0 pypower==5.1.19 pyarrow==20.0.0
+          python -m pip download --only-binary=:all: --dest /tmp/wheels numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 scikit-learn==1.6.1 clarabel==0.11.1 cvxpy==1.8.2 highspy==1.14.0 pypower==5.1.19 pyarrow==20.0.0 pytest
       - uses: actions/upload-artifact@v4
         with:
-          name: revision-offline-wheels-py311
+          name: revision-offline-wheels-py313
           path: /tmp/wheels/
           compression-level: 0
           retention-days: 7
