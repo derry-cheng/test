@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "revision": "revision_20261203",
+  "publication_status": "partial_recovered_checkpoint",
+  "base_commit": "6a89ce51d8317b5523cd3a57548bf677a7d65e30",
+  "recovered_artifact_count": 10,
+  "preserved_files": [
+    {
+      "path": "code/src/aicdr/revision/temporal_ac.py",
+      "bytes": 7395,
+      "sha256": "c7241c149becf0dfcd79c78448bd45a7d669903647190b8e4a8ea3cd0511e971"
+    },
+    {
+      "path": "experiments/revision_20261203/temporal_ac_recourse.py",
+      "bytes": 11200,
+      "sha256": "ad9304a92ace64e3d3f3a02b2ad95538f58257205f927113cb7216287ff51e98"
+    },
+    {
+      "path": "results/revision_20261203/array_calibration/summary.csv",
+      "bytes": 1304,
+      "sha256": "4230319e3555166388be759bbace58742f6f14aa349cda04ec119ab25fc86339",
+      "data_rows": 8,
+      "columns": 8
+    },
+    {
+      "path": "results/revision_20261203/measured_jobs/summary.csv",
+      "bytes": 1074,
+      "sha256": "ce95ab3afe16ac0fd0caa3feb43da346c2ddd443743e4365f294668ff4e18816",
+      "data_rows": 5,
+      "columns": 12
+    },
+    {
+      "path": "results/revision_20261203/paired_statistics/rolling_reduction.csv",
+      "bytes": 200,
+      "sha256": "bee8ca46457f93cab767da004a8490a9dd5eb95ac7144c338e4ff03aea49cca6",
+      "data_rows": 2,
+      "columns": 5
+    },
+    {
+      "path": "results/revision_20261203/restricted_witness/summary.json",
+      "bytes": 542,
+      "sha256": "58efec8ea8c4af308233d9e805abff5cd4bfeb6bb28e292f5a37b08fcd0d6a89"
+    },
+    {
+      "path": "results/revision_20261203/rolling_calibration/summary.csv",
+      "bytes": 1304,
+      "sha256": "bfd3eeb88aa6a11bd85023e455c24fe12e09ec9ece03fcfc6257f8f829ac422a",
+      "data_rows": 8,
+      "columns": 8
+    },
+    {
+      "path": "reports/revision_20261203/revision_tests.log",
+      "bytes": 904,
+      "sha256": "b54aa17674f15ebcbf5bb390359395f2a6388c925dc4c34a14e96be005985b0e",
+      "interpretation": "Archived log from the earlier session, not a fresh test run of this checkpoint."
+    }
+  ],
+  "compressed_files": [
+    {
+      "path": "results/revision_20261203/external_contracts/scored.csv.xz",
+      "bytes": 40848,
+      "sha256": "65937a1a1e52471a30fe8d18a1d08501df020b6896d95a6ef9b397c19a103743",
+      "restored_path": "results/revision_20261203/external_contracts/scored.csv",
+      "restored_bytes": 592539,
+      "restored_sha256": "7c25df8cf3b91dad3e41b8906f32588504c47d5e2a0fed38049769065d0d04a9",
+      "data_rows": 608,
+      "columns": 72
+    },
+    {
+      "path": "results/revision_20261203/calendar_contracts/scored.csv.xz",
+      "bytes": 13392,
+      "sha256": "daecf739c8ebb77d5192544d888b941f56be851ceadb63bab5d5f9ec027f7204",
+      "restored_path": "results/revision_20261203/calendar_contracts/scored.csv",
+      "restored_bytes": 119990,
+      "restored_sha256": "af97b6a9b5c70e345157e4ce2617cc28731ee31e911232903841a618864d8803",
+      "data_rows": 130,
+      "columns": 73
+    }
+  ],
+  "submission_checks": {
+    "python_syntax": "passed for the two recovered Python sources",
+    "csv_shape": "passed for all seven recovered CSV/JSON result files as applicable",
+    "xz_roundtrip": "exact original bytes verified for both score tables",
+    "numerical_tests_rerun": false
+  },
+  "archived_test_log": {
+    "passed": 206,
+    "warnings": 2,
+    "latest_temporal_ac_tests_included": false
+  },
+  "unrecovered_material": [
+    "Revised manuscript PDF, LaTeX and revised figures reported in the prior session",
+    "Latest temporal AC regression tests and their run log",
+    "Full temporal AC results, path ledger and electrical witnesses",
+    "Reconstructed dispatch/ramp solver modules and supporting tests from the prior session",
+    "Source generators, protocols, frozen inputs and detailed ledgers for the new score/calibration/metering results",
+    "results/revision_20261203/external_ac/exposure_ledger.parquet",
+    "results/revision_20261203/external_ac/electrical_inputs.npz",
+    "results/revision_20261203/external_ac/input_freeze.json",
+    "results/revision_20261203/external_ac/parent_offers.csv"
+  ],
+  "scientific_status": {
+    "tsg_ready": false,
+    "all_metric_superiority_established": false,
+    "credit_f1_above_0_9": false,
+    "temporal_ac_full_validation_complete": false,
+    "historical_spatial_gain_27_9_valid": false
+  },
+  "manuscript_policy": "December 1 manuscript and numerical history retained unchanged; see paper/README.md and the revision report before citing its spatial-gain claim."
+}

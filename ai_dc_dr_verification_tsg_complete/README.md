@@ -1,32 +1,35 @@
 # Verifiable data-center demand response
 
-The December 1 revision reconstructs the calibrated workload-to-contract interface, native quadratic dispatch certificates and complete-cycle electrical verification. The current manuscript and numerical evidence retain one accepted task population, its calibrated baseline and its physical units through planning and realized scoring.
+## December 3 recovered checkpoint
 
-| Entry | Location |
-|---|---|
-| Current ten-page manuscript | `paper/main.pdf` |
-| C1–C5 and M1–M5 revision report | `reports/revision_20261201/review_and_actions_zh.md` |
-| Source and numerical bindings | `paper/build_manifest.json`, `paper/results_manifest.json` |
-| Unified task contract | `experiments/exp45_unified_contract/`, `results/exp45_unified_contract/` |
-| Complete AC verification | `experiments/exp48_unified_ac/`, `results/exp48_unified_ac/` |
-| Matched mechanisms and AC controls | `experiments/exp50_matched_mechanisms/`, `experiments/exp53_matched_ac/` |
-| Strictly chronological calibration | `experiments/exp51_prequential_calibration/` |
-| Independent metering | `experiments/exp46_metering_transport/`, `results/exp46_metering_transport/` |
+This submission preserves the ten revision artifacts that remained available: temporal AC model and driver, five compact result files, two complete score tables, and the archived 206-test log. Read [the revision status](reports/revision_20261203/README.md) and [the submission manifest](reports/revision_20261203/submission_manifest.json) for the precise boundary of this checkpoint.
 
-The unified spatial contract has 34 complete admissions across 17 dates and two network regimes, versus 30 fixed-site admissions; admitted response energy increases by 27.9% under identical offered quantities. Complete physical checks cover 67,928 distinct available electrical inputs in that panel. All 308 parent offers are retained. The separate 520-offer mechanism comparison includes every declared condition and its independent electrical witnesses.
+The earlier 27.9% spatial-gain attribution is superseded by the recovered fixed-site witness summary. All 34 historical admitted spatial schedules have a verified fixed-site witness and no migration. The December 1 manuscript and original result files remain unchanged as historical evidence; they are not the revised manuscript described in the prior working session.
 
-Credit-overlap F1 remains below 0.9, and all-baseline/all-metric superiority is not established. Rolling completed-cohort calibration improves mean/tail risk but remains above the original calibration budgets. These open scientific targets and the measurement boundaries are recorded in the revision report; no unsuccessful conditions or competing results were removed.
+## Restore and check preserved outputs
 
-## Reproduce and verify
-
-Use Python 3.13 from this directory:
+Run from this project directory with Python 3.10 or newer:
 
 ```bash
-python -m pip install -r requirements-ci.txt
-PYTHONPATH=code/src:vendor OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 HIGHS_NUM_THREADS=1 python -m pytest -q tests code/tests
-python code/scripts/verify_current_delivery.py
+python code/scripts/restore_revision_20261203.py
+python code/scripts/restore_revision_20261203.py --check-only
 ```
 
-Numerical reproduction is defined by each experiment protocol. `.github/workflows/revision-round2.yml` reproduces the latest numerical extension with bounded parallelism; the manuscript publication workflow rebuilds tables, figures and PDF from the released results. Read the protocol before rerunning a frozen directory. Historical experiment results remain byte-preserved under `results/legacy/`; compatibility links preserve their readers.
+The first command validates the preserved source/result hashes and restores both score tables byte-for-byte. The second checks the saved files and archives without writing. Existing conflicting CSV files are never overwritten. No training or numerical optimization is performed by these commands.
 
-See `PROJECT_STRUCTURE.md` for directory roles and `DATA.md` for physical input semantics. Generated caches and LaTeX intermediate files are not part of the research release.
+| Directory | Role in this checkpoint |
+|---|---|
+| `code/src/aicdr/revision/` | Preserved horizon-wide AC witness model |
+| `code/scripts/` | Checksum validation and lossless score-table restoration |
+| `experiments/revision_20261203/` | Preserved temporal AC orchestration |
+| `results/revision_20261203/` | Saved score tables, calibration, metering and witness summaries |
+| `reports/revision_20261203/` | Submission scope, checksum manifest and archived test log |
+| `paper/` | Unchanged historical manuscript and its build inputs |
+
+## Reproduction boundary
+
+The temporal AC driver requires an `external_ac` electrical ledger, frozen input descriptors and parent-offer table that were not recovered. New solver/calibration/metering generators and latest temporal AC regression tests are also incomplete in this checkpoint. The preserved score rows and summaries are reviewable, but their complete experimental reproduction is not provided by this partial snapshot.
+
+The log under `reports/revision_20261203/revision_tests.log` records an earlier run of 206 tests. It is not a new test run of this submitted snapshot and does not establish that the latest temporal AC module passes its additional tests. All-metric superiority, credit F1 above 0.9 and final temporal AC admission remain open.
+
+Earlier December 1 protocols, numerical bindings and reproduction instructions remain in `reports/revision_20261201/`, `paper/build_manifest.json`, `paper/results_manifest.json`, and each historical experiment directory. See `PROJECT_STRUCTURE.md` and `DATA.md` for the original directory and measurement conventions.

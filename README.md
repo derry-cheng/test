@@ -1,15 +1,18 @@
 # Verifiable data-center demand-response contracts
 
-The December 1, 2026 revision reconstructs the calibrated task-to-contract interface, native quadratic dispatch certificates and complete-cycle AC verification.
+## Latest checkpoint: recovered December 3 revision
+
+The main branch preserves ten recoverable revision artifacts: two temporal-AC Python sources, seven numerical result files and one archived test log. The two per-offer score tables are stored losslessly as XZ files; the included script restores their original CSV bytes and checks their SHA-256 digests.
+
+**This is a partial research checkpoint, not a completed manuscript release.** The revised manuscript and several supporting modules, protocols and electrical ledgers were not available for this submission. Their absence is recorded explicitly rather than replaced by older files.
+
+The recovered witness summary reports that all 34 historical admitted spatial schedules have independently validated fixed-site witnesses and no task migration. The December 1 manuscript's 27.9% difference must therefore not be cited as evidence of spatial flexibility. Historical manuscript and result files are retained for traceability.
 
 | Entry | Contents |
 |---|---|
-| [Manuscript PDF](ai_dc_dr_verification_tsg_complete/paper/main.pdf) | Current ten-page IEEE manuscript |
-| [Chinese revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261201/review_and_actions_zh.md) | Every C1–C5/M1–M5 action and remaining scientific target |
-| [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Methods, experiments, results and reproduction |
-| [Numerical bindings](ai_dc_dr_verification_tsg_complete/paper/results_manifest.json) | Source hashes and displayed result values |
-| [Delivery verification](ai_dc_dr_verification_tsg_complete/reports/revision_20261201/current_delivery_verification.json) | Pages, references, baseline identities and complete denominators |
+| [Chinese revision status](ai_dc_dr_verification_tsg_complete/reports/revision_20261203/README.md) | Submitted artifacts, corrections and remaining gaps |
+| [Submission manifest](ai_dc_dr_verification_tsg_complete/reports/revision_20261203/submission_manifest.json) | File hashes, table dimensions and missing dependencies |
+| [Project guide](ai_dc_dr_verification_tsg_complete/README.md) | Restore command and directory roles |
+| [Historical manuscript status](ai_dc_dr_verification_tsg_complete/paper/README.md) | Scope of the unchanged December 1 PDF/source |
 
-The unified spatial method has 34 complete admissions across 17 dates and two network regimes, versus 30 fixed-site admissions, with 27.9% more admitted response energy under identical offers. The independent 520-offer mechanism panel and all 308 original contract offers remain available.
-
-Credit F1 above 0.9 and all-baseline/all-metric superiority remain unmet. The revision report distinguishes implemented repairs from open scientific validation. Historical results are retained; cleanup removes only caches or archived obsolete builders. The active work branch is main, with historical branch heads preserved through archive tags.
+No all-baseline/all-metric superiority, F1 above 0.9 or completed joint temporal-AC validation is claimed by this checkpoint.
