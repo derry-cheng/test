@@ -1,0 +1,40 @@
+name: TSG identity-linked metering source
+on:
+  push:
+    branches: ['revision/tsg-20261203']
+    paths: ['.github/workflows/tsg-metering-source.yml']
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Retrieve original job records and record source checksums
+        run: |
+          mkdir -p /tmp/tsg-metering
+          python - <<'PY'
+          import urllib.request,hashlib,json,pathlib,zipfile
+          out=pathlib.Path('/tmp/tsg-metering')
+          url='https://zenodo.org/api/records/13685426/files/slurm_table_cleaned.zip/content'
+          raw=urllib.request.urlopen(url,timeout=120).read()
+          assert len(raw)==19682182
+          assert hashlib.md5(raw).hexdigest()=='ae697e29d3d4ce10c4b1ab670b82d06c'
+          path=out/'slurm_table_cleaned.zip';path.write_bytes(raw)
+          receipt={'doi':'10.5281/zenodo.13685426','url':url,'bytes':len(raw),'md5':hashlib.md5(raw).hexdigest(),'sha256':hashlib.sha256(raw).hexdigest(),'time_convention':'Europe/Amsterdam local wall time; discard ambiguous DST observations, use corrected timestamp field, never timestamp_seconds'}
+          with zipfile.ZipFile(path) as z:receipt['members']=z.namelist()
+          (out/'source_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-identity-linked-metering-source
+          path: /tmp/tsg-metering
+          compression-level: 0
+          retention-days: 7
