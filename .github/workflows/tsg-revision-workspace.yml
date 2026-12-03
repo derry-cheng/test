@@ -1,0 +1,79 @@
+name: TSG revision workspace
+on:
+  push:
+    branches: ['revision/tsg-20261203']
+    paths: ['.github/workflows/tsg-revision-workspace.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tsg-revision-workspace
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Package source, frozen evidence, and measurements separately
+        run: |
+          mkdir -p /tmp/tsg-export/source /tmp/tsg-export/evidence /tmp/tsg-export/data /tmp/tsg-export/wheels
+          python - <<'PY'
+          from pathlib import Path
+          import tarfile,json,hashlib
+          p=Path('ai_dc_dr_verification_tsg_complete')
+          groups={'source':[],'evidence':[],'data':[]}
+          for f in sorted(p.rglob('*')):
+              if not f.is_file() or '__pycache__' in f.parts or '.pytest_cache' in f.parts:continue
+              rel=f.relative_to(p)
+              if rel.parts[0] in ('artifacts','audit'):continue
+              if rel.parts[0]=='results':
+                  if len(rel.parts)<2 or not any(rel.parts[1].startswith(f'exp{i}_') for i in range(33,54)):continue
+                  group='evidence'
+              elif rel.parts[0]=='data':group='data'
+              else:group='source'
+              groups[group].append(f)
+          manifest={}
+          for group,files in groups.items():
+              path=Path('/tmp/tsg-export')/group/f'{group}.tar.gz'
+              with tarfile.open(path,'w:gz',compresslevel=1) as t:
+                  for f in files:t.add(f,arcname=str(f.relative_to(p)),recursive=False)
+              manifest[group]={'files':len(files),'raw_bytes':sum(f.stat().st_size for f in files),'archive_bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+          Path('/tmp/tsg-export/source/workspace_manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+          python -m pip download --only-binary=:all: --no-deps clarabel highspy -d /tmp/tsg-export/wheels
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-source
+          path: /tmp/tsg-export/source
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-evidence
+          path: /tmp/tsg-export/evidence
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-data
+          path: /tmp/tsg-export/data
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-wheels
+          path: /tmp/tsg-export/wheels
+          compression-level: 0
+          retention-days: 3
