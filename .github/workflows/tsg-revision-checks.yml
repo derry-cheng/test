@@ -1,0 +1,25 @@
+name: TSG revision numerical checks
+on:
+  push:
+    branches: ['revision/tsg-20261203']
+    paths: ['.github/workflows/tsg-revision-checks.yml']
+permissions:
+  contents: read
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip download --only-binary=:all: --no-deps pyarrow==21.0.0 -d /tmp/tsg-parquet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-parquet-dependency
+          path: /tmp/tsg-parquet
+          compression-level: 0
+          retention-days: 3
