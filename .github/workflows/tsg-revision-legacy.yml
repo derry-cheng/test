@@ -1,0 +1,47 @@
+name: TSG revision archived inputs
+on:
+  push:
+    branches: ['revision/tsg-20261203']
+    paths: ['.github/workflows/tsg-revision-legacy.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Export immutable archives and original relative links
+        run: |
+          mkdir -p /tmp/tsg-legacy /tmp/tsg-solver-wheels
+          python - <<'PY'
+          from pathlib import Path
+          import tarfile,json,os
+          root=Path('ai_dc_dr_verification_tsg_complete')
+          with tarfile.open('/tmp/tsg-legacy/legacy.tar.gz','w:gz',compresslevel=1) as t:
+              for name in ['artifacts','audit','results/legacy']:
+                  path=root/name
+                  if path.exists():t.add(path,arcname=name)
+          links={str(p.relative_to(root)):os.readlink(p) for p in root.rglob('*') if p.is_symlink()}
+          Path('/tmp/tsg-legacy/symlinks.json').write_text(json.dumps(links,indent=2))
+          print('Original links:',json.dumps(links))
+          PY
+          python -m pip download --only-binary=:all: --no-deps cvxpy scs osqp qdldl -d /tmp/tsg-solver-wheels
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-archived-inputs
+          path: /tmp/tsg-legacy
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-revision-conic-wheels
+          path: /tmp/tsg-solver-wheels
+          compression-level: 0
+          retention-days: 3
