@@ -27,17 +27,38 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/research-snapshot/wheels
+          mkdir -p /tmp/research-snapshot/wheels /tmp/research-parts
           git rev-parse HEAD > /tmp/research-snapshot/revision-commit.txt
           du -sb ai_dc_dr_verification_tsg_complete > /tmp/research-snapshot/project-size.txt
           test "$(du -sb ai_dc_dr_verification_tsg_complete | cut -f1)" -lt 4000000000
-          git archive --format=tar.gz HEAD > /tmp/research-snapshot/revision-source.tar.gz
+          git archive --format=tar.gz HEAD > /tmp/revision-source.tar.gz
+          sha256sum /tmp/revision-source.tar.gz > /tmp/research-snapshot/source.sha256
+          split -b 300M -d /tmp/revision-source.tar.gz /tmp/research-parts/source.part
           python -m pip download --only-binary=:all: --no-deps --dest /tmp/research-snapshot/wheels clarabel highspy pyarrow cffi pycparser
           python -m pip download --no-deps --dest /tmp/research-snapshot/wheels pypower
           find /tmp/research-snapshot -type f ! -name checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > /tmp/research-snapshot/checksums.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: tsg-revision-source-offline
+          name: tsg-offline-dependencies
           path: /tmp/research-snapshot/
           retention-days: 7
           compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-source-part00
+          path: /tmp/research-parts/source.part00
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-source-part01
+          path: /tmp/research-parts/source.part01
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-source-part02
+          path: /tmp/research-parts/source.part02
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
