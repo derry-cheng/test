@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: '37fedbb499c7d79fc86326c2c41a2b064549d008'
           sparse-checkout: |
             ai_dc_dr_verification_tsg_complete/code
             ai_dc_dr_verification_tsg_complete/tests
