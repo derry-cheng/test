@@ -1,0 +1,27 @@
+name: Revision extra wheels
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/revision-extra-wheels.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          mkdir -p /tmp/extra-wheels
+          python -m pip download --only-binary=:all: --dest /tmp/extra-wheels cvxpy osqp scs
+          sha256sum /tmp/extra-wheels/* > /tmp/extra-wheels/checksums.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-extra-wheels
+          path: /tmp/extra-wheels
+          retention-days: 7
