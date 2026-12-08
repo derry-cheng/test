@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "quantities_mwh": [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0],
+  "price_usd_per_mwh": 10.0,
+  "frozen_before_cloud_outcome_download": true,
+  "unit": "unchanged returned task schedule, chosen baseline and operating policy",
+  "admission_rule": "all original planning tests and quantity <= minimum scenario signed service, scenario eligible credit and conservative cost-supported quantity",
+  "scope": "Certified quantities supported by each retained schedule; not a reoptimized capacity frontier",
+  "selection": "The existing proposed policy family member stays fixed; no outcome-dependent re-selection",
+  "missing_plan": "retained as zero supported service, with original reason",
+  "outcomes": "every quantity supported at planning is evaluated on the same realized task and electrical trajectories"
+}
