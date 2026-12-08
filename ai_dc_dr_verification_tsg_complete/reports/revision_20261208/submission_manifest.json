@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "revision": "revision_20261208",
+  "publication_status": "partial_recovered_checkpoint",
+  "base_commit": "cef3da97ba3c447a1f73445374e6c402bee64056",
+  "recovered_artifact_count": 17,
+  "original_artifact_bytes": 3229712,
+  "preserved_files": [
+    {
+      "source_path": "code/src/aicdr/revision/native_ac.py",
+      "path": "code/src/aicdr/revision/native_ac.py",
+      "bytes": 3878,
+      "sha256": "7b09cdd29f15c94d326137532f954c3768252c2d9ae6db3585b33eb5b59d133c",
+      "git_blob_sha": "da99405e7bd3323bf7935b651fd5141264537020",
+      "syntax_check": "passed"
+    },
+    {
+      "source_path": "code/src/aicdr/revision/risk_certificate.py",
+      "path": "code/src/aicdr/revision/risk_certificate.py",
+      "bytes": 5272,
+      "sha256": "2b14f619b63eca382115b6409a9caae58e2efe82ad7d444c7484cfc0901704c0",
+      "git_blob_sha": "2bfa85800cf495ded580ee8156e9e71a4d21a028",
+      "syntax_check": "passed"
+    },
+    {
+      "source_path": "code/src/aicdr/revision/temporal_dispatch.py",
+      "path": "code/src/aicdr/revision/temporal_dispatch.py",
+      "bytes": 7569,
+      "sha256": "db3543e3846ae55fd002c47baed4d3fb09b1cc0cdf9eb843971d467c612f667e",
+      "git_blob_sha": "1416bdcfed95d9de99d93bd582f7ff6ee58b9b84",
+      "syntax_check": "passed"
+    },
+    {
+      "source_path": "code/src/aicdr/revision/witness_closure.py",
+      "path": "code/src/aicdr/revision/witness_closure.py",
+      "bytes": 3627,
+      "sha256": "4f3b55f4c59a65d8f98a74ed08f69ddaa3d881948bbf8df3ce0c43994820be7c",
+      "git_blob_sha": "1388592e8687bf2a908ea01fb18317973247da50",
+      "syntax_check": "passed"
+    },
+    {
+      "source_path": "paper/figures/fig0_framework.pptx",
+      "path": "paper/revisions/revision_20261208/figures/fig0_framework.pptx",
+      "bytes": 28126,
+      "sha256": "5760d31474a60dc1c6cf94226cdc8fdec2eb4c7890676f459c937dce10dc5eac",
+      "git_blob_sha": "91c3074c6aa99b3cf2de1c0384be84d4b73f3a58",
+      "zip_integrity": "passed"
+    },
+    {
+      "source_path": "paper/figures/fig_method_detail.pptx",
+      "path": "paper/revisions/revision_20261208/figures/fig_method_detail.pptx",
+      "bytes": 24862,
+      "sha256": "889241581b07511f2e5fe75be164ccfdce64e4e59ea09cafb79bb63b87dfbcaf",
+      "git_blob_sha": "dbb709b662ce5077ef53652ae78e221c8af8d948",
+      "zip_integrity": "passed"
+    },
+    {
+      "source_path": "paper/sections/methodology.tex",
+      "path": "paper/revisions/revision_20261208/sections/methodology.tex",
+      "bytes": 22143,
+      "sha256": "66e2d34d044e223ae20f210d241e62330062882ed2e21a148b3c804495d92dfc",
+      "git_blob_sha": "f3b97ab8871e231aa238a3e607a9a3676a599d17"
+    },
+    {
+      "source_path": "reports/revision_20261208/final_tests.log",
+      "path": "reports/revision_20261208/final_tests.log",
+      "bytes": 2113,
+      "sha256": "55c74a813910429a48dacfe2e4917d9a4adb941d51fa8c3681566246a1c56814",
+      "git_blob_sha": "f613c58100343ad8911ad860b7d402c3209fdffc"
+    },
+    {
+      "source_path": "reports/revision_20261208/witness_closure_tests.log",
+      "path": "reports/revision_20261208/witness_closure_tests.log",
+      "bytes": 98,
+      "sha256": "61ca266d920fafef052343603b50fecd4732b9b475dffd38709cbf8c33c80949",
+      "git_blob_sha": "9e2ffd3fe11a924b11d6a494376053dd92bb6b71"
+    },
+    {
+      "source_path": "results/revision_20261208/locational_contracts/scored_offers.csv",
+      "path": "results/revision_20261208/locational_contracts/scored_offers.csv",
+      "bytes": 908888,
+      "sha256": "97dfec7239174662021acb6bab3d426dae4e6f7faaac580e9cb79c35f4b960e3",
+      "git_blob_sha": "856ddcdbf7ae67549956ae6cfef697c32536558f",
+      "data_rows": 2340,
+      "columns": 66
+    },
+    {
+      "source_path": "results/revision_20261208/measured_jobs/job_ledger.csv",
+      "path": "results/revision_20261208/measured_jobs/job_ledger.csv",
+      "bytes": 1370606,
+      "sha256": "c4b97f526e958474394c3478bff6faeb362d85fd1a4ed3188a4be7b39bd5163e",
+      "git_blob_sha": "22dcd7878664293a25049db9d054ddba0e28fb21",
+      "data_rows": 9013,
+      "columns": 22
+    },
+    {
+      "source_path": "results/revision_20261208/measured_jobs/summary.csv",
+      "path": "results/revision_20261208/measured_jobs/summary.csv",
+      "bytes": 846,
+      "sha256": "91adb2d25305dfa79779fb36359ba1e1cbb30f7baa300a8a059322b4db5304b1",
+      "git_blob_sha": "f16a65f912048818395708675d4f5b7575ac4148",
+      "data_rows": 5,
+      "columns": 10
+    },
+    {
+      "source_path": "results/revision_20261208/native_replicated_data_contracts/scored_offers.csv",
+      "path": "results/revision_20261208/native_replicated_data_contracts/scored_offers.csv",
+      "bytes": 423177,
+      "sha256": "d24c1424717726a944aa365cecfedcf0402f5d1c65d255b72d27196d5f8d3594",
+      "git_blob_sha": "eda43b104077c17617852b3a56ec9f4ad2381e9a",
+      "data_rows": 1170,
+      "columns": 66
+    },
+    {
+      "source_path": "results/revision_20261208/paired_statistics/paired_intervals.csv",
+      "path": "results/revision_20261208/paired_statistics/paired_intervals.csv",
+      "bytes": 3775,
+      "sha256": "d08ac0cf507ad6ac23b84f064f326f09dac449d4ee6ab6abc3e34d30e349c5f8",
+      "git_blob_sha": "dd2a7245fef45dc3aefa9fa61e4792145db8f7fd",
+      "data_rows": 30,
+      "columns": 9
+    },
+    {
+      "source_path": "results/revision_20261208/paired_statistics/primary_summary.csv",
+      "path": "results/revision_20261208/paired_statistics/primary_summary.csv",
+      "bytes": 874,
+      "sha256": "ecdb056502d6578fae4bd7e8475b47cdbc14f27e0a2c33d82e325ca41f50a23d",
+      "git_blob_sha": "2d178ab07ef922f857157e1cd3cf98fac37684d9",
+      "data_rows": 7,
+      "columns": 6
+    },
+    {
+      "source_path": "results/revision_20261208/published_baseline/table4_reproduction.csv",
+      "path": "results/revision_20261208/published_baseline/table4_reproduction.csv",
+      "bytes": 1506,
+      "sha256": "0710c0156900ec4678d6faa46a23a599e1eded4155c2c90449be785e65c8c663",
+      "git_blob_sha": "36f1b13fa054a6f2b44a3cb649c110ca7d30d232",
+      "data_rows": 9,
+      "columns": 11
+    },
+    {
+      "source_path": "results/revision_20261208/replicated_data_contracts/scored_offers.csv",
+      "path": "results/revision_20261208/replicated_data_contracts/scored_offers.csv",
+      "bytes": 422352,
+      "sha256": "901b0b84c4392dfcb40dd0f99fdcf493eedb9320e97b67f782cd08d58a16e439",
+      "git_blob_sha": "19320d68f2a44bd2fc3608ca5ae990fa95b78c63",
+      "data_rows": 1170,
+      "columns": 66
+    }
+  ],
+  "submission_checks": {
+    "python_ast": "4 recovered modules passed syntax checking",
+    "csv_shape": "8 recovered CSV tables parsed with uniform columns",
+    "pptx_zip_integrity": "2 presentation archives passed CRC checks",
+    "numerical_experiments_rerun": false,
+    "test_suite_rerun": false
+  },
+  "archived_test_logs": {
+    "final_tests.log": {
+      "passed": 205,
+      "warnings": 5,
+      "fresh_publication_run": false
+    },
+    "witness_closure_tests.log": {
+      "passed": 3,
+      "fresh_publication_run": false
+    },
+    "combined_full_suite_rerun": false
+  },
+  "unrecovered_material": [
+    "Complete December 8 experiment drivers and frozen protocols",
+    "Frozen planning inputs, task schedules, electrical arrays and per-trajectory witnesses for the new offer tables",
+    "Regression test source files corresponding to the two archived test logs",
+    "Supporting revision modules including fast_ac.py and causal_ac.py imported by native_ac.py",
+    "Revised virtual_links.py and ac_relaxation.py referenced in the archived test log",
+    "New risk-certificate simulation records and full paired per-date source records",
+    "Final restricted-domain witness-closure rescoring for all panels",
+    "Complete revised main.tex, system_model.tex, experiments.tex, bibliography, result macros, tables and final compiled PDF",
+    "Full original 1.3 GB working copy and its cleanup/archive manifest"
+  ],
+  "scientific_status": {
+    "tsg_ready": false,
+    "all_metric_superiority_established": false,
+    "credit_f1_above_0_9": false,
+    "complete_sample_out_of_sample_risk_budget_compliance_established": false,
+    "facility_meter_counterfactual_loop_complete": false,
+    "final_joint_rescoring_complete": false
+  },
+  "paper_policy": "Keep the December 1 manuscript bundle unchanged; save the recovered December 8 methodology and editable figures under paper/revisions/revision_20261208, because the remaining revised manuscript and final PDF are unavailable."
+}

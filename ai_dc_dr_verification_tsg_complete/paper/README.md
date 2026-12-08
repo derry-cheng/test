@@ -1,3 +1,5 @@
+> Recovered December 8 draft components are in [revisions/revision_20261208](revisions/revision_20261208/README.md). The historical PDF and source below remain unchanged.
+
 # Historical manuscript source and reproducible figures
 
 ## Status after the December 3 checkpoint submission

@@ -1,0 +1,243 @@
+\section{Proposed Methodology}\label{sec:method}
+
+\subsection{Overall verification framework}
+
+Figure~\ref{fig:framework} connects workload uncertainty to executable delivery and electrical settlement. Authorized task declarations fix resource reservations, destination eligibility, and the reference execution rule. A Secure Hash Algorithm 256 (SHA-256) binding identifies these inputs \cite{nist2015fips1804}. Joint trajectory prediction supplies the baseline and task scenarios. Admission-conditional risk bounds evaluate the selected contract population; exact task blocks and chronological dispatch determine the available energy and value.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0_framework.pdf}
+\caption{Workload-to-settlement framework. The integer master and chronological dispatch exchange profiles, cost cuts, and quotation bounds. Commitment precedes execution; a load-observation AC policy and closed cohort measurements determine physical delivery and payment.}
+\label{fig:framework}
+\end{figure*}
+
+The mixed-integer linear program (MILP) returns one destination and continuous execution block per pending task. A convex quadratic program (QP) returns horizon-wide dispatch witnesses and cost cuts to the master. Ongoing tasks retain their starts and sites. The commitment gate checks the returned work, risk requirements, and full-cycle electrical margin before realized labels become available. Settlement then evaluates the frozen decision using measured or explicitly reconstructed task outcomes.
+
+\subsection{Conditional trajectories and admitted-contract risk}
+
+The prediction difficulty is the dependence between task power, duration, and resource release. Let $\xi_j$ contain authorized submission features, $e_j$ elapsed service, and $P_j^{\rm obs}$ observed active power. With mean task power $P_j=3600E_j/T_j$ and $\delta=3600\Delta t$, define the occupied fraction at age $k$ by
+\begin{equation}
+ \phi_k(v)=\min\{1,[(v-k\delta)/\delta]_+\}.
+ \label{eq:occupiedfraction}
+\end{equation}
+Using (\ref{eq:occupiedfraction}), the pending occupied-power and active remaining-service curves are
+\begin{equation}
+ \begin{aligned}
+ \widehat\mu_{jk}&=\mathbb E[(P_j/a_j)\phi_k(T_j)\mid\xi_j],\\
+ \widehat\sigma_{jk}&=\mathbb E[\phi_k(T_j-e_j)\mid
+ T_j>e_j,\xi_j,e_j,P_j^{\rm obs}].
+ \end{aligned}
+ \label{eq:conditionalwork}
+\end{equation}
+Completed duration--power pairs populate extremely randomized tree partitions \cite{geurts2006extratrees}. The partitions can target the occupied-power trajectory itself, aligning their quadratic loss with the electrical prediction in (\ref{eq:conditionalwork}). Sampling keeps the pair together. Active service is conditioned on survival beyond $e_j$ and observed power. Submission-time request categories can condition the joint law without using a numeric task identifier as an ordering feature. All fitting labels precede the update gate, and declared hardware and runtime bounds constrain each draw.
+
+Let $\mathcal Q_{\pi}$ be the resource-constrained execution map under declared no-event rule $\pi$ and observed state $\mathcal O_{t_c}$. Complete site--time trajectories are
+\begin{equation}
+ v^{(m)}=\mathcal Q_{\pi}(\mathcal O_{t_c},T^{(m)},P^{(m)}),
+ \qquad v^{\rm Q}=M^{-1}\sum_{m=1}^{M}v^{(m)}.
+ \label{eq:queuebaseline}
+\end{equation}
+For a first-come, first-served queue, (\ref{eq:queuebaseline}) uses sampled completions to release GPUs to the next eligible task before averaging. For a reserved admission cohort, the same map uses its fixed gate-time reference starts. Each domain is calibrated using its own accepted population and rule $\pi$.
+
+To retain trajectory dependence during calibration, order draws by event energy and partition them into equal-size groups $\mathcal M_g$. Their means satisfy
+\begin{equation}
+ v^{(g)}=|\mathcal M_g|^{-1}\sum_{m\in\mathcal M_g}v^{(m)},
+ \qquad G^{-1}\sum_{g=1}^{G}v^{(g)}=v^{\rm Q}.
+ \label{eq:coherentbasis}
+\end{equation}
+The complete profiles in (\ref{eq:coherentbasis}), alternative conditional laws, and a zero-reference endpoint form the convex family
+\begin{equation}
+ \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},\qquad
+ \lambda_\ell\ge0,\quad\sum_{\ell=0}^{L}\lambda_\ell=1.
+ \label{eq:referencepool}
+\end{equation}
+Calibration minimizes mean-square error (MSE) subject to empirical mean and tail excess-credit budgets. For fixed calibration reference and meter, excess credit is convex in $\lambda$; linear loss and top-$k$ epigraphs therefore give a convex QP. The task-cohort baseline in (\ref{eq:referencepool}) enters quotation and settlement unchanged. A fractional-credit comparator uses Dinkelbach's procedure under the same budgets and an MSE ceiling \cite{dinkelbach1967fractional}. If this ceiling equals the minimum MSE, strict convexity in the predicted trajectory makes that trajectory unique; a second objective then returns the same prediction.
+
+Cohort metering removes common background uncertainty while exposing the remaining measurement requirement. Write $b^0=c^0+b^{0,\rm new}$, $m=c^{\rm event}+p^{\rm new}$, and $\widehat b^{\rm met}=c^{\rm met}+\widehat b^{\rm new}$. For any matched event meter,
+\begin{equation}
+ F_h(\widehat b^{\rm met},m;b^0)\le A_h^{\rm new}+D_h^{\rm carry},
+ \label{eq:transport}
+\end{equation}
+where $A_h^{\rm new}=\Delta t\sum[\widehat b^{\rm new}-b^{0,\rm new}]_+$ and $D_h^{\rm carry}=\Delta t\sum[c^{\rm met}-c^0]_+$. To prove (\ref{eq:transport}), apply
+$[[a-x]_+-[b-x]_+]_+\le[a-b]_+$ pointwise, substitute the two cohort decompositions, and use $[u+v]_+\le[u]_++[v]_+$. The meter $m$ cancels from this upper bound, so event-induced carry changes are covered through the declared carry-error envelope.
+
+Mean and top-$k$ subadditivity give the risk allocation
+\begin{equation}
+ \begin{aligned}
+ \overline A^{\rm new}&\le B_{\rm mean}-\overline D^{\rm carry},\\
+ \operatorname{Tail}_k(A^{\rm new})&\le
+ B_{\rm tail}-\operatorname{Tail}_k(D^{\rm carry}).
+ \end{aligned}
+ \label{eq:meterbudget}
+\end{equation}
+A nonnegative remaining budget in (\ref{eq:meterbudget}) defines the workload-risk domain. With identical carry trajectories and synchronized exact cohort metering, $D^{\rm carry}=0$ and
+\begin{equation}
+ [\widehat b^{\rm met}-m]_+
+ =[\widehat b^{\rm new}-p^{\rm new}]_+.
+ \label{eq:commonmeter}
+\end{equation}
+Equation~(\ref{eq:commonmeter}) identifies the benefit of synchronized cohort metering. A nonzero metering envelope instead consumes the risk budget through (\ref{eq:meterbudget}).
+
+The contract operator needs risk among admitted offers. Let $A_{hk}\in\{0,1\}$ be the pre-outcome admission of frozen policy $k\in\{1,\ldots,K\}$ on calibration unit $h$, and let $Y_{hk}$ bound its loss for every feasible subsequent schedule. Let $\overline D_{hk}^{\rm carry}$ bound the carry error uniformly over admissible schedules. The transport construction then gives $Y_{hk}=A_{hk}^{\rm new}+\overline D_{hk}^{\rm carry}$. Resource entitlements and that metering envelope establish $0\le Y_{hk}\le B_k$. Unknown admitted losses receive $B_k$, retaining their contribution to the denominator.
+
+For $n$ independent, identically distributed calibration units, define the bounded-mean upper confidence operator
+\begin{equation}
+ \mathcal U(x)=\sup\{u\in[x,1]:n\operatorname{kl}(x,u)\le\log(1/\alpha)\},
+ \label{eq:klupper}
+\end{equation}
+where $\operatorname{kl}$ is binary relative entropy. The Bernoulli moment-generating function bounds that of any $[0,1]$ variable with the same mean \cite{hoeffding1963probability}. The policies and a finite threshold grid $\mathcal H\subset[0,1)$ are fixed independently of these calibration units. Set $\alpha=\delta/[K(2+|\mathcal H|)]$, $y_{hk}=Y_{hk}/B_k$, and $\underline a_k=1-\mathcal U(1-\bar A_k)$. For $\underline a_k>0$, define
+\begin{align}
+ \overline\mu_k&=B_k\min\left\{1,\frac{\mathcal U(\overline{A_ky_k})}{\underline a_k}\right\},
+ \label{eq:conditionalmean}\\
+ \overline c_k&=B_k\min\left\{1,\min_{\eta\in\mathcal H}
+ \left[\eta+\frac{(1-\eta)\mathcal U(\overline{Z_{k\eta}})}{(1-\gamma)\underline a_k}\right]\right\},
+ \label{eq:conditionalcvar}
+\end{align}
+with $Z_{hk\eta}=A_{hk}[y_{hk}-\eta]_+/(1-\eta)$.
+
+\textit{Admission-conditional certificate:} Under the stated sampling, freezing, and physical-envelope assumptions, with probability at least $1-\delta$, every policy satisfies
+$\mathbb E[F_k\mid A_k=1]\le\overline\mu_k$ and
+$\operatorname{CVaR}_{\gamma}(F_k\mid A_k=1)\le\overline c_k$.
+To establish the claim, apply (\ref{eq:klupper}) to $1-A_k$, $A_ky_k$, and each $Z_{k\eta}$. A union bound covers all $K(2+|\mathcal H|)$ quantities. Dividing their numerator bounds by the positive admission-probability lower bound gives (\ref{eq:conditionalmean}); the CVaR variational representation gives (\ref{eq:conditionalcvar}). Finally, $F_k(z)\le Y_k$ transfers both bounds to the schedule selected after calibration. A zero $\underline a_k$ leaves the conditional certificate unavailable. These bounds account for selection by the admission gate; an unconditional mean bound alone would not control its conditional population.
+
+A population-certified policy must satisfy $\overline\mu_k\le B_{\rm mean}$ and $\overline c_k\le B_{\rm tail}$. Temporal dependence and adaptive re-use of calibration units require a separate sampling justification; the chronological trace evaluation below reports empirical risk without assigning this independent-unit confidence guarantee. Conformal risk control provides a related expectation-control approach for monotone losses \cite{angelopoulos2024risk}; the present construction explicitly bounds admitted-population mean and tail loss over a finite policy family.
+
+For scheduling, excess credit must be exact in the decision-dependent event profile. With $a=\widehat b_{dt}$, $b=b^{0,\omega}_{dt}$, and $x=p^\omega_{dt}(z)$,
+\begin{equation}
+ \begin{aligned}
+ f(a,b,x)&=[a-\max(b,x)]_+\\
+ &=\begin{cases}0,&a\le b,\\ \min\{a-b,[a-x]_+\},&a>b.
+ \end{cases}
+ \end{aligned}
+ \label{eq:exactloss}
+\end{equation}
+Two binary disjunctions enforce the positive part and cap in (\ref{eq:exactloss}); admitted task powers provide finite linearization bounds. Thus $F_\omega(z)=\Delta t\sum_{d,t\in\mathcal E}f_{dt}^\omega(z)$ satisfies
+\begin{align}
+ S^{-1}\sum_\omega F_\omega(z)&\le B_{\rm mean},\label{eq:meanrisk}\\
+ F_\omega(z)-\nu-u_\omega&\le0,\quad u_\omega\ge0,\nonumber\\
+ \nu+k^{-1}\sum_\omega u_\omega&\le B_{\rm tail},\label{eq:tailrisk}
+\end{align}
+where $S=|\Omega|$. The direct rows use the returned schedule and can be tighter than (\ref{eq:transport}).
+
+Accuracy admission uses the same event-cell set $\mathcal A$. If $\bar b^0=S^{-1}\sum_\omega b^{0,\omega}$ and $\|\cdot\|_{\mathcal A}^2$ is its mean square, then
+\begin{equation}
+ S^{-1}\sum_\omega\|\widehat b-b^{0,\omega}\|_{\mathcal A}^2
+ =\|\widehat b-\bar b^0\|_{\mathcal A}^2+\sigma_\Omega^2,
+ \label{eq:accuracyfloor}
+\end{equation}
+with $\sigma_\Omega^2=S^{-1}\sum_\omega\|b^{0,\omega}-\bar b^0\|_{\mathcal A}^2$. The cross term vanishes by definition of $\bar b^0$. A budget $B_{\rm acc}<\sigma_\Omega^2$ excludes the common-reference domain before scheduling. Otherwise the actual calibrated reference must satisfy the full left-hand side of (\ref{eq:accuracyfloor}).
+
+\subsection{Executable spatial response and payment ceiling}
+
+Spatial service requires discrete destination and start decisions while preserving the accepted reservation. With transfer duration $\ell_{jd}$, admissible starts are $\Theta_{jd}=\{\theta\in\mathbb Z:\theta\ge\max(t_c,r_j)+\ell_{jd},\ \theta+R_j^{\rm res}\le d_j\}$. Binary $z_{jd\theta}$ gives
+\begin{align}
+ \sum_{d\in\mathcal D_j}\sum_{\theta\in\Theta_{jd}}z_{jd\theta}&=1,
+ \label{eq:assignment}\\
+ p_{dt}^\omega(z)&=p_{dt}^{\rm carry,\omega}
+ +\sum_{j,\theta}\bar w_j^\omega
+ \mathbf1\{\theta\le t<\theta+R_j^\omega\}z_{jd\theta}.
+ \label{eq:profile}
+\end{align}
+Each scenario uses the same destination and start. Summing (\ref{eq:profile}) over the complete horizon recovers $\sum_j E_j^\omega$ exactly. GPU capacity reserves the full accepted occupation:
+\begin{equation}
+ a_{dt}^{\rm carry}+\sum_{j,\theta}a_j
+ \mathbf1\{\theta\le t<\theta+R_j^{\rm res}\}z_{jd\theta}
+ \le\bar A_{dt}.
+ \label{eq:gpucap}
+\end{equation}
+Site power additionally obeys $p_{dt}^\omega\le\bar P_{dt}$. If $h_{ejd\theta t}$ is the data volume assigned to link $e$ before execution, bandwidth requires
+\begin{equation}
+ \sum_{j,d,\theta}h_{ejd\theta t}z_{jd\theta}\le\bar H_{et}.
+ \label{eq:bandwidth}
+\end{equation}
+Transfer occupation and $\ell_{jd}$ use the same interval convention. Figure~\ref{fig:detail} illustrates the distinction between scenario runtime and reserved capacity.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_method_detail.pdf}
+\caption{One task's destination and start. Transfer completes before the selected continuous execution block. Scenario runtime determines power; the complete reservation protects resource and deadline feasibility.}
+\label{fig:detail}
+\end{figure}
+
+Let $\mathcal Z$ collect (\ref{eq:meanrisk})--(\ref{eq:tailrisk}), (\ref{eq:assignment})--(\ref{eq:bandwidth}), power limits, and preventive network feasibility. The physical response-energy limit is
+\begin{equation}
+ Q_{\rm phys}^\star=\max_{z\in\mathcal Z,\,q\ge0}
+ \{q:Q^\omega(z)\ge q,\ \omega\in\Omega\}.
+ \label{eq:capacityquote}
+\end{equation}
+Fixed-site execution restricts $\mathcal D_j$ to $s_j$, giving a nested subset of (\ref{eq:capacityquote}). For an external fixed quote, a second optimization maximizes the certified minimum operating margin. Every known fixed-site witness is checked directly against the spatial rows. Conversely, a returned spatial assignment with no migration is checked against the fixed-site rows. Positive-part, risk-tail, and payment auxiliaries are reconstructed algebraically from the profile, so witness validation introduces no additional integer search. This nesting test prevents a solver time limit from turning an already known feasible assignment into an apparent spatial benefit. Realized replay checks transfer, unrounded completion limits, resource occupancy, energy, and response.
+
+The committed ceiling is $b^{\rm con}=S^{-1}\sum_\omega b^{0,\omega}$. With $p^{\rm met}$ closed, payable credit is
+\begin{equation}
+ \begin{aligned}
+ q_{dt}^{\rm int}&=\min\{[\widehat b_{dt}-p^{\rm met}_{dt}]_+,
+ [b^{\rm con}_{dt}-p^{\rm met}_{dt}]_+\},\\
+ q_{dt}^{\rm pay}&=\alpha q_{dt}^{\rm int},\qquad
+ \alpha=\min\left\{1,\frac{Q^{\rm con}}{\Delta t\sum q^{\rm int}}\right\}.
+ \end{aligned}
+ \label{eq:payable}
+\end{equation}
+A zero denominator in (\ref{eq:payable}) gives $\alpha=0$. Full procurement requires $\Delta t\sum q^{\rm pay}=Q^{\rm con}$ and signed physical delivery at least $Q^{\rm con}$. Energy payment is $r^{\rm en}\Delta t\sum q^{\rm pay}$ with $r^{\rm en}$ in USD/MWh. The ceiling preserves the excess-credit bound because it only reduces submitted credit. Task authentication binds the declared inputs; incentive and market-allocation mechanisms have separate requirements \cite{satchidanandan2023twostage,chen2021incentive}.
+
+\subsection{Native-cost quotation and electrical certification}
+
+The economic challenge is to certify a discrete response using native generator costs while allowing preventive redispatch. Let $C_\omega(z)=V_{\mathcal W}(l^\omega(z))$ and let $C^{\rm res}(z)$ contain waiting and transfer costs. Reference dispatch yields $\underline C^0_\omega\le C^{0,*}_\omega\le\overline C^0_\omega$. At a trial profile $p^r$, feasible QP dual multipliers supply an affine lower bound
+\begin{equation}
+ C_\omega(p)\ge L^r_\omega(p)
+ =\underline C_\omega(p^r)+\langle\lambda^r_\omega,p-p^r\rangle.
+ \label{eq:dualcut}
+\end{equation}
+This follows from weak duality: after minimizing the strictly convex generator-cost Lagrangian over generation, its remaining dependence on demand is affine \cite{boyd2004convex}. Feasible dual multipliers preserve (\ref{eq:dualcut}) even with a finite primal--dual gap.
+
+The dual bound can be evaluated without requiring an exactly optimal multiplier. Stacking all intervals, initial and terminal transitions, and preventive network rows gives
+\begin{equation}
+ \min_g\ \tfrac12g^\top\mathbf A g+c^\top g+c_0,
+ \quad \mathbf E g=e+\mathbf Fp,\quad
+ \mathbf Gg\le h+\mathbf Kp,
+ \label{eq:canonicalqp}
+\end{equation}
+In (\ref{eq:canonicalqp}), $\mathbf A\succ0$ contains the time-weighted native quadratic curvatures. The matrices include generator ramps and common boundary states. For equality multiplier $y$ and any inequality multiplier $\mu\ge0$, define $v=c+\mathbf E^\top y+\mathbf G^\top\mu$. Minimizing the Lagrangian gives
+\begin{equation}
+ \begin{aligned}
+ D(p;y,\mu)={}&c_0-\tfrac12v^\top\mathbf A^{-1}v\\
+ &-y^\top(e+\mathbf Fp)-\mu^\top(h+\mathbf Kp).
+ \end{aligned}
+ \label{eq:dualevaluation}
+\end{equation}
+Weak duality gives $D(p;y,\mu)\le V_{\mathcal W}(p)$ for every feasible horizon. Holding $y,\mu$ fixed makes (\ref{eq:dualevaluation}) affine in $p$, with slope $-\mathbf F^\top y-\mathbf K^\top\mu$. The stacked objective already includes $\Delta t$, giving (\ref{eq:dualcut}) directly. A common background-cost constant can be subtracted from both baseline and event bounds without changing the margin. This construction retains the native quadratic objective and permits the preventive generator outputs to change with the returned load.
+
+The integer master maximizes $q$, retains workload, payment, preventive generation, ramp and boundary rows, and imposes
+\begin{equation}
+ \eta_\omega\ge L^r_\omega(p^\omega(z)),\qquad
+ \eta_\omega+C^{\rm res}(z)+r^{\rm en}q+\epsilon
+ \le\overline C^0_\omega.
+ \label{eq:master}
+\end{equation}
+It also requires $q\le Q^\omega(z)$ and $q\le\Delta t\sum q^{\rm int,\omega}$. The objective or solver dual bound of (\ref{eq:master}) is an upper bound $q_U$ on the economic response-energy limit. For a returned task schedule, independently feasible dispatches give upper costs $\overline C_\omega(z)$ and the executable lower bound
+\begin{equation}
+ \begin{aligned}
+ q_\omega^{\rm cost}(z)&=\frac{\underline C^0_\omega-\overline C_\omega(z)-C^{\rm res}(z)-\epsilon}{r^{\rm en}},\\
+ q_L(z)&=\left[\min_\omega\left\{Q^\omega(z),\Delta t\sum q^{\rm int,\omega},
+ q_\omega^{\rm cost}(z)\right\}\right]_+.
+ \end{aligned}
+ \label{eq:costfeasible}
+\end{equation}
+Here $\epsilon>0$ is a declared reserve. A positive $q_L$ is admitted only after the workload, risk, and accuracy rows pass. Adding (\ref{eq:dualcut}) at each returned profile tightens the master; $q_U-q_L$ records the remaining certified gap. A time limit retains both bounds and its status. A fixed-site incumbent can seed the spatial program after that program independently verifies every constraint at the fixed assignment.
+
+The two certificates use opposite cost directions. The master combines lower event cost with upper reference cost, so every economically feasible schedule remains eligible for its upper bound. Equation~(\ref{eq:costfeasible}) combines upper event cost with lower reference cost, so its returned quantity has a feasible dispatch witness. The certificate interval is therefore preserved even when the master terminates early. With exact oracles and exact master solutions, finite convergence follows from the finite set of destination--start assignments: the cost cut is tight at a visited profile, and a repeated assignment cannot retain an unresolved economic gap. With numerical oracles, the recorded primal--dual residuals and integer bound specify the stopping accuracy.
+
+An exact separability test accelerates the oracle. Independent interval optima are checked against every ramp and boundary row. A passing trajectory minimizes the larger separable feasible set and belongs to the chronological subset, hence also minimizes the chronological problem. Otherwise the joint QP supplies the bound. This test and exact-array cache reuse reduce computation while preserving the model.
+
+Space--time marginal remuneration remains a useful comparison,
+$\Pi^{\rm ST}=\Delta t\sum_t(\lambda_t^0)^\top\mathbf M(b_t^0-p_t)$ \cite{zhang2020virtuallinks,zhang2022remunerating}. For the convex horizon value function, its supporting-plane inequality gives $\Pi^{\rm ST}\ge\Delta V$. Native-cost witnesses quantify the value when constraints or marginal regimes change.
+
+The AC operating policy maps the currently observed active/reactive nodal load and topology to generation and voltage controls. Native-cost control minimizes the quadratic generation objective subject to the AC nodal equations and native generator, voltage, and both-end branch limits. A fixed initialization makes the numerical policy a function of the current observation. Identical observations use identical controls across reference and event roles, preserving nonanticipativity without revealing future task outcomes.
+
+A restricted comparison shares losses with a fixed vector $\beta\ge0$, $\mathbf1^\top\beta=1$ around the preventive dispatch:
+\begin{equation}
+ g_t^{\rm AC}=g^{\rm DC}(l_t)+\beta P_t^{\rm loss}.
+ \label{eq:losspolicy}
+\end{equation}
+The native-cost policy allows active redispatch within native limits, while (\ref{eq:losspolicy}) retains the declared loss-sharing rule. Each policy is applied identically to its reference and event trajectories and evaluated separately. A fixed topology is maintained throughout each complete-cycle cost comparison.
+
+Each returned AC trajectory is expanded to its original intervals and checked against all nodal equations, line and generator bounds, chronological ramps, and common initial/terminal states. Repeated physical inputs can share a steady-state witness, while each path retains its own transition checks. A nonlinear solution is used only after independent primal verification. The certificate covers feasible operation and policy cost; the DC quotation bounds retain their convex-model scope. Commitment requires planning feasibility and positive complete-cycle policy margin. Subsequent full delivery, meter closure, and realized electrical checks determine settlement on that frozen commitment set.

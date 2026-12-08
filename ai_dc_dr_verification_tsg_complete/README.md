@@ -1,3 +1,5 @@
+> Current checkpoint: see [December 8 publication status](reports/revision_20261208/README.md). This is a partial recovered checkpoint; see its manifest before rerunning.
+
 # Verifiable data-center demand response
 
 ## December 3 recovered checkpoint

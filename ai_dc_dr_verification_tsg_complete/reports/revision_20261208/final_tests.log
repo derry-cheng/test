@@ -1,0 +1,23 @@
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+.............................................................            [100%]
+=============================== warnings summary ===============================
+code/tests/revision/test_temporal_dispatch.py::test_temporal_virtual_link_published_objectives
+  /mnt/data/tsg_revision/code/src/aicdr/revision/virtual_links.py:25: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+    sol=linprog(obj,A_ub=aub,b_ub=np.full(6,15.),A_eq=aeq,b_eq=np.zeros(4),
+
+code/tests/test_ac_relaxation.py::test_dual_bound_below_independent_ac_witness_and_perturbed_load
+  /mnt/data/tsg_revision/code/src/aicdr/revision/ac_relaxation.py:44: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    self.problem.solve(solver='CLARABEL',max_iter=150,tol_gap_abs=1e-8,tol_gap_rel=1e-9,tol_feas=1e-9,warm_start=True,max_threads=1)
+
+code/tests/test_certified_calibration.py::CalibrationQPTests::test_fractional_common_meter_solution_and_domain
+  /mnt/data/tsg_revision/code/src/aicdr/certified_calibration.py:144: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    problem.solve(solver='CLARABEL',tol_gap_abs=1e-10,tol_gap_rel=1e-10,tol_feas=1e-10,max_iter=300)
+
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /mnt/data/tsg_revision/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+205 passed, 5 warnings in 49.52s
