@@ -1,0 +1,39 @@
+name: Export revision R3 source
+on:
+  push:
+    branches: ['revision/tsg-20261208-r3']
+    paths: ['.github/workflows/revision-r3-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ai_dc_dr_verification_tsg_complete/code
+            ai_dc_dr_verification_tsg_complete/tests
+            ai_dc_dr_verification_tsg_complete/experiments
+            ai_dc_dr_verification_tsg_complete/paper
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261208_r2
+          fetch-depth: 1
+      - name: Package source without data duplication
+        run: |
+          git rev-parse HEAD > source-commit.txt
+          git ls-files -z ai_dc_dr_verification_tsg_complete/code ai_dc_dr_verification_tsg_complete/tests ai_dc_dr_verification_tsg_complete/experiments ai_dc_dr_verification_tsg_complete/paper ai_dc_dr_verification_tsg_complete/reports/revision_20261208_r2 | tar --null -T - -czf r3-source.tar.gz
+          sha256sum r3-source.tar.gz > r3-source.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsg-r3-source
+          path: |
+            r3-source.tar.gz
+            r3-source.sha256
+            source-commit.txt
+          retention-days: 14
+          compression-level: 0
