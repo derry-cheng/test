@@ -1,0 +1,103 @@
+name: TSG R2 frozen contract reconstruction
+on:
+  push:
+    branches: [revision/tsg-20261208-r2]
+    paths: ['.github/workflows/revision-r2-cloud.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tsg-r2-frozen-contract-panel
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.prepare.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: revision/tsg-20261208-r2
+      - name: Verify and materialize exact research sources
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,hashlib,json,lzma,pathlib,subprocess,ast
+          root=pathlib.Path('ai_dc_dr_verification_tsg_complete')
+          encoded=''.join(p.read_text().strip() for p in sorted(pathlib.Path('.github/revision_r2_payload').glob('part*.txt')))
+          assert hashlib.sha256(encoded.encode()).hexdigest()=='3902dc3579e5cef2fe93dc3eb8731cb4a207e1a6bdf31627032ab1110e0e7cf8'
+          raw=lzma.decompress(base64.b64decode(encoded,validate=True))
+          assert hashlib.sha256(raw).hexdigest()=='0d27e6ed04d0cc48fbf263103f536af8fbc9800e16eca58470f80bf9cd922828'
+          payload=json.loads(raw)
+          patch=pathlib.Path('/tmp/research.patch');patch.write_text(payload['patch'])
+          subprocess.run(['git','apply','--check','--directory='+str(root),str(patch)],check=True)
+          subprocess.run(['git','apply','--directory='+str(root),str(patch)],check=True)
+          for name,content in payload['files'].items():
+              rel=pathlib.PurePosixPath(name)
+              assert not rel.is_absolute() and '..' not in rel.parts
+              path=root/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content)
+              if path.suffix=='.py':ast.parse(content)
+          freeze=json.loads((root/'results/revision_20261208_r2/contracts/input_freeze.json').read_text())
+          for name,digest in freeze['sources'].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
+          subprocess.run(['git','add','--',*[str(root/f) for f in sorted(set(payload['tracked_paths'])|set(payload['files']))]],check=True)
+          print('All frozen source digests verified')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'research: reconstruct chronological AC certificates, physical credit boundaries and matched contract execution'
+          git push origin HEAD:refs/heads/revision/tsg-20261208-r2
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  experiment:
+    needs: source
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      HIGHS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: ai_dc_dr_verification_tsg_complete
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact numerical environment
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 scikit-learn==1.8.0 clarabel==0.11.1 highspy==1.16.1 pyarrow==26.0.1 pypower==5.1.21 cvxpy==1.9.4 osqp==1.1.3 scs==3.3.2 networkx==3.6.1 joblib==1.5.3 pyyaml
+      - name: Run matched frozen conditions and all committed outcomes
+        run: |
+          set -euo pipefail
+          mkdir -p reports/revision_20261208_r2
+          python -u experiments/revision_20261208_r2/cloud_shard.py --shard ${{ matrix.shard }} --total 4 --workers 4 2>&1 | tee reports/revision_20261208_r2/shard_${{ matrix.shard }}.log
+      - name: Package complete available evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          python -m pip freeze > reports/revision_20261208_r2/environment_${{ matrix.shard }}.txt
+          tar -czf /tmp/revision-r2-shard${{ matrix.shard }}.tar.gz results/revision_20261208_r2 reports/revision_20261208_r2
+          sha256sum /tmp/revision-r2-shard${{ matrix.shard }}.tar.gz > /tmp/revision-r2-shard${{ matrix.shard }}.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tsg-r2-shard-${{ matrix.shard }}
+          path: |
+            /tmp/revision-r2-shard${{ matrix.shard }}.tar.gz
+            /tmp/revision-r2-shard${{ matrix.shard }}.sha256
+          retention-days: 14
+          compression-level: 0
