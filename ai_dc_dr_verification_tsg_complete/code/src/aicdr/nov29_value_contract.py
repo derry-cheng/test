@@ -42,6 +42,44 @@ class ScheduleProgram:
     n_slots: int
     n_jobs: int
     slot_hours: float
+    participating_sites: np.ndarray | None = None
+    risk_entries: tuple = ()
+    risk_tail_count: int = 0
+
+    @property
+    def service_mask(self):
+        participants=np.ones(self.n_sites,bool) if self.participating_sites is None else self.participating_sites
+        return participants[:,None] & self.event[None,:]
+
+    def complete_assignment(self, starts, destinations, quantity=0.):
+        """Reconstruct every risk auxiliary at a fixed assignment without search."""
+        starts=np.asarray(starts);destinations=np.asarray(destinations)
+        if starts.shape!=(self.n_jobs,) or destinations.shape!=starts.shape:
+            raise ValueError('One start and destination per task required')
+        if not np.isfinite(starts).all() or not np.isfinite(destinations).all() or np.any(starts!=np.rint(starts)) or np.any(destinations!=np.rint(destinations)):
+            raise ValueError('Task decisions must be finite integers')
+        lookup={(int(j),int(d),int(t)):i for i,(j,d,t) in enumerate(zip(self.owners,self.destinations,self.starts))}
+        x=np.zeros(len(self.variable_lower));nx=len(self.starts)
+        for j,(d,t) in enumerate(zip(destinations,starts)):
+            key=(j,int(d),int(t))
+            if key not in lookup:raise ValueError('Assignment outside this exact task domain')
+            x[lookup[key]]=1.
+        profiles=np.stack([np.asarray(b@x[:nx]).reshape(self.n_sites,self.n_slots) for b in self.blocks])
+        losses=np.zeros(len(self.blocks))
+        for i,(scenario,cell,cap) in enumerate(self.risk_entries):
+            positive=max(0.,float(self.estimate.ravel()[cell]-profiles[scenario].ravel()[cell]))
+            loss=min(cap,positive)
+            x[nx+4*i:nx+4*i+4]=[positive,loss,float(positive>0),float(positive<cap)]
+            losses[scenario]+=loss*self.slot_hours
+        if self.risk_tail_count:
+            at=nx+4*len(self.risk_entries);threshold=float(np.sort(losses)[-self.risk_tail_count])
+            x[at]=threshold;x[at+1:at+1+len(losses)]=np.maximum(losses-threshold,0)
+        x[-1]=quantity
+        residual=max(float(np.maximum(self.lower-self.matrix@x,0).max(initial=0)),
+                     float(np.maximum(self.matrix@x-self.upper,0).max(initial=0)),
+                     float(np.maximum(self.variable_lower-x,0).max(initial=0)),
+                     float(np.maximum(x-self.variable_upper,0).max(initial=0)))
+        return x,profiles,residual
 
 
 def compile_schedule(*args, **kwargs):
@@ -88,11 +126,21 @@ def compile_schedule(*args, **kwargs):
     aggregation = sparse.hstack([sparse.eye(nt)] * nr, format="csc")
     resource = (kwargs.get("waiting_cost_per_gpu_slot", 0.) * gpus[owner] * (start - release[owner]) +
                 kwargs.get("migration_cost_per_mib", 0.) * volume[owner] * (dest != origin[owner]))
+    risk_entries=[]
+    if kwargs.get('mean_false_credit_budget_mwh') is not None or kwargs.get('tail_false_credit_budget_mwh') is not None:
+        estimate=np.asarray(kwargs['estimated_baseline_mw']);references=np.asarray(kwargs['baseline_scenarios_mw'])
+        for scenario in range(ns):
+            for cell in np.flatnonzero((np.asarray(kwargs.get('participating_sites',np.ones(nr,bool)))[:,None]&np.asarray(kwargs['event_mask'])[None,:]).ravel()):
+                cap=float(estimate.ravel()[cell]-references[scenario].ravel()[cell])
+                if cap>1e-12:risk_entries.append((scenario,int(cell),cap))
+    tail_count=max(1,int(np.ceil((1-kwargs.get('tail_level',.75))*ns-1e-12))) if kwargs.get('tail_false_credit_budget_mwh') is not None else 0
     return ScheduleProgram(**captured, owners=owner, destinations=dest, starts=start, blocks=blocks,
         aggregate=[aggregation @ block for block in blocks], resource=resource,
         references=np.asarray(kwargs["baseline_scenarios_mw"]), estimate=np.asarray(kwargs["estimated_baseline_mw"]),
         runtime=runtime, power=power, event=np.asarray(kwargs["event_mask"], bool),
-        n_sites=nr, n_slots=nt, n_jobs=nj, slot_hours=float(kwargs.get("dt_h", .25)))
+        n_sites=nr, n_slots=nt, n_jobs=nj, slot_hours=float(kwargs.get("dt_h", .25)),
+        participating_sites=np.asarray(kwargs.get('participating_sites',np.ones(nr,bool)),bool),
+        risk_entries=tuple(risk_entries),risk_tail_count=tail_count)
 
 
 def quadratic_envelope(curvature, maximum, segments, upper):
@@ -127,7 +175,7 @@ def solve_value_quote(program: ScheduleProgram, *, curvature, marginal_cost, ref
     nbase = len(program.variable_lower)
     quote = nbase - 1
     ns, nt, nr = len(program.blocks), program.n_slots, program.n_sites
-    event_cells = np.flatnonzero(np.tile(program.event, nr))
+    event_cells = np.flatnonzero(program.service_mask.ravel())
     closed_baseline = np.minimum(program.estimate, program.references.mean(axis=0)).reshape(-1)
     active = [int(cell) for cell in event_cells if closed_baseline[cell] > 1e-12]
     nclosed = ns * len(active)
