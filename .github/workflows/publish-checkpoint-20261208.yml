@@ -1,0 +1,24 @@
+name: Publish recovered December 8 checkpoint
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-checkpoint-20261208.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-checkpoint-20261208
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Import byte-verified artifacts and publish main
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: python .github/checkpoint_publish_20261208/publish.py
