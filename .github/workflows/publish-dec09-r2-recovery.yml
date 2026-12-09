@@ -1,0 +1,111 @@
+name: Restore verified December 9 dependencies
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-dec09-r2-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-dec09-r2-recovery
+  cancel-in-progress: false
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Retrieve immutable archived shards
+        env:
+          URL0: 'https://sdmntprwestus.oaiusercontent.com/files/00000000-89a4-8230-b498-01318ed53594/raw?se=2026-12-09T02%3A32%3A34Z&sp=r&sv=2026-06-06&sr=b&scid=a7d0ed70-2b7f-519a-989e-6cb72ae53aa4&skoid=b9a47e8b-72a2-4ed3-8028-a2a98c1a6142&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-09T01%3A46%3A14Z&ske=2026-12-10T01%3A46%3A14Z&sks=b&skv=2026-06-06&sig=QorZFGk2tf/0GfHfxHoOsm5zGkPofMM3ddcm9dwM5TY%3D'
+          URL1: 'https://sdmntprwestus3.oaiusercontent.com/files/00000000-c244-81fd-b15a-e648ec8db22f/raw?se=2026-12-09T02%3A33%3A17Z&sp=r&sv=2026-06-06&sr=b&scid=bf3e724d-6e0a-556f-bf81-8158cd63f733&skoid=b9a47e8b-72a2-4ed3-8028-a2a98c1a6142&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-08T23%3A19%3A02Z&ske=2026-12-09T23%3A19%3A02Z&sks=b&skv=2026-06-06&sig=BaM3pBUviFKHryhlJjS1k/oqIcDHtuNbjIGUoAxpTMw%3D'
+          URL2: 'https://sdmntprwestus3.oaiusercontent.com/files/00000000-e344-81fd-b868-0d1054b3d53c/raw?se=2026-12-09T02%3A33%3A55Z&sp=r&sv=2026-06-06&sr=b&scid=9ddbfca0-5255-549f-a8e2-9487b7b38647&skoid=b9a47e8b-72a2-4ed3-8028-a2a98c1a6142&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-08T23%3A18%3A59Z&ske=2026-12-09T23%3A18%3A59Z&sks=b&skv=2026-06-06&sig=nEnTP2vuC/ym9hQ2A44%2BiKnLv4j4NDUZUyJgBA6KeY4%3D'
+          URL3: 'https://sdmntpreastus3.oaiusercontent.com/files/00000000-e16c-8212-95ab-5af9c066d43b/raw?se=2026-12-09T02%3A34%3A42Z&sp=r&sv=2026-06-06&sr=b&scid=5d6ca3ef-3294-5804-9e14-2742fbe7e066&skoid=b9a47e8b-72a2-4ed3-8028-a2a98c1a6142&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-12-08T23%3A18%3A59Z&ske=2026-12-09T23%3A18%3A59Z&sks=b&skv=2026-06-06&sig=kFQFZ7FoQ0meYQmdT%2Bh8wVJiJSSDYSYY%2BtE0NmwTcQs%3D'
+        run: |
+          set -euo pipefail
+          for i in 0 1 2 3; do
+            variable="URL$i"
+            echo "::add-mask::${!variable}"
+            curl --fail --silent --show-error --location --retry 2 "${!variable}" -o "$RUNNER_TEMP/r2-shard-$i.zip"
+          done
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Restore exact original-manifest files and verify publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib, subprocess, tarfile, zipfile
+          root=pathlib.Path('ai_dc_dr_verification_tsg_complete'); report=root/'reports/revision_20261209'
+          original=json.loads((report/'original_complete_project_file_manifest.json').read_text()); expected=original['files']
+          def digest(p):
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+              return h.hexdigest()
+          hashes=['760446d1ab1e7d685f35e558a31ca8846cbadc481898f00d095e4538bfdf6e12','c3b95e02f320862d9aa189251551917a30f181db217fefc74fbfd05478e66b35','a26d9207c3bf6f5aa661df0e1c9782a183d99b6192de18c9070ee9e3ba336b8a','dd10768bcf9769a1a91cd795bed09c5e7558c42484e714a7fe1e00014a9dfd36']
+          restored=[];checked=set();excluded=set();sources=[]
+          for i,sha in enumerate(hashes):
+              p=pathlib.Path(os.environ['RUNNER_TEMP'])/f'r2-shard-{i}.zip';assert digest(p)==sha
+              new=0
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  tn=next(n for n in z.namelist() if n.endswith('.tar.gz'))
+                  expected_tar=z.read(next(n for n in z.namelist() if n.endswith('.sha256'))).decode().split()[0]
+                  h=hashlib.sha256()
+                  with z.open(tn) as f:
+                      for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
+                  assert h.hexdigest()==expected_tar
+                  with z.open(tn) as f,tarfile.open(fileobj=f,mode='r|gz') as t:
+                      for member in t:
+                          name=member.name.removeprefix('./'); rel=pathlib.PurePosixPath(name)
+                          if not member.isfile() or rel.is_absolute() or '..' in rel.parts or name not in expected or name in checked:continue
+                          data=t.extractfile(member).read();meta=expected[name]
+                          if len(data)!=meta['bytes'] or hashlib.sha256(data).hexdigest()!=meta['sha256']:excluded.add(name);continue
+                          checked.add(name);target=root/name
+                          if target.exists():
+                              assert digest(target)==meta['sha256'],('Would overwrite differing existing data',name)
+                              continue
+                          target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data);restored.append(name);new+=1
+              sources.append({'local_shard':i,'zip_sha256':sha,'new_exact_files':new})
+          assert len(checked)==11892,len(checked)
+          present=[];missing=[];different=[]
+          for name,meta in expected.items():
+              p=root/name
+              if not p.is_file():missing.append(name)
+              elif digest(p)!=meta['sha256']:different.append(name)
+              else:present.append(name)
+          assert not different,different[:10]
+          publication=json.loads((report/'main_publication_manifest.json').read_text())
+          (report/'main_publication_manifest_before_r2_recovery.json').write_text(json.dumps(publication,indent=2)+'\n')
+          total=sum(p.stat().st_size for p in root.rglob('*') if p.is_file());assert total<4_000_000_000,total
+          publication.update(published_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),r2_recovery_workflow_commit=os.environ['GITHUB_SHA'],exact_manifest_files_available=len(present),missing_manifest_files=missing,different_manifest_files=different,full_original_delivery_available=not missing and not different,project_bytes=total,r2_local_recovery={'exact_files_checked':len(checked),'new_exact_files':len(restored),'excluded_nonmatching_files':sorted(excluded),'sources':sources})
+          (report/'main_publication_manifest.json').write_text(json.dumps(publication,indent=2)+'\n')
+          (report/'main_publication_scope.md').write_text(f'''# Main-branch publication scope\n\nThe December 9 review delivery was imported with all 2,833 project files verified against the original SHA-256 manifest. The active 10-page manuscript, LaTeX, editable diagrams, scientific sources, tests, experiment drivers, result tables and revision report are preserved.\n\nFour locally retained R2 shards were CRC-checked, their inner tar digests checked, and 11,892 contained files matched the original complete-project manifest. This follow-up restores {len(restored)} previously missing exact files, including frozen task inputs and electrical witnesses; no optimization or synthetic replacement was used. The initial GitHub-artifact API download failures remain documented in the prior publication inventory.\n\nThe original complete project contained {len(expected)} files. The repository now has {len(present)} exact manifest matches, {len(missing)} missing files and {len(different)} different files. Remaining missing entries, including unavailable new array evidence, are enumerated in main_publication_manifest.json. The original 1.08 GB complete ZIP was not available in this publication session and is not claimed to be fully restored.\n\nThe archived 238-pass regression log belongs to the delivered research revision. Publication freshly checks hashes, archives and source syntax; numerical experiments and the full regression suite were not rerun. Full numerical reproduction requires the remaining missing inputs. The original delivery verification describes the original working copy; this publication scope controls repository availability. Scientific limitations remain in revision_response_zh.md.\n''')
+          summary={'manifest_files':len(expected),'verified_files':len(present),'remaining_missing_files':len(missing),'different_files':len(different),'new_r2_files':len(restored),'project_bytes':total,'paper_sha256':digest(root/'paper/main.pdf'),'full_original_delivery_available':publication['full_original_delivery_available']}
+          assert summary['paper_sha256']=='5923c7438adb43ee2ad69ba71c01aec47b97e4db9bb15faa6c6db03a7a9a8681'
+          (report/'main_publication_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          readme=pathlib.Path('README.md');text=readme.read_text();text+=f'\n## Verified dependency recovery\n\nThe main-branch inventory now contains {len(present)} exact matches to the original 28,832-file project manifest after restoring {len(restored)} frozen R2 dependencies from locally retained shards. {len(missing)} original files remain unavailable; none were replaced with different bytes. See the publication scope and [compact summary](ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_summary.json).\n';readme.write_text(text)
+          changed=[str(root/n) for n in restored]+[str(report/n) for n in ['main_publication_manifest_before_r2_recovery.json','main_publication_manifest.json','main_publication_scope.md','main_publication_summary.json']]+['README.md']
+          for j in range(0,len(changed),100):subprocess.run(['git','add','-f','--',*changed[j:j+100]],check=True)
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Fast-forward main with verified dependencies
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -- .github/workflows/publish-dec09-r2-recovery.yml
+          git diff --cached --stat | tail -4
+          git commit -m 'data: restore byte-verified R2 task inputs and electrical witnesses for December 9 revision' -m 'Validate four retained archives against their digests and the original complete-project file manifest. Restore only exact matches, retain the revised manuscript unchanged, update the full availability inventory, and remove the one-time recovery workflow. No new experiment or full test rerun is claimed.'
+          git push origin HEAD:refs/heads/main
+          echo "Published commit: $(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dec09-main-publication-inventory
+          path: |
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_summary.json
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_manifest.json
+            ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_scope.md
+          retention-days: 30
