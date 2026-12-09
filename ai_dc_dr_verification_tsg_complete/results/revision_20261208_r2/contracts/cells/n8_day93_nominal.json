@@ -1,0 +1,1400 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "JointFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.37443439699995906,
+      "program_sha256": "dd4f74c7ffb561042846d16871bef1b8ecbc53ac7ab909e0315b46540008528a",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 10.519783039343224,
+      "absolute_gap": 1.7775129243541006,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 8,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 20.06956081499993,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3774,
+      "task_blocks": 59,
+      "unique_dispatches": 113,
+      "analytic_dispatches": 113,
+      "qp_dispatches": 17,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_aggregate_JointFixed.npz",
+      "plan_sha256": "00995ad759fab9cb7122f13fc3e69bf1f8593c16c54eb048124d644f5f7c4a03",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "JointSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.49075027100002444,
+      "program_sha256": "31366e7ed06500f17545039b650b623fface5078a2a526076111563ace334742",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.679323413062015,
+      "absolute_gap": 0.9370532980728914,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 16,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 23.411911429000156,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.028188069999941945,
+      "master_variables": 3920,
+      "task_blocks": 205,
+      "unique_dispatches": 134,
+      "analytic_dispatches": 134,
+      "qp_dispatches": 25,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_aggregate_JointSpatial.npz",
+      "plan_sha256": "82dbca5a0d4fd5e575ab3c0f95f63e68ae25f54ce3283062b78394e1f47d1ed8",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_JointSpatial_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "PooledFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.32503454800007603,
+      "program_sha256": "47f72f32ef20874fc1969f3187a728e90515f77ef7080071a5b5bfdcc78a67f2",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.67119314422081,
+      "absolute_gap": 0.9289230292316866,
+      "optimal": false,
+      "iterations": 4,
+      "policy_value_cuts": 32,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 21.936219121000022,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3694,
+      "task_blocks": 59,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 41,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_aggregate_PooledFixed.npz",
+      "plan_sha256": "7a372d92b3df0edc34b55f8fd32d7c29c2811fd995ba04ef8c4ed370784a3007",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "PooledSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.42886483600000247,
+      "program_sha256": "fbdb9ec8e21ee78f65ec3ba0f6e10180aecf9130fa43a6ae6e282a4bb1bc0dc6",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.679323413062031,
+      "absolute_gap": 0.9370532980729074,
+      "optimal": false,
+      "iterations": 2,
+      "policy_value_cuts": 24,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 20.751688849999937,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.023122165999893696,
+      "master_variables": 3840,
+      "task_blocks": 205,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 41,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_aggregate_PooledSpatial.npz",
+      "plan_sha256": "2ac2c8ec37e891b2dfaa327c1eea976384a2d08c0152a7a6c29602aa7d827bb4",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_aggregate_PooledSpatial_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "site0",
+      "method": "JointFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.10716004699997939,
+      "program_sha256": "4f5ea6ecac3f8fe3998047991792ffa2e901f1ffc0fc3e0671561df6f0f0ae34",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.665558504765754,
+      "absolute_gap": 0.92328838977663,
+      "optimal": false,
+      "iterations": 6,
+      "policy_value_cuts": 40,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 20.235841382000217,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 2882,
+      "task_blocks": 59,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 49,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_site0_JointFixed.npz",
+      "plan_sha256": "27451b26219796f386a79101920f27110261b4c86ef2c14e3cf7a0740a859899",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "site0",
+      "method": "JointSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.13076518800016856,
+      "program_sha256": "64c679dedb6e0488dd90065715a1b1006ffb5886cd3f3390f04cb6d83fc2780d",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.667071283505502,
+      "absolute_gap": 0.9248011685163782,
+      "optimal": false,
+      "iterations": 4,
+      "policy_value_cuts": 40,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 20.688734188999888,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.020838385999923048,
+      "master_variables": 3028,
+      "task_blocks": 205,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 49,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_site0_JointSpatial.npz",
+      "plan_sha256": "bb4dd00a30acad4ebac622732b2875132cadd3d86a3fd5f01234411446fe957c",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_JointSpatial_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "site0",
+      "method": "PooledFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.10171598299984907,
+      "program_sha256": "95a8c3049cbb9ac5443e05f327711129ead92251bd6aa077975eef0aa706d041",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.894694834940646,
+      "objective_upper": 9.665558504765752,
+      "absolute_gap": 0.7708636698251059,
+      "optimal": false,
+      "iterations": 6,
+      "policy_value_cuts": 48,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 23.5442951,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 2862,
+      "task_blocks": 59,
+      "unique_dispatches": 146,
+      "analytic_dispatches": 146,
+      "qp_dispatches": 57,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.894694834940646,
+      "resource_cost_usd": 7.400000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_site0_PooledFixed.npz",
+      "plan_sha256": "0ded3ecdf14f1f077d50068a7cbb21e6887392df7b11c1cb260a9a023fc3f343",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s0.npz",
+          "sha256": "c8b86d39f7bfeb3a69fe79e09a865a8d832746c6756663a8ecbe172451741f61"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s1.npz",
+          "sha256": "0fca6608f6cf50eaa861d6f0bf30b2165d36687246ff1d182e593ed3e0598084"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s2.npz",
+          "sha256": "687c1ff74c3488db379df3e76b865ee184bf1ef0b554bf27ea8f68aacf7a33e8"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s3.npz",
+          "sha256": "e427d36ee8c4e1892ce37b591028bdf1b3a584a582c8fc3e6a4aff75a4f0bcb4"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s4.npz",
+          "sha256": "f45feb43ab3119bfc1208ea359b9140f17d93eeaa64d67ec6dde6b20265d0cdd"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s5.npz",
+          "sha256": "2acf640d71f7f626d85879d388d47999be922f9c29d7e702c1ca6fa2eda3a772"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s6.npz",
+          "sha256": "8b9ff64f0e56d54211604bd0af185ddf065dffb16034b27b67be32d60416fb83"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledFixed_s7.npz",
+          "sha256": "fb7c6897f91c2e6fdcec644e3a3f2a966324aafe8e9fbf6a6364f7b9abcc9d6b"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "input_transfer",
+      "service_scope": "site0",
+      "method": "PooledSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.10409384200011118,
+      "program_sha256": "eab35c44a81076fef28ce9c091e2a8089e31b79a3ea8a9dfb8a4cbd89adeab43",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.894694834940646,
+      "objective_upper": 9.671193144220801,
+      "absolute_gap": 0.7764983092801554,
+      "optimal": false,
+      "iterations": 4,
+      "policy_value_cuts": 40,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 20.715784216000202,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.018659645000070668,
+      "master_variables": 3008,
+      "task_blocks": 205,
+      "unique_dispatches": 146,
+      "analytic_dispatches": 146,
+      "qp_dispatches": 57,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.894694834940646,
+      "resource_cost_usd": 7.400000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_input_transfer_site0_PooledSpatial.npz",
+      "plan_sha256": "6b54ba257cb3c5e87d8a069e1dca441a9549aacf5126d9664e049d0c1815c842",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s0.npz",
+          "sha256": "c8b86d39f7bfeb3a69fe79e09a865a8d832746c6756663a8ecbe172451741f61"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s1.npz",
+          "sha256": "0fca6608f6cf50eaa861d6f0bf30b2165d36687246ff1d182e593ed3e0598084"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s2.npz",
+          "sha256": "687c1ff74c3488db379df3e76b865ee184bf1ef0b554bf27ea8f68aacf7a33e8"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s3.npz",
+          "sha256": "e427d36ee8c4e1892ce37b591028bdf1b3a584a582c8fc3e6a4aff75a4f0bcb4"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s4.npz",
+          "sha256": "f45feb43ab3119bfc1208ea359b9140f17d93eeaa64d67ec6dde6b20265d0cdd"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s5.npz",
+          "sha256": "2acf640d71f7f626d85879d388d47999be922f9c29d7e702c1ca6fa2eda3a772"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s6.npz",
+          "sha256": "8b9ff64f0e56d54211604bd0af185ddf065dffb16034b27b67be32d60416fb83"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_input_transfer_site0_PooledSpatial_s7.npz",
+          "sha256": "fb7c6897f91c2e6fdcec644e3a3f2a966324aafe8e9fbf6a6364f7b9abcc9d6b"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "JointFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.4619033460000992,
+      "program_sha256": "dd4f74c7ffb561042846d16871bef1b8ecbc53ac7ab909e0315b46540008528a",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 10.519783039343224,
+      "absolute_gap": 1.7775129243541006,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 8,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 0.0,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3774,
+      "task_blocks": 59,
+      "unique_dispatches": 113,
+      "analytic_dispatches": 113,
+      "qp_dispatches": 17,
+      "reused_exact_program": true,
+      "original_program_seconds": 20.06956081499993,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_aggregate_JointFixed.npz",
+      "plan_sha256": "00995ad759fab9cb7122f13fc3e69bf1f8593c16c54eb048124d644f5f7c4a03",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "JointSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.4742613599999004,
+      "program_sha256": "75ce2b3c54d504a204851d0a009ddb4cb69c7e45276c952d09a15565230f2a73",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 11.29417925426469,
+      "absolute_gap": 2.5519091392755673,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 16,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 28.863575254999887,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.025484946000005948,
+      "master_variables": 3951,
+      "task_blocks": 236,
+      "unique_dispatches": 205,
+      "analytic_dispatches": 205,
+      "qp_dispatches": 65,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_aggregate_JointSpatial.npz",
+      "plan_sha256": "82dbca5a0d4fd5e575ab3c0f95f63e68ae25f54ce3283062b78394e1f47d1ed8",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_JointSpatial_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "PooledFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.4134589010000127,
+      "program_sha256": "47f72f32ef20874fc1969f3187a728e90515f77ef7080071a5b5bfdcc78a67f2",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.67119314422081,
+      "absolute_gap": 0.9289230292316866,
+      "optimal": false,
+      "iterations": 4,
+      "policy_value_cuts": 32,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 0.0,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3694,
+      "task_blocks": 59,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 41,
+      "reused_exact_program": true,
+      "original_program_seconds": 21.936219121000022,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_aggregate_PooledFixed.npz",
+      "plan_sha256": "7a372d92b3df0edc34b55f8fd32d7c29c2811fd995ba04ef8c4ed370784a3007",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "PooledSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.43588026399993396,
+      "program_sha256": "bb8007ce277d552da5a30e521ce48a77bb282920c27643c0ae40a0c82f465c31",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 9.407068448071705,
+      "objective_upper": 11.291820200652634,
+      "absolute_gap": 1.8847517525809288,
+      "optimal": false,
+      "iterations": 2,
+      "policy_value_cuts": 24,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 36.97468247100005,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.02541343300003973,
+      "master_variables": 3871,
+      "task_blocks": 236,
+      "unique_dispatches": 262,
+      "analytic_dispatches": 262,
+      "qp_dispatches": 73,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 5,
+      "minimum_policy_margin_usd": 9.407068448071705,
+      "resource_cost_usd": 7.200000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_aggregate_PooledSpatial.npz",
+      "plan_sha256": "2b3e29303442c46cbf8f8b6f52dd65a233b91315b2632d3ee14f7fcfec7eece3",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s0.npz",
+          "sha256": "06575ff4215f6c9c94b2315439fa439dc9c4154f859106ba74c1fb1bf008ef7c"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s1.npz",
+          "sha256": "256db45a409d9e683ae637611551f65bcfc13d3d7a20947556ddd320c72eb98b"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s2.npz",
+          "sha256": "c4717cfe72e6479c781ce4e52d1951251dd866cbaaf986af33f9481cf3bc567d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s3.npz",
+          "sha256": "0dec4837959ef3516aa8eae69ae07862147d1b7e08ef6332994c3c1d5ccfbc40"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s4.npz",
+          "sha256": "406910ece7d4eabb53dc59b6100567893530ac31442df08841f8216199f98778"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s5.npz",
+          "sha256": "ceb00da56320f4b5160b9c3288e4490ed48a9b269616153a5206e2462229e21d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s6.npz",
+          "sha256": "fe3c2296dbdde89c0585ff69fc281209d880ae8df73148f4e8e6b7c933c37e40"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_aggregate_PooledSpatial_s7.npz",
+          "sha256": "b3739021708f983e556c8b227dde9a4aefd14e1a3ab66a85531f0a354d451e9c"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "JointFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.1267493809998541,
+      "program_sha256": "4f5ea6ecac3f8fe3998047991792ffa2e901f1ffc0fc3e0671561df6f0f0ae34",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 9.665558504765754,
+      "absolute_gap": 0.92328838977663,
+      "optimal": false,
+      "iterations": 6,
+      "policy_value_cuts": 40,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 0.0,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 2882,
+      "task_blocks": 59,
+      "unique_dispatches": 144,
+      "analytic_dispatches": 144,
+      "qp_dispatches": 49,
+      "reused_exact_program": true,
+      "original_program_seconds": 20.235841382000217,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_site0_JointFixed.npz",
+      "plan_sha256": "27451b26219796f386a79101920f27110261b4c86ef2c14e3cf7a0740a859899",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointFixed_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "JointSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.27102801978329816,
+      "squared_centroid_distance_mw2": 0.07824359128363276,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.15479695799990623,
+      "program_sha256": "dc03c825dec38625d61f92aa2d68994a305afcb8f545db91cca3e8458dd1a049",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.742270114989124,
+      "objective_upper": 10.710427313522878,
+      "absolute_gap": 1.9681571985337545,
+      "optimal": false,
+      "iterations": 2,
+      "policy_value_cuts": 24,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 30.366361519000066,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.02253732500003025,
+      "master_variables": 3059,
+      "task_blocks": 236,
+      "unique_dispatches": 311,
+      "analytic_dispatches": 311,
+      "qp_dispatches": 89,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.742270114989124,
+      "resource_cost_usd": 7.600000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_site0_JointSpatial.npz",
+      "plan_sha256": "bb4dd00a30acad4ebac622732b2875132cadd3d86a3fd5f01234411446fe957c",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s0.npz",
+          "sha256": "5e81f7f87e72c0ec253c3e3aa1236dacaaef1309677b2973db7276cff004754d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s1.npz",
+          "sha256": "cf72395f216e0fd8386426805df3d3bdbee3de84d0851ac6969d2d9b6280c972"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s2.npz",
+          "sha256": "914ff310b3f40c15336db8b025e4c3b8f8040d21ad10fb40d466c8928ac210c9"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s3.npz",
+          "sha256": "f35737f02138737185146f940bf55a4271e823539839469a29b987627c4c0ad2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s4.npz",
+          "sha256": "c94fbdd2b5f59d96dbf2e885195d8c070aff4f2ad851585904570da15cca2e30"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s5.npz",
+          "sha256": "218d71d5f0783b021037200a201e6f2482a4869f58ab2496c9feb91dea00f425"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s6.npz",
+          "sha256": "b7ffe8d8c92da85f816aad33d5b76db2def2a789ea8ced4477d53ef7ff904b5f"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_JointSpatial_s7.npz",
+          "sha256": "818a9aaeec1faf77469bf3f2aa91e01d404a8e1ab6f730a28b755ff73ed0f4d8"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "PooledFixed",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.12962536800000635,
+      "program_sha256": "95a8c3049cbb9ac5443e05f327711129ead92251bd6aa077975eef0aa706d041",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 8.894694834940646,
+      "objective_upper": 9.665558504765752,
+      "absolute_gap": 0.7708636698251059,
+      "optimal": false,
+      "iterations": 6,
+      "policy_value_cuts": 48,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 0.0,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 2862,
+      "task_blocks": 59,
+      "unique_dispatches": 146,
+      "analytic_dispatches": 146,
+      "qp_dispatches": 57,
+      "reused_exact_program": true,
+      "original_program_seconds": 23.5442951,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 8.894694834940646,
+      "resource_cost_usd": 7.400000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_site0_PooledFixed.npz",
+      "plan_sha256": "0ded3ecdf14f1f077d50068a7cbb21e6887392df7b11c1cb260a9a023fc3f343",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s0.npz",
+          "sha256": "c8b86d39f7bfeb3a69fe79e09a865a8d832746c6756663a8ecbe172451741f61"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s1.npz",
+          "sha256": "0fca6608f6cf50eaa861d6f0bf30b2165d36687246ff1d182e593ed3e0598084"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s2.npz",
+          "sha256": "687c1ff74c3488db379df3e76b865ee184bf1ef0b554bf27ea8f68aacf7a33e8"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s3.npz",
+          "sha256": "e427d36ee8c4e1892ce37b591028bdf1b3a584a582c8fc3e6a4aff75a4f0bcb4"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s4.npz",
+          "sha256": "f45feb43ab3119bfc1208ea359b9140f17d93eeaa64d67ec6dde6b20265d0cdd"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s5.npz",
+          "sha256": "2acf640d71f7f626d85879d388d47999be922f9c29d7e702c1ca6fa2eda3a772"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s6.npz",
+          "sha256": "8b9ff64f0e56d54211604bd0af185ddf065dffb16034b27b67be32d60416fb83"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledFixed_s7.npz",
+          "sha256": "fb7c6897f91c2e6fdcec644e3a3f2a966324aafe8e9fbf6a6364f7b9abcc9d6b"
+        }
+      ]
+    },
+    {
+      "target_jobs": 8,
+      "day": 93,
+      "regime": "nominal",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "e8f1c7bdf3cb8f927105030662034f8c1ff823b3a70b51fe7a21f7a4c1e4aeff",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "PooledSpatial",
+      "mean_risk_budget_mwh": 2.9109898417215607,
+      "tail_risk_budget_mwh": 4.559134513251546,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.19278442849966543,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.12271255715426106,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.2319176220803903,
+      "squared_centroid_distance_mw2": 0.03913319358072489,
+      "decomposition_error_mw2": 2.0816681711721685e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.14542854100000113,
+      "program_sha256": "19339245b13b8364d6484fb8797911d4bd5ddf331b0765d63f00da2b1e3d95e6",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 9.521142753870272,
+      "objective_upper": 10.634972358191602,
+      "absolute_gap": 1.1138296043213298,
+      "optimal": false,
+      "iterations": 3,
+      "policy_value_cuts": 32,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 31.11849232999998,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.02341807399989193,
+      "master_variables": 3039,
+      "task_blocks": 236,
+      "unique_dispatches": 346,
+      "analytic_dispatches": 346,
+      "qp_dispatches": 97,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 2,
+      "minimum_policy_margin_usd": 9.521142753870272,
+      "resource_cost_usd": 7.200000000000001,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day93_nominal_prepositioned_site0_PooledSpatial.npz",
+      "plan_sha256": "df3c26fd2f181b835f0a5830793c70e962cdcbc483b7d7d464f381eb5fe74d52",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s0.npz",
+          "sha256": "5c6ae016bd9eca439e11746bf2987a143e66245a968b1a029543dfb31f4f43fc"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s1.npz",
+          "sha256": "8c9255ac39fba60fbc77830e0a5490025b820c076789e5c5d8f410b84ad36ec2"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s2.npz",
+          "sha256": "b594de6c1fc9980539ef78c92a38b936802b1937dd7e6bf48879a415cc108377"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s3.npz",
+          "sha256": "09e378326f3ccd96a66a5991f36e6ab907c70af3914eb616635624e40834acf1"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s4.npz",
+          "sha256": "66d0d08a5a34d60032352bd3d2e68146f00d57bdd93bf1bb5c95cd07c24234fb"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s5.npz",
+          "sha256": "2e8efd1cf1749e770a73dd65ba2b978da7f5eb070383ee26ac195442defd2ea5"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s6.npz",
+          "sha256": "60ce82ec8e390c4194a4143319aa227899bdcda55e175407830a672bdd4378bf"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day93_nominal_prepositioned_site0_PooledSpatial_s7.npz",
+          "sha256": "a993da8f5235c9d35e8d207071941f15244c988a4fd672f2e4d0c11bd79233d7"
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "seconds": 332.6087201500002,
+    "oracle_initialization_seconds": 27.816630024999995,
+    "ac_calls": 3101,
+    "soc_calls": 2422,
+    "ac_seconds": 116.71242078900445,
+    "soc_seconds": 5.210999834999257,
+    "exact_path_reuses": 105,
+    "steady_states": 2422,
+    "original_intervals": 104,
+    "actual_jobs": 8
+  }
+}

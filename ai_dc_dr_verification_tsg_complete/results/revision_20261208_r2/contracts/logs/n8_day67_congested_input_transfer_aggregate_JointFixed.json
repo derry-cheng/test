@@ -1,0 +1,34 @@
+{
+  "feasible": true,
+  "quantity_mwh": 0.01,
+  "objective_lower": 8.987866593273402,
+  "objective_upper": 10.315862396809484,
+  "absolute_gap": 1.3279958035360817,
+  "optimal": false,
+  "iterations": 1,
+  "policy_value_cuts": 8,
+  "policy_unavailable_assignments": 0,
+  "status": 0,
+  "elapsed_seconds": 34.285709833,
+  "solver_threads": 1,
+  "seed_accepted": false,
+  "seed_validation_seconds": 0.0,
+  "master_variables": 4067,
+  "task_blocks": 116,
+  "unique_dispatches": 107,
+  "analytic_dispatches": 62,
+  "qp_dispatches": 62,
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 10.315862396809484,
+      "lower": 8.987866593273402,
+      "upper": 10.315862396809484,
+      "rows": 134364,
+      "columns": 4067,
+      "master_residual": 1.1368683772161603e-13
+    }
+  ],
+  "guarantee": "Economic quotation for the intersection of exact task/risk/payment, preventive temporal DC feasibility and the declared causal AC policy; finite workload scenarios and fixed-topology contingencies; reference AC cost lower bounds and feasible event policy costs"
+}

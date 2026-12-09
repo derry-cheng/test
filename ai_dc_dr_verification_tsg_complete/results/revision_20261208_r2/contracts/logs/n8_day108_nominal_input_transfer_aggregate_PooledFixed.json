@@ -1,0 +1,74 @@
+{
+  "feasible": true,
+  "quantity_mwh": 0.01,
+  "objective_lower": 8.281958709353395,
+  "objective_upper": 8.664696548249964,
+  "absolute_gap": 0.38273783889656876,
+  "optimal": false,
+  "iterations": 5,
+  "policy_value_cuts": 40,
+  "policy_unavailable_assignments": 0,
+  "status": 0,
+  "elapsed_seconds": 20.38012727199998,
+  "solver_threads": 1,
+  "seed_accepted": false,
+  "seed_validation_seconds": 0.0,
+  "master_variables": 3816,
+  "task_blocks": 61,
+  "unique_dispatches": 119,
+  "analytic_dispatches": 119,
+  "qp_dispatches": 49,
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 9.810659691522238,
+      "lower": 8.13234234916342,
+      "upper": 9.810659691522238,
+      "rows": 118966,
+      "columns": 3816,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 2,
+      "status": 0,
+      "master_objective": 9.031474037884742,
+      "lower": 8.281958709353395,
+      "upper": 9.031474037884742,
+      "rows": 118982,
+      "columns": 3816,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 3,
+      "status": 0,
+      "master_objective": 8.789018630020465,
+      "lower": 8.281958709353395,
+      "upper": 8.789018630020465,
+      "rows": 118998,
+      "columns": 3816,
+      "master_residual": 7.105427357601002e-14
+    },
+    {
+      "iteration": 4,
+      "status": 0,
+      "master_objective": 8.7570050168859,
+      "lower": 8.281958709353395,
+      "upper": 8.7570050168859,
+      "rows": 119014,
+      "columns": 3816,
+      "master_residual": 2.5579538487363607e-13
+    },
+    {
+      "iteration": 5,
+      "status": 0,
+      "master_objective": 8.664696548249964,
+      "lower": 8.281958709353395,
+      "upper": 8.664696548249964,
+      "rows": 119030,
+      "columns": 3816,
+      "master_residual": 5.222489107836736e-13
+    }
+  ],
+  "guarantee": "Economic quotation for the intersection of exact task/risk/payment, preventive temporal DC feasibility and the declared causal AC policy; finite workload scenarios and fixed-topology contingencies; reference AC cost lower bounds and feasible event policy costs"
+}

@@ -1,0 +1,99 @@
+{
+  "feasible": false,
+  "quantity_mwh": null,
+  "objective_lower": null,
+  "objective_upper": 0.07470219662923139,
+  "absolute_gap": null,
+  "optimal": false,
+  "iterations": 8,
+  "policy_value_cuts": 56,
+  "policy_unavailable_assignments": 0,
+  "status": 1,
+  "elapsed_seconds": 20.64918757700002,
+  "solver_threads": 1,
+  "seed_accepted": false,
+  "seed_validation_seconds": 0.0,
+  "master_variables": 2431,
+  "task_blocks": 164,
+  "unique_dispatches": 88,
+  "analytic_dispatches": 88,
+  "qp_dispatches": 65,
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 0.4134686550643929,
+      "lower": null,
+      "upper": 0.4134686550643929,
+      "rows": 67771,
+      "columns": 2431,
+      "master_residual": 1.4210854715202004e-13
+    },
+    {
+      "iteration": 2,
+      "status": 0,
+      "master_objective": 0.27470219662954243,
+      "lower": null,
+      "upper": 0.27470219662954243,
+      "rows": 67787,
+      "columns": 2431,
+      "master_residual": 1.5347723092418164e-12
+    },
+    {
+      "iteration": 3,
+      "status": 0,
+      "master_objective": 0.12062223556571894,
+      "lower": null,
+      "upper": 0.12062223556571894,
+      "rows": 67803,
+      "columns": 2431,
+      "master_residual": 1.9895196601282805e-13
+    },
+    {
+      "iteration": 4,
+      "status": 0,
+      "master_objective": 0.12033337009248779,
+      "lower": null,
+      "upper": 0.12033337009248779,
+      "rows": 67819,
+      "columns": 2431,
+      "master_residual": 1.9895196601282805e-13
+    },
+    {
+      "iteration": 5,
+      "status": 0,
+      "master_objective": 0.07690367442251755,
+      "lower": null,
+      "upper": 0.07690367442251755,
+      "rows": 67835,
+      "columns": 2431,
+      "master_residual": 1.9895196601282805e-13
+    },
+    {
+      "iteration": 6,
+      "status": 0,
+      "master_objective": 0.0764348719369623,
+      "lower": null,
+      "upper": 0.0764348719369623,
+      "rows": 67851,
+      "columns": 2431,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 7,
+      "status": 0,
+      "master_objective": 0.07470219662923139,
+      "lower": null,
+      "upper": 0.07470219662923139,
+      "rows": 67867,
+      "columns": 2431,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 8,
+      "status": 1,
+      "incumbent": false
+    }
+  ],
+  "guarantee": "Economic quotation for the intersection of exact task/risk/payment, preventive temporal DC feasibility and the declared causal AC policy; finite workload scenarios and fixed-topology contingencies; reference AC cost lower bounds and feasible event policy costs"
+}

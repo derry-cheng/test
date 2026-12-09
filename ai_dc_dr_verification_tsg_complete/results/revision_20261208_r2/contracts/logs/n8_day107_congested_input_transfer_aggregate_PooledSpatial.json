@@ -1,0 +1,74 @@
+{
+  "feasible": false,
+  "quantity_mwh": null,
+  "objective_lower": null,
+  "objective_upper": 1.3688313286962193,
+  "absolute_gap": null,
+  "optimal": false,
+  "iterations": 5,
+  "policy_value_cuts": 40,
+  "policy_unavailable_assignments": 0,
+  "status": 0,
+  "elapsed_seconds": 21.67499169100006,
+  "solver_threads": 1,
+  "seed_accepted": false,
+  "seed_validation_seconds": 0.0,
+  "master_variables": 3765,
+  "task_blocks": 190,
+  "unique_dispatches": 79,
+  "analytic_dispatches": 44,
+  "qp_dispatches": 92,
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 1.695408227297254,
+      "lower": null,
+      "upper": 1.695408227297254,
+      "rows": 134885,
+      "columns": 3765,
+      "master_residual": 1.000000082740371e-09
+    },
+    {
+      "iteration": 2,
+      "status": 0,
+      "master_objective": 1.4850664465492225,
+      "lower": null,
+      "upper": 1.4850664465492225,
+      "rows": 134901,
+      "columns": 3765,
+      "master_residual": 1.000000082740371e-09
+    },
+    {
+      "iteration": 3,
+      "status": 0,
+      "master_objective": 1.437438341387135,
+      "lower": null,
+      "upper": 1.437438341387135,
+      "rows": 134917,
+      "columns": 3765,
+      "master_residual": 1.000000082740371e-09
+    },
+    {
+      "iteration": 4,
+      "status": 0,
+      "master_objective": 1.4103312405445023,
+      "lower": null,
+      "upper": 1.4103312405445023,
+      "rows": 134933,
+      "columns": 3765,
+      "master_residual": 9.999999406318238e-07
+    },
+    {
+      "iteration": 5,
+      "status": 0,
+      "master_objective": 1.3688313286962193,
+      "lower": null,
+      "upper": 1.3688313286962193,
+      "rows": 134949,
+      "columns": 3765,
+      "master_residual": 1.000000082740371e-09
+    }
+  ],
+  "guarantee": "Economic quotation for the intersection of exact task/risk/payment, preventive temporal DC feasibility and the declared causal AC policy; finite workload scenarios and fixed-topology contingencies; reference AC cost lower bounds and feasible event policy costs"
+}

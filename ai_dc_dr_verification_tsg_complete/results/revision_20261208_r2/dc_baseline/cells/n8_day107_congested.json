@@ -1,0 +1,189 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 107,
+      "regime": "congested",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 5,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "1c818210ba0c8c95262be05263f0475d360a9b2f9cbeb53b15469f3ae04fc698",
+      "mean_risk_budget_mwh": 1.6587701257231666,
+      "tail_risk_budget_mwh": 2.5979328479080497,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 42.264675915
+    }
+  ],
+  "solver_logs": [
+    {
+      "variant": "Joint",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 1.4371113873850958,
+      "objective_upper": 1.4371117408781422,
+      "absolute_gap": 3.5349304638998547e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 4.763083524000194,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3651,
+      "task_blocks": 52,
+      "unique_dispatches": 66,
+      "analytic_dispatches": 37,
+      "qp_dispatches": 46,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 1.52488024593492,
+          "lower": 1.4371113873850958,
+          "upper": 1.52488024593492,
+          "rows": 134921,
+          "columns": 3651,
+          "master_residual": 1.000000082740371e-09
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 1.4371117408781422,
+          "lower": 1.4371113873850958,
+          "upper": 1.4371117408781422,
+          "rows": 134929,
+          "columns": 3651,
+          "master_residual": 1.000000082740371e-09
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Joint",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 1.4371113873850958,
+      "objective_upper": 1.4371112873850957,
+      "absolute_gap": 0.0,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 2.9604994040000747,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.05145107100020141,
+      "master_variables": 3789,
+      "task_blocks": 190,
+      "unique_dispatches": 66,
+      "analytic_dispatches": 37,
+      "qp_dispatches": 46,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 1.4371112873850957,
+          "lower": 1.4371113873850958,
+          "upper": 1.4371112873850957,
+          "rows": 134929,
+          "columns": 3789,
+          "master_residual": 6.154877496555855e-09
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 1.4371113873850958,
+      "objective_upper": 1.4371117408782084,
+      "absolute_gap": 3.5349311255927773e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 4.323072594999985,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3627,
+      "task_blocks": 52,
+      "unique_dispatches": 66,
+      "analytic_dispatches": 37,
+      "qp_dispatches": 46,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 1.52488024593492,
+          "lower": 1.4371113873850958,
+          "upper": 1.52488024593492,
+          "rows": 134885,
+          "columns": 3627,
+          "master_residual": 1.000000082740371e-09
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 1.4371117408782084,
+          "lower": 1.4371113873850958,
+          "upper": 1.4371117408782084,
+          "rows": 134893,
+          "columns": 3627,
+          "master_residual": 7.105427357601002e-14
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 1.4371113873850958,
+      "objective_upper": 1.4371112873850957,
+      "absolute_gap": 0.0,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 3.1688005349999457,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.03706435400022201,
+      "master_variables": 3765,
+      "task_blocks": 190,
+      "unique_dispatches": 66,
+      "analytic_dispatches": 37,
+      "qp_dispatches": 46,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 1.4371112873850957,
+          "lower": 1.4371113873850958,
+          "upper": 1.4371112873850957,
+          "rows": 134893,
+          "columns": 3765,
+          "master_residual": 1.000000082740371e-09
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    }
+  ],
+  "seconds": 42.264675915
+}

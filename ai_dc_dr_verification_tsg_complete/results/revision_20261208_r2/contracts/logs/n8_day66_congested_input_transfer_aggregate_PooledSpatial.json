@@ -1,0 +1,64 @@
+{
+  "feasible": true,
+  "quantity_mwh": 0.01,
+  "objective_lower": 4.460159133236788,
+  "objective_upper": 4.877981024234867,
+  "absolute_gap": 0.41782189099807887,
+  "optimal": false,
+  "iterations": 4,
+  "policy_value_cuts": 40,
+  "policy_unavailable_assignments": 0,
+  "status": 1,
+  "elapsed_seconds": 21.520808938000016,
+  "solver_threads": 1,
+  "seed_accepted": true,
+  "seed_validation_seconds": 0.01424044700002014,
+  "master_variables": 4307,
+  "task_blocks": 340,
+  "unique_dispatches": 153,
+  "analytic_dispatches": 65,
+  "qp_dispatches": 153,
+  "history": [
+    {
+      "iteration": 1,
+      "status": 0,
+      "master_objective": 4.912126364980805,
+      "lower": 4.460159133236788,
+      "upper": 4.912126364980805,
+      "rows": 117380,
+      "columns": 4307,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 2,
+      "status": 0,
+      "master_objective": 4.892376174136206,
+      "lower": 4.460159133236788,
+      "upper": 4.892376174136206,
+      "rows": 117396,
+      "columns": 4307,
+      "master_residual": 2.2737367544323206e-13
+    },
+    {
+      "iteration": 3,
+      "status": 0,
+      "master_objective": 4.877981024234867,
+      "lower": 4.460159133236788,
+      "upper": 4.877981024234867,
+      "rows": 117412,
+      "columns": 4307,
+      "master_residual": 6.055330459275865e-09
+    },
+    {
+      "iteration": 4,
+      "status": 1,
+      "master_objective": 4.824947018083087,
+      "lower": 4.460159133236788,
+      "upper": 4.877981024234867,
+      "rows": 117428,
+      "columns": 4307,
+      "master_residual": 3.8787729295108875e-07
+    }
+  ],
+  "guarantee": "Economic quotation for the intersection of exact task/risk/payment, preventive temporal DC feasibility and the declared causal AC policy; finite workload scenarios and fixed-topology contingencies; reference AC cost lower bounds and feasible event policy costs"
+}
