@@ -197,7 +197,7 @@ def solve_spatial_contract(
     if event.shape != (nt,) or participants.shape != (nr,):
         raise ValueError("event mask/participating site dimensions differ")
     participant_cells = (participants[:, None] & event[None, :]).reshape(-1)
-    event_cells = np.flatnonzero(np.tile(event, nr))
+    event_cells = np.flatnonzero(participant_cells)
     references = None if baseline_scenarios_mw is None else np.asarray(baseline_scenarios_mw, float)
     estimate = None if estimated_baseline_mw is None else np.asarray(estimated_baseline_mw, float)
     risk_on = mean_false_credit_budget_mwh is not None or tail_false_credit_budget_mwh is not None
@@ -419,7 +419,7 @@ def solve_spatial_contract(
     responses = (None if references is None else np.asarray([float((references[s] - profiles[s]).reshape(-1)[participant_cells].sum() * dt_h) for s in range(ns)]))
     metrics = None
     if references is not None and estimate is not None:
-        metrics = [credit_metrics(estimate, references[s], profiles[s], event, dt_h) for s in range(ns)]
+        metrics = [credit_metrics(estimate, references[s], profiles[s], participant_cells.reshape(nr,nt), dt_h) for s in range(ns)]
     accepted = bool(supports and max(residual, gpu_violation, power_violation, transfer_violation, network_violation) < 1e-6 and deadline_violation == 0)
     if minimum_response_mwh > 0:
         accepted &= bool(responses.min() >= minimum_response_mwh - 1e-7)

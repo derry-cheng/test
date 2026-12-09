@@ -1,0 +1,29 @@
+{
+  "seed": 20261209,
+  "bootstrap": "circular seven-date block resampling; methods and network regimes remain paired",
+  "exploratory_retrospective": true,
+  "forecast": {
+    "path": "results/revision_20261209/calibration/daily_metrics.csv",
+    "sha256": "5dbc2454df4d6fcfcfb1f2c0da939d7d825c09a620f6167125f206c58df3eae6"
+  },
+  "contracts": {
+    "supplementary_market_complete": true,
+    "contract_comparisons": 80,
+    "sources": [
+      {
+        "path": "results/revision_20261209/evidence/scored_offers.csv",
+        "sha256": "f2194734b7c80e9af08b38286fb399f7d731571301bd5ba1596e0688c55a1539"
+      },
+      {
+        "path": "results/revision_20261209/market_closure/scored_offers.csv",
+        "sha256": "467e365c1d88dfba655dec9647cab0a65eb530208477fb9c98e9f11236c3031e"
+      }
+    ]
+  },
+  "timing": {
+    "cells": 142,
+    "individual_method_rows": 2272,
+    "runtime_scope": "Recovered per-cell timings; shared workload and electrical caches are not double counted; screened larger cohorts are retained"
+  },
+  "code_sha256": "448c94f557e08daf2f94c1e952fecadb60a4263e5d725cffb4043875fa39b7b9"
+}

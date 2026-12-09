@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 75,
+      "regime": "nominal",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "720f6db4d27f4df062487a19582b0b55bef61a5a1f64e9f2dc7b259a2395721e",
+      "mean_risk_budget_mwh": 11.57300345470985,
+      "tail_risk_budget_mwh": 18.12540831167692,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 0.0034640330000001995,
+      "planning_source_sha256": "561f22e66f493e3beabe0e04ab86cd578957ccd55c66a27ba04f680b5fd22244"
+    }
+  ],
+  "solver_logs": [
+    {
+      "variant": "Joint",
+      "domain": "all",
+      "status": "accuracy_domain_excluded",
+      "scenario_variance_floor_mw2": 31.104003408053856,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": true,
+      "variance_budget_ratio": 19.79854817965116,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 32.12436149619881,
+      "squared_centroid_distance_mw2": 1.0203580881449523,
+      "decomposition_error_mw2": 2.220446049250313e-16,
+      "frozen_baseline_accuracy_pass": false
+    },
+    {
+      "variant": "Pooled",
+      "domain": "all",
+      "status": "accuracy_domain_excluded",
+      "scenario_variance_floor_mw2": 31.104003408053856,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": true,
+      "variance_budget_ratio": 19.79854817965116,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 31.966037855005148,
+      "squared_centroid_distance_mw2": 0.8620344469512988,
+      "decomposition_error_mw2": 7.327471962526033e-15,
+      "frozen_baseline_accuracy_pass": false
+    }
+  ],
+  "seconds": 0.0034640330000001995
+}

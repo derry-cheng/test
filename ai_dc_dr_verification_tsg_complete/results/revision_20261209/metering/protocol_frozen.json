@@ -1,0 +1,13 @@
+{
+  "candidate_census_sha256": "c4b97f526e958474394c3478bff6faeb362d85fd1a4ed3188a4be7b39bd5163e",
+  "scheduler_zip_sha256": "639c74c1785667d3a3e564fd35c28b79593f0d52bab41dca89cc60c9e0704247",
+  "minimum_duration_hours": 2,
+  "maximum_sampling_gap_seconds": 120,
+  "interpolation": "piecewise linear, including exact scheduler endpoints",
+  "reconstruction": "last completed hour mean extrapolated across the complete job",
+  "single_node": true,
+  "concurrent_job_policy": "any overlapping different job disqualifies attribution",
+  "date_convention": "UTC",
+  "facility_counterfactual_observed": false,
+  "source_sha256": "c9649abe233ca7a41d478dc02f26725853591d33801352fbb5a2e23912891d78"
+}

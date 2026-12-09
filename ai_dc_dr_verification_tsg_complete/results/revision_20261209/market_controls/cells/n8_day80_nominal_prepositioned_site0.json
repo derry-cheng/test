@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 80,
+      "regime": "nominal",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "411343d41c620f996067f12940a8e4d8b130ed11eb16d06d6c656e7c5aa4b762",
+      "mean_risk_budget_mwh": 2.1437467465724653,
+      "tail_risk_budget_mwh": 3.3574936057451565,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 26.589933263000148,
+      "planning_source_sha256": "561f22e66f493e3beabe0e04ab86cd578957ccd55c66a27ba04f680b5fd22244"
+    }
+  ],
+  "solver_logs": [
+    {
+      "variant": "Joint",
+      "domain": "Fixed",
+      "feasible": false,
+      "quantity_mwh": null,
+      "objective_lower": null,
+      "objective_upper": null,
+      "absolute_gap": null,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 2,
+      "elapsed_seconds": 0.24947430099973644,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3314,
+      "task_blocks": 95,
+      "unique_dispatches": 188,
+      "analytic_dispatches": 188,
+      "qp_dispatches": 33,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 2,
+          "incumbent": false
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Joint",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.8480996371603794,
+      "objective_upper": 0.8480998909736219,
+      "absolute_gap": 2.538132425344841e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 4.2646828100000675,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3599,
+      "task_blocks": 380,
+      "unique_dispatches": 293,
+      "analytic_dispatches": 293,
+      "qp_dispatches": 49,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.8566175725638732,
+          "lower": 0.8480996371603794,
+          "upper": 0.8566175725638732,
+          "rows": 120082,
+          "columns": 3599,
+          "master_residual": 2.2737367544323206e-13
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.8480998909736219,
+          "lower": 0.8480996371603794,
+          "upper": 0.8480998909736219,
+          "rows": 120090,
+          "columns": 3599,
+          "master_residual": 1.1586287484988134e-12
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Fixed",
+      "feasible": false,
+      "quantity_mwh": null,
+      "objective_lower": null,
+      "objective_upper": null,
+      "absolute_gap": null,
+      "optimal": false,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 2,
+      "elapsed_seconds": 0.36397645699980785,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3314,
+      "task_blocks": 95,
+      "unique_dispatches": 293,
+      "analytic_dispatches": 293,
+      "qp_dispatches": 49,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 2,
+          "incumbent": false
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.8480996371458275,
+      "objective_upper": 0.8480998926178529,
+      "absolute_gap": 2.5547202542330893e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 5.3200883579997935,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3599,
+      "task_blocks": 380,
+      "unique_dispatches": 373,
+      "analytic_dispatches": 373,
+      "qp_dispatches": 65,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.8566175725638442,
+          "lower": 0.8480996371458275,
+          "upper": 0.8566175725638442,
+          "rows": 120082,
+          "columns": 3599,
+          "master_residual": 2.5579538487363607e-13
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.8480998926178529,
+          "lower": 0.8480996371458275,
+          "upper": 0.8480998926178529,
+          "rows": 120090,
+          "columns": 3599,
+          "master_residual": 4.831690603168681e-13
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    }
+  ],
+  "seconds": 26.589933263000148
+}

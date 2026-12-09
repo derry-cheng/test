@@ -1,74 +1,58 @@
 {
-  "source_sha256": {
-    "results/exp44_causal_trajectory/summary_metrics.csv": "f1a051b75e3e427c4cc2635f90781bb285cc402a799419aa14922cc42f025a81",
-    "results/exp46_metering_transport/summary.json": "255692114336bdbc9d47acc11d33a9940815479829af24754070c82f23d52d15",
-    "results/exp48_unified_ac/admitted_offers.csv": "8a540fbad7acbd4b72e294da206d72c2c1dae4bdd260dbd5f9690e51e1e31780",
-    "results/exp48_unified_ac/summary.json": "f64436717b81bb6e38dce2c3ce1a98825a5c69f71a1f12137617a8fd32f2528e",
-    "results/exp51_prequential_calibration/summary.csv": "6f1d66f61a70ad8043aa28f9c13c18dee3bc8d7f1441a68fb27bd3809df4f747",
-    "results/exp53_matched_ac/admitted_offers.csv": "a9c92937bdc46a396c4b287239df71f8d4338f494f3e867785324899ceecba13",
-    "results/exp53_matched_ac/summary.json": "7b82fe6f548e066bdb0669d4c0afc62db8a551511aaf22943d199043a8bfd33b"
+  "revision": "20261209",
+  "market_panel_complete": true,
+  "main_panel": "Saved R2 commitments freshly audited with independent path and dual reconstruction",
+  "sources": {
+    "results/revision_20261209/evidence/audit_summary.json": "f595d4c63ba27d27c4b036974640405e5124d8693d0996be5a7b97f1f2e1594f",
+    "results/revision_20261209/evidence/contract_summary.csv": "8b24ad91faac4fcb1ac4895e59cedf9dac0f7bd20b2b39dc2683103f56d05a47",
+    "results/revision_20261209/evidence/spatial_paired_intervals.csv": "cbed4da26683da211f7c28bf0c90cf742880d3844497481019c224ee8c29a549",
+    "results/revision_20261209/evidence/grouped_paid_risk.csv": "21df79d11cdb2a5da39e64ebaad75a4dc5b62119927ade21826ca3fd736b331e",
+    "results/revision_20261209/conic_certificates/summary.json": "30b5eec740bab4a546b6617148f12468af6642adad86bb171353c670a3295b52",
+    "results/revision_20261209/calibration/summary.csv": "25fd5893bb4c6e4faa94efba3a31233885659cec0f104844ab7c056e2496c11e",
+    "results/revision_20261209/calibration/fit_records.json": "58864f083e524a6d5ea644570a18bcf8575cee4cbbb75778010c7708d55d4234",
+    "results/revision_20261209/metering/job_ledger.csv": "b57b68a693b62b02ecc12702a04b28092f41abdbfcc8f3916a2e6629726e4c80",
+    "results/revision_20261209/metering/manifest.json": "2ea8ee76fc4669106edc6815410f26d1fda70edccf9489e7d234a3f5c7718bf0",
+    "results/revision_20261209/risk_certificate/summary.csv": "d29031fd3d684b35271b6e73f12e6c6f1cb257d9e1bfa2c3376ec752c3e2f4b7",
+    "results/revision_20261209/evidence/fresh_dual_margin_manifest.json": "00f5809aa356cb6cb0d67a5869cddec1a174f82c096dab7bd38d9793292709d8",
+    "results/revision_20261209/task_binding/summary.json": "141b1a0f39de743b0baf172fc49082426a2f162e84847c4af5a3075507314cb0",
+    "results/revision_20261209/paired_statistics/forecast_intervals.csv": "5b5e141224b4a402c1355a33f876ce877e866961b1ede2d3731f5f36a4099d88",
+    "results/revision_20261209/paired_statistics/contract_intervals.csv": "8f881e50970cbaec9828ff6b9fee9c0555ede8adc9f9afb01fe655b973bbdd78",
+    "results/revision_20261209/paired_statistics/manifest.json": "cd2e3c45e0b4e57ae983742c76f8c56cf1088f9faeb5fa6fe3aaf8eccdc30329",
+    "results/revision_20261209/calibration/run_manifest.json": "d2dda908e90c1fb5c0648ac2ab85d92398646c060dc3fc5b88ba9993afb5ac73",
+    "results/revision_20261209/market_closure/scored_offers.csv": "467e365c1d88dfba655dec9647cab0a65eb530208477fb9c98e9f11236c3031e",
+    "results/revision_20261209/market_closure/selection_frozen.json": "0de70de92acc40317e85ce3a9bd5fe22223b11f10fc33c6b61571540ec23d4c8",
+    "results/revision_20261209/market_closure/summary.json": "3ffda3a615f939c26f9374644724d17f420a5c98caf9985f1bd87e6ff39a2911",
+    "results/revision_20261209/market_audit/summary.json": "29838ba6ddd5d1392abdc5e7f7c4292e5dae487f7b9eb0222c39938e04004071"
   },
-  "scalar_bindings": {
-    "SpatialAdmissions": "34",
-    "FixedAdmissions": "30",
-    "SpatialEnergy": "10.136",
-    "FixedEnergy": "7.925",
-    "SpatialGain": "27.9",
-    "DistinctInputs": "67,928",
-    "SpatialDates": "17",
-    "CreditOverlap": "0.634",
-    "CreditExcessGain": "12.1"
-  },
-  "matched_methods": {
-    "JointFixed": {
-      "offers": 130,
-      "returned": 70,
-      "admitted": 30,
-      "energy": 7.924617719285466,
-      "margin": 681.1268581417984,
-      "minimum_margin": 4.417442691884644
+  "measured_boundary_rows": [
+    {
+      "name": "All nodes",
+      "jobs": 278,
+      "median": 1.35434545388091,
+      "p95": 23.339016536811464,
+      "weighted": 6.325898945302454,
+      "under": 105.63941457748614,
+      "tail": 949.0865579131759
     },
-    "JointSpatial": {
-      "offers": 130,
-      "returned": 78,
-      "admitted": 34,
-      "energy": 10.135913628991565,
-      "margin": 819.5549932629262,
-      "minimum_margin": 4.417442691884705
+    {
+      "name": "GPU nodes",
+      "jobs": 28,
+      "median": 0.66935135971955,
+      "p95": 16.99271525694015,
+      "weighted": 2.4142363274353253,
+      "under": 70.646523840388,
+      "tail": 538.4634151028805
     },
-    "MeanOnlySpatial": {
-      "offers": 130,
-      "returned": 78,
-      "admitted": 32,
-      "energy": 9.998879921030866,
-      "margin": 781.4039865385747,
-      "minimum_margin": 4.417442691884646
-    },
-    "PooledSpatial": {
-      "offers": 130,
-      "returned": 78,
-      "admitted": 36,
-      "energy": 10.745227057058006,
-      "margin": 845.362587353099,
-      "minimum_margin": 4.105725329252575
-    },
-    "ServiceOnlySpatial": {
-      "offers": 130,
-      "returned": 78,
-      "admitted": 26,
-      "energy": 7.822808151594972,
-      "margin": 526.3763618140773,
-      "minimum_margin": 4.417442691884744
-    },
-    "TailOnlySpatial": {
-      "offers": 130,
-      "returned": 78,
-      "admitted": 28,
-      "energy": 7.959841859555672,
-      "margin": 564.4596914595436,
-      "minimum_margin": 4.417442691884644
+    {
+      "name": "GPU devices",
+      "jobs": 28,
+      "median": 0.79933315057918,
+      "p95": 57.955545031762476,
+      "weighted": 4.5299456471387805,
+      "under": 72.62736119577046,
+      "tail": 434.62259762961565
     }
-  },
-  "all_declared_conditions_retained": true,
-  "figure_scope": "one axis per result figure; original editable PowerPoint diagrams retained"
+  ],
+  "author_information_confirmed": false,
+  "submission_ready": false
 }

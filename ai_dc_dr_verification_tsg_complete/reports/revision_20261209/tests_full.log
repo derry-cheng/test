@@ -1,0 +1,16 @@
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+=============================== warnings summary ===============================
+code/tests/test_certified_calibration.py::CalibrationQPTests::test_fractional_common_meter_solution_and_domain
+  /mnt/data/tsg_work/ai_dc_dr_verification_tsg_complete/code/src/aicdr/certified_calibration.py:144: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    problem.solve(solver='CLARABEL',tol_gap_abs=1e-10,tol_gap_rel=1e-10,tol_feas=1e-10,max_iter=300)
+
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /mnt/data/tsg_work/ai_dc_dr_verification_tsg_complete/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+238 passed, 3 warnings in 13.69s

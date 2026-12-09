@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 87,
+      "regime": "nominal",
+      "data_domain": "prepositioned",
+      "service_scope": "site0",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": true,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "b641bd57fd44aea7c8c807228344db0044fd4ab1a06309fcf950a43b064bfd52",
+      "mean_risk_budget_mwh": 2.5235763795902746,
+      "tail_risk_budget_mwh": 3.9523752381808905,
+      "planning_status": "returned_verified_witness",
+      "scenario_variance_floor_mw2": 0.29890615347202754,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.19026193519441933,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.3085636241097741,
+      "squared_centroid_distance_mw2": 0.009657470637746508,
+      "decomposition_error_mw2": 7.112366251504909e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "selected_policy": "DCPooled",
+      "migrated_jobs": 4,
+      "minimum_policy_margin_usd": 0.17260731526946235,
+      "resource_cost_usd": 3.8000000000000003,
+      "plan_path": "results/revision_20261209/market_controls/plans/n8_day87_nominal_prepositioned_site0_DCMarketSpatial.npz",
+      "plan_sha256": "86812f66a20b3723a9ba615f7751bccaf300db7465506006b6ab5f0b53daeffe",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s0.npz",
+          "sha256": "6d435c9a92620d485991f94a8c1941c4081d638e4bbf8b355cc319c52aae58fa"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s1.npz",
+          "sha256": "45213abb054c6c449bf7f5a46a9301b852b33cf8038f896520b5fa5ff033b258"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s2.npz",
+          "sha256": "98c3f0d5bc5ba81030e23a733f0548c8dfef2b91c139b673dc8fcf3ba1ac6279"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s3.npz",
+          "sha256": "b018173d23e1a7ea4748b1ff92d9be47b07bd4c7f3a28b275312b53f671c31e3"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s4.npz",
+          "sha256": "101f326897955e230f0b8fc159016ef01dfb8ede5f9b608fd4d6f39123ab3544"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s5.npz",
+          "sha256": "0a5b36e85d9e300215361a6539954cf8202279733253d642577b54d9e1fd4e32"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s6.npz",
+          "sha256": "d2ca7841fe7728bd5bada876851002faa1c226c697caf143f4e849d6a467a5d7"
+        },
+        {
+          "path": "results/revision_20261209/market_controls/electrical/n8_day87_nominal_prepositioned_site0_s7.npz",
+          "sha256": "1f0eb8395e8191fa7e0e95f22c15a390f916a92da7f7124329add8b7bb57b1e1"
+        }
+      ],
+      "elapsed_seconds": 43.970366201999695,
+      "planning_source_sha256": "561f22e66f493e3beabe0e04ab86cd578957ccd55c66a27ba04f680b5fd22244"
+    }
+  ],
+  "source_cell_sha256": "8025e0364c74e9b3c1fd9acf070dd933b9028eea303029f186396b67912147a2"
+}

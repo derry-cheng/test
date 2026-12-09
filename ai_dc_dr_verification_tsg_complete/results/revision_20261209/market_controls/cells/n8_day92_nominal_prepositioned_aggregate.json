@@ -1,0 +1,190 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 92,
+      "regime": "nominal",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 6,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "d1affb90724ea096da8b645eb4aa493eba47e601d922f11708773582289d4986",
+      "mean_risk_budget_mwh": 1.2446225156868727,
+      "tail_risk_budget_mwh": 1.949303081003588,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 22.812666771000295,
+      "planning_source_sha256": "561f22e66f493e3beabe0e04ab86cd578957ccd55c66a27ba04f680b5fd22244"
+    }
+  ],
+  "solver_logs": [
+    {
+      "variant": "Joint",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.9107289751097084,
+      "objective_upper": 0.9107302366787241,
+      "absolute_gap": 1.2615690156980719e-06,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 2.563557777999904,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3817,
+      "task_blocks": 82,
+      "unique_dispatches": 85,
+      "analytic_dispatches": 85,
+      "qp_dispatches": 17,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.9361135086856942,
+          "lower": 0.9107289751097084,
+          "upper": 0.9361135086856942,
+          "rows": 119894,
+          "columns": 3817,
+          "master_residual": 4.263256414560601e-14
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.9107302366787241,
+          "lower": 0.9107289751097084,
+          "upper": 0.9107302366787241,
+          "rows": 119902,
+          "columns": 3817,
+          "master_residual": 9.999999974752427e-07
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Joint",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.9107289751097084,
+      "objective_upper": 0.9107292366784244,
+      "absolute_gap": 2.615687160201219e-07,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 9.371155254000314,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.03318296600036774,
+      "master_variables": 4063,
+      "task_blocks": 328,
+      "unique_dispatches": 132,
+      "analytic_dispatches": 132,
+      "qp_dispatches": 25,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.9107292366784244,
+          "lower": 0.9107289751097084,
+          "upper": 0.9107292366784244,
+          "rows": 119902,
+          "columns": 4063,
+          "master_residual": 1.517719283583574e-11
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.9107289751097084,
+      "objective_upper": 0.910729236678729,
+      "absolute_gap": 2.6156902055429754e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 2.3560025090000636,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 3797,
+      "task_blocks": 82,
+      "unique_dispatches": 132,
+      "analytic_dispatches": 132,
+      "qp_dispatches": 25,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.9361135086856858,
+          "lower": 0.9107289751097084,
+          "upper": 0.9361135086856858,
+          "rows": 119864,
+          "columns": 3797,
+          "master_residual": 7.105427357601002e-14
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.910729236678729,
+          "lower": 0.9107289751097084,
+          "upper": 0.910729236678729,
+          "rows": 119872,
+          "columns": 3797,
+          "master_residual": 5.684341886080802e-14
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.9107289751097084,
+      "objective_upper": 0.9107292366803885,
+      "absolute_gap": 2.6157068011567475e-07,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 7.976271876000283,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.03480815800003256,
+      "master_variables": 4043,
+      "task_blocks": 328,
+      "unique_dispatches": 177,
+      "analytic_dispatches": 177,
+      "qp_dispatches": 33,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.9107292366803885,
+          "lower": 0.9107289751097084,
+          "upper": 0.9107292366803885,
+          "rows": 119872,
+          "columns": 4043,
+          "master_residual": 1.000000082740371e-09
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    }
+  ],
+  "seconds": 22.812666771000295
+}

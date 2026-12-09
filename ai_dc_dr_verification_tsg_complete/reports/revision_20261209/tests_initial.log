@@ -1,0 +1,19 @@
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/test_ac_common_domain.py::test_restarts_use_same_pristine_case_and_bounded_budget
+  /mnt/data/tsg_work/ai_dc_dr_verification_tsg_complete/vendor/pypower/qps_cplex.py:180: SyntaxWarning: invalid escape sequence '\d'
+    s, e, tE, m, t = re.compile(vstr, '(\d+\.\d+)\.')
+
+tests/test_ac_common_domain.py::test_restarts_use_same_pristine_case_and_bounded_budget
+  /mnt/data/tsg_work/ai_dc_dr_verification_tsg_complete/vendor/pypower/qps_mosek.py:201: SyntaxWarning: invalid escape sequence '\.'
+    pat = 'Version (\.*\d)+.*Build date: (\d+-\d+-\d+)'
+
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /mnt/data/tsg_work/ai_dc_dr_verification_tsg_complete/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+170 passed, 4 warnings in 18.67s

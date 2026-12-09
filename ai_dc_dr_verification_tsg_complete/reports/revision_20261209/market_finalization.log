@@ -1,0 +1,62 @@
+Frozen 520 strengthened DC controls; retained fixed witnesses: 113
+                              offers  committed  settled
+data_domain    service_scope                            
+input_transfer aggregate         130         60       38
+               site0             130         24       14
+prepositioned  aggregate         130         60       38
+               site0             130         29       18
+Algebraic commitment bindings 200
+Algebraic commitment bindings 400
+Algebraic commitment bindings 600
+Algebraic commitment bindings 800
+Algebraic commitment bindings 1000
+Algebraic commitment bindings 1200
+{
+  "offers": 3928,
+  "commitments": 1226,
+  "unique_plan_files": 756,
+  "realized_records_checked": 939,
+  "planning_scenarios_reconstructed": 9808,
+  "unique_load_path_bindings": 6518,
+  "zero_migration_commitments": 1039,
+  "maximum_profile_error_mw": 0.0,
+  "maximum_electrical_load_binding_error_mva": 0.0,
+  "maximum_realized_metric_error": 1.1102230246251565e-16,
+  "error_count": 0,
+  "errors": [],
+  "include_market": true,
+  "elapsed_seconds": 14.854787812999348,
+  "source_sha256": "e8f74d2a95e613322661ea7c95eceb6edb3dc0680e6132dfe7ea86d5f1fc6744",
+  "labels_sha256": "b20d5d84ca866d313306132ed38e2a6fc93d008ac498d17b0cd21cae827d7479",
+  "independent_optimizer_free_reconstruction": true
+}
+{
+  "seed": 20261209,
+  "bootstrap": "circular seven-date block resampling; methods and network regimes remain paired",
+  "exploratory_retrospective": true,
+  "forecast": {
+    "path": "results/revision_20261209/calibration/daily_metrics.csv",
+    "sha256": "5dbc2454df4d6fcfcfb1f2c0da939d7d825c09a620f6167125f206c58df3eae6"
+  },
+  "contracts": {
+    "supplementary_market_complete": true,
+    "contract_comparisons": 80,
+    "sources": [
+      {
+        "path": "results/revision_20261209/evidence/scored_offers.csv",
+        "sha256": "f2194734b7c80e9af08b38286fb399f7d731571301bd5ba1596e0688c55a1539"
+      },
+      {
+        "path": "results/revision_20261209/market_closure/scored_offers.csv",
+        "sha256": "467e365c1d88dfba655dec9647cab0a65eb530208477fb9c98e9f11236c3031e"
+      }
+    ]
+  },
+  "timing": {
+    "cells": 142,
+    "individual_method_rows": 2272,
+    "runtime_scope": "Recovered per-cell timings; shared workload and electrical caches are not double counted; screened larger cohorts are retained"
+  },
+  "code_sha256": "448c94f557e08daf2f94c1e952fecadb60a4263e5d725cffb4043875fa39b7b9"
+}
+Completed frozen comparator closure, task bindings and paired statistics

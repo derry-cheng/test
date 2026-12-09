@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 99,
+      "regime": "nominal",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 4,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "9f36761da71f6042a610dda336838f32811be4924e5455fbe542df9b379023e3",
+      "mean_risk_budget_mwh": 0.7392784241238372,
+      "tail_risk_budget_mwh": 1.157843194784872,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 7.581849239000121,
+      "restricted_candidate_retained": false,
+      "planning_witness_method": "DCMarketSpatial",
+      "selection_uses_outcomes": false,
+      "comparison_policy": "Native temporal DC search plus common verified fixed-site candidate pool",
+      "raw_dc_precommit": false,
+      "raw_dc_planning_margin_usd": null
+    }
+  ]
+}

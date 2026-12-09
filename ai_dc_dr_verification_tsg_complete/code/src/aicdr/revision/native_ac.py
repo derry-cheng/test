@@ -38,14 +38,55 @@ class NativeACPolicy(ReducedACPolicy):
         oj=(2*cost[:,0]*pg+cost[:,1])@ds.real[self.gb]/1e4
         self._last=x.copy();self._values=dict(eq=eq,eqjac=ej,ineq=ineq,ineqjac=ij,objective=objective,objectivejac=oj,voltage=v,pg=pg,qg=qg)
         return self._values
-    def solve(self,initial=None,max_iterations=100):
+    def solve(self,initial=None,max_iterations=100, *, previous_generation_mw=None,
+              ramp_up_mw_per_hour=None, ramp_down_mw_per_hour=None, dt_hours=.25,
+              terminal_generation_mw=None):
+        # Dispatch constraints depend on the previously observed state, never on
+        # a future realized task. The final call also enforces the common endpoint.
+        original_lower=self.c['gen'][:,PMIN].copy()
+        original_upper=self.c['gen'][:,PMAX].copy()
+        if previous_generation_mw is not None:
+            previous=np.asarray(previous_generation_mw,float)
+            up=np.asarray(ramp_up_mw_per_hour,float)*dt_hours
+            down=np.asarray(ramp_down_mw_per_hour,float)*dt_hours
+            if previous.shape!=original_lower.shape or up.shape!=previous.shape or down.shape!=previous.shape or dt_hours<=0 or not all(np.isfinite(x).all() for x in (previous,up,down)) or np.any(up<0) or np.any(down<0):
+                raise ValueError('Finite previous generation and per-generator ramp rates required')
+            if terminal_generation_mw is not None:
+                terminal=np.asarray(terminal_generation_mw,float)
+                if terminal.shape!=previous.shape or not np.isfinite(terminal).all():
+                    raise ValueError('Finite common terminal generation required')
+            self.c['gen'][:,PMIN]=np.maximum(original_lower,previous-down)
+            self.c['gen'][:,PMAX]=np.minimum(original_upper,previous+up)
+            if terminal_generation_mw is not None:
+                terminal=np.asarray(terminal_generation_mw,float)
+                if terminal.shape!=previous.shape or not np.isfinite(terminal).all():
+                    raise ValueError('Finite common terminal generation required')
+                self.c['gen'][:,PMIN]=np.maximum(self.c['gen'][:,PMIN],terminal-up)
+                self.c['gen'][:,PMAX]=np.minimum(self.c['gen'][:,PMAX],terminal+down)
+            if np.any(self.c['gen'][:,PMIN]>self.c['gen'][:,PMAX]):
+                self.c['gen'][:,PMIN]=original_lower;self.c['gen'][:,PMAX]=original_upper
+                raise ValueError('Empty ramp-compatible dispatch interval')
+        elif terminal_generation_mw is not None:
+            raise ValueError('Terminal transition requires the chronological state')
+        self._last=None
         if initial is None:
             va=np.zeros(9);vm=np.ones(9)
         else:va=np.angle(initial['voltage']);vm=abs(initial['voltage'])
         bounds=Bounds(np.r_[np.full(8,-np.pi),self.c['bus'][:,VMIN]],np.r_[np.full(8,np.pi),self.c['bus'][:,VMAX]])
         x0=np.clip(np.r_[va[self.nr],vm],bounds.lb,bounds.ub)
-        result=minimize(lambda x:self.evaluate(x)['objective'],x0,jac=lambda x:self.evaluate(x)['objectivejac'],method='SLSQP',bounds=bounds,
-            constraints=[dict(type='eq',fun=lambda x:self.evaluate(x)['eq'],jac=lambda x:self.evaluate(x)['eqjac']),dict(type='ineq',fun=lambda x:self.evaluate(x)['ineq'],jac=lambda x:self.evaluate(x)['ineqjac'])],
-            options=dict(maxiter=max_iterations,ftol=1e-11,disp=False))
-        r=self.evaluate(result.x);m=physical_residuals(self.case,self.load[None],r['voltage'][None],r['pg'][None],r['qg'][None]);m.update(solver_success=bool(result.success),iterations=int(result.nit),certificate_success=accepted(m))
+        active_lower=self.c['gen'][:,PMIN].copy()
+        active_upper=self.c['gen'][:,PMAX].copy()
+        try:
+            result=minimize(lambda x:self.evaluate(x)['objective'],x0,jac=lambda x:self.evaluate(x)['objectivejac'],method='SLSQP',bounds=bounds,
+                constraints=[dict(type='eq',fun=lambda x:self.evaluate(x)['eq'],jac=lambda x:self.evaluate(x)['eqjac']),dict(type='ineq',fun=lambda x:self.evaluate(x)['ineq'],jac=lambda x:self.evaluate(x)['ineqjac'])],
+                options=dict(maxiter=max_iterations,ftol=1e-11,disp=False))
+            r=self.evaluate(result.x)
+        finally:
+            self.c['gen'][:,PMIN]=original_lower
+            self.c['gen'][:,PMAX]=original_upper
+            self._last=None
+        m=physical_residuals(self.case,self.load[None],r['voltage'][None],r['pg'][None],r['qg'][None])
+        m.update(solver_success=bool(result.success),iterations=int(result.nit),certificate_success=accepted(m))
+        m['policy_ramp_violation_mw']=float(np.maximum(np.maximum(active_lower-r['pg'],r['pg']-active_upper),0).max())
+        m['certificate_success']=bool(m['certificate_success'] and m['policy_ramp_violation_mw']<=1e-5)
         return m,{k:r[k] for k in ('voltage','pg','qg')}

@@ -1,0 +1,190 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 100,
+      "regime": "congested",
+      "data_domain": "input_transfer",
+      "service_scope": "site0",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": false,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 3,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "c9f11a5d8cb214067d244ac57be7b71020b86311e3355a5fb7ab8bde6d28df1d",
+      "mean_risk_budget_mwh": 0.9087410099348697,
+      "tail_risk_budget_mwh": 1.4232521332162795,
+      "planning_status": "no_verified_dc_market_commitment",
+      "elapsed_seconds": 11.322560840000278,
+      "planning_source_sha256": "561f22e66f493e3beabe0e04ab86cd578957ccd55c66a27ba04f680b5fd22244"
+    }
+  ],
+  "solver_logs": [
+    {
+      "variant": "Joint",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.29509791215317416,
+      "objective_upper": 0.2950983855254663,
+      "absolute_gap": 4.733722921423933e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 0.7531467990002056,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 1795,
+      "task_blocks": 28,
+      "unique_dispatches": 44,
+      "analytic_dispatches": 20,
+      "qp_dispatches": 41,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.31082633883638516,
+          "lower": 0.29509791215317416,
+          "upper": 0.31082633883638516,
+          "rows": 61259,
+          "columns": 1795,
+          "master_residual": 8.526512829121202e-14
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.2950983855254663,
+          "lower": 0.29509791215317416,
+          "upper": 0.2950983855254663,
+          "rows": 61267,
+          "columns": 1795,
+          "master_residual": 8.526512829121202e-14
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Joint",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.29509791215317416,
+      "objective_upper": 0.2950983855210012,
+      "absolute_gap": 4.7336782704743285e-07,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 0.7782562870002039,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.018276352000157203,
+      "master_variables": 1867,
+      "task_blocks": 100,
+      "unique_dispatches": 44,
+      "analytic_dispatches": 20,
+      "qp_dispatches": 41,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.2950983855210012,
+          "lower": 0.29509791215317416,
+          "upper": 0.2950983855210012,
+          "rows": 61267,
+          "columns": 1867,
+          "master_residual": 2.5579538487363607e-13
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Fixed",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.29509791215317416,
+      "objective_upper": 0.2950983855254663,
+      "absolute_gap": 4.733722921423933e-07,
+      "optimal": true,
+      "iterations": 2,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 0.3685744419999537,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 1751,
+      "task_blocks": 28,
+      "unique_dispatches": 44,
+      "analytic_dispatches": 20,
+      "qp_dispatches": 41,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.31082633883638516,
+          "lower": 0.29509791215317416,
+          "upper": 0.31082633883638516,
+          "rows": 61193,
+          "columns": 1751,
+          "master_residual": 8.526512829121202e-14
+        },
+        {
+          "iteration": 2,
+          "status": 0,
+          "master_objective": 0.2950983855254663,
+          "lower": 0.29509791215317416,
+          "upper": 0.2950983855254663,
+          "rows": 61201,
+          "columns": 1751,
+          "master_residual": 8.526512829121202e-14
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    },
+    {
+      "variant": "Pooled",
+      "domain": "Spatial",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 0.29509791215317416,
+      "objective_upper": 0.2950983855210012,
+      "absolute_gap": 4.7336782704743285e-07,
+      "optimal": true,
+      "iterations": 1,
+      "policy_value_cuts": 0,
+      "policy_unavailable_assignments": 0,
+      "status": 0,
+      "elapsed_seconds": 0.7149221169997872,
+      "solver_threads": 1,
+      "seed_accepted": true,
+      "seed_validation_seconds": 0.014047025999843754,
+      "master_variables": 1823,
+      "task_blocks": 100,
+      "unique_dispatches": 44,
+      "analytic_dispatches": 20,
+      "qp_dispatches": 41,
+      "history": [
+        {
+          "iteration": 1,
+          "status": 0,
+          "master_objective": 0.2950983855210012,
+          "lower": 0.29509791215317416,
+          "upper": 0.2950983855210012,
+          "rows": 61201,
+          "columns": 1823,
+          "master_residual": 2.5579538487363607e-13
+        }
+      ],
+      "guarantee": "Native quadratic preventive DC economic quantity; finite declared scenarios"
+    }
+  ],
+  "seconds": 11.322560840000278
+}

@@ -141,7 +141,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     quote = nbase-1
     ns, nt, nr = len(program.blocks), program.n_slots, program.n_sites
     ng = len(oracle.a)
-    event_cells = np.flatnonzero(np.tile(program.event, nr))
+    event_cells = np.flatnonzero(program.service_mask.ravel())
     ceiling = np.minimum(program.estimate, program.references.mean(axis=0)).ravel()
     active = event_cells[ceiling[event_cells] > 1e-12]
     close0 = nbase
@@ -154,7 +154,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     integer = np.r_[program.integer, np.zeros(nv-nbase, dtype=np.uint8)]
     vlo[gen0:theta0] = np.tile(oracle.system.gen[:, 9], ns*nt)
     vhi[gen0:theta0] = np.tile(oracle.system.gen[:, 8], ns*nt)
-    vlo[theta0:theta0+ns] = -float(oracle.background_cost.sum()*program.slot_hours)
+    vlo[theta0:theta0+ns] = getattr(oracle,'master_cost_lower_bound',-float(oracle.background_cost.sum()*program.slot_hours))
     if fixed_quantity is not None:
         vlo[quote] = vhi[quote] = float(fixed_quantity)
     if maximize_margin:
@@ -185,7 +185,11 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             addrow({pos: 1., bit: -big}, upper=0.)
             positions.append(pos)
         addrow({quote: 1., **{k: -program.slot_hours for k in positions}}, upper=0.)
-    reference = [oracle.trajectory(p, program.slot_hours) for p in program.references]
+    def evaluate(profile, scenario):
+        if hasattr(oracle,'scenario_trajectory'):
+            return oracle.scenario_trajectory(profile,scenario)
+        return oracle.trajectory(profile,program.slot_hours)
+    reference = [oracle.reference_trajectory(p,s) if hasattr(oracle,'reference_trajectory') else evaluate(p,s) for s,p in enumerate(program.references)]
     for s in range(ns):
         row = {i: float(v) for i, v in enumerate(program.resource) if v}
         row.update({quote: price, theta0+s: 1.})
@@ -215,18 +219,46 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         total = oracle.source.base_load.sum(axis=0)
         lows.extend([total,np.full(nt*len(ratings)//nt,-np.inf),np.full(nt*len(ratings)//nt,-np.inf)])
         highs.extend([total,ratings+baseflow,ratings-baseflow])
+        if hasattr(oracle,'generation_rows'):
+            transitions,tl,tu=oracle.generation_rows(nt)
+            matrices.append(fullrow(sparse.csc_matrix((transitions.shape[0],nx)),transitions))
+            lows.append(tl);highs.append(tu)
     static = sparse.vstack(matrices,format='csc')
     static_lo, static_hi = np.concatenate(lows),np.concatenate(highs)
     cut_rows, cut_rhs = [], []
+    policy_cut_keys=set();policy_nogoods=set();policy_value_cut_count=0
     def add_cut(s, profile, value):
         coefficients = np.asarray(value['gradient'].ravel()@program.blocks[s]).ravel()
         row = sparse.lil_matrix((1,nv));row[0,:nx]=coefficients;row[0,theta0+s]=-1.
         rhs = float(np.sum(value['gradient']*profile)-value['lower'])
         cut_rows.append(row.tocsc());cut_rhs.append(rhs)
+    def add_policy_value_cuts(selected,values):
+        # Exact finite-domain cuts concern the declared deterministic AC policy,
+        # not globally optimal AC dispatch. They close the relaxation gap at a
+        # visited assignment while preserving every other assignment's floor.
+        nonlocal policy_value_cut_count
+        if not getattr(oracle,'exact_policy_value_cuts',False):return
+        selected=tuple(sorted(int(v) for v in selected))
+        if any(not v.get('ac_policy_feasible',False) for v in values):
+            if selected not in policy_nogoods:
+                row=sparse.lil_matrix((1,nv));row[0,list(selected)]=1.
+                cut_rows.append(row.tocsc());cut_rhs.append(float(program.n_jobs-1));policy_nogoods.add(selected)
+            return
+        floor=float(oracle.master_cost_lower_bound)
+        for scenario,value in enumerate(values):
+            key=(scenario,selected)
+            if key in policy_cut_keys:continue
+            at=float(value['policy_value_lower'])
+            if at<floor-1e-6:raise ArithmeticError('Policy value below declared global floor')
+            M=max(0.,at-floor)
+            row=sparse.lil_matrix((1,nv));row[0,list(selected)]=M;row[0,theta0+scenario]=-1.
+            cut_rows.append(row.tocsc());cut_rhs.append(M*program.n_jobs-at)
+            policy_cut_keys.add(key);policy_value_cut_count+=1
+
     for s in range(ns):
-        add_cut(s,program.references[s],reference[s])
+        add_cut(s,program.references[s],evaluate(program.references[s],s))
         zero = np.zeros_like(program.references[s])
-        add_cut(s,zero,oracle.trajectory(zero,program.slot_hours))
+        add_cut(s,zero,evaluate(zero,s))
     objective = np.zeros(nv)
     objective[margin_index if maximize_margin else quote] = -1.
     incumbent_value = -np.inf
@@ -246,41 +278,42 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             selected.append(lookup[key])
         w=np.zeros(nx);w[selected]=1.
         profiles=np.stack([np.asarray(a@w).reshape(nr,nt) for a in program.blocks])
-        values=[oracle.trajectory(p,program.slot_hours) for p in profiles]
+        values=[evaluate(p,s) for s,p in enumerate(profiles)]
         resource=float(program.resource@w)
-        service=float(((program.references-profiles)[:,:,program.event].sum(axis=(1,2))*program.slot_hours).min())
-        payable=float((np.maximum(ceiling.reshape(nr,nt)[None]-profiles,0)[:,:,program.event].sum(axis=(1,2))*program.slot_hours).min())
+        service=float(((program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
+        payable=float((np.maximum(ceiling.reshape(nr,nt)[None]-profiles,0)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
         margins=np.asarray([r['lower']-v['upper']-resource for r,v in zip(reference,values)])
         seed_q=min(float(incumbent_witness['quantity_mwh']),service,payable,float((margins.min()-minimum_margin)/price))
         seed_score=float(margins.min()-price*fixed_quantity) if maximize_margin else seed_q
         if seed_q>=-1e-9 and (fixed_quantity is None or seed_q>=fixed_quantity-1e-8):
             if fixed_quantity is not None:seed_q=float(fixed_quantity)
-            # Independently complete all disjunctive risk/payment variables at
-            # the fixed assignment. A known restricted-model incumbent is
-            # admitted only after the expanded model's own rows pass this test.
-            slo=vlo.copy();shi=vhi.copy();slo[:nx]=shi[:nx]=w
-            slo[quote]=shi[quote]=max(0.,seed_q)
-            if maximize_margin:
-                slo[margin_index]=shi[margin_index]=max(minimum_margin,seed_score-1e-7)
+            # Complete auxiliaries algebraically; validation cannot time out.
+            base_x,_,base_residual=program.complete_assignment(incumbent_witness['starts'],incumbent_witness['destinations'],max(0.,seed_q))
+            check_x=np.zeros(nv);check_x[:nbase]=base_x
+            for ss in range(ns):
+                for ii,cell in enumerate(active):
+                    pos=close0+2*(ss*len(active)+ii)
+                    val=max(0.,ceiling[cell]-profiles[ss].ravel()[cell])
+                    check_x[pos]=val;check_x[pos+1]=float(val>0.)
+                check_x[gen0+ss*nt*ng:gen0+(ss+1)*nt*ng]=values[ss]['generation'].T.ravel()
+                check_x[theta0+ss]=values[ss]['upper']
+            if maximize_margin:check_x[margin_index]=max(minimum_margin,seed_score-1e-7)
             smat=sparse.vstack([static,*cut_rows],format='csc')
             slow=np.r_[static_lo,np.full(len(cut_rows),-np.inf)]
             shigh=np.r_[static_hi,cut_rhs]
-            with warnings.catch_warnings():
-                warnings.filterwarnings('ignore',message='Unrecognized options detected.*')
-                check=milp(np.zeros(nv),integrality=integer,bounds=Bounds(slo,shi),constraints=LinearConstraint(smat,slow,shigh),options={'threads':1,'time_limit':min(5.,time_limit/4)})
-            if check.x is not None:
-                residual=float(max(np.maximum(slow-smat@check.x,0).max(),np.maximum(smat@check.x-shigh,0).max()))
-                if residual<=2e-6:
-                    seed_accepted=True;incumbent_value=seed_score
-                    best=dict(starts=np.asarray(incumbent_witness['starts']).copy(),destinations=np.asarray(incumbent_witness['destinations']).copy(),returned_profiles_mw=profiles,
-                        reference_generation_mw=np.stack([v['generation'] for v in reference]),event_generation_mw=np.stack([v['generation'] for v in values]),
-                        quantity_mwh=max(0.,seed_q),resource_cost_usd=resource,minimum_native_margin_usd=float(margins.min()-price*seed_q),
-                        scenario_service_mwh=(program.references-profiles)[:,:,program.event].sum(axis=(1,2))*program.slot_hours,
-                        scenario_cost_saving_usd=np.asarray([r['lower']-v['upper'] for r,v in zip(reference,values)]),maximum_master_residual=residual,
-                        maximum_qp_gap=max(v['max_qp_gap'] for v in values),maximum_network_residual=max(v['max_network_residual'] for v in values))
-                    if maximize_margin:vlo[margin_index]=max(vlo[margin_index],seed_score-1e-7)
-                    elif fixed_quantity is None:vlo[quote]=max(vlo[quote],seed_q-1e-8)
-                    for ss,v in enumerate(values):add_cut(ss,profiles[ss],v)
+            residual=max(base_residual,float(np.maximum(slow-smat@check_x,0).max()),float(np.maximum(smat@check_x-shigh,0).max()),float(np.maximum(vlo-check_x,0).max()),float(np.maximum(check_x-vhi,0).max()))
+            if residual<=2e-6:
+                seed_accepted=True;incumbent_value=seed_score
+                best=dict(starts=np.asarray(incumbent_witness['starts']).copy(),destinations=np.asarray(incumbent_witness['destinations']).copy(),returned_profiles_mw=profiles,
+                    reference_generation_mw=np.stack([v['generation'] for v in reference]),event_generation_mw=np.stack([v['generation'] for v in values]),
+                    quantity_mwh=max(0.,seed_q),resource_cost_usd=resource,minimum_native_margin_usd=float(margins.min()-price*seed_q),
+                    scenario_service_mwh=(program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours,
+                    scenario_cost_saving_usd=np.asarray([r['lower']-v['upper'] for r,v in zip(reference,values)]),maximum_master_residual=residual,
+                    maximum_qp_gap=max(v['max_qp_gap'] for v in values),maximum_network_residual=max(v['max_network_residual'] for v in values))
+                if maximize_margin:vlo[margin_index]=max(vlo[margin_index],seed_score-1e-7)
+                elif fixed_quantity is None:vlo[quote]=max(vlo[quote],seed_q-1e-8)
+                for ss,v in enumerate(values):add_cut(ss,profiles[ss],v)
+                add_policy_value_cuts(selected,values)
         seed_validation_seconds=time.monotonic()-seed_started
     for iteration in range(max_iterations):
         remaining = time_limit-(time.monotonic()-start_clock)
@@ -300,16 +333,26 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         if answer.x is None:
             history.append(dict(iteration=iteration+1,status=last_status,incumbent=False))
             break
-        w=answer.x[:nx]
-        selected=np.flatnonzero(w>.5)
+        raw_assignment=answer.x[:nx]
+        selected=np.flatnonzero(raw_assignment>.5)
         residual=float(max(np.maximum(lo-matrix@answer.x,0).max(),np.maximum(matrix@answer.x-hi,0).max()))
-        if len(selected)!=program.n_jobs or np.max(abs(w-np.rint(w)))>1e-6 or residual>2e-6:
+        if len(selected)!=program.n_jobs or np.max(abs(raw_assignment-np.rint(raw_assignment)))>1e-6 or residual>2e-6:
             raise ArithmeticError('Master witness violates assignment or linear constraints')
+        # Read the certified discrete assignment as integers, then independently
+        # rebuild and check every task/risk auxiliary. Solver tolerances are not
+        # physical fractional tasks and must never create negative load inputs.
+        w=np.zeros(nx);w[selected]=1.
+        exact_starts=np.zeros(program.n_jobs,int);exact_destinations=np.zeros(program.n_jobs,int)
+        exact_starts[program.owners[selected]]=program.starts[selected]
+        exact_destinations[program.owners[selected]]=program.destinations[selected]
+        _,_,discrete_residual=program.complete_assignment(exact_starts,exact_destinations,float(answer.x[quote]))
+        if discrete_residual>2e-6:raise ArithmeticError('Exact discrete reconstruction violates task or risk rows')
+        residual=max(residual,discrete_residual)
         profiles=np.stack([np.asarray(a@w).reshape(nr,nt) for a in program.blocks])
-        values=[oracle.trajectory(p,program.slot_hours) for p in profiles]
+        values=[evaluate(p,s) for s,p in enumerate(profiles)]
         resource=float(program.resource@w)
-        service=float(((program.references-profiles)[:,:,program.event].sum(axis=(1,2))*program.slot_hours).min())
-        payable=float((np.maximum(ceiling.reshape(nr,nt)[None,:,:]-profiles,0)[:,:,program.event].sum(axis=(1,2))*program.slot_hours).min())
+        service=float(((program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
+        payable=float((np.maximum(ceiling.reshape(nr,nt)[None,:,:]-profiles,0)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
         margins=np.asarray([r['lower']-v['upper']-resource for r,v in zip(reference,values)])
         q=min(service,payable,float((margins.min()-minimum_margin)/price))
         score=float(margins.min()-price*fixed_quantity) if maximize_margin else q
@@ -326,7 +369,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
                 event_generation_mw=np.stack([v['generation'] for v in values]),
                 quantity_mwh=max(0.,float(fixed_quantity if fixed_quantity is not None else q)),
                 resource_cost_usd=resource,minimum_native_margin_usd=float(margins.min()-price*(fixed_quantity if fixed_quantity is not None else max(0.,q))),
-                scenario_service_mwh=(program.references-profiles)[:,:,program.event].sum(axis=(1,2))*program.slot_hours,
+                scenario_service_mwh=(program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours,
                 scenario_cost_saving_usd=np.asarray([r['lower']-v['upper'] for r,v in zip(reference,values)]),
                 maximum_master_residual=residual,
                 maximum_qp_gap=max(v['max_qp_gap'] for v in values),
@@ -338,13 +381,14 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         if best is not None and upper_bound-incumbent_value<=absolute_gap+relative_gap*max(1.,abs(upper_bound)):
             break
         for s,value in enumerate(values):add_cut(s,profiles[s],value)
+        add_policy_value_cuts(selected,values)
     gap=None if best is None or not np.isfinite(upper_bound) else max(0.,float(upper_bound-incumbent_value))
     info=dict(feasible=best is not None,quantity_mwh=None if best is None else best['quantity_mwh'],
         objective_lower=None if best is None else float(incumbent_value),
         objective_upper=None if not np.isfinite(upper_bound) else float(upper_bound),
         absolute_gap=gap,optimal=gap is not None and gap<=absolute_gap+relative_gap*max(1.,abs(upper_bound)),
-        iterations=len(history),status=last_status,elapsed_seconds=time.monotonic()-start_clock,
+        iterations=len(history),policy_value_cuts=policy_value_cut_count,policy_unavailable_assignments=len(policy_nogoods),status=last_status,elapsed_seconds=time.monotonic()-start_clock,
         solver_threads=1,seed_accepted=seed_accepted,seed_validation_seconds=seed_validation_seconds,master_variables=nv,task_blocks=nx,unique_dispatches=len(oracle.cache),
         analytic_dispatches=oracle.analytic_calls,qp_dispatches=oracle.qp_calls,history=history,
-        guarantee='Native quadratic preventive DC economic quantity; finite declared scenarios')
+        guarantee=getattr(oracle,'guarantee','Native quadratic preventive DC economic quantity; finite declared scenarios'))
     return info,best

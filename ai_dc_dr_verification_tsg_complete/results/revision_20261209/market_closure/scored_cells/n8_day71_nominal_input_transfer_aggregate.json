@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 71,
+      "regime": "nominal",
+      "data_domain": "input_transfer",
+      "service_scope": "aggregate",
+      "method": "DCMarketSpatial",
+      "offered_quantity_mwh": 0.01,
+      "commit_pre": true,
+      "comparison_scope": "task-embedded native DC market-value control; common AC gate; not an unchanged reproduction of the source study",
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "5deb9fcc0483a7ae5bc4260a76e7a2ab2a2a4de5e21eb6fe93971fd07b182115",
+      "mean_risk_budget_mwh": 2.485147089462717,
+      "tail_risk_budget_mwh": 3.892188046721408,
+      "planning_status": "returned_verified_witness",
+      "scenario_variance_floor_mw2": 0.45044604368771946,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.28672121659989763,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.5171831646136629,
+      "squared_centroid_distance_mw2": 0.06673712092594344,
+      "decomposition_error_mw2": 2.7755575615628914e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "selected_policy": "DCJoint",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 2.7100948920927954,
+      "resource_cost_usd": 5.4,
+      "plan_path": "results/revision_20261208_r2/dc_baseline/plans/n8_day71_nominal_DCMarketSpatial.npz",
+      "plan_sha256": "dea9617f7564a71ac4041245fe6774d42156e284343a291bc7742650970282c0",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s0.npz",
+          "sha256": "8487fbcd4f5b6411073aabdea335ca72d7ee2cf3f746e4b77f55b746cdeeb6ec"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s1.npz",
+          "sha256": "2f55a3b107e3500fd1075b3d00eeeaa42423906ecdf3ca77884283fad7446be2"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s2.npz",
+          "sha256": "dcd0560390a8e874b82838a9496600a73ce96d6c13c3d46fd74a68d251310076"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s3.npz",
+          "sha256": "d0547932b6b15765cf25d34d27ca231820ad6260f97407cefa09d9afd88c1aa6"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s4.npz",
+          "sha256": "97d5513b899f2ea879806ffb5cee0850d37c2468703002b768eae5277a76c817"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s5.npz",
+          "sha256": "3d56a800d72d33bc67260c2220254c46abb351725f0d851c9df8bb2fd8e5567f"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s6.npz",
+          "sha256": "b2e34323cb3719bbeb5e79068627ecd27b19a47c91d9b6aae3634c85d82ffac8"
+        },
+        {
+          "path": "results/revision_20261208_r2/dc_baseline/electrical/n8_day71_nominal_s7.npz",
+          "sha256": "e262bab966d92ded2d1fbd7107a3a506f812dcb6b682ac951acafdf8b7483ee3"
+        }
+      ],
+      "elapsed_seconds": 96.92916718600009,
+      "restricted_candidate_retained": false,
+      "planning_witness_method": "DCMarketSpatial",
+      "selection_uses_outcomes": false,
+      "comparison_policy": "Native temporal DC search plus common verified fixed-site candidate pool",
+      "raw_dc_precommit": true,
+      "raw_dc_planning_margin_usd": 2.7100948920927954,
+      "settled": false,
+      "physical_service_delivered": false,
+      "realized_score_available": false,
+      "realized_labels_complete": false,
+      "physical_credit_bound_mwh": 6.227276935589131,
+      "score_status": "incomplete_measurements",
+      "risk_loss_upper_mwh": 6.227276935589131,
+      "exact_frozen_plan_outcome_reused": true,
+      "scoring_reuse_key": "dea9617f7564a71ac4041245fe6774d42156e284343a291bc7742650970282c0"
+    }
+  ]
+}

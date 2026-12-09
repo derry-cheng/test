@@ -1,0 +1,21 @@
+{
+  "replications": 400,
+  "dates": 1040,
+  "opportunities_per_date": 2,
+  "policy_count": 2,
+  "seed": 20261209,
+  "gamma": 0.9,
+  "delta_risk": 0.05,
+  "model": "Two bounded loss levels, time-varying probability and Markov feedback; common within-date uniform; gates fixed from past state",
+  "physical_bound": 1.0,
+  "loss_levels": [
+    0.01,
+    0.4
+  ],
+  "checkpoints": [
+    65,
+    260,
+    1040
+  ],
+  "trace_data": false
+}

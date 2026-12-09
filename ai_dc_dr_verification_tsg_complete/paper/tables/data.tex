@@ -1,22 +1,16 @@
 \begin{table}[!t]
-\centering
-\caption{Workload inventory and declared experimental boundaries. Task-energy labels describe GPU consumption; network results use explicitly scaled benchmark populations.}
-\label{tab:data}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lr@{}}
-\toprule
-Population or quantity & Value\\
-\midrule
-GPU declarations / complete labels & 75,326 / 72,827\\
-Initial completed fitting labels & 32,235\\
-Evaluation dates / scorable jobs & 65 / 31,474\\
-Interval / device power bound & 15 min / 300 W\\
-Counter / reconstructed energy & 5.87\%\\
-Contract scenarios / sites & 8 / 4\\
-Test dates $\times$ network regimes & $65\times2$\\
-Full / matched-control offers & 308 / 520\\
-
-\bottomrule
-\end{tabular}
-\end{table}
+\centering\caption{Evaluation populations and declared boundaries.}\label{tab:data}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.29\columnwidth}p{.64\columnwidth}@{}}\toprule
+Domain & Population or setting\\\midrule
+Workload inventory & 75,326 GPU declarations; 72,827 complete labels\\
+Chronological evaluation & 65 dates; completed-history gates\\
+Contract opportunities & 130 date/regime pairs per data/service domain\\
+Data/service domains & Input transfer or prepositioned; aggregate or site 0\\
+Independent tasks & Target 8; target 32/64 on three declared dates\\
+Electrical system & Four sites; nine buses; intact plus six outages\\
+External quotation & 0.01 benchmark MWh; 10 USD/MWh\\
+Temporal obligation & 15-minute slots; 12\% nameplate ramp per slot\\
+Job metering census & 9,013 boundary records; 278 complete node jobs\\
+GPU metering subset & 28 of the complete jobs, on three GPU nodes\\
+\bottomrule\end{tabular}\end{table}

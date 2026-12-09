@@ -1,20 +1,17 @@
 \begin{table}[!t]
-\centering
-\caption{Complete event/recovery AC verification. Inputs are distinct physical arrays within each panel; exposure counts repeated uses across methods, scenarios, intervals, and topologies. Declared cells without a returned parent profile retain unavailable status. Panels can share electrical inputs.}
-\label{tab:ac}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Panel & Inputs & Certified & Exposure\\
-\midrule
-Full contract & 67,928 & 67,928 & 2,177,462\\
-Matched controls & 69,657 & 69,657 & 4,388,160\\
-\midrule
-\multicolumn{4}{@{}l}{Declared exposure: 4,236,120 / 7,240,464}\\
-\multicolumn{4}{@{}l}{Maximum loading: 0.996000 p.u.}\\
-\multicolumn{4}{@{}l}{Maximum nodal residual: $3.54\times10^{-7}$ MVA}\\
-
-\bottomrule
-\end{tabular}
-\end{table}
+\centering\caption{Independent certificate audit of the core contract panel. Repeated policy/scenario references retain exact links to unique physical trajectories.}\label{tab:ac}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Independently checked value\\\midrule
+Complete-path references & 45,290\\
+Unique complete trajectories & 11,662\\
+Topology/rating domains & 14\\
+Stored conic cost certificates & 64,638\\
+Realized cost comparisons & 852\\
+Maximum nodal residual (MVA) & $1.98\times10^{-8}$\\
+Maximum branch loading/rating & $1.000000000004$\\
+Maximum ramp violation (MW) & $3.92\times10^{-10}$\\
+Maximum boundary violation (MW) & 0\\
+Maximum dual-evaluation difference (USD) & $2.28\times10^{-13}$\\
+Minimum lower/feasible-cost slack (USD) & $1.15\times10^{-6}$\\
+\bottomrule\end{tabular}\end{table}

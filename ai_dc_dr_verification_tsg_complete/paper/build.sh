@@ -2,6 +2,7 @@
 set -euo pipefail
 paper_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 cd "$paper_dir"
+"${PAPER_PYTHON:-python3}" bind_revision_results.py
 mkdir -p build_revision
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build_revision main.tex > build_revision/compile_pass1.log
 bibtex_command="${BIBTEX:-$(command -v bibtex || command -v bibtex.original)}"

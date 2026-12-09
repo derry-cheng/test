@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "target_jobs": 8,
+      "day": 71,
+      "regime": "congested",
+      "offered_quantity_mwh": 0.01,
+      "actual_jobs": 8,
+      "physical_replication_factor": 10000.0,
+      "input_sha256": "5deb9fcc0483a7ae5bc4260a76e7a2ab2a2a4de5e21eb6fe93971fd07b182115",
+      "data_domain": "prepositioned",
+      "service_scope": "aggregate",
+      "method": "DCMarketSpatial",
+      "mean_risk_budget_mwh": 2.485147089462717,
+      "tail_risk_budget_mwh": 3.892188046721408,
+      "commit_pre": true,
+      "scenario_variance_floor_mw2": 0.45044604368771946,
+      "accuracy_budget_mw2": 1.5710244572388588,
+      "all_common_baselines_excluded": false,
+      "variance_budget_ratio": 0.28672121659989763,
+      "scenario_count": 8,
+      "event_cell_count": 32,
+      "frozen_baseline_mse_mw2": 0.5306071831471456,
+      "squared_centroid_distance_mw2": 0.08016113945942624,
+      "decomposition_error_mw2": 8.326672684688674e-17,
+      "frozen_baseline_accuracy_pass": true,
+      "compilation_seconds": 0.3252056350000885,
+      "program_sha256": "d58374777c4a2c5c5cd6b0530f3145570d1fabbee49be150015dc724cea76ae2",
+      "feasible": true,
+      "quantity_mwh": 0.01,
+      "objective_lower": 2.709710089366465,
+      "objective_upper": null,
+      "absolute_gap": 0.689413112802447,
+      "optimal": false,
+      "iterations": 5,
+      "policy_value_cuts": 32,
+      "policy_unavailable_assignments": 0,
+      "status": 1,
+      "elapsed_seconds": 0.0,
+      "solver_threads": 1,
+      "seed_accepted": false,
+      "seed_validation_seconds": 0.0,
+      "master_variables": 4087,
+      "task_blocks": 112,
+      "unique_dispatches": 114,
+      "analytic_dispatches": 57,
+      "qp_dispatches": 98,
+      "reused_exact_program": true,
+      "original_program_seconds": 20.739750641,
+      "planning_status": "returned_verified_witness",
+      "migrated_jobs": 0,
+      "minimum_policy_margin_usd": 2.709710089366465,
+      "resource_cost_usd": 5.4,
+      "plan_path": "results/revision_20261208_r2/contracts/plans/n8_day71_congested_prepositioned_aggregate_PooledFixed.npz",
+      "plan_sha256": "fa4e676b60d6fe322c0747811f938c6a811b1571b1e9fe8880f7ee45e3fd8e1e",
+      "electrical_witnesses": [
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s0.npz",
+          "sha256": "7a4f22fd32b8341a461344bcd3c78c840fae365b06b48809f3950bb89d36f8a7"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s1.npz",
+          "sha256": "429e8ab4a2b3addfd65f65c477eedbba3bddfded2e84fef2f261c496c97ae3b5"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s2.npz",
+          "sha256": "b17968df5ba2f4027ef7bb3a325ddfd89af07132ca539db8b4494b7739785079"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s3.npz",
+          "sha256": "21e4f20b98e1ba4e81d35c7eee156ad11c5640151cd32e088f503946cf4d9c6b"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s4.npz",
+          "sha256": "30471c35b0ab35287d8124241f6877d7a845c0f387c53691536acaa17cfe3a6d"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s5.npz",
+          "sha256": "ef42f7b72cbb94274e7f0b4d5ed048fb51f574565da3d00dbc54e77054dba90c"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s6.npz",
+          "sha256": "d3adcf281c24cf8ba68ae97ee4bbffd64acea295296c5189b9b4b4b280aa684b"
+        },
+        {
+          "path": "results/revision_20261208_r2/contracts/electrical/n8_day71_congested_prepositioned_aggregate_PooledFixed_s7.npz",
+          "sha256": "b69ca0851084ba3ddc7a4fca143f3358d5bac3e16dc70511262160dd06f2ff01"
+        }
+      ],
+      "selected_policy": "PooledFixed",
+      "selection": "maximum independently verified pre-outcome margin; fixed family-order tie break",
+      "policy_family": [
+        "JointFixed",
+        "PooledFixed"
+      ],
+      "candidate_count": 2,
+      "eligible_candidate_count": 2,
+      "selection_uses_outcomes": false,
+      "union_objective_upper": null,
+      "union_objective_lower": 2.709710089366465,
+      "union_absolute_gap": null,
+      "restricted_candidate_retained": true,
+      "planning_witness_method": "ProposedFixed",
+      "comparison_policy": "Native temporal DC search plus common verified fixed-site candidate pool",
+      "raw_dc_precommit": false,
+      "raw_dc_planning_margin_usd": null
+    }
+  ]
+}

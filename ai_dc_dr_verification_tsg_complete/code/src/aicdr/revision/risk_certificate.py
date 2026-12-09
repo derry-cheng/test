@@ -12,15 +12,15 @@ this statistical certificate to any subsequent schedule chosen by the policy.
 from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
-from scipy.special import xlogy
+from scipy.special import rel_entr
 
 
 def bernoulli_kl(p, q):
     p, q = np.broadcast_arrays(np.asarray(p, float), np.asarray(q, float))
-    if np.any((p < 0) | (p > 1) | (q < 0) | (q > 1)):
+    if not np.isfinite(p).all() or not np.isfinite(q).all() or np.any((p < 0) | (p > 1) | (q < 0) | (q > 1)):
         raise ValueError('KL arguments must lie in [0,1]')
     with np.errstate(divide='ignore', invalid='ignore'):
-        return xlogy(p, p/q) + xlogy(1-p, (1-p)/(1-q))
+        return rel_entr(p,q) + rel_entr(1-p,1-q)
 
 
 def mean_upper(empirical_mean, n: int, error_probability: float):

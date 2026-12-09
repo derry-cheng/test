@@ -1,26 +1,9 @@
 \begin{table}[!t]
-\centering
-\caption{Independent measurement evidence. Device reconstruction uses nonoverlapping two-hour windows; relative errors use integrated energy. Node-power calibration uses 53 dates, with six CPU and three GPU nodes. The two measurement populations have separate observation boundaries.}
-\label{tab:meter}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lr@{}}
-\toprule
-Metering quantity & Value\\
-\midrule
-Timestamped device records & 5,803,193\\
-Jobs / device segments & 157 / 163\\
-Declared / scorable 2-h windows & 58 / 55\\
-Jobs represented in scorable windows & 18\\
-Mean absolute energy error & 2.660 Wh\\
-Median / 95th percentile absolute error & 0.348\% / 9.027\%\\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Independent node power: mean-only / joint calibration}}\\
-nRMSE (all 4,215 windows) & 0.234 / 0.246\\
-Mean / tail overprediction (Wh) & 17.00 / 138.60\\
-Joint mean / tail overprediction (Wh) & 11.92 / 108.79\\
-Mean underprediction (Wh) & 29.15 / 48.73\\
-
-\bottomrule
-\end{tabular}
-\end{table}
+\centering\caption{Identity-linked complete-job metering. Relative errors are percentages; the one-sided undermeasurement tail is Wh/job. GPU nodes and devices refer to the same 28 jobs.}\label{tab:meter}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Boundary&Jobs&Median&95th&Weighted&Tail$_{90}$\\\midrule
+All nodes & 278 & 1.35 & 23.34 & 6.33 & 949.09\\
+GPU nodes & 28 & 0.67 & 16.99 & 2.41 & 538.46\\
+GPU devices & 28 & 0.80 & 57.96 & 4.53 & 434.62\\
+\bottomrule\end{tabular}\end{table}

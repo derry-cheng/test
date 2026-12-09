@@ -1,16 +1,7 @@
-# Project structure
+# Project organization and lineage
 
-| Directory | Role |
-|---|---|
-| `code/src/aicdr/` | Reusable calibration, workload, optimization, metering and electrical methods |
-| `code/scripts/` | Verification and delivery utilities |
-| `experiments/expNN_*/` | Frozen protocols and runnable experiment entry points |
-| `results/expNN_*/` | Numerical outputs, frozen decisions, metrics and witnesses |
-| `results/legacy/` | Preserved historical numerical releases |
-| `data/` | Raw or processed physical inputs and source receipts |
-| `paper/` | Current LaTeX manuscript, generated tables, vector graphics and editable diagrams |
-| `reports/revision_20261201/` | C1–C5/M1–M5 actions, numerical validation and release receipts |
-| `reports/archive/` | Retired visualization builders and provenance snapshots |
-| `tests/`, `code/tests/` | Regression and certificate tests |
+The active implementation, experiment drivers, results, report and manuscript are separated as described in the root README. `revision_20261209` is the only active reporting namespace. Historical `exp*` and earlier `revision_*` directories are retained because frozen plans, measurement comparisons, or original source bindings refer to them. Renaming these dependencies would invalidate stored identities and reproduction commands.
 
-Experiments 44–47 establish the request-aware unified contract, metering transport and sample accounting. Experiments 48–53 add full-horizon AC verification, request-signature and strictly chronological calibration, 520 matched mechanism offers, and complete electrical checks for their controls. Compatibility links used by historical readers are retained. Result statuses and independent-condition counts must be read with their declared denominators.
+Current experimental entrypoints are indexed in `experiments/revision_20261209/README.md`. Library code belongs to `code/src/aicdr/revision`; only orchestration and output serialization belong to `experiments`. The `paper` build reads results and cannot choose evaluation dates, discard uncommitted offers, or tune a model. Plots read full denominators and tables are regenerated only from complete panels.
+
+Safe cleanup removes Python bytecode, test caches, obsolete process-ID files, and redundant unbound intermediate builds. Original measurements, frozen inputs, task plans, electrical arrays, cost duals, submitted historical evidence and all trial outcomes are preserved. The cleanup report records exact deletions and byte totals. The complete project has a decimal 4 GB hard check in the delivery verifier.
