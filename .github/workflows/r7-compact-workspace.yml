@@ -1,0 +1,59 @@
+name: R7 compact workspace
+on:
+  push:
+    branches: ['revision/tsg-r7-20261211']
+    paths: ['.github/workflows/r7-compact-workspace.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build compact source and inventory
+        run: |
+          mkdir -p /tmp/r7-core /tmp/r7-wheels
+          python - <<'PY'
+          from pathlib import Path
+          import tarfile,json,hashlib
+          root=Path('ai_dc_dr_verification_tsg_complete')
+          files=[p for p in root.rglob('*') if p.is_file() and not p.is_symlink()]
+          sizes=sorted([(p.stat().st_size,str(p)) for p in files],reverse=True)
+          print('LARGEST FILES',json.dumps(sizes[:80],indent=2),flush=True)
+          groups={}
+          for size,path in sizes:
+              key='/'.join(Path(path).parts[1:3]);groups[key]=groups.get(key,0)+size
+          Path('/tmp/r7-core/inventory.json').write_text(json.dumps({'files':sizes,'groups':groups},indent=2))
+          with tarfile.open('/tmp/r7-core/current-core.tar.gz','w:gz',compresslevel=6) as tf:
+              for p in files:
+                  rel=p.relative_to(root)
+                  if rel.parts[0] not in ('data','artifacts'):
+                      tf.add(p,arcname=str(p),recursive=False)
+              for p in root.rglob('*'):
+                  if p.is_symlink():tf.add(p,arcname=str(p),recursive=False)
+          print('CORE BYTES',Path('/tmp/r7-core/current-core.tar.gz').stat().st_size)
+          PY
+      - name: Offline numerical wheels
+        run: python -m pip download --only-binary=:all: --dest /tmp/r7-wheels cvxpy highspy pypower pyarrow
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7-current-core
+          path: /tmp/r7-core
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7-python313-wheels
+          path: /tmp/r7-wheels
+          retention-days: 7
+          compression-level: 0
