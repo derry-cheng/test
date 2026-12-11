@@ -44,7 +44,8 @@ jobs:
           print('CORE BYTES',Path('/tmp/r7-core/current-core.tar.gz').stat().st_size)
           PY
       - name: Offline numerical wheels
-        run: python -m pip download --only-binary=:all: --dest /tmp/r7-wheels cvxpy highspy pypower pyarrow
+        run: |
+          python -m pip download --only-binary=:all: --dest /tmp/r7-wheels cvxpy highspy pypower pyarrow
       - uses: actions/upload-artifact@v4
         with:
           name: r7-current-core
