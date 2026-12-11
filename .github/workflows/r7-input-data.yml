@@ -1,0 +1,26 @@
+name: R7 unchanged input data
+on:
+  push:
+    branches: ['revision/tsg-r7-20261211']
+    paths: ['.github/workflows/r7-input-data.yml']
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Bundle original inputs
+        run: |
+          mkdir -p /tmp/r7-inputs
+          tar -czf /tmp/r7-inputs/data.tar.gz ai_dc_dr_verification_tsg_complete/data ai_dc_dr_verification_tsg_complete/artifacts
+          sha256sum /tmp/r7-inputs/data.tar.gz > /tmp/r7-inputs/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7-original-input-data
+          path: /tmp/r7-inputs
+          compression-level: 0
+          retention-days: 7
