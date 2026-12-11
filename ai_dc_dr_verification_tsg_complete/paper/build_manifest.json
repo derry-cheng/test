@@ -1,11 +1,28 @@
 {
-  "built_utc": "2026-12-09T07:14:56.156270+00:00",
+  "revision": "R6 editorial and visual revision; no new numerical experiments",
+  "built_utc": "2026-12-11T03:25:45.477343+00:00",
   "pdf": {
     "path": "paper/main.pdf",
-    "sha256": "8878f5af7985a8496bea58164b278e1f4310487bd0d4f1f77882bce16e92e087",
+    "sha256": "b84ea81afeb0e7b36034a13c41a99f10ff36b88d5c2cf2c9e4dd2606df3440f8",
     "pages": 10
   },
   "inputs": [
+    {
+      "path": "code/publication/audit_manuscript.py",
+      "sha256": "d68737f1e0ac270336c20f71759e7e2eb302913b0f63c96751098719632edf09"
+    },
+    {
+      "path": "code/publication/create_diagrams.py",
+      "sha256": "5e6693b610b31ac36cb65c87586e99e2e6194ef5f7098dbae0139987835dd549"
+    },
+    {
+      "path": "code/publication/render_results.py",
+      "sha256": "83de9446977afd5d9dd3e219735bd6831b59306a1c10ae5855083efa08c3dce5"
+    },
+    {
+      "path": "code/publication/update_tables.py",
+      "sha256": "8a9b372435282d261cac4045a8807d53b2f9c14b545bb105806167b3531b5589"
+    },
     {
       "path": "paper/IEEEtran.bst",
       "sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f"
@@ -19,52 +36,44 @@
       "sha256": "99efbc1c510553c518e9839a7254d33134def68a68b7171d0ce88ee2181d853a"
     },
     {
-      "path": "paper/bind_r5_results.py",
-      "sha256": "1427030dc5bf29c7def4b280a0bf39db6bbc0117fee8a54debcd6fb4d9676a9c"
-    },
-    {
-      "path": "paper/bind_revision_results.py",
-      "sha256": "9945917fb9e720f79e199d865dbde13cd66a1e49734a3235147739675c23b0ec"
-    },
-    {
       "path": "paper/build.sh",
-      "sha256": "66640001ee55d456d4001d97578d84be45cd5b543a1e8d8533748e3b63058a84"
+      "sha256": "13b28b3d795ca24ae5192f4573158b57753e2a6e9670747d468efcb0e8cfff07"
     },
     {
       "path": "paper/figures/fig0_framework.pdf",
-      "sha256": "7972a8fb5aab3316af17fd18250202cae3742bf6eacbc70e1fc4c4f0ba83e841"
+      "sha256": "05a72110cce41861202f516c6f8ca7eb15605c4af8a6d83ba4bbe8497d7da251"
+    },
+    {
+      "path": "paper/figures/fig0_framework.pptx",
+      "sha256": "5b76ed6c7f262edf16c45665fd4fe7eeea9c33455b6244e5218e3d91eb01eb34"
     },
     {
       "path": "paper/figures/fig_forecast_overlap.pdf",
-      "sha256": "711baf9e9123f92e3455df462bd3798cec4a866ceebbbf9a2685a884acc9a032"
+      "sha256": "afa56bae5678f0248348a80ccd0ce8b07c8f2c4e8d479fe33a931b46b7038e01"
     },
     {
       "path": "paper/figures/fig_meter_resolution.pdf",
-      "sha256": "bc18cb0342c309333bab447db4ad00cdbd6dc94def8b0a09f669d708959506fa"
+      "sha256": "94425eff8596db36bcd49ce9aae938f011663a4a697acb30f44ff4e716afa43a"
     },
     {
       "path": "paper/figures/fig_method_detail.pdf",
-      "sha256": "6c1bf1193bd6ac043859bcaac8f060b4049849fa5c8c3c850e9153a327091a69"
+      "sha256": "769ccee12a0dff4021d3f936d1146063ed79df0d05bd7031da126f34fb21ad31"
+    },
+    {
+      "path": "paper/figures/fig_method_detail.pptx",
+      "sha256": "2dda52f42addaaa7a3b36ca37d8b42d3378d6ed72eb871a224e764bb29c1ce8a"
     },
     {
       "path": "paper/figures/fig_quote_frontier.pdf",
-      "sha256": "a58f302c6a8ec78eb97747fd5cb3f145927646a096ca6bd2b50f8bf171ba4571"
-    },
-    {
-      "path": "paper/generate_r5_assets.py",
-      "sha256": "407e28414b07b24365f96c746b59d70846138ef8439621f16aad2763f73427c0"
-    },
-    {
-      "path": "paper/generate_revision_assets.py",
-      "sha256": "40b156810dd99f4d97db78569b5e5d64849547dbaeec2a650ce19ad5e998e6bf"
+      "sha256": "479eafa143a723cdc0684a4e7fc30eef63d25ed0732251c3ed9afdcebf7ab13c"
     },
     {
       "path": "paper/main.tex",
-      "sha256": "52299c674c57d78f05482929e27115f168c9707b581a3754c0761dccc81eb589"
+      "sha256": "6fb817f802beaea00fc6e2c30302e15883ee4818e327cf61cf9e1b8e10473400"
     },
     {
       "path": "paper/record_build.py",
-      "sha256": "197d54b62af40d9df64412d8c26615a6c582d91691b7148d35882bb79c17988f"
+      "sha256": "c98c2c92785c6b50f8816c4d26fd164ebdf97324c3a35d3697c6dd951ae8f69e"
     },
     {
       "path": "paper/references.bib",
@@ -76,43 +85,43 @@
     },
     {
       "path": "paper/results_manifest.json",
-      "sha256": "1f17e8c642d962ec226c243438ab4ecc34b40cfe92f08debec05da8a02ed2197"
+      "sha256": "12f76e5c6dc2036aaa76a56dea74aa9c9cfa6175527b563676b5ce10cefc0593"
     },
     {
       "path": "paper/sections/experiments.tex",
-      "sha256": "ef0e1dc2e82216f58e5fd028b2bda41dfec177c3d183c7408729ec66f066e2b9"
+      "sha256": "d77ecfcc1d7e25ec4d30e67e3f22158e01b15490d7a994731753bc106a38cc3c"
     },
     {
       "path": "paper/sections/methodology.tex",
-      "sha256": "76033923bc107c935db357a15471adc2a73b9616c625c305d5c0202701429762"
+      "sha256": "5d02a0a44a77187f3b282f362aaf25a6a85c83417c7079f1c70fd2834eb9e8b2"
     },
     {
       "path": "paper/sections/system_model.tex",
-      "sha256": "0197f740eb4b99d1f5490d45a9c4c2f7a0116d20b678f32f4b49e280a2a499dc"
+      "sha256": "a5cfcde5901807ef749887c707a3cddec88a4dcb5af8907e94e6f0a2ee4860de"
     },
     {
       "path": "paper/tables/data.tex",
-      "sha256": "1068eb91cbc8f83d370ac79f9a31144ca29828061dfe336eaeb1724c2960e8b3"
+      "sha256": "832cea6e0cd89e4166e16cf67f6ec52483ed9ac2473eff5cb9571f2d3101a6d5"
     },
     {
       "path": "paper/tables/execution.tex",
-      "sha256": "f271a6de09012539513d276d0f59f8f301ee974c7dda8569285474ed8eb58704"
+      "sha256": "6494e29503b4bba4b4bd2dea87f98719a2d02a4159ced8ed598322a91fb82211"
     },
     {
       "path": "paper/tables/independent_meter.tex",
-      "sha256": "29252f306a82289dd74259ee819aaa8be66db901cb4f2c16c7563e7d97f362a9"
+      "sha256": "3f04c2d25b03d7ddc9fe13a05b7a5eeb9d44f33083cbb73be331d941b4ed6c44"
     },
     {
       "path": "paper/tables/market_summary_text.tex",
-      "sha256": "57f1b4e1980af2430e076452259ff13fbabe3924eadbaa1bf31a4cff2dcfe29c"
+      "sha256": "5fb471299c7e1cbb8d81c6141d27efc5f740343874339261fcc285f21aa04034"
     },
     {
       "path": "paper/tables/network.tex",
-      "sha256": "6e9f4fff72657b2ac4964416824220e9b295f816cb23b4917191217db8a8f138"
+      "sha256": "449f806678cd0ce54d5922b28aaa45fd51609b4f1e4d44d5efaf9bc90b115ab4"
     },
     {
       "path": "paper/tables/verification.tex",
-      "sha256": "9dce9f549f15f0417750cafc7abfad2062a8205b6417c61bd7b4297f32b4ee76"
+      "sha256": "798fb3de5b45b062a125e1a0be38bdc78e124f37b41b0954f25b6750acbb22c5"
     }
   ],
   "toolchain": {
@@ -124,39 +133,43 @@
   },
   "fonts": {
     "all_embedded": true,
-    "font_count": 31,
+    "font_count": 35,
     "type_warnings": "",
     "font_names": [
       "EAIPFS+NimbusRomNo9L-Regu",
       "QVCFWU+NimbusRomNo9L-MediItal",
-      "NCONZN+NimbusRomNo9L-Medi",
-      "VDOXSC+NimbusRomNo9L-ReguItal",
-      "HBOMKJ+CMMI10",
-      "ZVZJVR+CMSY10",
+      "RAVEOF+NimbusRomNo9L-Medi",
+      "RKBQPR+NimbusRomNo9L-ReguItal",
+      "BSSQZS+CMMI10",
+      "TEGXHR+CMSY10",
       "KALGNN+CMR10",
-      "XIHWLE+CMMI7",
-      "QZBWBE+CMR7",
+      "LOKKVY+CMMI7",
+      "HMFFSQ+CMR7",
       "GHSGZM+CMEX10",
       "WIVEEO+CMMI5",
+      "FOHEPW+CMBX10",
       "GDMDFX+CMSY7",
       "SVXITH+CMR5",
-      "FOHEPW+CMBX10",
       "MBADKU+MSBM10",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
-      "NZAZAI+CMSS10",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
+      "NZAZAI+CMSS10",
       "OOCFMX+CMBX7",
       "YOPMQU+CMSY5",
-      "VTMYWT+CMMI8",
+      "PYBLVP+CMMI9",
       "WIRDCL+CMR6",
+      "VTMYWT+CMMI8",
       "EAIPFS+NimbusRomNo9L-Regu",
-      "VDOXSC+NimbusRomNo9L-ReguItal",
+      "RKBQPR+NimbusRomNo9L-ReguItal",
+      "RAVEOF+NimbusRomNo9L-Medi",
       "EAIPFS+NimbusRomNo9L-Regu",
+      "RAVEOF+NimbusRomNo9L-Medi",
       "ZGRWKB+CMR8",
       "PDJFLL+CMSY8",
       "EAIPFS+NimbusRomNo9L-Regu",
+      "RAVEOF+NimbusRomNo9L-Medi",
       "PQWBFZ+CMSY6"
     ],
     "external_font_dependencies": [
@@ -187,7 +200,7 @@
       }
     ]
   },
-  "abstract_words": 199,
+  "abstract_words": 195,
   "unique_citations": 34,
-  "visual_review": "See reports/revision_r5/visual_review.md for the separate rendered-page inspection."
+  "visual_review": "See reports/revision_r6/visual_review.md for the separate rendered-page inspection."
 }

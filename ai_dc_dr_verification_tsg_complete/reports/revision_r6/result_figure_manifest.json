@@ -1,0 +1,42 @@
+{
+  "revision": "R6 editorial visualization",
+  "new_experiments": false,
+  "sources": [
+    {
+      "path": "results/revision_r4/statistics/bootstrap_indices.npz",
+      "sha256": "08dce1740113a45004166b716a44fff11520c722fa56374f513dd43eb67cd1a8"
+    },
+    {
+      "path": "results/revision_r4/forecast/predictions.npz",
+      "sha256": "0e579a2cb64404e294cda61334f897dd0e22f7cbebc4babfb774901191aab1d7"
+    },
+    {
+      "path": "results/revision_r4/posterior_action/predictions.npz",
+      "sha256": "795e3f9831b67316d96e458279e20cae72b70634109d39cb20a4a1b86c6ab0b2"
+    },
+    {
+      "path": "results/revision_r5/functional_forecast/predictions.npz",
+      "sha256": "7d3e24bdbb3669a71341d5b68c62025bc1feb8e9bb510a260b68586b600fc75a"
+    },
+    {
+      "path": "results/revision_r4/credit_frontier/scored_contracts.csv",
+      "sha256": "3867f084033d510c2d12705a589fc49fbb5dd99af51a9ba38a895ba29f48779b"
+    },
+    {
+      "path": "results/revision_r5/meter_conditioned_credit/summary.csv",
+      "sha256": "d3b2f4326b16b780045d963d505af3e4bb7e58aa466a00d353771bd22d64cecc"
+    }
+  ],
+  "palette": {
+    "credit": "#2E5F91",
+    "MCC": "#118377",
+    "grid_value": "#A57016",
+    "comparison": "#68798B"
+  },
+  "font": "Times-compatible Nimbus Roman, consistent with body",
+  "figures": {
+    "fig_forecast_overlap.pdf": "afa56bae5678f0248348a80ccd0ce8b07c8f2c4e8d479fe33a931b46b7038e01",
+    "fig_quote_frontier.pdf": "479eafa143a723cdc0684a4e7fc30eef63d25ed0732251c3ed9afdcebf7ab13c",
+    "fig_meter_resolution.pdf": "94425eff8596db36bcd49ce9aae938f011663a4a697acb30f44ff4e716afa43a"
+  }
+}

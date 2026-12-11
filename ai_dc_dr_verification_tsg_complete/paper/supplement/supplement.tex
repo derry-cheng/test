@@ -8,35 +8,35 @@
 \newcommand{\pos}[1]{[#1]_+}
 \title{Reproducibility Supplement\\Verifiable Demand-Response Contracts for Spatially Coupled Data Centers}
 \author{Anonymous manuscript for peer review}
-\date{Revision R5, December 9, 2026}
+\date{}
 \begin{document}
 \maketitle
-\noindent This supplement gives the assumptions, derivations, evaluation populations, and executable evidence associated with the revised ten-page manuscript. Main-paper equation and section references are identified by their descriptive names to avoid a second, conflicting numbering system. The source release records every evaluated condition and distinguishes fresh optimizations from retained results; a separate inventory specifies binary-evidence availability.
+\noindent This supplement presents proofs, complete evaluation protocols, additional controls, and the numerical evidence for the measurement-conditioned contract (MCC). Main-paper results are self-contained; the derivations below provide further detail. Computation provenance and inherited evidence availability are recorded separately in the project inventory.
 
 \section{Shared-task physical uncertainty and the quote certificate}
 \subsection{Observation boundary and exact support functions}
 For one declared duration scenario, let $w\in\mathbb R_+^J$ collect task powers or task-age power coordinates. The shared box is
 \begin{equation}
- \mathcal W=\{w:\ |w-\bar w|\le\rho\},\qquad 0\le\rho\le\bar w.
+ \mathcal U_{\rm box}=\{w:\ |w-\bar w|\le\rho\},\qquad 0\le\rho\le\bar w.
  \label{eq:box}
 \end{equation}
-The reference and response use the same latent vector. Nonnegative incidence matrices $A^0$ and $A^z$ map this vector to participating site--time cells. Their entries are determined by accepted task identities, complete execution, and the service boundary. Let $D=A^0-A^z$ and let $u_i\in[-d_i,d_i]$ represent a separately bounded residual difference from unmodeled components or differential measurement error. The uncertainty set for $(w,u)$ is the product of (\ref{eq:box}) and the residual intervals. At a fixed schedule, the physical difference is $Dw+u$.
+The reference and response use the same latent vector. Nonnegative incidence matrices $A^0$ and $A^z$ map this vector to participating site--time cells. Their entries are determined by accepted task identities, complete execution, and the service boundary. Let $D=A^0-A^z$ and let $\varepsilon_i\in[-\delta_i,\delta_i]$ represent a separately bounded residual difference from unmodeled components or differential measurement error. The uncertainty set for $(w,\varepsilon)$ is the product of (\ref{eq:box}) and the residual intervals. At a fixed schedule, the physical difference is $Dw+\varepsilon$.
 
 Minimizing a linear form over this product gives
 \begin{equation}
- \inf_{w,u}(D_iw+u_i)=D_i\bar w-|D_i|\rho-d_i=L_i.
+ \inf_{w,\varepsilon}(D_iw+\varepsilon_i)=D_i\bar w-|D_i|\rho-\delta_i=L_i.
  \label{eq:cell}
 \end{equation}
-The infimum is attained by choosing $w_j=\bar w_j-\rho_j\operatorname{sign}(D_{ij})$ and $u_i=-d_i$. Since the positive-part function is monotone and continuous, $\inf\pos{D_iw+u_i}=\pos{L_i}$. This establishes maximality of the cellwise safe credit for the declared product set. Different cells can attain their minima at different vectors; cellwise safety does not require one vector to minimize all cells simultaneously.
+The infimum is attained by choosing $w_j=\bar w_j-\rho_j\operatorname{sign}(D_{ij})$ and $\varepsilon_i=-\delta_i$. Since the positive-part function is monotone and continuous, $\inf\pos{D_iw+\varepsilon_i}=\pos{L_i}$. This establishes maximality of the cellwise safe credit for the declared product set. Different cells can attain their minima at different vectors; cellwise safety does not require one vector to minimize all cells simultaneously.
 
 A signed energy obligation sums the coefficients before minimization:
 \begin{equation}
- Q^{\rm low}=\Delta t\left[(\mathbf1^TD)\bar w-|\mathbf1^TD|\rho-\mathbf1^Td\right].
+ Q^{\rm low}=\Delta t\left[(\mathbf1^TD)\bar w-|\mathbf1^TD|\rho-\mathbf1^T\delta\right].
  \label{eq:signed}
 \end{equation}
 In contrast, summing individual lower differences can lose cancellation across cells. Both (\ref{eq:cell}) and (\ref{eq:signed}) are computed from the same complete accepted population. Energy outside the event is retained in the electrical evaluation even though it is outside the participating event sum.
 
-Independent reference/event boxes give $L_i^{\rm ind}=D_i\bar w-(A_i^0+A_i^z)\rho-d_i$. Nonnegative incidence implies $|A_i^0-A_i^z|\le A_i^0+A_i^z$, hence $\pos{L_i}\ge\pos{L_i^{\rm ind}}$ on the same schedule. Strict improvement in payable credit additionally requires that this lower-bound difference survive the positive part and the invoice cap. The dominance concerns this physical certificate, not every prediction error, runtime, or realized economic metric.
+Independent reference/event boxes give $L_i^{\rm ind}=D_i\bar w-(A_i^0+A_i^z)\rho-\delta_i$. Nonnegative incidence implies $|A_i^0-A_i^z|\le A_i^0+A_i^z$, hence $\pos{L_i}\ge\pos{L_i^{\rm ind}}$ on the same schedule. Strict improvement in payable credit additionally requires that this lower-bound difference survive the positive part and the invoice cap. The dominance concerns this physical certificate, not every prediction error, runtime, or realized economic metric.
 
 Task-age coordinates preserve time-varying measured power. For a job lasting $R_j$ slots, coordinate $(j,k)$ is placed at age $k$ in either trajectory. This representation permits exact cancellation of unchanged task-age power without flattening the whole job. Moving a job to hardware with a different power response requires destination-specific factors, coordinates, or residual bounds. The manuscript's GPU replay assumes the declared transfer-invariant task power; it does not infer this assumption from a facility experiment.
 
@@ -55,16 +55,16 @@ For a supplied conservative complete-cycle margin $G^{\rm low}$ before payment, 
  Q^{\rm cert}=\pos{\min\{Q^{\rm low},\Delta t\sum_iv_i,G^{\rm low}/r\}}.
  \label{eq:quote}
 \end{equation}
-Necessity follows from each physical, payment, and economic obligation. Sufficiency follows from the allocation in (\ref{eq:paylp}). With multiple declared duration scenarios, each scenario-specific quantity is evaluated and their minimum is retained. This is exact for the stated cellwise product and the supplied cost certificate. It is not a global optimality result for the nonconvex AC system or a guarantee that all unmodeled facility outcomes lie in (\ref{eq:box}).
+In (\ref{eq:quote}), necessity follows from each physical, payment, and economic obligation. Sufficiency follows from the allocation in (\ref{eq:paylp}). With multiple declared duration scenarios, each scenario-specific quantity is evaluated and their minimum is retained. This is exact for the stated cellwise product and the supplied cost certificate. It is not a global optimality result for the nonconvex AC system or a guarantee that all unmodeled facility outcomes lie in (\ref{eq:box}).
 
-Profit is assessed on all observed commitments after payment entitlement is determined. A negative realized margin remains an economic outcome; it does not retroactively remove a commitment or cancel a physically qualified payment. Unresolved commitments retain their quote as a paid-loss ceiling. Their economic values are left unresolved, rather than imputed as zero.
+Profit is assessed on all observed commitments after payment entitlement is determined. A negative realized margin remains an economic outcome; it does not retroactively remove a commitment or cancel a physically qualified payment. Unresolved commitments retain their quote as a paid-loss ceiling. Their economic values remain unresolved.
 
 \section{Exact integer embedding and cost bounds}
 \subsection{One-hot destination--start blocks}
 The task schedule chooses exactly one block $b$ for each task $j$. Write its response occupancy as $H_{ijb}\in\{0,1\}$ and the reference occupancy as $a_{ij}\in\{0,1\}$. Since $\sum_bz_{jb}=1$ and $z_{jb}$ is binary, the cell lower difference can be written as
 \begin{equation}
  L_i(z)=\sum_ja_{ij}(\bar w_j-\rho_j)
- -\sum_{j,b}H_{ijb}\{\bar w_j+(1-2a_{ij})\rho_j\}z_{jb}-d_i.
+ -\sum_{j,b}H_{ijb}\{\bar w_j+(1-2a_{ij})\rho_j\}z_{jb}-\delta_i.
  \label{eq:onehot}
 \end{equation}
 For $a_{ij}=0$, a selected occupied block contributes $-(\bar w_j+\rho_j)$; for $a_{ij}=1$, it subtracts $\bar w_j-\rho_j$ from the reference term. Thus (\ref{eq:onehot}) exactly reproduces the shared support function on every integer assignment. A bounded positive-part disjunction embeds $q_i^{\rm safe}=\pos{L_i(z)}$. Invoice and payment caps have finite bounds inherited from task power.
@@ -74,7 +74,7 @@ For signed delivery, let $c_j^0$ be the number of participating reference slots 
  \Delta t\sum_b\left[(c_j^0-c_{jb})\bar w_j-|c_j^0-c_{jb}|\rho_j\right]z_{jb}.
  \label{eq:signedblocks}
 \end{equation}
-The absolute coefficient is precomputed for each block. Equations (\ref{eq:onehot})--(\ref{eq:signedblocks}) therefore add exact sparse linear and bounded disjunctive constraints, rather than a schedule-repair rule. The continuous relaxation remains a relaxation; integrality is required for the one-hot identities.
+The absolute coefficient is precomputed for each block. Equations (\ref{eq:onehot})--(\ref{eq:signedblocks}) therefore embed the certificate through exact sparse linear and bounded disjunctive constraints. The continuous relaxation remains a relaxation; integrality is required for the one-hot identities.
 
 \subsection{Conserved-energy lower bound}
 Consider native aggregate load $l_t\ge0$, additional accepted task energy $E$, slot length $\Delta t$, and generator costs $a_ig_{it}^2+b_ig_{it}+c_i$ with $a_i>0$. Remove network, ramp, generator-bound, and task-placement restrictions while retaining $x_t\ge0$ and $\Delta t\sum_tx_t=E$. Define
@@ -82,27 +82,27 @@ Consider native aggregate load $l_t\ge0$, additional accepted task energy $E$, s
  \Phi(D)=\min_{\sum_ig_i=D}\sum_i(a_ig_i^2+b_ig_i+c_i).
  \label{eq:aggregate}
 \end{equation}
-Let $A=(\sum_i1/a_i)^{-1}$ and $B=A\sum_ib_i/a_i$. Then $\Phi'(D)=2AD+B$. The relaxed generation is $g_i=(2AD+B-b_i)/(2a_i)$. With nonnegative real-power losses and $\Phi$ nondecreasing over the physical load domain, every feasible AC trajectory costs at least
+Solving (\ref{eq:aggregate}), let $A=(\sum_i1/a_i)^{-1}$ and $B=A\sum_ib_i/a_i$. Then $\Phi'(D)=2AD+B$. The relaxed generation is $g_i=(2AD+B-b_i)/(2a_i)$. With nonnegative real-power losses and $\Phi$ nondecreasing over the physical load domain, every feasible AC trajectory costs at least
 \begin{equation}
  \min_{x\ge0,\ \Delta t\sum_tx_t=E}\Delta t\sum_t\Phi(l_t+x_t).
  \label{eq:water}
 \end{equation}
-The KKT conditions yield $l_t+x_t=\max(l_t,\theta)$, where $\theta$ satisfies $\sum_t\pos{\theta-l_t}=E/\Delta t$. A monotone scalar root solve evaluates (\ref{eq:water}); a declared floating-point reserve is subtracted. The implementation checks passive branch resistance, nonnegative conductance, strictly convex costs, and the monotonicity condition. This is a lower bound, so relaxed negative generator outputs do not invalidate it.
+The Karush--Kuhn--Tucker conditions yield $l_t+x_t=\max(l_t,\theta)$, where $\theta$ satisfies $\sum_t\pos{\theta-l_t}=E/\Delta t$. A monotone scalar root solve evaluates (\ref{eq:water}); a declared floating-point reserve is subtracted. The implementation checks passive branch resistance, nonnegative conductance, strictly convex costs, and the monotonicity condition. This is a lower bound, so relaxed negative generator outputs do not invalidate it.
 
 The event-policy quantity for scenario $\omega$ is the maximum over declared topologies of event cost minus its frozen reference lower bound. If $F_\omega$ is the topology-independent energy floor, then $F_\omega-\min_\kappa\underline C^0_{\omega\kappa}$ is a valid scenario lower bound for that maximum. This bound strengthens the constant in visited-assignment policy cuts. It does not alter any feasible event trajectory, and equal-budget controls isolate it from longer search time.
 
 \subsection{Saved-dual verification}
-For the conic form $Ax+s=b$, $s\in\mathcal K$, and finite primal box $\underline x\le x\le\bar x$, a stored dual-cone vector $z$ gives residual $r=c+A^Tz$. Weak duality yields
+For the conic form $Ax+s=b$, $s\in\mathcal K$, and finite primal box $\underline x\le x\le\bar x$, a stored dual-cone vector $\zeta$ gives residual $r=c+A^T\zeta$. Weak duality yields
 \begin{equation}
- c^Tx+c_0\ge-b^Tz+c_0+\sum_i\min(r_i\underline x_i,r_i\bar x_i).
+ c^Tx+c_0\ge-b^T\zeta+c_0+\sum_i\min(r_i\underline x_i,r_i\bar x_i).
  \label{eq:duallb}
 \end{equation}
-The verifier checks cone membership, recomputes the residual correction in extended precision, and applies the recorded roundoff reserve. No optimization is invoked by this check. The complete panel stores 64,638 such vectors across 14 topology/rating domains. Their reference-cost lower bounds are compared with separately feasible chronological event trajectories. Common initial and final states and every intervening ramp remain in the trajectory verifier.
+Using (\ref{eq:duallb}), the verifier checks cone membership, recomputes the residual correction in extended precision, and applies the recorded roundoff reserve. No optimization is invoked by this check. The complete panel stores 64,638 such vectors across 14 topology/rating domains. Their reference-cost lower bounds are compared with separately feasible chronological event trajectories. Common initial and final states and every intervening ramp remain in the trajectory verifier.
 
 \section{Date-block statistical certificate}
-Index dates by $h$, opportunities within a date by $r\in\{1,\ldots,m\}$, and predeclared policies by $k$. The information filtration $\mathcal F_{h-1}$ contains everything available before date $h$ outcomes. Admission $A_{hrk}$ is measurable with respect to this filtration. Let $0\le Y_{hrk}\le1$ be paid excess divided by that policy's physical quote ceiling. The bounded increment is
+Index dates by $h$, opportunities within a date by $r\in\{1,\ldots,M\}$, and predeclared policies by $k$. The information filtration $\mathcal F_{h-1}$ contains everything available before date $h$ outcomes. Admission $A_{hrk}$ is measurable with respect to this filtration. Let $0\le Y_{hrk}\le1$ be paid excess divided by that policy's physical quote ceiling. The bounded increment is
 \begin{equation}
- X_{hk}=m^{-1}\sum_r A_{hrk}Y_{hrk}\in[0,1],\qquad
+ X_{hk}=M^{-1}\sum_r A_{hrk}Y_{hrk}\in[0,1],\qquad
  \mu_{hk}=\mathbb E[X_{hk}\mid\mathcal F_{h-1}].
  \label{eq:block}
 \end{equation}
@@ -113,22 +113,22 @@ Dependence among same-date opportunities is unrestricted. For a fixed $\lambda<0
  \le\exp\{(e^\lambda-1)\mu_{hk}\}.
  \label{eq:mgf}
 \end{equation}
-Thus $\exp\{\lambda\sum_{h\le n}X_{hk}+(1-e^\lambda)\sum_{h\le n}\mu_{hk}\}$ is a nonnegative supermartingale. A time-uniform crossing bound and a finite union over a fixed grid $\Lambda$ imply
+Equation~(\ref{eq:mgf}) implies that $\exp\{\lambda\sum_{h\le n}X_{hk}+(1-e^\lambda)\sum_{h\le n}\mu_{hk}\}$ is a nonnegative supermartingale. A time-uniform crossing bound and a finite union over a fixed grid $\Lambda$ imply
 \begin{equation}
  \sum_{h\le n}\mu_{hk}\le
- U_\alpha\!\left(\sum_{h\le n}X_{hk}\right),\quad
- U_\alpha(s)=\min_{\lambda\in\Lambda}
+ \mathcal B_\alpha\!\left(\sum_{h\le n}X_{hk}\right),\quad
+ \mathcal B_\alpha(s)=\min_{\lambda\in\Lambda}
  \frac{\log(|\Lambda|/\alpha)-\lambda s}{1-e^\lambda}
  \label{eq:anytime}
 \end{equation}
-simultaneously over all prefixes, with error probability at most $\alpha$. Dividing $mU_\alpha$ by the actual admitted count and multiplying by the physical ceiling gives the admitted-mixture mean bound in the main paper. The target is the mixture of predictable conditional distributions along that admission sequence. It is not a specified future-date risk claim.
+simultaneously over all prefixes, with error probability at most $\alpha$. Dividing $M\mathcal B_\alpha$ by the actual admitted count and multiplying by the physical ceiling gives the admitted-mixture mean bound in the main paper. The target is the mixture of predictable conditional distributions along that admission sequence. It is not a specified future-date risk claim.
 
-For each fixed hinge $\eta\in\mathcal H\subset[0,1)$, apply (\ref{eq:block})--(\ref{eq:anytime}) to $\pos{Y-\eta}/(1-\eta)$. The variational CVaR formula then bounds the upper tail by $\eta$ plus the resulting average hinge bound divided by $1-\gamma$. Allocating $\alpha=\delta/[K(1+|\mathcal H|)]$ covers all policies, hinges, and prefixes. Unknown admitted losses are conservatively set to one. Because $\lambda<0$, increasing the observed sum only increases $U_\alpha$, preserving the upper-bound direction.
+For each fixed hinge $\eta\in\mathcal H\subset[0,1)$, apply (\ref{eq:block})--(\ref{eq:anytime}) to $\pos{Y-\eta}/(1-\eta)$. The variational CVaR formula then bounds the upper tail by $\eta$ plus the resulting average hinge bound divided by $1-\gamma$. Allocating $\alpha=\delta/[K(1+|\mathcal H|)]$ covers all policies, hinges, and prefixes. Unknown admitted losses are conservatively set to one. Because $\lambda<0$, increasing the observed sum only increases $\mathcal B_\alpha$, preserving the upper-bound direction.
 
-The R4 family has $K=1,344$ policies and $m=2$ network regimes on each of 65 dates. Simultaneous error probability is 0.05 and tail confidence is 0.9. At the primary locational spatial condition, 10 of 35 commitments remain unresolved. Its worst-completion empirical mean is $10(0.01)/35=0.002857$ MWh, and both time-uniform mean and tail upper bounds equal the 0.01 MWh physical ceiling. The reconstructed observed payments have zero excess under the declared shared-task boundary. These physical and statistical statements retain their separate populations and assumptions.
+The procurement family has $K=1,344$ policies and $M=2$ network regimes on each of 65 dates. Simultaneous error probability is 0.05 and tail confidence is 0.9. At the primary locational spatial condition, 10 of 35 commitments remain unresolved. Its worst-completion empirical mean is $10(0.01)/35=0.002857$ MWh, and both time-uniform mean and tail upper bounds equal the 0.01 MWh physical ceiling. The reconstructed observed payments have zero excess under the declared shared-task boundary. These physical and statistical statements retain their separate populations and assumptions.
 
 \section{Reproduction populations and empirical checks}
-\subsection{Frozen and freshly executed computations}
+\subsection{Evaluation populations and computation provenance}
 The primary contract dates are 56--120, with two network regimes, two data-placement domains, two service boundaries, seven methods, six quotes, four power radii, and two uncertainty representations. This yields 174,720 scored method--condition exposures, not 174,720 independent dates. The 1,344 policies each retain exactly 130 date/regime opportunities. A frozen finite-pool selection is evaluated before actual labels are read. The retained original optimizations are reused only with identical task witnesses and loads. Separately, 33 previously unavailable DC-control conditions are freshly optimized and scored, completing the 520-condition comparator.
 
 The integrated task-credit formulation is freshly solved in 27 matched scale configurations: three target sizes, three source dates, and three master variants. Six additional solves form three 120-second energy-floor/control pairs. The 64-task day-88 schedule has a verified feasible trajectory but does not pass the separate accuracy admission criterion. These statuses are recorded independently. The first parallel attempt reached the 4 GiB container memory limit; the remaining large configurations were resumed serially. No completed configuration was removed. Numerical libraries use one thread, with at most four numerical workers in the initial attempt and one worker for the largest solves.
@@ -150,7 +150,7 @@ The root reproduction entrypoint distinguishes quick tests, algebraic verificati
 \subsection{Exact support and saved-dual verification}
 Closed energy records and power meters share the same task-age vector used by reference and response execution. At a frozen schedule $z$, define
 \begin{equation}
- U_m(z)=\{w:\ \underline w\le w\le\bar w,\ |H_zw-m|\le\epsilon\}.
+ \mathcal U_m(z)=\{w:\ \underline w\le w\le\bar w,\ |\mathbf H_z^{\rm met}w-m|\le\epsilon\}.
  \label{eq:meterconditioned}
 \end{equation}
 Task-energy rows integrate over the entire job, including its final fractional interval. Site rows apply the measurement period to $A^zw$. A task-group row isolates the migrated device group. Physical containment of the box and error bands is an explicit assumption. Post-execution measurements condition settlement only; the commitment continues to use information available at its gate.
@@ -163,7 +163,7 @@ Write all finite measurement inequalities as $Gw\le h$. For an objective row $c$
 \end{equation}
 Indeed, $c^Tw=r^Tw-\lambda^TGw\ge r^Tw-\lambda^Th$, and the box minimizes each residual term separately. Equation~(\ref{eq:meterdual}) therefore tolerates imperfect stationarity. The implementation makes multipliers nonnegative, evaluates the correction in extended precision, and subtracts a scale-dependent floating-point reserve. The primal measurement residual is independently checked. Every support solve saves its objective, measurement matrix, finite box, multipliers, and primal/dual values; replay of the lower bound does not invoke an optimizer.
 
-For a nonempty compact $U_m$, minimizing each signed cell difference and taking its positive part gives the maximal uniformly safe cell credit. Minimizing the event sum directly gives the exact signed-delivery limit. The two minima serve distinct product constraints: signed energy permits cancellation between event cells, whereas pointwise payment remains bounded at every credited cell. Intersecting the set with an additional truthful measurement cannot reduce either lower support. An inconsistent measurement intersection receives no certified release; its underlying procurement record remains in the commitment population.
+For a nonempty compact $\mathcal U_m$, minimizing each signed cell difference and taking its positive part gives the maximal uniformly safe cell credit. Minimizing the event sum directly gives the exact signed-delivery limit. The two minima serve distinct product constraints: signed energy permits cancellation between event cells, whereas pointwise payment remains bounded at every credited cell. Intersecting the set with an additional truthful measurement cannot reduce either lower support. An inconsistent measurement intersection receives no certified release; its underlying procurement record remains in the commitment population.
 
 \subsection{Identification and the value of task-group metering}
 With exact rows $Hw=m$, all pairs of feasible task powers differ by a vector in $\ker H$. Therefore $Dw$ is identifiable whenever $\ker H\subseteq\ker D$. Conversely, suppose a feasible $w_*$ is strictly inside the task-power box and this inclusion fails. There is a vector $v$ with $Hv=0$ and $Dv\ne0$. For sufficiently small $t>0$, both $w_*+tv$ and $w_*-tv$ stay in the box and match every measurement, but give different responses. This proves necessity under the stated interior condition. Active box faces can identify extra combinations, so the condition remains sufficient without that interior assumption.
@@ -191,7 +191,7 @@ For measured task-age power $w_j$ and its last-complete-hour reconstruction $\wi
 \end{equation}
 The date score is the maximum of (\ref{eq:profilescore}) over that date's eligible jobs. Earlier completed dates calibrate the rank $\lceil(n+1)(1-\alpha)\rceil$; when it exceeds $n$, the radius is infinite. No finite substitute is inserted. Formal split-rank coverage requires exchangeable date scores. The chronological trace audit reports observed coverage and width without assuming that temporal stationarity has been established.
 
-The first 65\% of source dates define the calibration side. Jobs whose end labels are unavailable at the first evaluation midnight remain pending rather than leaking into calibration. Node measurements give 58 calibration dates and 32 evaluation dates; device GPU measurements give ten and seven. The domains overlap in job identities and are not independent replications.
+The first 65\% of source dates define the calibration side. Jobs whose end labels are unavailable at the first evaluation midnight remain pending and are excluded from calibration. Node measurements give 58 calibration dates and 32 evaluation dates; device GPU measurements give ten and seven. The domains overlap in job identities and are not independent replications.
 \input{envelope_table}
 
 Table~\ref{tab:envelopes} separates the nominal level, finite-sample radius, and observed coverage. A fixed 5\% reconstruction radius covers zero complete evaluation-date blocks in either domain. This motivates using actual closed measurement rows to condition credit. The broad split-rank envelopes remain valid audit outputs with their assumptions; they do not establish a 5\% facility error guarantee.
@@ -203,7 +203,7 @@ Two convex recalibrations preserve the chronological candidate laws and mean/tai
 Table~\ref{tab:functional} retains the original MSE controls and both additional candidates. Primary-day pooled MSE remains the chosen reference. The four extension dates were examined previously and retain a retrospective label. The meter-conditioned energy fraction in the main paper is never substituted for the forecast score in this comparison.
 
 \section{Source-equation QoS--CVaR control}
-The closest capacity model by Han et al. (IEEE Transactions on Smart Grid, DOI 10.1109/TSG.2025.3623107) uses the queueing loss in its equation (14), followed by an empirical CVaR epigraph in equations (19)--(21). Using $X$ online servers, service rate $\mu$, request rate $\lambda+\varepsilon$, and maximum delay $T_D$, that loss is
+The related capacity model by Han et al. (IEEE Transactions on Smart Grid, DOI 10.1109/TSG.2025.3623107) uses a quality-of-service (QoS) queueing loss in its equation (14), followed by an empirical CVaR epigraph in equations (19)--(21). Using $X$ online servers, service rate $\mu$, request rate $\lambda+\varepsilon$, and maximum delay $T_D$, that loss is
 \begin{equation}
  H=\mu+(1-\mu T_D)\{X\mu-\lambda-\varepsilon\}.
  \label{eq:nativeqos}
@@ -230,13 +230,13 @@ Let $g$ satisfy its finite generator box. Stack all intact/outage preventive row
  Gg-\sigma\mathbf1\le h+Kp,\qquad \underline g\le g\le\bar g.
  \label{eq:phaseone}
 \end{equation}
-A nonnegative dual $\lambda$ with $\mathbf1^T\lambda\le1$ gives
+The dual of (\ref{eq:phaseone}) uses nonnegative $\lambda$ with $\mathbf1^T\lambda\le1$ gives
 \begin{equation}
  d(p)=-\lambda^T(h+Kp)+\sum_i\min\{(G^T\lambda)_i\underline g_i,
                                             (G^T\lambda)_i\bar g_i\}.
  \label{eq:phaseonedual}
 \end{equation}
-Every feasible preventive trajectory has phase-I optimum zero, so $d(p)\le0$ is a globally valid cut. The implementation corrects multiplier sign and norm and subtracts a roundoff reserve. A numerical residual without a positive certified dual cannot exclude a schedule. Exact separation preserves the preventive domain while removing explicit generation variables from the integer master.
+Every feasible preventive trajectory has phase-I optimum zero, so (\ref{eq:phaseonedual}) gives the cut $d(p)\le0$ is a globally valid cut. The implementation corrects multiplier sign and norm and subtracts a roundoff reserve. A numerical residual without a positive certified dual cannot exclude a schedule. Exact separation preserves the preventive domain while removing explicit generation variables from the integer master.
 
 \subsection{Credit hulls and chordal voltage bounds}
 For a bounded cell load $x\in[\ell,u]$, the capped credit loss is $f(x)=\min\{c,[a-x]_+\}$. Its graph breakpoints are the endpoints and any of $a-c,a$ inside the interval. The lower and upper polygonal hulls of these points give all supporting lines of the one-dimensional convex hull. Adding these lines preserves the original binary disjunction and strengthens its continuous relaxation. One-hot task constraints provide per-job minimum and maximum cell contributions. Resource capacity tightens the maximum through the exact fractional-knapsack LP; density ordering solves that bound and never chooses an execution schedule.

@@ -1,16 +1,17 @@
 \begin{table}[!t]
-\centering\caption{Evaluation populations and declared boundaries.}\label{tab:data}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{.29\columnwidth}p{.64\columnwidth}@{}}\toprule
+\centering\caption{Evaluation populations and declared physical boundaries.}\label{tab:data}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.37\columnwidth}p{.58\columnwidth}@{}}\toprule
 Domain & Population or setting\\\midrule
-Workload inventory & 75,326 declarations; 72,827 complete labels\\
-Main evaluation & 65 dates; 130 paired offers per domain\\
-Service domains & Transfer/prepositioned; aggregate/locational\\
-Quote sensitivity & 0.01, 0.05, 0.10, 0.25, 0.50, 1.00 MWh\\
-Task-power envelope & 0, 5, 10, 25\%; declared sensitivity\\
-Task scales & Targets 8/32/64; actual counts reported\\
-Electrical boundary & Nine buses; intact plus six connected outages\\
-Temporal obligation & 15-minute slots; common initial/final states\\
-Measurement census & 278 complete node jobs, including 28 GPU jobs\\
-Measured electrical replay & All 28 GPU jobs; three power profiles\\
-\bottomrule\end{tabular}\end{table}
+Workload records & 75,326 declarations; 72,827 labels\\
+Primary comparison & 65 dates; 130 offers per domain\\
+Contract domains & Transfer/prepositioned; aggregate/local\\
+Quotes (benchmark MWh) & 0.01, 0.05, 0.10, 0.25, 0.50, 1.00\\
+Task-power radii & 0, 5, 10, 25\% (declared)\\
+Task scales & Targets 8/32/64; actual counts retained\\
+Electrical system & 9 buses; intact and 6 connected outages\\
+Time resolution & 15 min; shared initial/terminal states\\
+Complete-job measurements & 278 node jobs, including 28 GPU jobs\\
+Measured-power replay & 28 GPU jobs; 3 power representations\\
+\bottomrule\end{tabular}
+\end{table}

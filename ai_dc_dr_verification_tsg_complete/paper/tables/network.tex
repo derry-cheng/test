@@ -1,20 +1,22 @@
 \begin{table}[!t]
-\centering\caption{Same-seed, same-budget task programs. Nominal optimization budget: 60 s. $L/U$: objective bounds (USD); gap: $(U-L)/|U|$ (\%); total: end-to-end seconds. The 64-task case is outside accuracy admission.}\label{tab:ac}
-\footnotesize\setlength{\tabcolsep}{2.3pt}
+\centering\caption{Equal-budget comparison from identical initial schedules. $L/U$: value bounds (USD); gap: $(U-L)/|U|$ (\%); time: end-to-end seconds. Nominal search budget is 60 s. Bold marks the separated formulation.}\label{tab:ac}
+\small\setlength{\tabcolsep}{2.65pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
-Tasks / formulation & $L$ & $U$ & Gap & Total\\\midrule
+Tasks / formulation & $L$ & $U$ & Gap & Time\\\midrule
 8 / Explicit & 9.239 & 10.191 & 9.3 & 69.9\\
-8 / Separated & 9.239 & 9.982 & 7.4 & 70.6\\
-8 / + Credit hull & 9.239 & 10.053 & 8.1 & 73.4\\
-8 / + Chordal AC & 9.239 & 10.057 & 8.1 & 75.1\\
+\textbf{8 / Separated} & \textbf{9.239} & \textbf{9.982} & \textbf{7.4} & \textbf{70.6}\\
+8 / + credit hull & 9.239 & 10.053 & 8.1 & 73.4\\
+8 / + chordal AC & 9.239 & 10.057 & 8.1 & 75.1\\
 \addlinespace[2pt]
 32 / Explicit & 0.744 & 3.835 & 80.6 & 92.4\\
-32 / Separated & 0.744 & 3.804 & 80.4 & 91.6\\
-32 / + Credit hull & 0.744 & 3.808 & 80.5 & 93.9\\
-32 / + Chordal AC & 0.744 & 3.808 & 80.5 & 94.5\\
+\textbf{32 / Separated} & \textbf{0.744} & \textbf{3.804} & \textbf{80.4} & \textbf{91.6}\\
+32 / + credit hull & 0.744 & 3.808 & 80.5 & 93.9\\
+32 / + chordal AC & 0.744 & 3.808 & 80.5 & 94.5\\
 \addlinespace[2pt]
 64 / Explicit & 1.741 & 5.203 & 66.5 & 111.6\\
-64 / Separated & 1.741 & 5.201 & 66.5 & 111.5\\
-64 / + Credit hull & 1.741 & 5.202 & 66.5 & 104.8\\
-64 / + Chordal AC & 1.741 & 5.202 & 66.5 & 105.5\\
-\bottomrule\end{tabular}\end{table}
+\textbf{64 / Separated} & \textbf{1.741} & \textbf{5.201} & \textbf{66.5} & \textbf{111.5}\\
+64 / + credit hull & 1.741 & 5.202 & 66.5 & 104.8\\
+64 / + chordal AC & 1.741 & 5.202 & 66.5 & 105.5\\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{\columnwidth}\small The 64-task input is retained for computational assessment and is outside the separate accuracy-admission domain.\end{minipage}
+\end{table}

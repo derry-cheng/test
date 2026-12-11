@@ -1,6 +1,6 @@
 \section{System Model and Contract Requirements}\label{sec:model}
-\subsection{Accepted work and information timing}
-Data centers $d\in\mathcal D$ connect to specified network buses. The horizon $\mathcal W$ contains event intervals $\mathcal E$ and the complete recovery of accepted work; each interval lasts $\Delta t$ hours. At commitment time $t_c$, task $j\in\mathcal J$ has release $r_j$, deadline $d_j$, source site $s_j$, requested GPUs $a_j$, and eligible destinations $\mathcal D_j$. These declarations and the no-event scheduling rule $\pi$ are fixed before the response decision. Ongoing work retains its accepted start and site. Scheduler limits and closing obligations define the reservation \cite{slurm2026sacct,slurm2026config}
+\subsection{Accepted tasks and reference operation}
+Data centers $d\in\mathcal D$ connect to specified network buses. The horizon $\mathcal W$ contains event intervals $\mathcal E$ and the complete recovery of accepted work; each interval lasts $\Delta t$ hours. At commitment time $t_c$, task $j\in\mathcal J$ has release $r_j$, deadline $d_j$, source site $s_j$, requested GPUs $a_j$, and eligible destinations $\mathcal D_j$. These declarations and the no-event scheduling rule $\pi$ are fixed before the response decision. Tasks already running retain their accepted start and site. A task is nonpreemptive: once started, it runs to completion at one site. Scheduler limits and closing obligations define the reservation \cite{slurm2026sacct,slurm2026config}
 \begin{equation}
  R_j^{\rm res}=\left\lceil\frac{L_j+\tau_j^{\rm close}}{3600\Delta t}\right\rceil,
  \qquad d_j=r_j+R_j^{\rm res}+q_j,
@@ -8,7 +8,7 @@ Data centers $d\in\mathcal D$ connect to specified network buses. The horizon $\
 \end{equation}
 where $L_j$ and $\tau_j^{\rm close}$ are seconds and $q_j$ is an authorized queue allowance in slots. A separately supplied deadline takes precedence over the construction in (\ref{eq:reservation}). The same reservation is used for no-event and response operation.
 
-The information set $\mathcal I_{t_c}$ contains authorized task requests, completed-history labels, available measurements, network conditions, and announced prices. A committed estimator produces $\widehat b$. For scenario $\omega\in\Omega$, the no-event rule produces $b^{0,\omega}$ and decision $z$ produces event demand $p^\omega(z)$ from the same accepted population. Actual task outcomes enter scoring after the decision is frozen. Future completed-task labels and realized settlement quantities are excluded from policy selection.
+The commitment information $\mathcal I_{t_c}$ contains task declarations, available completed labels, measurements, network conditions, and prices. The estimator supplies $\widehat b$. Under scenario $\omega\in\Omega$, rule $\pi$ gives reference $b^{0,\omega}$ and schedule $z$ gives response demand $p^\omega(z)$ for the same tasks. The reference describes their counterfactual execution without an event. Realized outcomes enter scoring after the decision is fixed.
 
 Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A device bound $\bar p_{\rm GPU}$ gives
 \begin{equation}
@@ -19,39 +19,50 @@ Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A device
  \end{aligned}
  \label{eq:energyboundary}
 \end{equation}
-The scalar $\bar w_j$ in (\ref{eq:energyboundary}) is an energy-preserving summary. A measured task-age profile $w_{jk}$ instead retains interval power, with $\Delta t\sum_k w_{jk}=E_j$. A partially occupied final interval is integrated over its actual occupation. Every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$. Requested resources remain distinct from post-completion device counts. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The trace evaluation uses the GPU boundary and the device specification in \cite{nvidia2018v100}; complete-job metering evaluates GPU and node boundaries separately.
+Equation~(\ref{eq:energyboundary}) gives an energy-preserving average. A task-age profile $w_{jk}$ retains interval power and partial-slot energy, with $\Delta t\sum_k w_{jk}=E_j$. Every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$; requested resources remain protected throughout the reservation. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The trace evaluation uses the GPU boundary and the device specification in \cite{nvidia2018v100}; complete-job metering evaluates GPU and node boundaries separately.
 
-\subsection{Delivery, credit, and contract populations}
-For participating sites $\mathcal D_{\rm part}$, the signed response is
+The reference model samples paired task duration and power from completed jobs with similar submission attributes, using extremely randomized trees \cite{geurts2006extratrees}. For active tasks, sampling conditions on survival beyond elapsed service and on observed power. Each draw obeys runtime and equipment limits. The scheduling map $\mathcal Q_\pi$ releases resources at sampled completion times and reconstructs a complete no-event queue before trajectory averaging.
+
+Candidate trajectories $v^{(\ell)}$ comprise unconditional and conditional-law means, event-energy strata, and a zero endpoint. The calibrated reference is
+\begin{equation}
+ \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},
+ \qquad\lambda_\ell\ge0,\quad\mathbf1^\top\lambda=1.
+ \label{eq:reference}
+\end{equation}
+Calibration minimizes mean-square error (MSE) subject to empirical mean and tail excess-credit budgets. For fixed calibration outcomes and event meters, the excess-credit loss is convex in $\lambda$, so positive-part and top-$k$ epigraphs give a convex quadratic program (QP). Completed-cohort label availability determines the update window. The calibrated reference in (\ref{eq:reference}) remains unchanged through planning and scoring. Absolute-error and direct-overlap controls use the same candidate set and risk budgets. Fractional programming \cite{dinkelbach1967fractional} solves the overlap objective used in the evaluation.
+
+
+\subsection{Service delivery and payment exposure}
+For participating sites $\mathcal D_{\rm part}$, the signed response counts both relief and increases during the event:
 \begin{equation}
  Q^\omega(z)=\Delta t\sum_{d\in\mathcal D_{\rm part},\,t\in\mathcal E}
        (b^{0,\omega}_{dt}-p^\omega_{dt}(z)).
  \label{eq:delivery}
 \end{equation}
-The delivery in (\ref{eq:delivery}) must satisfy $Q^\omega(z)\ge Q^{\rm con}>0$ for all declared scenarios. An aggregate product includes every site; a locational product uses a participating set declared before optimization. Destination demand and recovery remain in the network objective over $\mathcal W$ for both products. A power-capacity product would additionally specify an interval-wise MW obligation.
+The delivery in (\ref{eq:delivery}) must satisfy $Q^\omega(z)\ge Q^{\rm con}>0$ for all declared scenarios. An aggregate product includes every site; a locational product uses a participating set declared before optimization. Destination demand and recovery remain in the network objective over $\mathcal W$ for both products. The contracted product is event energy; an interval-wise power product additionally imposes a MW obligation in each event slot.
 
-Let $\widetilde p$ be the closed event meter and $p$ the true event demand. Submitted and physical-reference credits are $\widehat q=[\widehat b-\widetilde p]_+$ and $q^0=[b^0-p]_+$. On event day $h$,
+Let $\widetilde p$ be the final event-meter reading after measurement collection is closed, and let $p$ be the true event demand. Throughout, $[x]_+=\max(x,0)$ and a cell is one participating site--time pair $i=(d,t)$. Submitted and physical-reference credits are $\widehat q=[\widehat b-\widetilde p]_+$ and $q^0=[b^0-p]_+$. On event day $h$,
 \begin{equation}
  F_h=\Delta t\sum_{\mathcal E_h}[\widehat q-q^0]_+,
  \qquad U_h=\Delta t\sum_{\mathcal E_h}[q^0-\widehat q]_+.
  \label{eq:creditloss}
 \end{equation}
-Here $F_h$ is excess credit and $U_h$ is omitted credit. Common-meter forecast comparisons set $p=\widetilde p$ explicitly. With $O_h=\sum\min(\widehat q,q^0)$, the energy-overlap score is
+Here $F_h$ is excess credit and $U_h$ is omitted credit. Common-meter forecast comparisons set $p=\widetilde p$ explicitly. With all sums taken over the participating event cells and $O_h=\sum\min(\widehat q,q^0)$, the energy-overlap score is
 \begin{equation}
  F_{1,h}=\frac{2O_h}{\sum\widehat q+\sum q^0}.
  \label{eq:f1}
 \end{equation}
-A pooled score sums the numerators and denominators. Both-zero events are counted separately; a one-sided zero has zero overlap. For $n$ losses, $\operatorname{Tail}_k(F)=k^{-1}\sum_{i=1}^k F_{(i)}$, where the order is descending and $k=\lceil(1-\gamma)n\rceil$. This is the empirical CVaR epigraph at effective confidence $1-k/n$ \cite{rockafellar2000cvar}.
+A pooled score sums the numerators and denominators. Both-zero events are counted separately; a one-sided zero has zero overlap. For $n$ losses, $\operatorname{Tail}_k(F)=k^{-1}\sum_{i=1}^k F_{(i)}$, where the order is descending and $k=\lceil(1-\gamma)n\rceil$. This is the empirical CVaR at effective confidence $1-k/n$ \cite{rockafellar2000cvar}.
 
-A pre-outcome commitment indicator $A_h$ records procurement. A settlement indicator $S_h\le A_h$ additionally requires realized workload completion, certified physical delivery, sufficient safe payable energy, and the electrical checks. Payment qualification is independent of the sign of realized operating profit. The financial ledger retains all pre-outcome commitments, with unresolved outcomes reported separately from observed ones. Forecast days, planning scenarios, and committed offers retain distinct denominators. Unknown outcomes remain in the committed population with a conservative loss ceiling.
+A pre-outcome commitment indicator $A_h$ records procurement. A settlement indicator $S_h\le A_h$ additionally requires realized workload completion, certified physical delivery, sufficient safe payable energy, and the electrical checks. Payment qualification is independent of realized profit. The ledger retains every commitment, including unresolved outcomes assigned a conservative loss ceiling. Forecast dates, planning scenarios, and committed offers retain distinct denominators.
 
-\subsection{Chronological dispatch and electrical boundary}
+\subsection{Network operation and recovery requirements}
 Let $l_t=l_t^{\rm native}+\mathbf M p_t$, with site-to-bus map $\mathbf M$. Generator map $\mathbf C$, power-transfer distribution factors $\mathbf H$, and native line ratings $\bar f$ define the direct-current (DC) approximation \cite{stott2009dc}. Horizon-wide preventive dispatch minimizes
 \begin{equation}
  V_{\mathcal W}(l)=\min_g\;\Delta t\sum_{t\in\mathcal W}\sum_i C_i(g_{it}),
  \label{eq:dispatch}
 \end{equation}
-subject to the balance, generator, and connected-outage rows in (\ref{eq:security}):
+Dispatch (\ref{eq:dispatch}) satisfies balance, generator, and connected-outage constraints:
 \begin{equation}
  \begin{aligned}
  \mathbf1^\top g_t&=\mathbf1^\top l_t,\quad \underline g\le g_t\le\bar g,\\
@@ -67,4 +78,12 @@ In (\ref{eq:security}), $L_{\ell\kappa}$ is a line-outage distribution factor \c
 \end{equation}
 The boundary rows in (\ref{eq:ramps}) give reference and event trajectories the same endpoint obligation.
 
-AC operation uses the nodal equations, native voltage and reactive limits, and apparent-power limits at both branch ends \cite{zimmerman2011matpower}. A fixed topology is retained for each reference--event comparison over the entire horizon. If $C^0_{\omega\kappa}$ and $C_{\omega\kappa}(z)$ denote complete-cycle generation costs, the operating margin subtracts waiting/transfer cost $C^{\rm res}(z)$ and energy payment $r^{\rm en}Q^{\rm con}$ from their difference. Demand movement therefore earns value only after destination demand, recovery, and execution cost have been included.
+The AC model uses the nodal equations, native voltage and reactive limits, and apparent-power limits at both branch ends \cite{zimmerman2011matpower}. A fixed topology is retained for each reference--event comparison over the entire horizon. If $C^0_{\omega\kappa}$ and $C_{\omega\kappa}(z)$ denote complete-cycle generation costs, the operating margin subtracts waiting/transfer cost $C^{\rm res}(z)$ and energy payment $r^{\rm en}Q^{\rm con}$ from their difference. Demand movement therefore earns value only after destination demand, recovery, and execution cost have been included.
+
+For quadratic generator costs, the chronological DC model has the standard convex QP form
+\begin{equation}
+ \min_g\ \tfrac12g^\top\mathbf Ag+c^\top g+c_0,
+ \quad\mathbf Eg=e+\mathbf Fp,\quad\mathbf Gg\le h+\mathbf Kp,
+ \label{eq:canonical}
+\end{equation}
+where $\mathbf A\succ0$ and the constraint matrices include the initial, internal, and terminal ramp rows. Equation~(\ref{eq:canonical}) supplies the load-dependent cost model used in the contract optimization.

@@ -40,11 +40,14 @@ def main() -> None:
         if not path.suffix:
             path = path.with_suffix(".pdf")
         inputs.add(path)
-    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py", "generate_revision_assets.py", "generate_r5_assets.py", "bind_revision_results.py", "bind_r5_results.py", "results_manifest.json"):
+    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py", "results_manifest.json"):
         inputs.add(PAPER / name)
+    inputs.update((ROOT / "code/publication").glob("*.py"))
+    inputs.update((PAPER / "figures").glob("fig0_framework.pptx"))
+    inputs.update((PAPER / "figures").glob("fig_method_detail.pptx"))
     pdf = PAPER / "main.pdf"
     reader = PdfReader(str(pdf))
-    if len(reader.pages) > 10:
+    if len(reader.pages) != 10:
         raise RuntimeError(f"The manuscript has {len(reader.pages)} pages")
     abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", content, re.S).group(1)
     words = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", abstract))
@@ -65,6 +68,7 @@ def main() -> None:
         external_fonts.append({"name": name, "resolved_path": str(resolved),
             "sha256": hashlib.sha256(resolved.read_bytes()).hexdigest()})
     manifest = {
+        "revision": "R6 editorial and visual revision; no new numerical experiments",
         "built_utc": datetime.now(timezone.utc).isoformat(),
         "pdf": {**record(pdf), "pages": len(reader.pages)},
         "inputs": [record(p) for p in sorted(inputs)],
@@ -80,7 +84,7 @@ def main() -> None:
                   "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/revision_r5/visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/revision_r6/visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

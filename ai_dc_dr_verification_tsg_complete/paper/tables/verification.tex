@@ -1,14 +1,17 @@
 \begin{table}[!t]
-\centering\caption{Chronological forecast objectives on all 65 primary dates. Mean and tail excess are kWh/day; budgets constrain the fits.}\label{tab:verification}
-\footnotesize\setlength{\tabcolsep}{3pt}
+\centering\caption{Chronological forecasts on all 65 dates. Mean and tail excess are kWh/day. Bold marks the retained pooled-MSE reference.}\label{tab:verification}
+\small\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Reference / objective & nRMSE & $F_1$ & Mean & Tail\\\midrule
-Pooled / MSE & 0.1005 & 0.6241 & 0.1527 & 0.8312\\
-Coherent / MSE & 0.1010 & 0.6221 & 0.1501 & 0.8219\\
+\textbf{Pooled / MSE} & \textbf{0.1005} & \textbf{0.6241} & \textbf{0.1527} & \textbf{0.8312}\\
+Joint / MSE & 0.1010 & 0.6221 & 0.1501 & 0.8219\\
 Pooled / absolute & 0.1046 & 0.6038 & 0.1961 & 1.2547\\
-Coherent / absolute & 0.1052 & 0.6027 & 0.1951 & 1.2550\\
+Joint / absolute & 0.1052 & 0.6027 & 0.1951 & 1.2550\\
 Pooled / overlap & 0.1017 & 0.6149 & 0.1976 & 1.2533\\
-Coherent / overlap & 0.1048 & 0.6043 & 0.1958 & 1.2533\\
+Joint / overlap & 0.1048 & 0.6043 & 0.1958 & 1.2533\\
 Posterior / overlap & 0.1183 & 0.5300 & 0.1594 & 1.0708\\
-\midrule Calibration budget & -- & -- & 0.1227 & 0.3842\\
-\bottomrule\end{tabular}\end{table}
+Nonnegative cone & 0.1014 & 0.6222 & 0.1586 & 0.8703\\
+Temporal cone & 0.1047 & 0.6070 & 0.1671 & 0.9291\\
+\midrule Fit budget & -- & -- & 0.1227 & 0.3842\\
+\bottomrule\end{tabular}
+\end{table}

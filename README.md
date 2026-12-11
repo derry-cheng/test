@@ -1,17 +1,15 @@
-# Task-coupled, measurement-conditioned demand-response contracts
+# Measurement-conditioned contracts for data-center demand response
 
-## Current manuscript: R5 — published December 11, 2026
+## Current manuscript: R6 editorial revision — December 11, 2026
 
-- [Active ten-page manuscript](ai_dc_dr_verification_tsg_complete/paper/main.pdf)
+- [Ten-page main manuscript](ai_dc_dr_verification_tsg_complete/paper/main.pdf)
 - [Mathematical and reproducibility supplement](ai_dc_dr_verification_tsg_complete/paper/supplement/supplement.pdf)
-- [Chinese C1–C5 / M1–M5 revision report](ai_dc_dr_verification_tsg_complete/reports/revision_r5/revision_response_zh.md)
-- [Scientific acceptance states](ai_dc_dr_verification_tsg_complete/reports/revision_r5/acceptance.json)
-- [Project guide and reproduction commands](ai_dc_dr_verification_tsg_complete/README.md)
-- [Verified publication scope](ai_dc_dr_verification_tsg_complete/reports/publication_r5_20261211/publication_scope.md)
-- [Publication verification summary](ai_dc_dr_verification_tsg_complete/reports/publication_r5_20261211/publication_summary.json)
+- [Editable framework figure](ai_dc_dr_verification_tsg_complete/paper/figures/fig0_framework.pptx)
+- [Editable metering figure](ai_dc_dr_verification_tsg_complete/paper/figures/fig_method_detail.pptx)
+- [Chinese editorial response](ai_dc_dr_verification_tsg_complete/reports/revision_r6/revision_response_zh.md)
+- [Editorial checks and inherited scientific states](ai_dc_dr_verification_tsg_complete/reports/revision_r6/acceptance.json)
+- [Project organization and build commands](ai_dc_dr_verification_tsg_complete/README.md)
 
-R5 adds meter-conditioned task-age support certificates, an observability condition, source-equation QoS-CVaR controls and exact integer-formulation strengthening. Code, experiment drivers, frozen results, reports and manuscript sources remain separated into their documented directories.
+R6 revises academic writing, notation, narrative structure and visual communication while retaining the R5 research results. The main manuscript has ten pages, a 195-word abstract, 34 references, five figures and five tables. Two native editable PowerPoint diagrams and three numerical figures are regenerated from documented source material. The main body remains IEEEtran 10pt.
 
-The publication reproduces the complete 29,571-file R5 delivery at approximately 1.61 GB, with SHA-256 verification of every delivered file. Historical duplicates are reorganized without rerunning scientific experiments or replacing evidence with different bytes. Previous versions remain in Git history.
-
-The archived R5 regression is 278 passed with three warnings; this publication freshly checks file integrity, source syntax and staged Git blobs. The 60 inherited R4 binary dependencies previously absent from the R5 delivery remain explicitly inventoried. Uniform metric superiority, raw forecast F1 above 0.9, prospective risk compliance, synchronized facility-level envelope coverage and tight large-instance gaps remain open scientific acceptance items. This release is not marked submission-ready.
+No new research experiment or full regression is claimed. The archived R5 regression remains 278 passed with three warnings. Scientific acceptance states and the 60 inherited missing binary dependencies remain explicitly recorded. The current editorial checks and byte-integrity record are separate from scientific submission readiness. Previous versions remain in Git history.

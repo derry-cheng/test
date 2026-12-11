@@ -1,0 +1,65 @@
+{
+  "revision": "R6",
+  "scope": "editorial, visualization and publication validation only",
+  "main": {
+    "pages": 10,
+    "labels": 48,
+    "all_labels_referenced": true,
+    "all_references_resolved": true,
+    "duplicate_labels": [],
+    "figures": 5,
+    "tables": 5,
+    "citations": 34,
+    "figure_and_table_captions": 10,
+    "abstract_words": 195,
+    "body_font_pt": 10,
+    "sha256": "b84ea81afeb0e7b36034a13c41a99f10ff36b88d5c2cf2c9e4dd2606df3440f8"
+  },
+  "supplement": {
+    "pages": 10,
+    "labels": 25,
+    "all_labels_referenced": true,
+    "all_references_resolved": true,
+    "duplicate_labels": [],
+    "figures": 0,
+    "tables": 4,
+    "citations": 0,
+    "figure_and_table_captions": 4,
+    "sha256": "8c142c12b821e5cdb9feef2fefc2bfc6d407156edfb56da901ab3d8f26f3f8da"
+  },
+  "diagrams": [
+    {
+      "path": "paper/figures/fig0_framework.pptx",
+      "sha256": "5b76ed6c7f262edf16c45665fd4fe7eeea9c33455b6244e5218e3d91eb01eb34",
+      "native_editable_shapes": true,
+      "explicit_shadow_shapes": false
+    },
+    {
+      "path": "paper/figures/fig_method_detail.pptx",
+      "sha256": "2dda52f42addaaa7a3b36ca37d8b42d3378d6ed72eb871a224e764bb29c1ce8a",
+      "native_editable_shapes": true,
+      "explicit_shadow_shapes": false
+    }
+  ],
+  "syntax_checked_sources": [
+    "code/publication/audit_manuscript.py",
+    "code/publication/create_diagrams.py",
+    "code/publication/render_results.py",
+    "code/publication/update_tables.py"
+  ],
+  "new_numerical_experiments": 0,
+  "fresh_full_regression": false,
+  "source_manifests": [
+    {
+      "path": "paper/results_manifest.json",
+      "sha256": "12f76e5c6dc2036aaa76a56dea74aa9c9cfa6175527b563676b5ce10cefc0593"
+    },
+    {
+      "path": "reports/revision_r6/result_figure_manifest.json",
+      "sha256": "8ce786652c8918bd013f4383b53a49aeff6c636309fc180c48b5158c3f60993f"
+    }
+  ],
+  "manual_review": "reports/revision_r6/visual_review.md",
+  "scientific_status_source": "reports/revision_r5/acceptance.json",
+  "scientific_submission_ready": false
+}

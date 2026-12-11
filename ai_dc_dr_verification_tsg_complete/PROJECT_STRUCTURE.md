@@ -1,7 +1,21 @@
-# R5 project structure
+# Project structure
 
-`code/src/aicdr` contains scientific methods, `code/scripts` contains verification and path utilities, and `tests`/`code/tests` contain regression checks. `experiments/revision_r5` contains the current experiment drivers and declared protocols. `results/revision_r5` contains new measured profiles grouped by boundary/node, meter certificates grouped by cohort, native controls, and the complete equal-budget panel. Frozen earlier data and results retain their versioned paths. `results/legacy` centralizes historical output; startup restores relative aliases expected by immutable older drivers without duplicating data.
+The active publication is the R6 editorial revision of the R5 research results. The existing scientific methods, experiment drivers, frozen data, and historical evidence keep their versioned locations.
 
-`paper` is the sole active main-manuscript build; `paper/supplement` holds the mathematical/empirical supplement. The two method diagrams remain editable PPTX. `paper/revisions/r4` stores the previous manuscript sources and diagrams for comparison. `reports/revision_r5` contains the Chinese response, acceptance status, source/output manifests, logs, and inherited-evidence availability. Public inputs and attribution remain under `data`.
+| Directory | Responsibility |
+|---|---|
+| `code/src/aicdr/` | Scientific methods; unchanged in this editorial revision |
+| `code/scripts/` | Verification and compatibility utilities |
+| `code/publication/` | Current table binding, editable diagrams, result plots, and manuscript audits |
+| `experiments/revision_r5/` | Retained research protocols and experiment drivers |
+| `results/revision_r5/`, `results/revision_r4/` | Frozen numerical evidence and source results |
+| `data/` | Original inputs and data provenance |
+| `tests/`, `code/tests/` | Scientific regression checks |
+| `paper/` | One active ten-page main manuscript and its five figures/five tables |
+| `paper/supplement/` | Proofs, complete protocols, and additional controls |
+| `reports/revision_r6/` | Editorial response, source-integrity audit, visual review, and submission checklist |
+| `reports/revision_r5/` | Original research acceptance states and inherited-dependency inventory |
 
-Use `bash run_revision.sh check` for current validation. Regenerate experiments on a copy, then run `paper`. The legacy R4 script is retained under `code/scripts/run_r4.sh`, but the inherited-dependency inventory must be checked before claiming a full R4 replay.
+`bash run_revision.sh editorial` compiles the current manuscript from reviewed assets. `bash run_revision.sh paper` also rebuilds graphics from frozen records. Numerical modes (`meter`, `native`, `prediction`, `scale`) retain their R5 protocols and should be run on a copy to preserve evidence.
+
+Compilation directories, Python caches, and temporary slide exports are disposable. They are excluded from the publication delta. Historical results, including all comparison methods and unresolved outcomes, remain available; older publication generators are not the active build path. The inherited 60-file availability gap is recorded in the R5 inventory and is unaffected by this writing-only revision.
