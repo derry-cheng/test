@@ -1,0 +1,32 @@
+name: R7 pinned research snapshot
+on:
+  push:
+    branches: ['revision/tsg-r7-20261211']
+    paths: ['.github/workflows/r7-research-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Export immutable tracked research input
+        run: |
+          mkdir -p "$RUNNER_TEMP/r7-snapshot"
+          git rev-parse HEAD > "$RUNNER_TEMP/r7-snapshot/source_commit.txt"
+          git archive --format=tar HEAD ai_dc_dr_verification_tsg_complete | gzip -1 > "$RUNNER_TEMP/r7-snapshot/research-source.tar.gz"
+          du -sh ai_dc_dr_verification_tsg_complete
+          sha256sum "$RUNNER_TEMP/r7-snapshot/research-source.tar.gz" > "$RUNNER_TEMP/r7-snapshot/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r7-pinned-research-source
+          path: ${{ runner.temp }}/r7-snapshot
+          retention-days: 7
+          compression-level: 0
