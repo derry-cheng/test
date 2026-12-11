@@ -37,7 +37,7 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
         'reference AC cost lower bounds and feasible event policy costs')
 
     def __init__(self,network,references,*,topologies=(-1,),power_factor=.95,
-                 ramp_fraction_per_slot=.12,dt=.25):
+                 ramp_fraction_per_slot=.12,dt=.25,energy_cost_floor=False,voltage_relaxation="soc"):
         reference=np.asarray(references,float)
         if reference.ndim!=3 or reference.shape[1:]!=(network.n_sites,network.n_slots):
             raise ValueError('Frozen scenario-by-site-by-time references required')
@@ -52,7 +52,8 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
         self.rates=rates;self.power_factor=float(power_factor)
         if not 0<self.power_factor<=1:raise ValueError('Power factor in (0,1] required')
         self.reactive_ratio=float(np.tan(np.arccos(self.power_factor)))
-        self.cases={};self.relaxations={};self.policies={};self.boundaries={}
+        self.cases={};self.relaxations={};self.fallback_relaxations={};self.policies={};self.boundaries={}
+        self.voltage_relaxation=voltage_relaxation
         self.steady_cache={};self.path_cache={};self.increment_cache={}
         self.ac_calls=0;self.soc_calls=0;self.exact_path_reuses=0
         self.ac_seconds=0.;self.soc_seconds=0.
@@ -61,7 +62,8 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
             case['branch'][:,RATE_A]=network.system.branch[:,RATE_A]
             if topology>=0:case['branch'][topology,BR_STATUS]=0
             self.cases[topology]=case
-            self.relaxations[topology]=ACRelaxation(case,1,dt_hours=dt)
+            self.relaxations[topology]=ACRelaxation(case,1,dt_hours=dt,voltage_relaxation=voltage_relaxation if topology==-1 else "soc")
+            if topology==-1 and voltage_relaxation!="soc":self.fallback_relaxations[topology]=ACRelaxation(case,1,dt_hours=dt)
             self.policies[topology]=NativeACPolicy(case,np.zeros(18))
             bloads=self.nodal(np.zeros_like(reference[0]))
             first=self._steady(topology,bloads[0]);last=self._steady(topology,bloads[-1])
@@ -78,6 +80,18 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
         # event cost is therefore no less than minus the largest reference cost.
         if np.any(self.system.gencost[:,4:7]<0):raise ValueError('A nonnegative global generation cost floor is required')
         self.master_cost_lower_bound=-max(v['lower'] for p in self.reference_paths for v in p.values())
+        self.energy_cost_floor_enabled=bool(energy_cost_floor)
+        if energy_cost_floor:
+            from aicdr.contract_v2.energy_floor import conserved_energy_cost_floor
+            # Nonnegative resistance and bus conductance imply nonnegative AC
+            # real-power losses. The energy relaxation remains valid under all
+            # declared connected topologies and chronological restrictions.
+            if np.any(self.system.branch[:,2]<0) or np.any(self.system.bus[:,4]<0):
+                raise ValueError('Energy cost floor requires a passive network')
+            self.energy_floor_certificates=[conserved_energy_cost_floor(network.base_load.sum(axis=0),float(p.sum()*dt),self.system.gencost[:,4:7],slot_hours=dt) for p in reference]
+            self.scenario_cost_floors=np.asarray([cert['lower_cost_usd']-min(paths[k]['lower'] for k in self.topologies) for cert,paths in zip(self.energy_floor_certificates,self.reference_paths)])
+            self.master_cost_lower_bound=float(self.scenario_cost_floors.min())
+
 
     def nodal(self,profile):
         profile=np.asarray(profile,float)
@@ -93,7 +107,11 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
     def _steady(self,topology,load):
         key=(topology,np.ascontiguousarray(load).tobytes())
         if key in self.steady_cache:return self.steady_cache[key]
-        started=time.monotonic();certificate=self.relaxations[topology].solve(load[None]);self.soc_calls+=1;self.soc_seconds+=time.monotonic()-started
+        started=time.monotonic();certificate=self.relaxations[topology].solve(load[None]);self.soc_calls+=1
+        if topology in self.fallback_relaxations:
+            fallback=self.fallback_relaxations[topology].solve(load[None]);self.soc_calls+=1
+            if fallback.lower_cost_usd>certificate.lower_cost_usd:certificate=fallback
+        self.soc_seconds+=time.monotonic()-started
         policy=self.policies[topology];policy.load=np.asarray(load,float).copy();policy._last=None
         started=time.monotonic();metrics,witness=policy.solve();self.ac_calls+=1;self.ac_seconds+=time.monotonic()-started
         item=dict(lower=certificate.lower_cost_usd,gradient=certificate.gradient_usd_per_mw[0],relaxed_generation=certificate.relaxed_generation_mw[0],feasible=bool(metrics['certificate_success']),witness=witness,metrics=metrics,dual_residual_correction=certificate.residual_correction_usd)
@@ -133,6 +151,26 @@ class CertifiedACContractOracle(TemporalDispatchOracle):
         if physical and bound>cost+1e-5:raise ArithmeticError('AC cost lower bound exceeds feasible policy cost')
         out=dict(lower=bound,cost_upper=cost if physical else np.inf,gradient=np.asarray(grad),feasible=physical,witness=witness,metrics=metrics,loads=loads.copy(),constrained_policy_calls=constrained_calls,initial=obligation['initial_generation_mw'],terminal=obligation['terminal_generation_mw'],ramp_rates=self.rates.copy())
         self.path_cache[key]=out;return out
+
+    def interval_cost_support(self, profile, scenario):
+        """Return independently certified affine supports for each fixed topology.
+
+        A topology uses its original full-horizon reference lower cost. The
+        interval supports are summed BEFORE maximizing over topologies.
+        The exact-load steady cache is reused; no rounded load key is permitted.
+        """
+        profile=np.asarray(profile,float)
+        loads=self.nodal(profile)
+        supports={}
+        for topology in self.topologies:
+            lower=[];gradient=[]
+            for load in loads:
+                item=self._steady(topology,load)
+                dualgrad=np.asarray(item['gradient'],float)
+                lower.append(float(item['lower']))
+                gradient.append(dualgrad[self.source.site_buses]+self.reactive_ratio*dualgrad[9+self.source.site_buses])
+            supports[topology]=(np.asarray(lower),np.asarray(gradient))
+        return supports
 
     def reference_trajectory(self,profile,scenario):
         if not np.array_equal(profile,self.references[scenario]):raise ValueError('Reference changed after commitment')

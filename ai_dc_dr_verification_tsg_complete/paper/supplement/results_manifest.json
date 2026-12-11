@@ -1,0 +1,42 @@
+{
+  "inputs": [
+    {
+      "path": "results/revision_r5/meter_envelopes/coverage_summary.csv",
+      "sha256": "1ba8f26bdf645bebc04f29142f876134549618b2bab418a837f705c9a515ece5"
+    },
+    {
+      "path": "results/revision_r5/functional_forecast/summary.csv",
+      "sha256": "1b14c156a0f9e6f465121c958ce511668536df4467db7c37a7a000bf0753cb51"
+    },
+    {
+      "path": "results/revision_r5/native_qos_control/native_capacity_results.csv",
+      "sha256": "be50a1c006f47e11c6b40b1c05eddd735d440c5bd00d56ee4f4716644f1fe631"
+    },
+    {
+      "path": "results/revision_r5/definitive_scaling/summary.csv",
+      "sha256": "3ad3729cde684091e171cf50df886bf24e9daddaff994d94c0680c0054d7ba83"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/supplement/envelope_table.tex",
+      "sha256": "bf2b9bfb97ac43543327394a0e9d2692901fc208dd9dad635bd52e3ee7284949"
+    },
+    {
+      "path": "paper/supplement/forecast_table.tex",
+      "sha256": "e6b9fc4610828b22885211cef1cfd25deea94e205df0f275268265e37f30bcda"
+    },
+    {
+      "path": "paper/supplement/qos_table.tex",
+      "sha256": "560736fb1fcd37374b08e3584a43ad2704b1de2292d1bc6c24c02961f2e1e495"
+    },
+    {
+      "path": "paper/supplement/scale_table.tex",
+      "sha256": "4b28bb125212e6d7ac2db59d2671b284e58ae625a88fbc334a95062ed42afa84"
+    }
+  ],
+  "generator": {
+    "path": "paper/supplement/bind_results.py",
+    "sha256": "70836ba4a3e637c25fc8572ca51c766744bb7ff566b5fdfbdefdfd23fa3b54fd"
+  }
+}

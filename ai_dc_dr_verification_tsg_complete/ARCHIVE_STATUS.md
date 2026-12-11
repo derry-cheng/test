@@ -1,7 +1,11 @@
-# Historical versus active artifacts
+# Active and historical evidence
 
-`paper/main.pdf` is the active December-9 revision. The original December-1 manuscript is retained in `artifacts/archive/paper_20261201.tar.gz`. Its historical 27.9% spatial-gain attribution was superseded by the fixed-site witness audit: those historical schedules used no migration. The active manuscript uses genuine migrations and complete settlements under declared data-placement and service domains.
+The active manuscript is `paper/main.pdf`, revision R5 dated December 9, 2026. Its build manifest binds the PDF to the current source and numerical tables. The R4 snapshot is retained under `paper/revisions/r4`; earlier reports describe their own execution versions. Historical claims and historical test totals do not override R5.
 
-Historical test logs are not merged into the current test total. `reports/revision_20261209/tests_full.log` contains the actual fresh 238-test execution. Old checkpoint README files describe their original recovery boundary and are not current submission claims. The corresponding new active documentation supersedes them without changing historical source bytes.
+The fresh release check passed 278 tests with three warnings. Its log is `reports/revision_r5/release_check.log`. R5 meter supports, native controls, additional forecasts and matched solver records were executed in this revision. Their saved evidence and frozen protocols are retained, including development variants that did not improve the main metric.
 
-Transient four-process memory exhaustion is documented in the current market log. The resumed numerical run uses two one-thread workers, preserving completed conditions and the complete comparison denominator. No scientific outcome was deleted to improve reported performance.
+The inherited R4 evidence inventory checks 766 referenced binary dependencies: 706 available and 60 missing (18 task plans, 14 cost arrays, 28 measured-network arrays). The current release does not claim to have restored or rerun those missing R4 heavy arrays. See `reports/revision_r5/inherited_evidence_availability.csv`. All new R5 evidence needed for the minimal verifier is present.
+
+Cleanup removes caches and duplicate build products. Frozen inputs and complete outcome denominators are retained. Legacy result payloads live under `results/legacy`; `code/scripts/restore_legacy_links.py` restores their read-only driver aliases without copying the data.
+
+No GitHub branch was modified by this local revision.

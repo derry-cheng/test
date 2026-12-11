@@ -1,58 +1,67 @@
 {
-  "revision": "20261209",
-  "market_panel_complete": true,
-  "main_panel": "Saved R2 commitments freshly audited with independent path and dual reconstruction",
-  "sources": {
-    "results/revision_20261209/evidence/audit_summary.json": "f595d4c63ba27d27c4b036974640405e5124d8693d0996be5a7b97f1f2e1594f",
-    "results/revision_20261209/evidence/contract_summary.csv": "8b24ad91faac4fcb1ac4895e59cedf9dac0f7bd20b2b39dc2683103f56d05a47",
-    "results/revision_20261209/evidence/spatial_paired_intervals.csv": "cbed4da26683da211f7c28bf0c90cf742880d3844497481019c224ee8c29a549",
-    "results/revision_20261209/evidence/grouped_paid_risk.csv": "21df79d11cdb2a5da39e64ebaad75a4dc5b62119927ade21826ca3fd736b331e",
-    "results/revision_20261209/conic_certificates/summary.json": "30b5eec740bab4a546b6617148f12468af6642adad86bb171353c670a3295b52",
-    "results/revision_20261209/calibration/summary.csv": "25fd5893bb4c6e4faa94efba3a31233885659cec0f104844ab7c056e2496c11e",
-    "results/revision_20261209/calibration/fit_records.json": "58864f083e524a6d5ea644570a18bcf8575cee4cbbb75778010c7708d55d4234",
-    "results/revision_20261209/metering/job_ledger.csv": "b57b68a693b62b02ecc12702a04b28092f41abdbfcc8f3916a2e6629726e4c80",
-    "results/revision_20261209/metering/manifest.json": "2ea8ee76fc4669106edc6815410f26d1fda70edccf9489e7d234a3f5c7718bf0",
-    "results/revision_20261209/risk_certificate/summary.csv": "d29031fd3d684b35271b6e73f12e6c6f1cb257d9e1bfa2c3376ec752c3e2f4b7",
-    "results/revision_20261209/evidence/fresh_dual_margin_manifest.json": "00f5809aa356cb6cb0d67a5869cddec1a174f82c096dab7bd38d9793292709d8",
-    "results/revision_20261209/task_binding/summary.json": "141b1a0f39de743b0baf172fc49082426a2f162e84847c4af5a3075507314cb0",
-    "results/revision_20261209/paired_statistics/forecast_intervals.csv": "5b5e141224b4a402c1355a33f876ce877e866961b1ede2d3731f5f36a4099d88",
-    "results/revision_20261209/paired_statistics/contract_intervals.csv": "8f881e50970cbaec9828ff6b9fee9c0555ede8adc9f9afb01fe655b973bbdd78",
-    "results/revision_20261209/paired_statistics/manifest.json": "cd2e3c45e0b4e57ae983742c76f8c56cf1088f9faeb5fa6fe3aaf8eccdc30329",
-    "results/revision_20261209/calibration/run_manifest.json": "d2dda908e90c1fb5c0648ac2ab85d92398646c060dc3fc5b88ba9993afb5ac73",
-    "results/revision_20261209/market_closure/scored_offers.csv": "467e365c1d88dfba655dec9647cab0a65eb530208477fb9c98e9f11236c3031e",
-    "results/revision_20261209/market_closure/selection_frozen.json": "0de70de92acc40317e85ce3a9bd5fe22223b11f10fc33c6b61571540ec23d4c8",
-    "results/revision_20261209/market_closure/summary.json": "3ffda3a615f939c26f9374644724d17f420a5c98caf9985f1bd87e6ff39a2911",
-    "results/revision_20261209/market_audit/summary.json": "29838ba6ddd5d1392abdc5e7f7c4292e5dae487f7b9eb0222c39938e04004071"
-  },
-  "measured_boundary_rows": [
+  "source_files": [
     {
-      "name": "All nodes",
-      "jobs": 278,
-      "median": 1.35434545388091,
-      "p95": 23.339016536811464,
-      "weighted": 6.325898945302454,
-      "under": 105.63941457748614,
-      "tail": 949.0865579131759
+      "path": "results/revision_r4/credit_frontier/summary.csv",
+      "sha256": "d948ef3a427af507d9f7abd3b086d5e11eccccb633f6ae4dc085d4f4806588be"
     },
     {
-      "name": "GPU nodes",
-      "jobs": 28,
-      "median": 0.66935135971955,
-      "p95": 16.99271525694015,
-      "weighted": 2.4142363274353253,
-      "under": 70.646523840388,
-      "tail": 538.4634151028805
+      "path": "results/revision_r4/energy_floor/summary.csv",
+      "sha256": "e9ccb05c8fcf04cc712624ae4d95e0de7bcc9d26c5ac431f8d8fcb6dbbd7b99a"
     },
     {
-      "name": "GPU devices",
-      "jobs": 28,
-      "median": 0.79933315057918,
-      "p95": 57.955545031762476,
-      "weighted": 4.5299456471387805,
-      "under": 72.62736119577046,
-      "tail": 434.62259762961565
+      "path": "results/revision_r4/energy_floor_control/summary.csv",
+      "sha256": "d0225f57375251685ae6eb876ca4eb447b96a025c2e834ce1376a457c1600318"
+    },
+    {
+      "path": "results/revision_r4/forecast/summary.csv",
+      "sha256": "53d7551aad78e1987db66a2e239d218cdcde997343fdb6f0e38fdbe74be19fc2"
+    },
+    {
+      "path": "results/revision_r4/meter_trajectory/summary.csv",
+      "sha256": "41fa11c2be5b9d62914206e8521ebe5ae6cf68cc246380d8c09013de252ddefd"
+    },
+    {
+      "path": "results/revision_r4/posterior_action/summary.csv",
+      "sha256": "ce89f5dee50f8955350a77efee64adf3ea7b6b5d8c154153b0a8344e15a5c7c9"
+    },
+    {
+      "path": "results/revision_r4/scaling/all_programs.csv",
+      "sha256": "e0c1935423a5db16d26ae428c74fb846e89c34cb4fd16ee5536d79e065c23bd7"
+    },
+    {
+      "path": "results/revision_r4/statistics/paired_intervals.csv",
+      "sha256": "7fb88eb0bf0c61413b6677d0dafe32a17745526b56519e66185f2c14ebd04ee8"
+    },
+    {
+      "path": "results/revision_r5/meter_conditioned_credit/summary.csv",
+      "sha256": "d3b2f4326b16b780045d963d505af3e4bb7e58aa466a00d353771bd22d64cecc"
+    },
+    {
+      "path": "results/revision_r5/definitive_scaling/summary.csv",
+      "sha256": "3ad3729cde684091e171cf50df886bf24e9daddaff994d94c0680c0054d7ba83"
+    },
+    {
+      "path": "results/revision_r5/functional_forecast/summary.csv",
+      "sha256": "1b14c156a0f9e6f465121c958ce511668536df4467db7c37a7a000bf0753cb51"
+    },
+    {
+      "path": "results/revision_r5/native_qos_control/audit.json",
+      "sha256": "714126e092c805fa7c14b91bafb58579020a61f541781e2a773ab693584557c8"
+    },
+    {
+      "path": "results/revision_r5/meter_conditioned_credit/audit.json",
+      "sha256": "3f4683a06bac64c6f6c88400ed49969638a71222d100b7c32f6bf1e0d864bd9e"
     }
   ],
-  "author_information_confirmed": false,
-  "submission_ready": false
+  "tables": {
+    "execution.tex": "f271a6de09012539513d276d0f59f8f301ee974c7dda8569285474ed8eb58704",
+    "data.tex": "1068eb91cbc8f83d370ac79f9a31144ca29828061dfe336eaeb1724c2960e8b3",
+    "independent_meter.tex": "29252f306a82289dd74259ee819aaa8be66db901cb4f2c16c7563e7d97f362a9",
+    "network.tex": "6e9f4fff72657b2ac4964416824220e9b295f816cb23b4917191217db8a8f138",
+    "market_summary_text.tex": "57f1b4e1980af2430e076452259ff13fbabe3924eadbaa1bf31a4cff2dcfe29c",
+    "verification.tex": "9dce9f549f15f0417750cafc7abfad2062a8205b6417c61bd7b4297f32b4ee76"
+  },
+  "source_sha256": "9945917fb9e720f79e199d865dbde13cd66a1e49734a3235147739675c23b0ec",
+  "authoritative_statistics": "results/revision_r4/statistics/paired_intervals.csv",
+  "r5_binding_sha256": "1427030dc5bf29c7def4b280a0bf39db6bbc0117fee8a54debcd6fb4d9676a9c"
 }

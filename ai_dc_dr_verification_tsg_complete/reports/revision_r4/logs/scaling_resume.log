@@ -1,0 +1,14 @@
+scaling 24 / 27 88.9 % ('n64_day88_legacy_cold', True, 1.7414829781631593, 5.204534957593502, 70.44330342799958)
+scaling 25 / 27 92.6 % ('n64_day88_persistent', True, 1.7414829781631593, 5.2045376567255275, 72.76096254200002)
+scaling 26 / 27 96.3 % ('n64_day88_coupled_persistent', True, 1.7414829781631593, 5.2033350480598735, 71.34720544499987)
+scaling 27 / 27 100.0 % ('n64_day114_coupled_persistent', False, None, None, 10.851145116000225)
+ target_jobs             method  programs  actual_jobs_min  actual_jobs_max  accuracy_pass  feasible  committed  median_total_seconds  p95_total_seconds  median_gap_upper  median_margin
+           8 coupled_persistent         3                5                8              3         0          0             10.786441          41.840484               NaN            NaN
+           8        legacy_cold         3                5                8              3         0          0             10.454837          42.968926               NaN            NaN
+           8         persistent         3                5                8              3         0          0             10.542013          42.917041               NaN            NaN
+          32 coupled_persistent         3                6               32              3         1          1             52.661392          61.926264          0.806062       0.743780
+          32        legacy_cold         3                6               32              3         1          1             45.284366          64.171946          0.805463       0.743780
+          32         persistent         3                6               32              3         1          1             47.098170          66.455604          0.806560       0.743780
+          64 coupled_persistent         3                6               64              2         1          0             15.340378          65.746523          0.665314       1.741483
+          64        legacy_cold         3                6               64              2         1          0             13.381449          64.737118          0.665391       1.741483
+          64         persistent         3                6               64              2         1          0             13.493445          66.834211          0.665391       1.741483

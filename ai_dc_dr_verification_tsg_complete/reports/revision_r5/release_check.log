@@ -1,0 +1,39 @@
+Legacy result aliases available; created 0.
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+..............................................................           [100%]
+=============================== warnings summary ===============================
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /mnt/data/r5_work/tsg_revision_r5/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+code/tests/test_certified_calibration.py::CalibrationQPTests::test_fractional_common_meter_solution_and_domain
+  /mnt/data/r5_work/tsg_revision_r5/code/src/aicdr/certified_calibration.py:144: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    problem.solve(solver='CLARABEL',tol_gap_abs=1e-10,tol_gap_rel=1e-10,tol_feas=1e-10,max_iter=300)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+278 passed, 3 warnings in 15.43s
+{
+  "meter_cohort_configurations": 525,
+  "verified_supports": 4725,
+  "maximum_dual_difference": 4.547473508864641e-13,
+  "maximum_containment_violation": 0.0,
+  "maximum_observed_paid_excess_wh": 0.0,
+  "native_capacity_controls": 108,
+  "source_equation_checks": 120,
+  "matched_integer_solves": 12,
+  "optimization_called": false,
+  "inherited_dependencies": 766,
+  "inherited_available": 706,
+  "inherited_missing": 60,
+  "inherited_missing_by_kind": {
+    "conic_array": 14,
+    "measured_electrical_array": 28,
+    "task_plan": 18
+  },
+  "r5_new_result_chain_complete": true,
+  "full_r4_heavy_evidence_restored": false,
+  "elapsed_seconds": 1.5466229249996104
+}

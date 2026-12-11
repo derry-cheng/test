@@ -1,0 +1,49 @@
+{
+  "primary_days": [
+    56,
+    120
+  ],
+  "secondary_days": [
+    121,
+    124
+  ],
+  "retrospective": true,
+  "new_unseen_dates": false,
+  "names": [
+    "EmpiricalQueue14",
+    "ResidualQueue14",
+    "ConditionalQueue14",
+    "ConditionalQueue28",
+    "RequestJoint14",
+    "RequestTrajectory14",
+    "RequestTrajectory28",
+    "RequestTrajectory28Leaf20",
+    "RequestJoint14WithForecasts",
+    "RequestTrajectory14WithForecasts"
+  ],
+  "models": {
+    "Cone": 1,
+    "TemporalCone": 3
+  },
+  "ridge_grid": [
+    0.0,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "validation_days": [
+    46,
+    51
+  ],
+  "mean_budget_mwh": 0.00012268791274705403,
+  "tail_budget_mwh": 0.00038419748051072514,
+  "scale": 0.00015855645289129363,
+  "source_sha256": "c453f0d19bdd584d2a622428a368012e2d745e909c429a64e351a2bb13e6b1ea",
+  "label_sha256": "b20d5d84ca866d313306132ed38e2a6fc93d008ac498d17b0cd21cae827d7479",
+  "code_sha256": "db95cf537e00fc9ab667b872cb9882da886f19f0af5adde3748efcaf1e0b2373",
+  "implementation_sha256": "5baa317bde500de33e92addfd8a633739115f770baee7cd982bc462047624674",
+  "selection": "minimum pooled squared credit error on completed pre-day56 validation dates",
+  "all_dates_retained": true
+}

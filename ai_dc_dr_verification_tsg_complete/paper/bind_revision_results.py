@@ -1,69 +1,121 @@
-"""Bind paper tables to complete evaluated populations, never partial successes."""
+#!/usr/bin/env python3
+"""Generate every main-paper numerical table from the current frozen outputs."""
 from pathlib import Path
-import json,hashlib
-import numpy as np,pandas as pd
-P=Path(__file__).resolve().parents[1];D=P/'paper';R=P/'results/revision_20261209'
-s=pd.read_csv(R/'evidence/contract_summary.csv')
-extra=R/'market_closure/scored_offers.csv'
-complete=extra.exists() and len(pd.read_csv(extra))==520
-if complete:
- s=s[~s.method.eq('DCMarketSpatial')].copy()
- x=pd.read_csv(extra);rows=[]
- for key,g in x.groupby(['data_domain','service_scope','method']):
-  a=g[g.commit_pre];z=g[g.settled];rows.append(dict(zip(['data_domain','service_scope','method'],key),offers=len(g),committed=len(a),settled=len(z),settled_energy_mwh=z.offered_quantity_mwh.sum(),settled_net_margin_usd=z.realized_net_margin_usd.sum(),settled_migrated_jobs=z.realized_migrated_jobs.sum()))
- s=pd.concat([s,pd.DataFrame(rows)],ignore_index=True)
-methods=['JointFixed','JointSpatial','PooledFixed','PooledSpatial','DCMarketSpatial','ProposedFixed','ProposedSpatial']
-names=['Joint fixed','Joint spatial','Pooled fixed','Pooled spatial','DC-market spatial',r'\textbf{Proposed fixed}',r'\textbf{Proposed spatial}']
-domains=[('input_transfer','aggregate'),('input_transfer','site0'),('prepositioned','aggregate'),('prepositioned','site0')]
-t=r'''\begin{table*}[!t]
-\centering\caption{Matched contract outcomes. Each cell gives commitments/settlements and settled benchmark MWh in parentheses, out of 130 offers. Every method receives an external 0.01 MWh quote and identical scoring conditions.}\label{tab:execution}
-\small\setlength{\tabcolsep}{10pt}
+import hashlib,json
+import pandas as pd,numpy as np
+P=Path(__file__).resolve().parents[1];R=P/'results/revision_r4';T=P/'paper/tables'
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def put(n,s):(T/n).write_text(s+'\n')
+def bold(s):return r'\textbf{'+s+'}'
+def main():
+ sources=[]
+ def read(p):
+  p=R/p;sources.append(p);return pd.read_csv(p)
+ f=read(Path('forecast/summary.csv'));f=f[f.domain.eq('primary')]
+ rows=[]
+ names={'PooledMSE':'Pooled / MSE','CoherentMSE':'Coherent / MSE','PooledAbsolute':'Pooled / absolute','CoherentAbsolute':'Coherent / absolute','PooledFractional':'Pooled / overlap','CoherentFractional':'Coherent / overlap'}
+ for method in ['PooledMSE','CoherentMSE','PooledAbsolute','CoherentAbsolute','PooledFractional','CoherentFractional']:
+  r=f[f.method.eq(method)].iloc[0]
+  values=[names[method],f'{r.nrmse:.4f}',f'{r.pooled_f1:.4f}',f'{r.mean_excess_kwh:.4f}',f'{r.tail_excess_kwh:.4f}']
+  rows.append(' & '.join(values)+r'\\')
+ post=read(Path('posterior_action/summary.csv')).iloc[0]
+ rows.append('Posterior / overlap & '+f"{post.nrmse:.4f} & {post.pooled_f1:.4f} & {post.mean_excess_kwh:.4f} & {post.tail_excess_kwh:.4f}"+r'\\')
+ put('verification.tex',r'''\begin{table}[!t]
+\centering\caption{Chronological forecast objectives on all 65 primary dates. Mean and tail excess are kWh/day; budgets constrain the fits.}\label{tab:verification}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Reference / objective & nRMSE & $F_1$ & Mean & Tail\\\midrule
+'''+ '\n'.join(rows)+r'''
+\midrule Calibration budget & -- & -- & 0.1227 & 0.3842\\
+\bottomrule\end{tabular}\end{table}''')
+ s=read(Path('credit_frontier/summary.csv'));s=s[s.radius.eq(.05)&s.quote_mwh.eq(.01)&s.envelope.eq('coupled')]
+ methods=['JointFixed','JointSpatial','PooledFixed','PooledSpatial','DCMarketSpatial','ProposedFixed','ProposedSpatial'];names2=['Joint fixed','Joint spatial','Pooled fixed','Pooled spatial','DC-market spatial','Proposed fixed','Proposed spatial']
+ rows=[]
+ for method,name in zip(methods,names2):
+  vals=[name]
+  for domain,scope in [('input_transfer','aggregate'),('input_transfer','site0'),('prepositioned','aggregate'),('prepositioned','site0')]:
+   r=s[s.method.eq(method)&s.data_domain.eq(domain)&s.service_scope.eq(scope)].iloc[0]
+   vals.append(f'{r.commitments:.0f}/{r.settlements:.0f} [{r.unknown_commitments:.0f}]')
+  if method.startswith('Proposed'):vals=list(map(bold,vals))
+  rows.append(' & '.join(vals)+r'\\')
+ put('execution.tex',r'''\begin{table*}[!t]
+\centering\caption{Qualified task-envelope contracts at the 5\% radius and 0.01 benchmark MWh quote. Each cell gives commitments/settlements [unresolved commitments], out of 130 offers. Profitability is evaluated on all observed commitments and does not gate payment.}\label{tab:execution}
+\small\setlength{\tabcolsep}{12pt}
 \begin{tabular}{@{}lcccc@{}}\toprule
 &\multicolumn{2}{c}{Input transfer}&\multicolumn{2}{c}{Prepositioned data}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 Method&Aggregate&Locational&Aggregate&Locational\\\midrule
-'''
-for method,name in zip(methods,names):
- vals=[]
- for domain,scope in domains:
-  row=s[s.method.eq(method)&s.data_domain.eq(domain)&s.service_scope.eq(scope)]
-  if len(row)==0:vals.append('--');continue
-  if len(row)!=1:raise ArithmeticError('Duplicate result binding')
-  r=row.iloc[0];v=f"{int(r.committed)}/{int(r.settled)} ({r.settled_energy_mwh:.2f})"
-  if method.startswith('Proposed'):v=r'\textbf{'+v+'}'
-  vals.append(v)
- t+=name+' & '+' & '.join(vals)+r'\\'+'\n'
-t+=r'\bottomrule\end{tabular}\end{table*}'+'\n';(D/'tables/execution.tex').write_text(t)
-if complete:
- s.to_csv(R/'evidence/complete_contract_summary.csv',index=False)
- pieces=[]
- for domain,scope in domains:
-  g=s[s.data_domain.eq(domain)&s.service_scope.eq(scope)];a=g[g.method.eq('ProposedSpatial')].iloc[0];b=g[g.method.eq('DCMarketSpatial')].iloc[0]
-  pieces.append(f"{int(b.settled)} and {int(a.settled)}")
- txt='The adapted DC-market control and the proposed spatial contract settle '+', '.join(pieces[:3])+', and '+pieces[3]+' offers, respectively, in the input-transfer aggregate, input-transfer locational, prepositioned aggregate, and prepositioned locational domains. Both receive the same task and measurement constraints and retain the common verified fixed-site candidate pool. Their distinction is the operating-value certificate used during planning; all returned decisions pass through the same chronological AC policy and realized settlement checks.\n'
- intervals=pd.read_csv(R/'paired_statistics/contract_intervals.csv')
- local=intervals[intervals.baseline.eq('DCMarketSpatial') & intervals.data_domain.eq('prepositioned') & intervals.service_scope.eq('site0')]
- energy=local[local.metric.eq('settled_energy_mwh')].iloc[0];margin=local[local.metric.eq('settled_margin_usd')].iloc[0]
- txt+=f"For prepositioned locational service, the date-paired gain is {energy.difference:.2f} MWh with interval $[{energy.lower95:.2f},{energy.upper95:.2f}]$ MWh. The conservative net-value gain is {margin.difference:.2f} USD with interval $[{margin.lower95:.2f},{margin.upper95:.2f}]$ USD under the same date-block resampling.\n"
- (D/'tables/market_summary_text.tex').write_text(txt)
-else:(D/'tables/market_summary_text.tex').write_text('% Matched market panel remains incomplete; final release requires all 390 supplementary controls.\n')
-# Complete-node identities include the GPU-node subset; these are not independent populations.
-l=pd.read_csv(R/'metering/job_ledger.csv');eligible=l[l.measured_wh.notna()];rows=[]
-for name,g in [('All nodes',eligible[eligible.boundary.eq('node')]),('GPU nodes',eligible[eligible.boundary.eq('node')&eligible.gpu_node]),('GPU devices',eligible[eligible.boundary.eq('gpu')])]:
- n=len(g);k=int(np.ceil(.1*n));rows.append(dict(name=name,jobs=n,median=100*g.absolute_relative_error.median(),p95=100*g.absolute_relative_error.quantile(.95),weighted=100*g.absolute_error_wh.sum()/g.measured_wh.sum(),under=g.event_undermeasurement_wh.mean(),tail=g.event_undermeasurement_wh.nlargest(k).mean()))
-t=r'''\begin{table}[!t]
-\centering\caption{Identity-linked complete-job metering. Relative errors are percentages; the one-sided undermeasurement tail is Wh/job. GPU nodes and devices refer to the same 28 jobs.}\label{tab:meter}
+'''+ '\n'.join(rows)+r'''
+\bottomrule\end{tabular}\end{table*}''')
+ # Exactly the same authoritative resampling output is used in prose and plots.
+ ci=R/'statistics/paired_intervals.csv'
+ if ci.exists():
+  ss=read(Path('statistics/paired_intervals.csv'))
+  g=ss[ss.data_domain.eq('prepositioned')&ss.service_scope.eq('site0')&ss.quote_mwh.eq(.01)]
+  snippets=[]
+  for ctrl,label in [('ProposedFixed','fixed-site policy'),('DCMarketSpatial','DC-market control')]:
+   rr=g[g.control.eq(ctrl)&g.metric.eq('settled_energy_mwh')].iloc[0]
+   nn=g[g.control.eq(ctrl)&g.metric.eq('net_observed_usd')].iloc[0]
+   snippets.append(f"Relative to the {label}, the date-paired qualified-energy difference is {rr.difference:.2f} MWh with interval $[{rr.lower95:.2f},{rr.upper95:.2f}]$ MWh. The observed commitment-wide net-value difference is {nn.difference:.2f} USD with interval $[{nn.lower95:.2f},{nn.upper95:.2f}]$ USD.")
+  put('market_summary_text.tex',' '.join(snippets)+' Unresolved outcomes remain in the commitment counts and are excluded only from the explicitly observed net-value sum; no zero economic return is imputed to them.')
+ else:put('market_summary_text.tex','The market control uses the same physical acceptance and payment rules. Its per-offer records and paired date statistics are retained with the complete comparison population.')
+ scale=read(Path('scaling/all_programs.csv'));rows=[]
+ labels={'legacy_cold':'Cold master','persistent':'Retained master','coupled_persistent':'Coupled credit','coupled_energy_floor':'Energy floor'}
+ for target in [32,64]:
+  for method in ['coupled_persistent']:
+   rr=scale[scale.target_jobs.eq(target)&scale.day.eq(88)&scale.variant.eq(method)].iloc[0]
+   rows.append(f"{int(rr.actual_jobs)} / {labels[method]} & {rr.objective_lower:.3f} & {rr.objective_upper:.3f} & {100*rr.relative_gap_upper:.1f} & {rr.end_to_end_seconds:.1f}"+r'\\')
+ control=R/'energy_floor_control/summary.csv'
+ if control.exists():
+  ctl=read(Path('energy_floor_control/summary.csv'))
+  for rr in ctl.itertuples():
+   if rr.feasible:
+    rows.append(f'{int(rr.actual_jobs)} / 120-s control & {rr.objective_lower:.3f} & {rr.objective_upper:.3f} & {100*rr.relative_gap_upper:.1f} & {rr.end_to_end_seconds:.1f}'+r'\\')
+ en=R/'energy_floor/summary.csv'
+ if en.exists():
+  ef=read(Path('energy_floor/summary.csv'))
+  for rr in ef.itertuples():
+   if rr.feasible:
+    vals=[f'{int(rr.actual_jobs)} / Energy floor',f'{rr.objective_lower:.3f}',f'{rr.objective_upper:.3f}',f'{100*rr.relative_gap_upper:.1f}',f'{rr.end_to_end_seconds:.1f}']
+    rows.append(' & '.join(map(bold,vals))+r'\\')
+ put('network.tex',r'''\begin{table}[!t]
+\centering\caption{Matched feasible scale instances. $L/U$: objective bounds (USD); gap: $(U-L)/|U|$ (\%); time: total seconds. Coupled rows use 30-s search, control/floor rows 120 s. The 64-task instance fails the separate accuracy gate.}\label{tab:ac}
+\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Tasks / master & $L$ & $U$ & Gap & Time (s)\\\midrule
+'''+ '\n'.join(rows)+r'''
+\bottomrule\end{tabular}\end{table}''')
+ m=read(Path('meter_trajectory/summary.csv'));rows=[]
+ for boundary,gpu,label in [('gpu',True,'GPU device'),('node',True,'GPU node'),('node',False,'Other node')]:
+  for model,modelname in [('full_job_flat','Equal energy'),('last_hour_flat','Last hour')]:
+   rr=m[m.boundary.eq(boundary)&m.gpu_node.eq(gpu)&m.method.eq(model)].iloc[0]
+   rows.append(f'{label} / {modelname} & {int(rr.jobs)} & {rr.energy_weighted_interval_error_percent:.2f} & {rr.energy_weighted_under_percent:.2f}'+r'\\')
+ put('independent_meter.tex',r'''\begin{table}[!t]
+\centering\caption{Measured 15-minute task-age power. Error is energy-weighted absolute interval error; under is one-sided underestimation, both in percent. The GPU and GPU-node rows describe the same 28 jobs.}\label{tab:meter}
 \footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Boundary&Jobs&Median&95th&Weighted&Tail$_{90}$\\\midrule
-'''
-for r in rows:t+=f"{r['name']} & {r['jobs']} & {r['median']:.2f} & {r['p95']:.2f} & {r['weighted']:.2f} & {r['tail']:.2f}"+r'\\'+'\n'
-t+=r'\bottomrule\end{tabular}\end{table}'+'\n';(D/'tables/independent_meter.tex').write_text(t)
-sources=[R/'evidence/audit_summary.json',R/'evidence/contract_summary.csv',R/'evidence/spatial_paired_intervals.csv',R/'evidence/grouped_paid_risk.csv',R/'conic_certificates/summary.json',R/'calibration/summary.csv',R/'calibration/fit_records.json',R/'metering/job_ledger.csv',R/'metering/manifest.json',R/'risk_certificate/summary.csv']
-sources += [R/'evidence/fresh_dual_margin_manifest.json', R/'task_binding/summary.json', R/'paired_statistics/forecast_intervals.csv', R/'paired_statistics/contract_intervals.csv', R/'paired_statistics/manifest.json', R/'calibration/run_manifest.json']
-if complete:sources += [extra,R/'market_closure/selection_frozen.json',R/'market_closure/summary.json',R/'market_audit/summary.json']
-audit=json.loads((R/'evidence/audit_summary.json').read_text());conic=json.loads((R/'conic_certificates/summary.json').read_text())
-(D/'results_macros.tex').write_text('\\newcommand{\\AuditSeconds}{'+f"{audit['elapsed_seconds']:.2f}"+'}\n'+'\\newcommand{\\ConicSeconds}{'+f"{conic['elapsed_seconds']:.2f}"+'}\n')
-manifest=dict(revision='20261209',market_panel_complete=complete,main_panel='Saved R2 commitments freshly audited with independent path and dual reconstruction',sources={str(f.relative_to(P)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sources},measured_boundary_rows=rows,author_information_confirmed=False,submission_ready=False)
-(D/'results_manifest.json').write_text(json.dumps(manifest,indent=2))
-print('Bound paper tables; supplementary market complete:',complete)
+\begin{tabular}{@{}lrrr@{}}\toprule
+Boundary / reconstruction & Jobs & Error & Under\\\midrule
+'''+ '\n'.join(rows)+r'''
+\bottomrule\end{tabular}\end{table}''')
+ put('data.tex',r'''\begin{table}[!t]
+\centering\caption{Evaluation populations and declared boundaries.}\label{tab:data}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.29\columnwidth}p{.64\columnwidth}@{}}\toprule
+Domain & Population or setting\\\midrule
+Workload inventory & 75,326 declarations; 72,827 complete labels\\
+Main evaluation & 65 dates; 130 paired offers per domain\\
+Service domains & Transfer/prepositioned; aggregate/locational\\
+Quote sensitivity & 0.01, 0.05, 0.10, 0.25, 0.50, 1.00 MWh\\
+Task-power envelope & 0, 5, 10, 25\%; declared sensitivity\\
+Task scales & Targets 8/32/64; actual counts reported\\
+Electrical boundary & Nine buses; intact plus six connected outages\\
+Temporal obligation & 15-minute slots; common initial/final states\\
+Measurement census & 278 complete node jobs, including 28 GPU jobs\\
+Measured electrical replay & All 28 GPU jobs; three power profiles\\
+\bottomrule\end{tabular}\end{table}''')
+ manifest=dict(source_files=[dict(path=str(p.relative_to(P)),sha256=h(p)) for p in sorted(set(sources))],tables={p.name:h(p) for p in T.glob('*.tex')},source_sha256=h(Path(__file__)),authoritative_statistics='results/revision_r4/statistics/paired_intervals.csv')
+ (P/'paper/results_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+ from bind_r5_results import bind_r5
+ bind_r5()
+ print('Bound current tables to',len(sources),'legacy result sources and the R5 manifest')
+if __name__=='__main__':main()

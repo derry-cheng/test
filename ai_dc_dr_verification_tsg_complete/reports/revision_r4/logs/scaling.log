@@ -1,0 +1,35 @@
+scaling 1 / 27 3.7 % ('n8_day61_legacy_cold', False, None, None, 10.147680306999973)
+scaling 2 / 27 7.4 % ('n8_day88_legacy_cold', False, None, None, 10.45483738300004)
+scaling 3 / 27 11.1 % ('n8_day61_persistent', False, None, None, 10.542012916999965)
+scaling 4 / 27 14.8 % ('n8_day61_coupled_persistent', False, None, None, 10.786440587000016)
+scaling 5 / 27 18.5 % ('n8_day88_coupled_persistent', False, None, None, 9.15540738300001)
+scaling 6 / 27 22.2 % ('n8_day88_persistent', False, None, None, 10.039118376999795)
+scaling 7 / 27 25.9 % ('n8_day114_legacy_cold', False, None, 1.289483244395763, 46.5816024400001)
+scaling 8 / 27 29.6 % ('n8_day114_persistent', False, None, 1.279676325451486, 46.51426586599996)
+scaling 9 / 27 33.3 % ('n8_day114_coupled_persistent', False, None, 0.891976394414151, 45.29093298099974)
+scaling 10 / 27 37.0 % ('n32_day61_legacy_cold', False, None, 0.129233052188514, 45.284366452000086)
+scaling 11 / 27 40.7 % ('n32_day61_persistent', False, None, 0.1292330412656426, 47.09817011799987)
+scaling 12 / 27 44.4 % ('n32_day61_coupled_persistent', False, None, 0.2913767485016061, 52.661392434999925)
+scaling 13 / 27 48.1 % ('n32_day114_legacy_cold', False, None, None, 11.186768608999955)
+scaling 14 / 27 51.9 % ('n32_day88_legacy_cold', True, 0.7437795641966406, 3.823337706095821, 66.2705663910001)
+scaling 15 / 27 55.6 % ('n32_day88_persistent', True, 0.7437795641966406, 3.8450100448739457, 68.60643001299968)
+scaling 16 / 27 59.3 % ('n32_day114_persistent', False, None, None, 13.094569623999632)
+scaling 17 / 27 63.0 % ('n32_day114_coupled_persistent', False, None, None, 11.6293985289999)
+scaling 18 / 27 66.7 % ('n64_day61_legacy_cold', False, None, None, 13.381448595000165)
+scaling 19 / 27 70.4 % ('n64_day61_persistent', False, None, None, 13.27391860600028)
+scaling 20 / 27 74.1 % ('n64_day61_coupled_persistent', False, None, None, 15.340377895000074)
+scaling 21 / 27 77.8 % ('n32_day88_coupled_persistent', True, 0.7437795641966406, 3.835136060495626, 62.95569418299965)
+scaling 22 / 27 81.5 % ('n64_day114_legacy_cold', False, None, None, 11.305874664000385)
+scaling 23 / 27 85.2 % ('n64_day114_persistent', False, None, None, 13.493445043000065)
+Traceback (most recent call last):
+  File "/mnt/data/tsg_revision_20261209_r4/experiments/revision_r4/scaling_refinement.py", line 68, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/tsg_revision_20261209_r4/experiments/revision_r4/scaling_refinement.py", line 61, in main
+    out=f.result();done+=1;print('scaling',done,'/',len(specs),round(done/len(specs)*100,1),'%',out,flush=True)
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

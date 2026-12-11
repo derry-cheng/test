@@ -1,17 +1,17 @@
-# Verifiable data-center demand-response contracts
+# Task-coupled, measurement-conditioned demand-response contracts
 
-## Current manuscript: December 9, 2026
+## Current manuscript: R5 — published December 11, 2026
 
-- [Active 10-page manuscript](ai_dc_dr_verification_tsg_complete/paper/main.pdf)
-- [Chinese C1-C5 / M1-M5 revision report](ai_dc_dr_verification_tsg_complete/reports/revision_20261209/revision_response_zh.md)
-- [Project guide](ai_dc_dr_verification_tsg_complete/README.md)
-- [Main-branch publication scope](ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_scope.md)
-- [Verified publication inventory and missing evidence](ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_manifest.json)
+- [Active ten-page manuscript](ai_dc_dr_verification_tsg_complete/paper/main.pdf)
+- [Mathematical and reproducibility supplement](ai_dc_dr_verification_tsg_complete/paper/supplement/supplement.pdf)
+- [Chinese C1–C5 / M1–M5 revision report](ai_dc_dr_verification_tsg_complete/reports/revision_r5/revision_response_zh.md)
+- [Scientific acceptance states](ai_dc_dr_verification_tsg_complete/reports/revision_r5/acceptance.json)
+- [Project guide and reproduction commands](ai_dc_dr_verification_tsg_complete/README.md)
+- [Verified publication scope](ai_dc_dr_verification_tsg_complete/reports/publication_r5_20261211/publication_scope.md)
+- [Publication verification summary](ai_dc_dr_verification_tsg_complete/reports/publication_r5_20261211/publication_summary.json)
 
-This commit publishes the recovered December 9 manuscript, code, tests, experiment drivers, tables and reports. All 2,833 files from the review delivery were verified against their original SHA-256 manifest. Historical dependencies and R2 witnesses are restored only when their bytes match the complete-project manifest. The full 1.08 GB delivery archive is not available in this publication session; missing numerical evidence is enumerated rather than replaced with older results.
+R5 adds meter-conditioned task-age support certificates, an observability condition, source-equation QoS-CVaR controls and exact integer-formulation strengthening. Code, experiment drivers, frozen results, reports and manuscript sources remain separated into their documented directories.
 
-The archived regression result is 238 passed with three warnings. Publishing checks do not constitute a new experiment or regression run. Scientific submission readiness, universal metric superiority, F1 above 0.9 and measured facility-level counterfactual closure remain unestablished, as documented in the revision report.
+The publication reproduces the complete 29,571-file R5 delivery at approximately 1.61 GB, with SHA-256 verification of every delivered file. Historical duplicates are reorganized without rerunning scientific experiments or replacing evidence with different bytes. Previous versions remain in Git history.
 
-## Verified dependency recovery
-
-The main-branch inventory now contains 27928 exact matches to the original 28,832-file project manifest after restoring 11821 frozen R2 dependencies from locally retained shards. 904 original files remain unavailable; none were replaced with different bytes. See the publication scope and [compact summary](ai_dc_dr_verification_tsg_complete/reports/revision_20261209/main_publication_summary.json).
+The archived R5 regression is 278 passed with three warnings; this publication freshly checks file integrity, source syntax and staged Git blobs. The 60 inherited R4 binary dependencies previously absent from the R5 delivery remain explicitly inventoried. Uniform metric superiority, raw forecast F1 above 0.9, prospective risk compliance, synchronized facility-level envelope coverage and tight large-instance gaps remain open scientific acceptance items. This release is not marked submission-ready.

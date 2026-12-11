@@ -1,0 +1,43 @@
+\documentclass[10pt,journal]{IEEEtran}
+\pdfmapfile{=ps2pk35.map}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx,cite,xcolor,url}
+\emergencystretch=1em
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.08}
+\title{Verifiable Demand-Response Contracts for\\Spatially Coupled Data Centers}
+\input{authors}
+\input{results_macros}
+\begin{document}
+\maketitle
+\begin{abstract}
+Spatially distributed data centers can provide demand response by relocating accepted computing work. Procurement must connect the resulting electrical reduction to executable tasks, defensible payment, and complete recovery costs. Uncertainty shared by reference and response trajectories makes separate load-error budgets unnecessarily restrictive, while aggregate delivery alone leaves the allocation of payment unresolved. This paper develops a task-coupled contract that preserves the same uncertain workload in both trajectories. Support functions give maximal cellwise safe credit and an exact signed-delivery bound. These bounds enter an integer destination--start formulation together with resource reservations and payment constraints. A conserved-energy relaxation strengthens complete-cycle alternating-current value certificates, and a commitment-wide ledger accounts for payment independently of realized profitability. On 65 dates and two network regimes, prepositioned locational service settles 24 spatial contracts against 14 fixed-site contracts under a declared 5\% task-power envelope and a common 0.01 MWh quotation. All observed commitments enter the economic evaluation. Independent 15-minute replay of 28 fully measured graphics processing unit jobs quantifies the electrical effect of power reconstruction. Matched independent-task solves and quotation frontiers connect certificate conservatism, computational effort, and service availability. The guarantees apply to the declared task and measurement envelopes.
+\end{abstract}
+\noindent\textbf{Index Terms---}Data centers, demand response, baseline verification, spatial flexibility, optimal power flow.
+
+\section{Introduction}
+Artificial intelligence (AI) is increasing the electricity demand and geographic concentration of data centers \cite{iea2026ai}. Deferrable computing work creates an opportunity to reduce demand at constrained locations and restore that work when capacity is available. Procurement must connect accepted work, deliverable electrical response, and payable energy over the complete recovery horizon. This connection is essential for spatial coordination because local relief can increase demand elsewhere.
+
+Historical demand-response baselines estimate consumption without an event \cite{caiso2017baseline}. Dependence on reference consumption creates settlement exposure and incentives to manipulate that reference \cite{wang2022baseline}. Workload-aware models instead use task releases, deadlines, and computation--power relations to describe available flexibility \cite{cao2022flexibility,li2024computation}. Coupled regulation models further represent interactions between computing and facility operation \cite{chen2021idccoupling}. Task-level verification further requires accepted work to finish under unchanged service entitlements. Fractional relocation can overstate uninterrupted-task flexibility, while forecast accuracy alone leaves settlement exposure unresolved.
+
+Spatial flexibility has established economic and electrical formulations. Virtual links embed load movement in market clearing \cite{zhang2020virtuallinks}, including its space--time remuneration and interaction with generator constraints \cite{zhang2022remunerating}. Incentive-compatible coordination addresses benefit allocation among geographically coupled data centers \cite{chen2021incentive}; receding-horizon scheduling links workload decisions to subsequent grid signals \cite{zhang2023receding}. Data-center clusters can also provide non-wire balancing services \cite{cao2024nonwire}. Recent capability assessment combines communication restrictions, workload uncertainty, and conditional value-at-risk (CVaR) \cite{han2026dispatchable}. Chance-constrained operation introduces risk-reflective locational prices \cite{ye2026harvesting}. These capacity and pricing formulations motivate a further procurement question: how much of a response can be paid when the reference and event loads depend on the same uncertain tasks? A service certificate must preserve this dependence through execution, credit allocation, and recovery. It must also distinguish the value of destination choice from differences in the returned scheduling candidates.
+
+Measurement and information timing determine whether such a certificate is meaningful. Scheduler and graphics processing unit (GPU) records support chronological workload modeling \cite{li2022aienabling}, whereas independently measured node power provides a complementary energy boundary \cite{chu2024lisa}. A power summary can span less time than its associated scheduler record; an event meter can also underestimate the realized load. Both errors affect payment. Furthermore, several network regimes evaluated on one source day share task outcomes. Treating them as independent samples exaggerates statistical information. Risk-control methods for prediction and time-uniform inference offer useful foundations \cite{angelopoulos2024risk,howard2021sequences}, but the contract requires an explicit physical loss ceiling and pre-outcome admission decisions.
+
+This paper develops three contributions. 1) A task-coupled credit certificate carries shared workload uncertainty through both no-event and response trajectories. Its support-function construction yields maximal cellwise safe payment and a signed-delivery bound, preserving uncertainty cancellation for unchanged execution. The resulting quotation boundary jointly accounts for physical credit, delivery, and complete-cycle value. 2) An exact destination--start contract embeds these credit bounds within resource reservations, migration, and payment constraints. The one-of-many task assignment makes the shared-error support affine in the integer master. Verified fixed-site incumbents remain available to spatial operation, and pre-outcome policy selection preserves a common comparison domain. 3) A chronological electrical certificate combines feasible alternating-current (AC) controls with independently evaluated cost lower bounds. A conserved-workload-energy relaxation strengthens the global cost floor without altering the physical execution domain. Payment qualification is separated from realized profitability, so the economic ledger retains every commitment, including unresolved outcomes.
+
+Section~\ref{sec:model} specifies the workload, credit, and network model. Section~\ref{sec:method} develops the contract and its certificates. Section~\ref{sec:experiments} evaluates matched service, chronological risk, complete-cycle electrical operation, and identity-linked metering. Section~\ref{sec:conclusion} concludes.
+\input{sections/system_model}
+\input{sections/methodology}
+\input{sections/experiments}
+\section{Conclusion}\label{sec:conclusion}
+This paper develops a task-coupled demand-response contract with executable schedules, physically bounded payment, and complete-cycle electrical value. Shared task and task-age variables preserve uncertainty cancellation between the reference and response. Their support functions give maximal safe cell credits and a signed-delivery limit that enter the integer contract directly. A conserved-energy cost floor strengthens the chronological AC certificate. Under the declared 5\% task-power envelope, prepositioned locational operation settles 24 spatial and 14 fixed-site contracts at the same quotation; payment qualification remains separate from realized profitability. Complete-job measurements quantify how energy-preserving power reconstruction changes interval delivery and network value. Synchronized facility-component measurements and prospectively frozen source dates are required to calibrate deployment envelopes and confirm statistical risk at the operator boundary.
+\section*{Acknowledgment}
+ChatGPT assisted with manuscript revision and implementation. The authors are responsible for the final scientific content and verification of the results.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

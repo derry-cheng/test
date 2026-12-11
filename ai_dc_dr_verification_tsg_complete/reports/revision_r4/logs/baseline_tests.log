@@ -1,0 +1,24 @@
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+......................                                                   [100%]
+=============================== warnings summary ===============================
+code/tests/test_certified_calibration.py::CalibrationQPTests::test_fractional_common_meter_solution_and_domain
+  /mnt/data/tsg_revision_20261209_r4/code/src/aicdr/certified_calibration.py:144: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+    problem.solve(solver='CLARABEL',tol_gap_abs=1e-10,tol_gap_rel=1e-10,tol_feas=1e-10,max_iter=300)
+
+tests/test_ac_common_domain.py::test_restarts_use_same_pristine_case_and_bounded_budget
+  /mnt/data/tsg_revision_20261209_r4/vendor/pypower/qps_cplex.py:180: SyntaxWarning: invalid escape sequence '\d'
+    s, e, tE, m, t = re.compile(vstr, '(\d+\.\d+)\.')
+
+tests/test_ac_common_domain.py::test_restarts_use_same_pristine_case_and_bounded_budget
+  /mnt/data/tsg_revision_20261209_r4/vendor/pypower/qps_mosek.py:201: SyntaxWarning: invalid escape sequence '\.'
+    pat = 'Version (\.*\d)+.*Build date: (\d+-\d+-\d+)'
+
+tests/test_nov29_conditional_queue.py::test_credit_fractional_solver_matches_exhaustive_two_weight_search
+tests/test_nov29_conditional_queue.py::test_zero_credit_cells_cannot_create_spurious_overlap
+  /mnt/data/tsg_revision_20261209_r4/code/src/aicdr/nov29_credit_calibration.py:59: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+    result=milp(objective,integrality=integrality,bounds=Bounds(lower,upper),constraints=constraints,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+238 passed, 5 warnings in 15.96s

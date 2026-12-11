@@ -124,7 +124,10 @@ class DispatchOracle:
 def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
                            absolute_gap=1e-4, relative_gap=1e-4,
                            max_iterations=30, fixed_quantity=None,
-                           maximize_margin=False, minimum_margin=0., incumbent_witness=None):
+                           maximize_margin=False, minimum_margin=0., incumbent_witness=None,
+                           master_backend="scipy", credit_certificate=None,
+                           cost_cut_mode="aggregate", master_slice_seconds=None,
+                           network_formulation="explicit",credit_hull=False):
     """Return certified incumbent/upper bound and the complete frozen witness.
 
     Every iteration solves a mixed-integer linear outer approximation.
@@ -132,6 +135,25 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     A timeout retains its bound and is never promoted to an optimal result.
     """
     start_clock = time.monotonic()
+    if master_backend not in ('scipy','persistent'):
+        raise ValueError('Unknown master backend')
+    if cost_cut_mode not in ("aggregate", "topology_interval"):
+        raise ValueError("Unknown cost-cut partition")
+    if cost_cut_mode == "topology_interval" and not hasattr(oracle, "interval_cost_support"):
+        raise ValueError("A topology-interval cost oracle is required")
+    if master_slice_seconds is not None and master_slice_seconds <= 0:
+        raise ValueError("The master slice must be positive")
+    if network_formulation not in ("explicit", "separated"):
+        raise ValueError("Unknown chronological network formulation")
+    separator=None
+    if network_formulation == "separated":
+        from aicdr.contract_v2.network_separation import TemporalFeasibilitySeparator
+        separator=TemporalFeasibilitySeparator(oracle,program.slot_hours)
+    persistent=None
+    if master_backend=='persistent':
+        from aicdr.contract_v2.persistent_master import PersistentMaster
+        persistent=PersistentMaster()
+    master_seconds=0.; oracle_seconds=0.; seed_master=None
     if price <= 0 or time_limit <= 0:
         raise ValueError('Positive price and solve limit are required')
     if maximize_margin and fixed_quantity is None:
@@ -144,17 +166,26 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     event_cells = np.flatnonzero(program.service_mask.ravel())
     ceiling = np.minimum(program.estimate, program.references.mean(axis=0)).ravel()
     active = event_cells[ceiling[event_cells] > 1e-12]
+    credit_support=None
+    if credit_certificate is not None:
+        from aicdr.contract_v2.compiled_credit import CompiledCreditSupport
+        credit_support=CompiledCreditSupport(program,**credit_certificate)
     close0 = nbase
     gen0 = close0 + 2 * ns * len(active)
     theta0 = gen0 + ns * nt * ng
-    margin_index = theta0 + ns
+    partition0 = theta0 + ns
+    partition_topologies = tuple(oracle.topologies) if cost_cut_mode == "topology_interval" else ()
+    partition_size = ns * len(partition_topologies) * nt
+    margin_index = partition0 + partition_size
+    def partition_index(scenario, topology_index, slot):
+        return partition0 + (scenario * len(partition_topologies) + topology_index) * nt + slot
     nv = margin_index + int(maximize_margin)
     vlo = np.r_[program.variable_lower, np.zeros(nv-nbase)]
     vhi = np.r_[program.variable_upper, np.full(nv-nbase, np.inf)]
     integer = np.r_[program.integer, np.zeros(nv-nbase, dtype=np.uint8)]
     vlo[gen0:theta0] = np.tile(oracle.system.gen[:, 9], ns*nt)
     vhi[gen0:theta0] = np.tile(oracle.system.gen[:, 8], ns*nt)
-    vlo[theta0:theta0+ns] = getattr(oracle,'master_cost_lower_bound',-float(oracle.background_cost.sum()*program.slot_hours))
+    vlo[theta0:theta0+ns] = getattr(oracle,'scenario_cost_floors',getattr(oracle,'master_cost_lower_bound',-float(oracle.background_cost.sum()*program.slot_hours)))
     if fixed_quantity is not None:
         vlo[quote] = vhi[quote] = float(fixed_quantity)
     if maximize_margin:
@@ -171,6 +202,30 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     def spdict(row):
         row = sparse.csr_matrix(row)
         return {int(k): float(v) for k, v in zip(row.indices, row.data)}
+    hull_rows=0;hull_bound_cache={}
+    def row_bounds(scenario,cell,safe=False):
+        key=(scenario,cell,safe)
+        if key not in hull_bound_cache:
+            from aicdr.contract_v2.credit_hull import onehot_row_bounds
+            row=(credit_support.coefficients[scenario] if safe else program.blocks[scenario]).getrow(cell)
+            cap=None if program.gpu_capacity is None else float(program.gpu_capacity.ravel()[cell])
+            hull_bound_cache[key]=onehot_row_bounds(row,program.owners,program.n_jobs,program.requested_gpus,cap)
+        return hull_bound_cache[key]
+    if credit_hull:
+        from aicdr.contract_v2.credit_hull import clipped_loss_hulls
+        for i,(s,cell,cap) in enumerate(program.risk_entries):
+            lo,hi=row_bounds(s,cell);a=float(program.estimate.ravel()[cell]);pos=nx+4*i;loss=pos+1
+            vlo[pos]=max(vlo[pos],max(0.,a-hi));vhi[pos]=min(vhi[pos],max(0.,a-lo))
+            vlo[loss]=max(vlo[loss],min(cap,max(0.,a-hi)));vhi[loss]=min(vhi[loss],min(cap,max(0.,a-lo)))
+            lower_lines,upper_lines=clipped_loss_hulls(a,cap,lo,hi);row=spdict(program.blocks[s].getrow(cell))
+            for slope,intercept in lower_lines:
+                addrow({**{j:-slope*v for j,v in row.items()},loss:1.},lower=intercept-1e-10);hull_rows+=1
+            for slope,intercept in upper_lines:
+                addrow({**{j:-slope*v for j,v in row.items()},loss:1.},upper=intercept+1e-10);hull_rows+=1
+            if hi<a-1e-9:vlo[pos+2]=vhi[pos+2]=1.
+            if lo>a+1e-9:vlo[pos+2]=vhi[pos+2]=0.
+            if vhi[pos]<cap-1e-9:vlo[pos+3]=vhi[pos+3]=1.
+            if vlo[pos]>cap+1e-9:vlo[pos+3]=vhi[pos+3]=0.
     # Exact positive-part equality for the committed intersection ceiling.
     for s in range(ns):
         positions = []
@@ -180,15 +235,47 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             target = float(ceiling[cell])
             big = max(target, float(program.power[s].sum())-target)+1e-9
             row = spdict(program.blocks[s].getrow(cell))
-            addrow({**row, pos: 1.}, lower=target)
-            addrow({**row, pos: 1., bit: big}, upper=target+big)
-            addrow({pos: 1., bit: -big}, upper=0.)
+            if credit_support is None:
+                addrow({**row, pos: 1.}, lower=target)
+                addrow({**row, pos: 1., bit: big}, upper=target+big)
+                addrow({pos: 1., bit: -big}, upper=0.)
+            else:
+                # Paid credit is below both positive parts. The single binary
+                # selects either zero credit or the common positive branch.
+                safe_target=float(credit_support.targets[s][cell])
+                safe_row=spdict(credit_support.coefficients[s].getrow(cell))
+                big_safe=max(0.,float(program.power[s].sum())*(1+credit_support.radius)-safe_target)+1e-8
+                addrow({**row,pos:1.,bit:big},upper=target+big)
+                addrow({**safe_row,pos:1.,bit:big_safe},upper=safe_target+big_safe)
+                addrow({pos:1.,bit:-max(0.,min(target,safe_target))},upper=0.)
+            if credit_hull:
+                checks=[(program.blocks[s].getrow(cell),target,False)]
+                if credit_support is not None:checks.append((credit_support.coefficients[s].getrow(cell),safe_target,True))
+                for profile_row,threshold,is_safe in checks:
+                    low,high=row_bounds(s,cell,is_safe);coeff=spdict(profile_row)
+                    vhi[pos]=min(vhi[pos],max(0.,threshold-low))
+                    if high<=threshold:
+                        addrow({**coeff,pos:1.},upper=threshold+1e-10);hull_rows+=1
+                    elif low<threshold and high>low+1e-12:
+                        factor=(threshold-low)/(high-low)
+                        addrow({**{j:factor*v for j,v in coeff.items()},pos:1.},upper=factor*high+1e-10);hull_rows+=1
+                    if credit_support is not None:
+                        big_tight=max(0.,high-threshold)+1e-9
+                        addrow({**coeff,pos:1.,bit:big_tight},upper=threshold+big_tight);hull_rows+=1
             positions.append(pos)
         addrow({quote: 1., **{k: -program.slot_hours for k in positions}}, upper=0.)
+        if credit_support is not None:
+            signed_row={i:float(v) for i,v in enumerate(credit_support.signed_coefficients[s]) if v}
+            addrow({**signed_row,quote:1.},upper=credit_support.signed_constants[s])
     def evaluate(profile, scenario):
-        if hasattr(oracle,'scenario_trajectory'):
-            return oracle.scenario_trajectory(profile,scenario)
-        return oracle.trajectory(profile,program.slot_hours)
+        nonlocal oracle_seconds
+        started=time.monotonic()
+        try:
+            if hasattr(oracle,'scenario_trajectory'):
+                return oracle.scenario_trajectory(profile,scenario)
+            return oracle.trajectory(profile,program.slot_hours)
+        finally:
+            oracle_seconds+=time.monotonic()-started
     reference = [oracle.reference_trajectory(p,s) if hasattr(oracle,'reference_trajectory') else evaluate(p,s) for s,p in enumerate(program.references)]
     for s in range(ns):
         row = {i: float(v) for i, v in enumerate(program.resource) if v}
@@ -196,6 +283,14 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         if maximize_margin:
             row[margin_index] = 1.
         addrow(row, upper=reference[s]['upper']-(0. if maximize_margin else minimum_margin))
+    # Each topology remains fixed over the complete horizon. A common scenario
+    # epigraph dominates the SUM of its interval costs, then the maximum over
+    # topologies. No switching contingency is introduced by disaggregation.
+    for scenario in range(ns):
+        for ki, topology in enumerate(partition_topologies):
+            coeff = {partition_index(scenario, ki, t): 1. for t in range(nt)}
+            coeff[theta0 + scenario] = -1.
+            addrow(coeff, upper=float(oracle.reference_paths[scenario][topology]["lower"]) + 1e-6)
     matrices.append(sparse.csc_matrix((vv,(rr,cc)),shape=(len(lb),nv)))
     lows.append(np.asarray(lb));highs.append(np.asarray(ub))
     # Preventive generation is free to redispatch, subject to every finite outage.
@@ -209,7 +304,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     gbalance = sparse.kron(sparse.eye(nt),np.ones((1,ng)),format='csc')
     baseflow = (oracle.factors@oracle.source.base_load).T.ravel()
     ratings = np.tile(oracle.rating,nt)
-    for s in range(ns):
+    for s in range(ns) if network_formulation == "explicit" else ():
         p = program.blocks[s]
         def fullrow(x,g):
             return sparse.hstack((x,sparse.csc_matrix((x.shape[0],gen0-nx+s*nt*ng)),
@@ -227,11 +322,31 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     static_lo, static_hi = np.concatenate(lows),np.concatenate(highs)
     cut_rows, cut_rhs = [], []
     policy_cut_keys=set();policy_nogoods=set();policy_value_cut_count=0
+    partition_cut_keys=set();partition_cut_count=0
+    feasibility_cuts=0
     def add_cut(s, profile, value):
         coefficients = np.asarray(value['gradient'].ravel()@program.blocks[s]).ravel()
         row = sparse.lil_matrix((1,nv));row[0,:nx]=coefficients;row[0,theta0+s]=-1.
         rhs = float(np.sum(value['gradient']*profile)-value['lower'])
         cut_rows.append(row.tocsc());cut_rhs.append(rhs)
+        # A maximum of interval supports dominates a maximum of their sums.
+        # All coefficients are conic-dual feasible supports at the exact load.
+        nonlocal partition_cut_count
+        if partition_topologies and value.get("ac_paths"):
+            supports = oracle.interval_cost_support(profile, s)
+            for ki, topology in enumerate(partition_topologies):
+                lower, gradient = supports[topology]
+                for t in range(nt):
+                    key=(s, topology, t, np.ascontiguousarray(profile[:,t]).tobytes())
+                    if key in partition_cut_keys:
+                        continue
+                    cells=np.arange(nr)*nt+t
+                    coeff=sparse.csr_matrix(gradient[t][None,:]) @ program.blocks[s][cells]
+                    partrow=sparse.hstack((coeff, sparse.csr_matrix((1,nv-nx))), format="lil")
+                    partrow[0,partition_index(s,ki,t)]=-1.
+                    cut_rows.append(partrow.tocsc())
+                    cut_rhs.append(float(gradient[t]@profile[:,t]-lower[t]+1e-8))
+                    partition_cut_keys.add(key);partition_cut_count+=1
     def add_policy_value_cuts(selected,values):
         # Exact finite-domain cuts concern the declared deterministic AC policy,
         # not globally optimal AC dispatch. They close the relaxation gap at a
@@ -246,6 +361,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             return
         floor=float(oracle.master_cost_lower_bound)
         for scenario,value in enumerate(values):
+            if hasattr(oracle,'scenario_cost_floors'):floor=float(oracle.scenario_cost_floors[scenario])
             key=(scenario,selected)
             if key in policy_cut_keys:continue
             at=float(value['policy_value_lower'])
@@ -282,6 +398,11 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         resource=float(program.resource@w)
         service=float(((program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
         payable=float((np.maximum(ceiling.reshape(nr,nt)[None]-profiles,0)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
+        safe_caps=None
+        if credit_support is not None:
+            safe_caps,signed_support=credit_support.evaluate(w,profiles,ceiling)
+            service=float(signed_support.min())
+            payable=float((safe_caps[:,program.service_mask.ravel()].sum(axis=1)*program.slot_hours).min())
         margins=np.asarray([r['lower']-v['upper']-resource for r,v in zip(reference,values)])
         seed_q=min(float(incumbent_witness['quantity_mwh']),service,payable,float((margins.min()-minimum_margin)/price))
         seed_score=float(margins.min()-price*fixed_quantity) if maximize_margin else seed_q
@@ -293,10 +414,15 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             for ss in range(ns):
                 for ii,cell in enumerate(active):
                     pos=close0+2*(ss*len(active)+ii)
-                    val=max(0.,ceiling[cell]-profiles[ss].ravel()[cell])
+                    val=max(0.,ceiling[cell]-profiles[ss].ravel()[cell]) if safe_caps is None else safe_caps[ss,cell]
                     check_x[pos]=val;check_x[pos+1]=float(val>0.)
                 check_x[gen0+ss*nt*ng:gen0+(ss+1)*nt*ng]=values[ss]['generation'].T.ravel()
                 check_x[theta0+ss]=values[ss]['upper']
+                for ki, topology in enumerate(partition_topologies):
+                    pg=np.asarray(values[ss]["ac_paths"][topology]["witness"]["pg"])
+                    slotcost=(oracle.a[None,:]*pg**2+oracle.b[None,:]*pg+oracle.c[None,:]).sum(axis=1)*program.slot_hours
+                    for t in range(nt):
+                        check_x[partition_index(ss,ki,t)]=slotcost[t]
             if maximize_margin:check_x[margin_index]=max(minimum_margin,seed_score-1e-7)
             smat=sparse.vstack([static,*cut_rows],format='csc')
             slow=np.r_[static_lo,np.full(len(cut_rows),-np.inf)]
@@ -304,6 +430,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
             residual=max(base_residual,float(np.maximum(slow-smat@check_x,0).max()),float(np.maximum(smat@check_x-shigh,0).max()),float(np.maximum(vlo-check_x,0).max()),float(np.maximum(check_x-vhi,0).max()))
             if residual<=2e-6:
                 seed_accepted=True;incumbent_value=seed_score
+                seed_master=check_x.copy()
                 best=dict(starts=np.asarray(incumbent_witness['starts']).copy(),destinations=np.asarray(incumbent_witness['destinations']).copy(),returned_profiles_mw=profiles,
                     reference_generation_mw=np.stack([v['generation'] for v in reference]),event_generation_mw=np.stack([v['generation'] for v in values]),
                     quantity_mwh=max(0.,seed_q),resource_cost_usd=resource,minimum_native_margin_usd=float(margins.min()-price*seed_q),
@@ -322,11 +449,17 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         matrix = sparse.vstack([static,*cut_rows],format='csc')
         lo = np.r_[static_lo,np.full(len(cut_rows),-np.inf)]
         hi = np.r_[static_hi,cut_rhs]
-        with warnings.catch_warnings():
-            warnings.filterwarnings('ignore',message='Unrecognized options detected.*')
-            answer=milp(objective,integrality=integer,bounds=Bounds(vlo,vhi),
-                constraints=LinearConstraint(matrix,lo,hi),
-                options={'threads':1,'time_limit':remaining,'mip_rel_gap':1e-7})
+        master_start=time.monotonic()
+        master_limit=remaining if master_slice_seconds is None else min(remaining,float(master_slice_seconds))
+        if persistent is not None:
+            answer=persistent.solve(objective,matrix,lo,hi,vlo,vhi,integer,time_limit=master_limit,seed=seed_master if iteration==0 else None)
+        else:
+            with warnings.catch_warnings():
+                warnings.filterwarnings('ignore',message='Unrecognized options detected.*')
+                answer=milp(objective,integrality=integer,bounds=Bounds(vlo,vhi),
+                    constraints=LinearConstraint(matrix,lo,hi),
+                    options={'threads':1,'time_limit':master_limit,'mip_rel_gap':1e-7})
+        master_seconds+=time.monotonic()-master_start
         last_status=int(answer.status)
         dual=getattr(answer,'mip_dual_bound',None)
         if dual is not None and np.isfinite(dual):upper_bound=min(upper_bound,-float(dual))
@@ -349,10 +482,28 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         if discrete_residual>2e-6:raise ArithmeticError('Exact discrete reconstruction violates task or risk rows')
         residual=max(residual,discrete_residual)
         profiles=np.stack([np.asarray(a@w).reshape(nr,nt) for a in program.blocks])
+        if separator is not None:
+            separated=False
+            for ss,profile in enumerate(profiles):
+                check=separator.check(profile)
+                if not check["feasible"]:
+                    coefficients=np.asarray(check["gradient"].ravel()@program.blocks[ss]).ravel()
+                    row=sparse.lil_matrix((1,nv));row[0,:nx]=coefficients
+                    cut_rows.append(row.tocsc())
+                    cut_rhs.append(float(np.sum(check["gradient"]*profile)-check["dual_lower"]))
+                    feasibility_cuts+=1;separated=True
+            if separated:
+                history.append(dict(iteration=iteration+1,status=last_status,master_objective=float(-answer.fun),network_separated=True,feasibility_cuts=feasibility_cuts,
+                    lower=None if not np.isfinite(incumbent_value) else float(incumbent_value),upper=None if not np.isfinite(upper_bound) else float(upper_bound),rows=matrix.shape[0],columns=nv))
+                continue
         values=[evaluate(p,s) for s,p in enumerate(profiles)]
         resource=float(program.resource@w)
         service=float(((program.references-profiles)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
         payable=float((np.maximum(ceiling.reshape(nr,nt)[None,:,:]-profiles,0)[:,program.service_mask].sum(axis=1)*program.slot_hours).min())
+        if credit_support is not None:
+            safe_caps,signed_support=credit_support.evaluate(w,profiles,ceiling)
+            service=float(signed_support.min())
+            payable=float((safe_caps[:,program.service_mask.ravel()].sum(axis=1)*program.slot_hours).min())
         margins=np.asarray([r['lower']-v['upper']-resource for r,v in zip(reference,values)])
         q=min(service,payable,float((margins.min()-minimum_margin)/price))
         score=float(margins.min()-price*fixed_quantity) if maximize_margin else q
@@ -383,12 +534,14 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         for s,value in enumerate(values):add_cut(s,profiles[s],value)
         add_policy_value_cuts(selected,values)
     gap=None if best is None or not np.isfinite(upper_bound) else max(0.,float(upper_bound-incumbent_value))
-    info=dict(feasible=best is not None,quantity_mwh=None if best is None else best['quantity_mwh'],
+    info=dict(network_formulation=network_formulation,credit_hull_enabled=bool(credit_hull),credit_hull_rows=hull_rows,feasibility_cuts=feasibility_cuts,phase_one_calls=0 if separator is None else separator.calls,phase_one_seconds=0. if separator is None else separator.seconds,cost_cut_mode=cost_cut_mode,partition_variables=partition_size,partition_cuts=partition_cut_count,master_slice_seconds=master_slice_seconds,feasible=best is not None,quantity_mwh=None if best is None else best['quantity_mwh'],
         objective_lower=None if best is None else float(incumbent_value),
         objective_upper=None if not np.isfinite(upper_bound) else float(upper_bound),
         absolute_gap=gap,optimal=gap is not None and gap<=absolute_gap+relative_gap*max(1.,abs(upper_bound)),
         iterations=len(history),policy_value_cuts=policy_value_cut_count,policy_unavailable_assignments=len(policy_nogoods),status=last_status,elapsed_seconds=time.monotonic()-start_clock,
-        solver_threads=1,seed_accepted=seed_accepted,seed_validation_seconds=seed_validation_seconds,master_variables=nv,task_blocks=nx,unique_dispatches=len(oracle.cache),
+        solver_threads=1,shared_task_credit=credit_support is not None,credit_relative_radius=None if credit_support is None else credit_support.radius,master_backend=master_backend,master_seconds=master_seconds,oracle_seconds=oracle_seconds,
+        persistent_load_seconds=0. if persistent is None else persistent.load_seconds,
+        persistent_appended_rows=0 if persistent is None else persistent.appended_rows,seed_accepted=seed_accepted,seed_validation_seconds=seed_validation_seconds,master_variables=nv,task_blocks=nx,unique_dispatches=len(oracle.cache),
         analytic_dispatches=oracle.analytic_calls,qp_dispatches=oracle.qp_calls,history=history,
         guarantee=getattr(oracle,'guarantee','Native quadratic preventive DC economic quantity; finite declared scenarios'))
     return info,best

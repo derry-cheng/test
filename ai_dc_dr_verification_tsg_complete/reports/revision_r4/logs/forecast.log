@@ -1,0 +1,82 @@
+forecast 1 /69 1.4 % 0.24 s
+forecast 2 /69 2.9 % 0.32 s
+forecast 3 /69 4.3 % 0.4 s
+forecast 4 /69 5.8 % 0.47 s
+forecast 5 /69 7.2 % 0.57 s
+forecast 6 /69 8.7 % 0.65 s
+forecast 7 /69 10.1 % 0.85 s
+forecast 8 /69 11.6 % 1.13 s
+forecast 9 /69 13.0 % 1.35 s
+forecast 10 /69 14.5 % 1.57 s
+forecast 11 /69 15.9 % 1.79 s
+forecast 12 /69 17.4 % 2.01 s
+forecast 13 /69 18.8 % 2.24 s
+forecast 14 /69 20.3 % 2.43 s
+forecast 15 /69 21.7 % 2.66 s
+forecast 16 /69 23.2 % 2.87 s
+forecast 17 /69 24.6 % 3.06 s
+forecast 18 /69 26.1 % 3.23 s
+forecast 19 /69 27.5 % 3.45 s
+forecast 20 /69 29.0 % 3.68 s
+forecast 21 /69 30.4 % 3.89 s
+forecast 22 /69 31.9 % 4.06 s
+forecast 23 /69 33.3 % 4.22 s
+forecast 24 /69 34.8 % 4.36 s
+forecast 25 /69 36.2 % 4.52 s
+forecast 26 /69 37.7 % 4.67 s
+forecast 27 /69 39.1 % 4.82 s
+forecast 28 /69 40.6 % 5.0 s
+forecast 29 /69 42.0 % 5.21 s
+forecast 30 /69 43.5 % 5.35 s
+forecast 31 /69 44.9 % 5.49 s
+forecast 32 /69 46.4 % 5.63 s
+forecast 33 /69 47.8 % 5.77 s
+forecast 34 /69 49.3 % 5.9 s
+forecast 35 /69 50.7 % 6.12 s
+forecast 36 /69 52.2 % 6.33 s
+forecast 37 /69 53.6 % 6.55 s
+forecast 38 /69 55.1 % 6.8 s
+forecast 39 /69 56.5 % 6.99 s
+forecast 40 /69 58.0 % 7.16 s
+forecast 41 /69 59.4 % 7.33 s
+forecast 42 /69 60.9 % 7.49 s
+forecast 43 /69 62.3 % 7.67 s
+forecast 44 /69 63.8 % 7.83 s
+forecast 45 /69 65.2 % 7.98 s
+forecast 46 /69 66.7 % 8.13 s
+forecast 47 /69 68.1 % 8.26 s
+forecast 48 /69 69.6 % 8.38 s
+forecast 49 /69 71.0 % 8.5 s
+forecast 50 /69 72.5 % 8.61 s
+forecast 51 /69 73.9 % 8.71 s
+forecast 52 /69 75.4 % 8.85 s
+forecast 53 /69 76.8 % 8.96 s
+forecast 54 /69 78.3 % 9.06 s
+forecast 55 /69 79.7 % 9.21 s
+forecast 56 /69 81.2 % 9.32 s
+forecast 57 /69 82.6 % 9.44 s
+forecast 58 /69 84.1 % 9.54 s
+forecast 59 /69 85.5 % 9.66 s
+forecast 60 /69 87.0 % 9.8 s
+forecast 61 /69 88.4 % 9.96 s
+forecast 62 /69 89.9 % 10.1 s
+forecast 63 /69 91.3 % 10.23 s
+forecast 64 /69 92.8 % 10.37 s
+forecast 65 /69 94.2 % 10.51 s
+forecast 66 /69 95.7 % 10.67 s
+forecast 67 /69 97.1 % 10.85 s
+forecast 68 /69 98.6 % 11.0 s
+forecast 69 /69 100.0 % 11.21 s
+                       domain             method  dates    nrmse  pooled_f1  mean_excess_kwh  tail_excess_kwh  mean_under_kwh  mean_budget_kwh  tail_budget_kwh
+                      primary          PooledMSE     65 0.100523   0.624124         0.152665         0.831221        0.469032         0.122688         0.384197
+                      primary     PooledAbsolute     65 0.104649   0.603791         0.196147         1.254722        0.474315         0.122688         0.384197
+                      primary   PooledFractional     65 0.101668   0.614911         0.197566         1.253325        0.460100         0.122688         0.384197
+                      primary        CoherentMSE     65 0.101045   0.622067         0.150081         0.821906        0.472668         0.122688         0.384197
+                      primary   CoherentAbsolute     65 0.105160   0.602688         0.195099         1.254959        0.476103         0.122688         0.384197
+                      primary CoherentFractional     65 0.104835   0.604272         0.195826         1.253325        0.473870         0.122688         0.384197
+previously_examined_extension          PooledMSE      4 0.858435   0.024499         0.009755         0.023155        4.462897         0.122688         0.384197
+previously_examined_extension     PooledAbsolute      4 0.858654   0.028298         0.083447         0.317504        4.453006         0.122688         0.384197
+previously_examined_extension   PooledFractional      4 0.858599   0.028231         0.081800         0.311334        4.453188         0.122688         0.384197
+previously_examined_extension        CoherentMSE      4 0.858435   0.024499         0.009755         0.023155        4.462897         0.122688         0.384197
+previously_examined_extension   CoherentAbsolute      4 0.858654   0.028298         0.083447         0.317504        4.453006         0.122688         0.384197
+previously_examined_extension CoherentFractional      4 0.858599   0.028231         0.081800         0.311334        4.453188         0.122688         0.384197

@@ -1,0 +1,60 @@
+{
+  "revision": "r4-task-coupled-credit",
+  "source_commit": "114b722e4b493c62c32e3d2e2797e4923ec06235",
+  "cpu_workers": 4,
+  "threads_per_worker": 1,
+  "cpu_limit": 4,
+  "primary_days": [
+    56,
+    120
+  ],
+  "previously_examined_extension_days": [
+    121,
+    124
+  ],
+  "unseen_holdout_claimed": false,
+  "quotes_mwh": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "task_power_relative_radii": [
+    0.0,
+    0.05,
+    0.1,
+    0.25
+  ],
+  "radius_interpretation": "Declared task-model measurement tolerances; sensitivity values do not assert empirical or facility coverage.",
+  "payment_price_usd_mwh": 10.0,
+  "shortfall_prices_usd_mwh": [
+    0.0,
+    10.0,
+    100.0
+  ],
+  "slot_hours": 0.25,
+  "bootstrap_seed": 20261209,
+  "bootstrap_samples": 2000,
+  "bootstrap_block_days": 7,
+  "selection": "Maximum certified quantity over pre-existing verified schedules; quote-specific choice maximizes the retained minimum planning margin. No realized labels in selection.",
+  "candidate_scope": "Frozen schedules from the reviewed manuscript; quantity certification and policy selection are recomputed. New MILP refinement is recorded separately.",
+  "settlement": "Workload, signed delivery, safe payable energy, accuracy and electrical checks. Ex-post profitability is an outcome, not a payment gate.",
+  "missing_outcomes": "Retain in all-commitment denominators; no fabricated physical outcomes.",
+  "risk_certificate": "Pointwise conditional on the declared shared-task uncertainty box and boundary deficit. Population coverage requires independent calibration/measurement evidence.",
+  "metering": "All 306 eligible boundary records are retained. Direct 15-minute quadrature, full-job-flat and last-hour extrapolation are compared on identical complete jobs.",
+  "scaling": "8, 32 and 64 actual-task target inputs; no accuracy screening is hidden in solver statistics.",
+  "forecast_methods": [
+    "PooledMSE",
+    "CoherentMSE",
+    "PooledAbsolute",
+    "CoherentAbsolute",
+    "PooledFractional",
+    "CoherentFractional"
+  ],
+  "forecast_hyperparameters": "Fixed before this revision's evaluations; prior exposure of evaluation dates is disclosed.",
+  "acceptance": "Claims of universal superiority, F1 above 0.9, or submission readiness require actual evidence and are not inferred from completed code changes.",
+  "settlement_signed_delivery_cap": true,
+  "payment_gate": "accepted task/electrical/accuracy checks; cell-safe cap and nonnegative certified signed delivery; profitability is an outcome"
+}

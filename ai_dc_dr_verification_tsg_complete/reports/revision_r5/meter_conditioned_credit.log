@@ -1,0 +1,66 @@
+METER-CONDITIONED COHORT 1 / 35 single 0
+METER-CONDITIONED COHORT 2 / 35 single 1
+METER-CONDITIONED COHORT 3 / 35 single 2
+METER-CONDITIONED COHORT 4 / 35 single 3
+METER-CONDITIONED COHORT 5 / 35 single 4
+METER-CONDITIONED COHORT 6 / 35 single 5
+METER-CONDITIONED COHORT 7 / 35 single 6
+METER-CONDITIONED COHORT 8 / 35 single 7
+METER-CONDITIONED COHORT 9 / 35 single 8
+METER-CONDITIONED COHORT 10 / 35 single 9
+METER-CONDITIONED COHORT 11 / 35 single 10
+METER-CONDITIONED COHORT 12 / 35 single 11
+METER-CONDITIONED COHORT 13 / 35 single 12
+METER-CONDITIONED COHORT 14 / 35 single 13
+METER-CONDITIONED COHORT 15 / 35 single 14
+METER-CONDITIONED COHORT 16 / 35 single 15
+METER-CONDITIONED COHORT 17 / 35 single 16
+METER-CONDITIONED COHORT 18 / 35 single 17
+METER-CONDITIONED COHORT 19 / 35 single 18
+METER-CONDITIONED COHORT 20 / 35 single 19
+METER-CONDITIONED COHORT 21 / 35 single 20
+METER-CONDITIONED COHORT 22 / 35 single 21
+METER-CONDITIONED COHORT 23 / 35 single 22
+METER-CONDITIONED COHORT 24 / 35 single 23
+METER-CONDITIONED COHORT 25 / 35 single 24
+METER-CONDITIONED COHORT 26 / 35 single 25
+METER-CONDITIONED COHORT 27 / 35 single 26
+METER-CONDITIONED COHORT 28 / 35 single 27
+METER-CONDITIONED COHORT 29 / 35 mixed4 0
+METER-CONDITIONED COHORT 30 / 35 mixed4 1
+METER-CONDITIONED COHORT 31 / 35 mixed4 2
+METER-CONDITIONED COHORT 32 / 35 mixed4 3
+METER-CONDITIONED COHORT 33 / 35 mixed4 4
+METER-CONDITIONED COHORT 34 / 35 mixed4 5
+METER-CONDITIONED COHORT 35 / 35 mixed4 6
+domain               method  meter_width_slots  tolerance  cohorts  jobs  actual_event_wh  certified_event_wh  certified_fraction  certificate_overlap  maximum_paid_excess_wh  support_seconds  maximum_support_gap_w
+mixed4          energy_only                  0       0.00        7    28      5609.194119            0.000000            0.000000             0.000000                     0.0         0.116885           1.121000e-07
+mixed4          energy_only                  0       0.01        7    28      5609.194119            0.000000            0.000000             0.000000                     0.0         0.123077           1.121000e-07
+mixed4          energy_only                  0       0.05        7    28      5609.194119            0.000000            0.000000             0.000000                     0.0         0.117875           1.121000e-07
+mixed4           site_meter                  1       0.00        7    28      5609.194119         2028.557045            0.361649             0.531192                     0.0         0.127748           1.646258e-06
+mixed4           site_meter                  1       0.01        7    28      5609.194119         1880.575793            0.335267             0.502172                     0.0         0.133765           1.374561e-06
+mixed4           site_meter                  1       0.05        7    28      5609.194119         1493.446236            0.266250             0.420533                     0.0         0.141569           2.400642e-07
+mixed4           site_meter                  2       0.00        7    28      5609.194119          968.521464            0.172667             0.294486                     0.0         0.120406           1.565334e-06
+mixed4           site_meter                  2       0.01        7    28      5609.194119          847.452958            0.151083             0.262506                     0.0         0.131373           1.374561e-06
+mixed4           site_meter                  2       0.05        7    28      5609.194119          480.372833            0.085640             0.157769                     0.0         0.132195           2.943788e-07
+mixed4           site_meter                  4       0.00        7    28      5609.194119          413.124446            0.073651             0.137198                     0.0         0.119494           2.270638e-06
+mixed4           site_meter                  4       0.01        7    28      5609.194119          299.696006            0.053429             0.101439                     0.0         0.129008           1.374561e-06
+mixed4           site_meter                  4       0.05        7    28      5609.194119            0.000000            0.000000             0.000000                     0.0         0.129600           1.121000e-07
+mixed4 site_plus_task_meter                  1       0.00        7    28      5609.194119         5609.194090            1.000000             1.000000                     0.0         0.130598           4.922386e-06
+mixed4 site_plus_task_meter                  1       0.01        7    28      5609.194119         5553.102177            0.990000             0.994975                     0.0         0.150845           9.598205e-08
+mixed4 site_plus_task_meter                  1       0.05        7    28      5609.194119         5328.734412            0.950000             0.974359                     0.0         0.137241           9.210805e-08
+single          energy_only                  0       0.00       28    28     22032.012211            0.000000            0.000000             0.000000                     0.0         0.402236           1.121000e-07
+single          energy_only                  0       0.01       28    28     22032.012211            0.000000            0.000000             0.000000                     0.0         0.408225           1.121000e-07
+single          energy_only                  0       0.05       28    28     22032.012211            0.000000            0.000000             0.000000                     0.0         0.403569           1.121000e-07
+single           site_meter                  1       0.00       28    28     22032.012211        22032.012099            1.000000             1.000000                     0.0         0.402078           1.049086e-05
+single           site_meter                  1       0.01       28    28     22032.012211        21811.692087            0.990000             0.994975                     0.0         0.401931           1.035721e-07
+single           site_meter                  1       0.05       28    28     22032.012211        20930.411598            0.950000             0.974359                     0.0         0.407838           9.939140e-08
+single           site_meter                  2       0.00       28    28     22032.012211         5802.997005            0.263389             0.416957                     0.0         0.426852           3.199985e-07
+single           site_meter                  2       0.01       28    28     22032.012211         5593.783486            0.253893             0.404968                     0.0         0.452984           3.179196e-07
+single           site_meter                  2       0.05       28    28     22032.012211         4849.991953            0.220134             0.360836                     0.0         0.421113           3.096036e-07
+single           site_meter                  4       0.00       28    28     22032.012211         2981.909153            0.135344             0.238420                     0.0         0.407546           2.712004e-06
+single           site_meter                  4       0.01       28    28     22032.012211         2774.976159            0.125952             0.223725                     0.0         0.420159           7.465302e-07
+single           site_meter                  4       0.05       28    28     22032.012211         1984.068032            0.090054             0.165228                     0.0         0.406738           7.299471e-07
+single site_plus_task_meter                  1       0.00       28    28     22032.012211        22032.012099            1.000000             1.000000                     0.0         0.427452           1.049086e-05
+single site_plus_task_meter                  1       0.01       28    28     22032.012211        21811.692087            0.990000             0.994975                     0.0         0.423295           1.035721e-07
+single site_plus_task_meter                  1       0.05       28    28     22032.012211        20930.411598            0.950000             0.974359                     0.0         0.423572           9.939140e-08

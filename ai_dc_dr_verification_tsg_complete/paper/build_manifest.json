@@ -1,8 +1,8 @@
 {
-  "built_utc": "2026-12-08T17:50:19.350215+00:00",
+  "built_utc": "2026-12-09T07:14:56.156270+00:00",
   "pdf": {
     "path": "paper/main.pdf",
-    "sha256": "5923c7438adb43ee2ad69ba71c01aec47b97e4db9bb15faa6c6db03a7a9a8681",
+    "sha256": "8878f5af7985a8496bea58164b278e1f4310487bd0d4f1f77882bce16e92e087",
     "pages": 10
   },
   "inputs": [
@@ -16,11 +16,15 @@
     },
     {
       "path": "paper/authors.tex",
-      "sha256": "d26c8b365f9a9ea2133638edbe191723fb4638712707f96701dc410158b6445a"
+      "sha256": "99efbc1c510553c518e9839a7254d33134def68a68b7171d0ce88ee2181d853a"
+    },
+    {
+      "path": "paper/bind_r5_results.py",
+      "sha256": "1427030dc5bf29c7def4b280a0bf39db6bbc0117fee8a54debcd6fb4d9676a9c"
     },
     {
       "path": "paper/bind_revision_results.py",
-      "sha256": "38b0943e2338ddd8efee677619ae5fe7bf43c40876deadf53a4253b332e9efac"
+      "sha256": "9945917fb9e720f79e199d865dbde13cd66a1e49734a3235147739675c23b0ec"
     },
     {
       "path": "paper/build.sh",
@@ -28,35 +32,39 @@
     },
     {
       "path": "paper/figures/fig0_framework.pdf",
-      "sha256": "62dde952b6622d45172d73cd681babe52970d71037e989414d08de57b0b8fe7c"
+      "sha256": "7972a8fb5aab3316af17fd18250202cae3742bf6eacbc70e1fc4c4f0ba83e841"
     },
     {
-      "path": "paper/figures/fig_contract_execution.pdf",
-      "sha256": "928b23eda531b19776b386f6a4242b5c786debfb6e1da0f5188442f677de7be3"
+      "path": "paper/figures/fig_forecast_overlap.pdf",
+      "sha256": "711baf9e9123f92e3455df462bd3798cec4a866ceebbbf9a2685a884acc9a032"
     },
     {
-      "path": "paper/figures/fig_locational_case.pdf",
-      "sha256": "0842d6e0bdec404e25a83886b0a528b9fa7555f7a4fe0cd2cba6b1d6b627c99a"
+      "path": "paper/figures/fig_meter_resolution.pdf",
+      "sha256": "bc18cb0342c309333bab447db4ad00cdbd6dc94def8b0a09f669d708959506fa"
     },
     {
       "path": "paper/figures/fig_method_detail.pdf",
-      "sha256": "c01242a3b2d441c448f10eaae4e2bcc9e5dd5071e280616920c1032d62d7e53f"
+      "sha256": "6c1bf1193bd6ac043859bcaac8f060b4049849fa5c8c3c850e9153a327091a69"
     },
     {
-      "path": "paper/figures/fig_verification_frontier.pdf",
-      "sha256": "9f04842b3b4b8d5536df643c34786f3be30623923d02ca4b158507c2be54455c"
+      "path": "paper/figures/fig_quote_frontier.pdf",
+      "sha256": "a58f302c6a8ec78eb97747fd5cb3f145927646a096ca6bd2b50f8bf171ba4571"
+    },
+    {
+      "path": "paper/generate_r5_assets.py",
+      "sha256": "407e28414b07b24365f96c746b59d70846138ef8439621f16aad2763f73427c0"
     },
     {
       "path": "paper/generate_revision_assets.py",
-      "sha256": "8a82f662e36b9f86f12f2edcf944fe2ddb3c4a1480055a2873328de054b3aa5a"
+      "sha256": "40b156810dd99f4d97db78569b5e5d64849547dbaeec2a650ce19ad5e998e6bf"
     },
     {
       "path": "paper/main.tex",
-      "sha256": "06cd14cf5fea387a1dc8ef534a88ba959393cb43293c95b0cce27e9bda89c562"
+      "sha256": "52299c674c57d78f05482929e27115f168c9707b581a3754c0761dccc81eb589"
     },
     {
       "path": "paper/record_build.py",
-      "sha256": "5cf22f1a72f5f5f2adbbb1d071b017d16a8544689096c0d88b1c4e63bf1506b9"
+      "sha256": "197d54b62af40d9df64412d8c26615a6c582d91691b7148d35882bb79c17988f"
     },
     {
       "path": "paper/references.bib",
@@ -68,43 +76,43 @@
     },
     {
       "path": "paper/results_manifest.json",
-      "sha256": "88788a07491e5df6dec0237afe08e70d81db4f9854ad5c80e01011849a6a9cec"
+      "sha256": "1f17e8c642d962ec226c243438ab4ecc34b40cfe92f08debec05da8a02ed2197"
     },
     {
       "path": "paper/sections/experiments.tex",
-      "sha256": "7b44eaf95e5b00667652ed93105924e63d6fd34e8991dc32dbd9c5f01f446d76"
+      "sha256": "ef0e1dc2e82216f58e5fd028b2bda41dfec177c3d183c7408729ec66f066e2b9"
     },
     {
       "path": "paper/sections/methodology.tex",
-      "sha256": "72e0d2b26ccabbc75c7adfe3f1acef0d29de77babb417a54eeee98dad0a1eec7"
+      "sha256": "76033923bc107c935db357a15471adc2a73b9616c625c305d5c0202701429762"
     },
     {
       "path": "paper/sections/system_model.tex",
-      "sha256": "3b583951d9160e43e1e89b66ba61912c6e832a370286e16450e80618e2d90573"
+      "sha256": "0197f740eb4b99d1f5490d45a9c4c2f7a0116d20b678f32f4b49e280a2a499dc"
     },
     {
       "path": "paper/tables/data.tex",
-      "sha256": "e0e4a7fd6ff96cc0050d52ea20b41a4c779cde9d61ec6bc0bb3aca9358291752"
+      "sha256": "1068eb91cbc8f83d370ac79f9a31144ca29828061dfe336eaeb1724c2960e8b3"
     },
     {
       "path": "paper/tables/execution.tex",
-      "sha256": "008c2578430619543bf1eb1a7fcddd291b7112ac89e76b82cb1fc486d9a69790"
+      "sha256": "f271a6de09012539513d276d0f59f8f301ee974c7dda8569285474ed8eb58704"
     },
     {
       "path": "paper/tables/independent_meter.tex",
-      "sha256": "f0c66964c379226038d7dd73f49ab6f37b04778cb5b259b2a5549821164e78fb"
+      "sha256": "29252f306a82289dd74259ee819aaa8be66db901cb4f2c16c7563e7d97f362a9"
     },
     {
       "path": "paper/tables/market_summary_text.tex",
-      "sha256": "11f0b73bedf749401f8866247b54c2b05577788b5b7dceee2e6737e499ba7b8f"
+      "sha256": "57f1b4e1980af2430e076452259ff13fbabe3924eadbaa1bf31a4cff2dcfe29c"
     },
     {
       "path": "paper/tables/network.tex",
-      "sha256": "8b0ef9fae6f64dddf1bfbb6f2da1b54405966fa29c17f5a662eba862da898390"
+      "sha256": "6e9f4fff72657b2ac4964416824220e9b295f816cb23b4917191217db8a8f138"
     },
     {
       "path": "paper/tables/verification.tex",
-      "sha256": "36f1ee8893dcf02284e9ffdf1e486888fad7a4af4afa1caec2f1ee7fa51251ff"
+      "sha256": "9dce9f549f15f0417750cafc7abfad2062a8205b6417c61bd7b4297f32b4ee76"
     }
   ],
   "toolchain": {
@@ -116,38 +124,40 @@
   },
   "fonts": {
     "all_embedded": true,
-    "font_count": 29,
+    "font_count": 31,
     "type_warnings": "",
     "font_names": [
-      "BUWSND+NimbusRomNo9L-Regu",
+      "EAIPFS+NimbusRomNo9L-Regu",
       "QVCFWU+NimbusRomNo9L-MediItal",
-      "FHFFXJ+NimbusRomNo9L-Medi",
-      "NZJLQU+NimbusRomNo9L-ReguItal",
-      "EAFWPD+CMMI10",
-      "KMJHUR+CMSY10",
-      "YNTGDP+CMR10",
-      "WXFCZA+CMMI7",
+      "NCONZN+NimbusRomNo9L-Medi",
+      "VDOXSC+NimbusRomNo9L-ReguItal",
+      "HBOMKJ+CMMI10",
+      "ZVZJVR+CMSY10",
+      "KALGNN+CMR10",
+      "XIHWLE+CMMI7",
       "QZBWBE+CMR7",
-      "ZVSSHS+CMEX10",
-      "TPGDMM+CMMI5",
-      "BAIKKV+CMSY7",
+      "GHSGZM+CMEX10",
+      "WIVEEO+CMMI5",
+      "GDMDFX+CMSY7",
       "SVXITH+CMR5",
-      "UAMOXU+CMBX10",
+      "FOHEPW+CMBX10",
       "MBADKU+MSBM10",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
       "NZAZAI+CMSS10",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
-      "BNWUJP+CMMI8",
-      "EDLAUM+CMR6",
-      "BUWSND+NimbusRomNo9L-Regu",
-      "BUWSND+NimbusRomNo9L-Regu",
-      "YOZQUD+CMR8",
-      "KVFQUZ+CMSY8",
-      "LLCYMR+CMSY6",
-      "BUWSND+NimbusRomNo9L-Regu",
-      "KMJHUR+CMSY10"
+      "OOCFMX+CMBX7",
+      "YOPMQU+CMSY5",
+      "VTMYWT+CMMI8",
+      "WIRDCL+CMR6",
+      "EAIPFS+NimbusRomNo9L-Regu",
+      "VDOXSC+NimbusRomNo9L-ReguItal",
+      "EAIPFS+NimbusRomNo9L-Regu",
+      "ZGRWKB+CMR8",
+      "PDJFLL+CMSY8",
+      "EAIPFS+NimbusRomNo9L-Regu",
+      "PQWBFZ+CMSY6"
     ],
     "external_font_dependencies": [
       {
@@ -177,7 +187,7 @@
       }
     ]
   },
-  "abstract_words": 238,
+  "abstract_words": 199,
   "unique_citations": 34,
-  "visual_review": "See reports/revision_20261209/visual_review.md for the separate rendered-page inspection."
+  "visual_review": "See reports/revision_r5/visual_review.md for the separate rendered-page inspection."
 }

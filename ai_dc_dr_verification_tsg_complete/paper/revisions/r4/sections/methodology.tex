@@ -1,0 +1,206 @@
+\section{Proposed Methodology}\label{sec:method}
+\subsection{Overall workload-to-settlement framework}
+Figure~\ref{fig:framework} organizes the contract around shared-task credit, executable work, and complete-cycle electrical value. An authorized task record fixes identities, reservations, destination eligibility, and the reference scheduling rule. The committed record is authenticated before outcomes are observed \cite{nist2015fips1804}. Joint task trajectories produce a calibrated baseline; a shared uncertainty set couples reference and response power. An integer master then selects destination--start blocks while receiving cost cuts and verified incumbents from chronological dispatch and AC evaluation. The commitment gate uses only planning information. Closed measurements determine safe payment on the frozen commitment set. Realized profit is an economic outcome, not a condition for withholding an otherwise qualified payment.
+\begin{figure*}[!t]
+ \centering\includegraphics[width=\textwidth]{figures/fig0_framework.pdf}
+ \caption{Workload-to-settlement framework. Shared task uncertainty connects reference and response. The integer master combines safe credit, signed delivery, and chronological value. Closed measurements allocate payment; every commitment remains in the economic ledger.}
+ \label{fig:framework}
+\end{figure*}
+
+The workload program is a mixed-integer linear program (MILP). Preventive dispatch is a convex quadratic program (QP), and an AC second-order cone program (SOCP) provides cost lower bounds. A deterministic causal AC policy supplies feasible controls, followed by independent trajectory verification. Relaxations bound attainable value; feasible task and control trajectories support deliverable service. Exact physical inputs may share calculations.
+
+\subsection{Physical credit and chronological risk}
+Joint dependence among duration, power, and resource release is represented using submission features $\xi_j$, elapsed service $e_j$, and observed active power $P_j^{\rm obs}$. Define $P_j=3600E_j/T_j$ and $\tau_{\rm slot}=3600\Delta t$. The occupied fraction at age $k$ and its conditional profiles are
+\begin{equation}
+ \begin{aligned}
+ \phi_k(v)&=\min\{1,[(v-k\tau_{\rm slot})/\tau_{\rm slot}]_+\},\\
+ \mu_{jk}&=\mathbb E[(P_j/a_j)\phi_k(T_j)\mid\xi_j],\\
+ \sigma_{jk}&=\mathbb E[\phi_k(T_j-e_j)\mid T_j>e_j,\xi_j,e_j,P_j^{\rm obs}].
+ \end{aligned}\label{eq:profiles}
+\end{equation}
+The profiles in (\ref{eq:profiles}) use completed duration--power pairs in extremely randomized tree partitions \cite{geurts2006extratrees}. Draws retain the pair and obey resource and runtime bounds. Active-task draws condition on survival beyond $e_j$. A resource-constrained map $\mathcal Q_\pi$ converts each draw into a complete no-event trajectory, releasing resources at sampled completion times. Averaging occurs after this queue reconstruction.
+
+Let $v^{(\ell)}$ be complete candidate trajectories. These include the unconditional scenario mean, conditional-law means, means of equally populated event-energy strata, and a zero endpoint. The calibrated reference is
+\begin{equation}
+ \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},
+ \qquad\lambda_\ell\ge0,\quad\mathbf1^\top\lambda=1.
+ \label{eq:reference}
+\end{equation}
+Calibration minimizes mean-square error (MSE) subject to empirical mean and tail excess-credit budgets. For a fixed reference and event meter, the excess-credit loss is convex in $\lambda$, so positive-part and top-$k$ epigraphs give a convex QP. Completed-cohort label availability determines the update window. The calibrated reference in (\ref{eq:reference}) remains unchanged through planning and scoring. Absolute-error and direct-overlap controls use the same candidate set and risk budgets. Fractional programming \cite{dinkelbach1967fractional} solves the overlap objective; these controls isolate the effect of the fitting loss.
+
+Physical credit requires reference and event errors at the same boundary. With $e_b=\widehat b-b^0$ and $e_p=p-\widetilde p$, the positive-part map gives
+\begin{equation}
+ [\widehat q-q^0]_+\le[e_b+e_p]_+
+ \le[e_b]_++[e_p]_+.
+ \label{eq:physicaltransport}
+\end{equation}
+Equation~(\ref{eq:physicaltransport}) follows by setting $u=\widehat b-\widetilde p$ and $v=b^0-p$ in $[u_+-v_+]_+\le[u-v]_+$. It allocates carry-load, new-work, and event-meter errors within one credit budget. A shared task, however, can contribute to both trajectories; treating its two appearances as independent loses physical information.
+
+For a fixed duration scenario, stack the latent task powers in $w$, with $|w-\bar w|\le\rho$ and $0\le\rho\le\bar w$. A coordinate can represent one constant-power task or one task-age interval. Incidence maps $\mathbf A^0$ and $\mathbf A^z$ place these same coordinates in the reference and response. Let $\mathbf D=\mathbf A^0-\mathbf A^z$, and let $u_i\in[-d_i,d_i]$ represent residual boundary error in the difference, with independent residual bounds $d_i\ge0$. For an event cell $i$,
+\begin{equation}
+ L_i=\mathbf D_i\bar w-|\mathbf D_i|\rho-d_i,
+ \qquad q_i^{\rm safe}=[L_i]_+.
+ \label{eq:maxsafe}
+\end{equation}
+All maps and envelopes in (\ref{eq:maxsafe}) refer to the same accepted tasks. Site-dependent execution or additional facility components require explicit coordinates or residual bounds. Joint uncertainty sets can replace the box by their support function.
+
+\textit{Proposition 1 (task-coupled credit and delivery).}
+For the declared shared box, (\ref{eq:maxsafe}) is the largest cellwise credit valid for every admissible power vector. The exact worst-case signed event energy is
+\begin{equation}
+ Q^{\rm low}=\Delta t\left\{
+ (\mathbf1^\top\mathbf D)\bar w
+ -|\mathbf1^\top\mathbf D|\rho-\mathbf1^\top d\right\}.
+ \label{eq:signedsupport}
+\end{equation}
+To prove the claim, minimize each linear form over the box: coordinate $j$ takes $\bar w_j-\rho_j\operatorname{sign}(D_{ij})$. Monotonicity of the positive part gives the maximal cell credit. Applying the same argument after summing the signed coefficients gives (\ref{eq:signedsupport}). Thus cancellation is preserved before taking an absolute value. Independent reference/event boxes instead subtract $(\mathbf A^0+\mathbf A^z)\rho$ in each cell. Since $|\mathbf A^0-\mathbf A^z|\le\mathbf A^0+\mathbf A^z$, the coupled safe credit weakly dominates that independent-box certificate, with strict improvement when uncertain work remains common and the credit cap is active. This comparison holds on the same schedule and measurement boundary.
+
+Let $c_i\ge0$ be the frozen invoice ceiling evaluated with the closed event meter, and let $G^{\rm low}(z)$ be the minimum complete-cycle saving after resource cost and before payment. At energy price $r^{\rm en}>0$, the largest quote supported by a given certified schedule is
+\begin{equation}
+ \begin{aligned}
+ Q^{\rm cert}(z)&=\left[\min\{Q^{\rm low},Q^{\rm pay},G^{\rm low}(z)/r^{\rm en}\}\right]_+,\\
+ Q^{\rm pay}&=\Delta t\sum_i\min(c_i,q_i^{\rm safe}).
+ \end{aligned}
+ \label{eq:certquote}
+\end{equation}
+During planning, the first two terms in (\ref{eq:certquote}) take their minimum over the declared duration scenarios. The bound is exact for the stated cellwise payment product and supplied economic certificate: each term is necessary, and any smaller quote admits a payment allocation within all cell caps. Closed outcomes determine payment without changing the selected schedule.
+Risk among admitted offers requires a further chronological construction. Index source dates by $h$, matched opportunities within a date by $r=1,\ldots,m$, and predeclared policies by $k=1,\ldots,K$. All gates $A_{hrk}$ are fixed before that date's outcomes. Let $0\le F_{hrk}\le B_k$ be a paid-credit loss bounded by the contract ceiling. With $y_{hrk}=F_{hrk}/B_k$, define
+\begin{equation}
+ X_{hk}=m^{-1}\sum_r A_{hrk}y_{hrk},\qquad
+ N_{nk}=\sum_{h\le n,r} A_{hrk}.
+ \label{eq:blockrisk}
+\end{equation}
+One date supplies one bounded increment, allowing dependence among its regimes. For a fixed negative grid $\Lambda$ and error probability $\alpha$, set
+\begin{equation}
+ \mathcal U_\alpha(s)=\min_{\lambda\in\Lambda}
+ \frac{\log(|\Lambda|/\alpha)-\lambda s}{1-\exp(\lambda)}.
+ \label{eq:anytime}
+\end{equation}
+For predictable admission and bounded date-block loss, the exponential supermartingale and a finite union over $\Lambda$ give (\ref{eq:anytime}) \cite{howard2021sequences}. The conditional moment bound and complete derivation are provided in the reproducibility supplement. Thus, for $N_{nk}>0$,
+\begin{equation}
+ \overline\mu_{nk}=B_k\min\left\{1,
+ \frac{m\mathcal U_\alpha(\sum_{h\le n}X_{hk})}{N_{nk}}\right\}.
+ \label{eq:meanbound}
+\end{equation}
+For a fixed hinge grid $\mathcal H\subset[0,1)$, replace $y$ in (\ref{eq:blockrisk}) by $[y-\eta]_+/(1-\eta)$ to obtain $Z_{hk\eta}$. A tail bound is
+\begin{equation}
+ \overline c_{nk}=B_k\min\left\{1,\min_{\eta\in\mathcal H}
+ \left[\eta+\frac{m(1-\eta)\mathcal U_\alpha(\sum_{h\le n}Z_{hk\eta})}
+ {(1-\gamma)N_{nk}}\right]\right\}.
+ \label{eq:tailbound}
+\end{equation}
+Choosing $\alpha=\delta_{\rm risk}/[K(1+|\mathcal H|)]$ covers every policy, hinge, and prefix with probability at least $1-\delta_{\rm risk}$. Equations~(\ref{eq:meanbound})--(\ref{eq:tailbound}) target the mixture of predictable loss distributions at the admitted opportunities. Unknown admitted losses receive $B_k$. Gate predictability and physical boundedness are essential; the certificate concerns the observed admission sequence rather than a particular future date. An operator compares these upper bounds with the declared population-risk requirements before assigning a statistical certification status.
+
+\subsection{Executable response and nested policy selection}
+The scheduling objective is to procure response without interrupting accepted tasks or weakening resource reservations. With transfer duration $\ell_{jd}$, feasible starts are $\Theta_{jd}=\{\theta\in\mathbb Z:\theta\ge\max(t_c,r_j)+\ell_{jd},\ \theta+R_j^{\rm res}\le d_j\}$. Binary $z_{jd\theta}$ imposes
+\begin{equation}
+ \begin{aligned}
+ \sum_{d\in\mathcal D_j}\sum_{\theta\in\Theta_{jd}}z_{jd\theta}&=1,\\
+ p^\omega_{dt}&=p^{\rm carry,\omega}_{dt}
+ +\sum_{j,\theta}w^\omega_{j,t-\theta}z_{jd\theta}.
+ \end{aligned}
+ \label{eq:blocks}
+\end{equation}
+Here $w^\omega_{jk}=0$ outside actual execution. A constant profile recovers the energy-preserving task-block model; measured age profiles preserve within-job fluctuations. Resource capacity protects the complete reservation:
+\begin{equation}
+ a_{dt}^{\rm carry}+\sum_{j,\theta}a_j\mathbf1_{[\theta,\theta+R_j^{\rm res})}(t)z_{jd\theta}
+ \le\bar A_{dt}.
+ \label{eq:capacity}
+\end{equation}
+Alongside (\ref{eq:capacity}), site power limits and transfer bandwidth $\sum h_{ejd\theta t}z_{jd\theta}\le\bar H_{et}$ complete the execution domain. Transfer finishes before the execution block. Summing the new-task contribution in (\ref{eq:blocks}) over the complete horizon recovers $\sum_jE_j^\omega$. Figure~\ref{fig:detail} illustrates the distinction between energy occupation and protected resource occupation.
+\begin{figure}[!t]
+ \centering\includegraphics[width=\columnwidth]{figures/fig_method_detail.pdf}
+ \caption{Task-block execution and chronological verification. Transfer precedes uninterrupted execution, the reservation protects resource release, and initial and terminal transitions remain in the electrical certificate.}
+ \label{fig:detail}
+\end{figure}
+
+For a common-meter scenario, let $a=\widehat b_{dt}$, $b=b^{0,\omega}_{dt}$, and $x=p^\omega_{dt}(z)$. The exact decision-dependent cell loss is
+\begin{equation}
+ f(a,b,x)=[a-\max(b,x)]_+.
+ \label{eq:exactloss}
+\end{equation}
+For $a>b$, (\ref{eq:exactloss}) equals $\min\{a-b,[a-x]_+\}$; otherwise it is zero. Two bounded binary disjunctions enforce the positive part and cap. Their sum $F_\omega(z)$ satisfies the mean constraint and tail epigraph
+\begin{equation}
+ \begin{aligned}
+ |\Omega|^{-1}\sum_\omega F_\omega(z)&\le B_{\rm mean},\\
+ F_\omega(z)-\nu&\le u_\omega,\quad u_\omega\ge0,\\
+ \nu+k_{\rm tail}^{-1}\sum_\omega u_\omega&\le B_{\rm tail}.
+ \end{aligned}\label{eq:scenariorisk}
+\end{equation}
+Finite task-power bounds supply the linearization constants in (\ref{eq:scenariorisk}). Accuracy admission additionally checks the actual calibrated baseline, using
+\begin{equation}
+ |\Omega|^{-1}\sum_\omega\|\widehat b-b^{0,\omega}\|_{\mathcal E}^2
+ =\|\widehat b-\bar b^0\|_{\mathcal E}^2+\sigma_\Omega^2.
+ \label{eq:accuracy}
+\end{equation}
+In (\ref{eq:accuracy}), the mean reference $\bar b^0$ cancels the cross term. An accuracy budget below $\sigma_\Omega^2$ excludes that common-reference domain before integer search.
+
+Fixed-site feasibility restricts $\mathcal D_j$ to $s_j$ and is nested in the spatial domain. Fixed-site incumbents and zero-migration spatial assignments are checked against both domains, with credit and payment auxiliaries reconstructed from their profiles. This retains known feasible work under early termination.
+
+Each predeclared reference policy carries an unchanged baseline and verified planning witness. Selecting the largest minimum planning margin solves the finite union of the returned certificate sets and weakly improves their retained lower bound. The selected reference, tasks, quote, and schedule are frozen before realized outcomes enter scoring.
+
+The shared support also enters the master exactly. With binary reference incidence $A^0_{ij}$ and block $v$ belonging to task $j$, write event incidence as $A^z_{ij}=\sum_v H_{iv}z_v$. The one-block assignment implies
+\begin{equation}
+ L_i=\sum_j A^0_{ij}(\bar w_j-\rho_j)-d_i
+ -\sum_v H_{iv}\{\bar w_j+(1-2A^0_{ij})\rho_j\}z_v.
+ \label{eq:linearsupport}
+\end{equation}
+Equation~(\ref{eq:linearsupport}) uses the identity $|A^0_{ij}-A^z_{ij}|=A^0_{ij}+(1-2A^0_{ij})A^z_{ij}$ for binary incidences. For signed delivery, the absolute difference of the reference and event occupation counts is precomputed for each block. A single bounded disjunction per active cell then enforces either zero payment or $0\le q_i\le\min(c_i,L_i)$, together with $Q^{\rm con}\le\Delta t\sum_iq_i$ and (\ref{eq:signedsupport}). These are exact mixed-integer constraints for the declared uncertainty set.
+
+At settlement, define $u_i=\min(c_i,q_i^{\rm safe})$. The payment problem is $\max\Delta t\sum_iq_i$ subject to $0\le q_i\le u_i$ and $\Delta t\sum_iq_i\le\min(Q^{\rm con},[Q^{\rm low}]_+)$. One exact solution is
+\begin{equation}
+ q_i^{\rm pay}=\alpha u_i,\qquad
+ \alpha=\min\!\left\{1,\frac{Q^{\rm con}}{\Delta t\sum_i u_i},\frac{[Q^{\rm low}]_+}{\Delta t\sum_i u_i}\right\}.
+ \label{eq:payment}
+\end{equation}
+A zero denominator gives zero payment. Full settlement requires adequate certified signed delivery, complete work, sufficient safe payable energy, and electrical acceptance. Every observed commitment enters the net-value ledger, including those with a negative realized margin; unknown committed outcomes retain their physical loss ceiling. Statistical certification additionally requires the date-block risk bounds to meet the declared risk limits. Authentication fixes the inputs, while market incentive compatibility remains a separate mechanism requirement \cite{satchidanandan2023twostage}.
+
+\subsection{Complete-cycle cost and causal electrical certificates}
+Native generator costs must support a discrete contract over the full horizon. Stack (\ref{eq:dispatch}) as a convex QP with $\mathbf A\succ0$:
+\begin{equation}
+ \min_g\ \tfrac12g^\top\mathbf Ag+c^\top g+c_0,
+ \quad \mathbf Eg=e+\mathbf Fp,\quad\mathbf Gg\le h+\mathbf Kp.
+ \label{eq:canonical}
+\end{equation}
+The matrices in (\ref{eq:canonical}) include ramps and boundary states. For equality multiplier $y$, $\mu\ge0$, and $v=c+\mathbf E^\top y+\mathbf G^\top\mu$, weak duality gives
+\begin{equation}
+ D(p;y,\mu)=c_0-\tfrac12v^\top\mathbf A^{-1}v
+ -y^\top(e+\mathbf Fp)-\mu^\top(h+\mathbf Kp).
+ \label{eq:qpdual}
+\end{equation}
+Holding the multipliers fixed makes (\ref{eq:qpdual}) affine in the site profile \cite{boyd2004convex}. Independent interval optima provide an exact shortcut only when they also pass every chronological row; otherwise the joint QP is solved.
+
+The AC certificate uses a conic relaxation of the voltage-product formulation \cite{low2014convex}. Voltage bounds and finite generator limits supply a box $\underline x\le x\le\overline x$. Write its linear-objective form as $\min c^\top x+c_0$ subject to $\mathsf Ax+s=b(p)$ and $s\in\mathcal K$. For a dual-cone multiplier $z\in\mathcal K^*$, let $r=c+\mathsf A^\top z$. Then
+\begin{equation}
+ \underline C(p;z)=-b(p)^\top z+c_0+
+           \sum_i\min\{r_i\underline x_i,r_i\overline x_i\}.
+ \label{eq:conicdual}
+\end{equation}
+For every feasible primal point, $z^\top s\ge0$ and the box bounds $r^\top x$ below by the final sum; hence (\ref{eq:conicdual}) is a valid lower bound even with a stationarity residual. The verifier independently checks cone membership and evaluates this residual correction, including an explicit floating-point reserve. Summed interval relaxations remain lower bounds for the more restricted chronological AC domain.
+
+A causal policy maps current nodal load, topology, and previous generator output to controls. A fixed-start native-cost AC solution is used when compatible with the ramp obligation. Otherwise a ramp-constrained AC problem uses the previous feasible state; the last transition also enforces the common terminal state. Independent evaluation checks all nodal equations, voltage and generator limits, both-end flows, and the $|\mathcal W|+1$ transitions. Only a verified trajectory supplies a feasible upper cost $\overline C_{\omega\kappa}(z)$.
+
+Let $\underline C^0_{\omega\kappa}$ be the frozen reference-cost lower bound. The certified minimum contract margin is
+\begin{equation}
+ \underline M(z,q)=\min_{\omega,\kappa}
+    \{\underline C^0_{\omega\kappa}-\overline C_{\omega\kappa}(z)
+        -C^{\rm res}(z)-r^{\rm en}q\}.
+ \label{eq:margin}
+\end{equation}
+Because $\underline C^0\le C^{0,*}\le C^{0,\rm policy}$ and $\overline C$ is a feasible event cost, (\ref{eq:margin}) supports savings even against an optimally operated reference. It avoids crediting an expensive reference-policy trajectory as extra flexibility value.
+
+A stronger global cost floor follows from complete-cycle energy conservation. Let $B_t$ be total native demand and $E^\omega$ the accepted workload energy. For quadratic generation costs, define the unconstrained aggregate cost $\varphi(D)=\min_{\mathbf1^\top g=D}\sum_i C_i(g_i)$. The relaxation
+\begin{equation}
+ \underline C_E^\omega=\min_{v_t\ge0}
+ \Delta t\sum_t\varphi(B_t+v_t),\qquad
+ \Delta t\sum_tv_t=E^\omega
+ \label{eq:energyfloor}
+\end{equation}
+removes network and intertemporal restrictions while retaining the workload's energy. On a passive network, generation covers native demand, task demand, and nonnegative losses. If $\varphi$ is nondecreasing on that domain, every feasible AC trajectory has cost at least (\ref{eq:energyfloor}). Strict convexity gives $B_t+v_t=\max(B_t,\ell)$, where $\ell$ is the unique energy-balancing level. The resulting scalar root and quadratic value provide a computable lower certificate, with a floating-point reserve. This energy floor tightens the global constant in the policy cuts without excluding an executable schedule.
+
+The integer master contains task, credit, payment, and preventive temporal rows. Affine event-cost lower bounds relax (\ref{eq:margin}), while returned feasible policies provide incumbent lower bounds on deliverable quantity or fixed-quote margin. For a deterministic policy and finite destination--start domain, a visited assignment $z^r$ with policy cost $J_r$ also yields
+\begin{equation}
+ \eta\ge J_r-(J_r-\underline J)
+     \left(|\mathcal J|-\sum_{i\in I_r}z_i\right),
+ \label{eq:policycut}
+\end{equation}
+where $I_r$ contains its selected blocks and $\underline J$ is the scenario-specific cost-difference floor obtained from (\ref{eq:energyfloor}) and the frozen reference bounds. At the visited assignment this fixes the policy value; at any other assignment the right side is at most $\underline J$. Equation~(\ref{eq:policycut}) therefore closes the relaxation at visited policies without excluding another policy-feasible assignment. A schedule for which the declared numerical policy returns no feasible controls is excluded from that policy's domain, while all earlier feasible incumbents remain. Exact master solutions and evaluations terminate over the finite domain; limited runs retain the incumbent, upper bound, and gap. An append-only sparse master retains unchanged matrix rows and transfers checked incumbents between solves. This changes numerical work, not the optimization domain. These optimization bounds refer to the declared policy domain and the convex relaxations, while each positive commitment retains a separately checked physical execution witness.

@@ -45,6 +45,8 @@ class ScheduleProgram:
     participating_sites: np.ndarray | None = None
     risk_entries: tuple = ()
     risk_tail_count: int = 0
+    requested_gpus: np.ndarray | None = None
+    gpu_capacity: np.ndarray | None = None
 
     @property
     def service_mask(self):
@@ -140,7 +142,7 @@ def compile_schedule(*args, **kwargs):
         runtime=runtime, power=power, event=np.asarray(kwargs["event_mask"], bool),
         n_sites=nr, n_slots=nt, n_jobs=nj, slot_hours=float(kwargs.get("dt_h", .25)),
         participating_sites=np.asarray(kwargs.get('participating_sites',np.ones(nr,bool)),bool),
-        risk_entries=tuple(risk_entries),risk_tail_count=tail_count)
+        risk_entries=tuple(risk_entries),risk_tail_count=tail_count,requested_gpus=np.asarray(gpus,float),gpu_capacity=np.broadcast_to(np.asarray(capacity,float)[:,None] if np.asarray(capacity).ndim==1 else np.asarray(capacity,float),(nr,nt)))
 
 
 def quadratic_envelope(curvature, maximum, segments, upper):

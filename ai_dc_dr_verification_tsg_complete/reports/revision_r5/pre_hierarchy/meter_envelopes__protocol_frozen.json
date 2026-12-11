@@ -1,0 +1,25 @@
+{
+  "ledger_sha256": "b57b68a693b62b02ecc12702a04b28092f41abdbfcc8f3916a2e6629726e4c80",
+  "source_files": {
+    "data/external/surf_lisa_sample/power_shard_0.parquet": "2bb0791c6d101fbe15e800c5a901fe8b4b58c73c92c4dbd4ca9c7560e1133ae2",
+    "data/external/surf_lisa_sample/power_shard_1.parquet": "a1317a25476e79ef3194370bb041023ca79c0bd21b749842b09df1f332948380",
+    "data/external/surf_lisa_sample/power_shard_2.parquet": "f83b37055dba25e606f9cebaebd67d2dece02950e4a3261ff62204cf656ae394",
+    "data/external/surf_lisa_sample/power_shard_3.parquet": "d20a66faa30da9bc3d12c37121b79bed36796be175352f877b2e435752061239"
+  },
+  "complete_boundary_records": 306,
+  "split_rule": "first floor(0.65 * distinct source start dates) are calibration; only jobs completed before first test midnight are eligible calibration outcomes",
+  "grouping": "one maximum complete-profile score per source start date",
+  "alphas": [
+    0.1,
+    0.05
+  ],
+  "center": "last complete hour extrapolation at measurement closure, not a commitment-time forecast",
+  "scale": "maximum center full-slot mean, floored at 1 W",
+  "fixed_radius": 0.05,
+  "slot_seconds": 900,
+  "retrospective": true,
+  "exchangeability_claimed_for_trace": false,
+  "facility_components_available": false,
+  "code_sha256": "ffa6043cd9ecd0cb1fe8819433b7d24e11a5f53a46e7ba1143eebad965499d54",
+  "module_sha256": "f9282e1f3becf8625f0db7cf3745355afd2b9a63461683b6c5a3a2a546d82f5e"
+}

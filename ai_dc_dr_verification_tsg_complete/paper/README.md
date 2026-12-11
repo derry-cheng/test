@@ -1,9 +1,7 @@
-# Active IEEE TSG manuscript
+# Active manuscript and supplement
 
-`main.tex` is the unique current entrypoint and `main.pdf` its compiled output. The manuscript uses IEEEtran journal 10 pt, an abstract of 238 words, 34 references, five figures and five tables. `authors.tex` deliberately requires real names and affiliations from the authors before submission.
+`main.tex` is the only active manuscript entrypoint. `main.pdf` is the reviewed R4 output: 10 IEEE double-column pages, 193-word abstract, 34 references, five figures and five tables. `supplement/supplement.pdf` contains five pages of derivations and reproducibility details.
 
-Build from the project root with `bash run_revision.sh paper`. Alternatively run `python paper/generate_revision_assets.py --export-diagrams` followed by `bash paper/build.sh`. The two PPTX files in `figures` are the canonical editable framework/detail diagrams. The three quantitative figures are rebuilt from complete result tables and original physical arrays. No diagram source is regenerated from scratch during normal builds.
+Run `bash run_revision.sh paper` from the project root. Numerical tables come from `bind_revision_results.py`; result plots come from `generate_revision_assets.py`. Their manifests bind the current CSV/NPZ inputs and one shared date-block bootstrap array. The two PPTX files in `figures/` preserve the reviewed editable templates; export them to their corresponding PDF files after further edits.
 
-`bind_revision_results.py` checks complete panel sizes before populating comparison tables. `results_manifest.json` records every bound numerical source. `record_build.py` records the PDF, LaTeX, bibliography, diagrams, font dependency hashes and build versions. The verifier rejects missing object references, more than ten pages, unembedded fonts, superseded spatial claims, changed source hashes and project size of 4 GB or more.
-
-The historical manuscript is preserved outside the active build under `artifacts/archive/paper_20261201.tar.gz`. Submission readiness is kept false while actual author information and the outstanding scientific requirements in the Chinese revision response remain unresolved.
+The main paper remains conditional on its declared task and measurement envelopes. See the Chinese revision report for open scientific acceptance items. Actual author names, affiliations and contact details must be supplied by the authors before submission.

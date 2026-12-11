@@ -1,0 +1,329 @@
+{
+  "base_commit": "114b722e4b493c62c32e3d2e2797e4923ec06235",
+  "comparison_archive": "reviewed December-9 delivery",
+  "text_files": [
+    {
+      "path": "PROJECT_STRUCTURE.md",
+      "status": "modified",
+      "before_sha256": "fe159aa0ee68ba40d31d982cd3a4bc463475477cad99a8ba2e9ce1c30662ca8a",
+      "after_sha256": "72f758d8e862b8d8bea7ddf9438be18f793bbba48f201e419a514d48c9eec256"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "2b0062505a8cb2e6d16bb7cb41e39ce3e5ce3d7155bd17fa6c6e428ed5b69247",
+      "after_sha256": "d96533e5de3e74f9c801c31a33f63be28d49ac34d3eb26678682124c177d24ec"
+    },
+    {
+      "path": "code/scripts/verify_r4.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "a86ec21dd19502b1980f15aa630fad3e6109a99f8740f6100b857b6e4f8659b2"
+    },
+    {
+      "path": "code/src/aicdr/certified_dispatch_contract.py",
+      "status": "modified",
+      "before_sha256": "1c8fad49d72eae10021780cd9690216ea9661bef14be66ddcb424a3dfd3d5491",
+      "after_sha256": "40b31901ef0bc812e26de237201998e9530836f2b38ed78be16cdbf4eef8dac9"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/__init__.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "379a2d501d09adc0db873c2499397e946533c784072b5cef8416ebcecc82c6a0"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/allocation.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "841b470b5fefadd49398e8e88811889fdf08390a35ff1f191686be4daeaf1aac"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/bayes_credit.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "6ed855e8d96533ae87d90b99f2c734ba352c63fb364052dac12e1fe71506d3f7"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/compiled_credit.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "40df10ef4b82380c897b16e23f20af61294ae232410f6e709b1543609fac8aa9"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/energy_floor.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "b1c978f43b4c98a978a9c31cfeb421f2f458cd823635a1e105ac8887db1838c5"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/forecast.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "f4f78e69e9d26af04dd0406d20d28c8507e294782c13fd7d4d27c6deaf425e62"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/metering.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "e1e1990b9a1abf41e09cfd9dbdae4ae1b756a380ca0c8d91a3d6df63d802ea31"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/persistent_master.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "68f4b933b74ef26912d18961b6d5c1c03731290c5adfcf71930534216a8e5f98"
+    },
+    {
+      "path": "code/src/aicdr/contract_v2/physical.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "29358807207601e7e14233e47312d71a554b1fb372405f3a999a0f87e813137c"
+    },
+    {
+      "path": "code/src/aicdr/revision/certified_ac_contract.py",
+      "status": "modified",
+      "before_sha256": "1d93b68e9cf422dea283f87516021c96153f3d7ba45edfe9811ebd122e09340c",
+      "after_sha256": "009ce89e8490b320f3d6a98f8c95923bb5d00823d1e2c9b9a56a6ff3fcac72b1"
+    },
+    {
+      "path": "code/tests/test_contract_v2_credit.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "40c61e3dca0c34f3d083966bc6271cc45034c7e8cf1c16af07edcb90cd56d16e"
+    },
+    {
+      "path": "code/tests/test_contract_v2_energy_floor.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c9738b8d412aad94ed4f80dd2713bb006235ffccebc2631c53913da0db110166"
+    },
+    {
+      "path": "code/tests/test_contract_v2_master.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "3615eaf53b5c215f0abf540b2add17c5fff4cdfc6023ced6415608797ae5f24b"
+    },
+    {
+      "path": "code/tests/test_contract_v2_metering.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "2854c0a8574fd96f075ea57d9b754014f97d36e296da978161124305e07da19b"
+    },
+    {
+      "path": "experiments/revision_r4/canonical_statistics.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "7e53430f0022df3e0700a1476ae7a591029fc64a3428377af5b326ab7e22b24e"
+    },
+    {
+      "path": "experiments/revision_r4/common.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "380a903814845b522cf3c40c9199593331ef731f30c0fb24dbd4d67f0f088a40"
+    },
+    {
+      "path": "experiments/revision_r4/conic_rebuild_core.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "6fada1f2620fd5ff92ee0f38939efc083ba64dffe3ea0be70b676ed34aa39cf9"
+    },
+    {
+      "path": "experiments/revision_r4/credit_frontier.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "20451b767c3273715862341c9539fd4261ea6e9849eb79d5ac551ef787f57294"
+    },
+    {
+      "path": "experiments/revision_r4/energy_floor_control.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "0723aa137c31a215b495fd7c294287e059d43d53ab5017bed8aafe6a2d4556ad"
+    },
+    {
+      "path": "experiments/revision_r4/energy_floor_refinement.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "5111425c113b63b200f294c9d3b24d9d0e2b30461c921432069d20c76e8b5cc4"
+    },
+    {
+      "path": "experiments/revision_r4/finalize_frontier.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "d92e05593874659a37f93ce5acc5101ff6a1f4fdf6553d28aa192e716f520ee4"
+    },
+    {
+      "path": "experiments/revision_r4/forecast_objectives.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "48e499e892ded2fc38d625f994f959fc05f50e61d440cf383b67933123426163"
+    },
+    {
+      "path": "experiments/revision_r4/market_recovery.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "86edbdf2d28bd62ff98a3f7d81f3a55157948fd58ae0c54536f272b01555b76a"
+    },
+    {
+      "path": "experiments/revision_r4/meter_trajectory.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "b046b06c4c7ba8286dc6bdbafd2fd23ee32bc291f963dbacdbb6c4c30d9b5d05"
+    },
+    {
+      "path": "experiments/revision_r4/paid_risk.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "060f68f686b83c05d64efd26e4c4bab5e968f80c20f69d7e883c51e915d875f0"
+    },
+    {
+      "path": "experiments/revision_r4/posterior_action.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "7fdc697bedc0d3d3ef917ac68ac97398242cf7fd13118b560ba6ba992f3d87da"
+    },
+    {
+      "path": "experiments/revision_r4/reconcile_rebuilt_core.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "769675097b3cbdc5e8e0260d2bad01fe8618dc0bad0b198d30eb091f6da74653"
+    },
+    {
+      "path": "experiments/revision_r4/reverify_core.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "8c901e2605f7fb009b9341dea01227300eacf9554980717513d905e226658edc"
+    },
+    {
+      "path": "experiments/revision_r4/scaling_refinement.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "279e3122442af7467aa41453ce61382a018000a1c6d50124c688ca666f89ea50"
+    },
+    {
+      "path": "paper/README.md",
+      "status": "modified",
+      "before_sha256": "31fc4e18820459602e262086324fb4afa988ab31bace4d6fffa0b80f46d42f90",
+      "after_sha256": "43bce43149474d7f43176e4ede048547ef738c378a402d11c8e465ba0c9808b2"
+    },
+    {
+      "path": "paper/authors.tex",
+      "status": "modified",
+      "before_sha256": "d26c8b365f9a9ea2133638edbe191723fb4638712707f96701dc410158b6445a",
+      "after_sha256": "99efbc1c510553c518e9839a7254d33134def68a68b7171d0ce88ee2181d853a"
+    },
+    {
+      "path": "paper/bind_revision_results.py",
+      "status": "modified",
+      "before_sha256": "38b0943e2338ddd8efee677619ae5fe7bf43c40876deadf53a4253b332e9efac",
+      "after_sha256": "b11d3e56ce712f99abb35ea90ffae8ae2cf8e1258cf1617a33129837218ca320"
+    },
+    {
+      "path": "paper/generate_revision_assets.py",
+      "status": "modified",
+      "before_sha256": "8a82f662e36b9f86f12f2edcf944fe2ddb3c4a1480055a2873328de054b3aa5a",
+      "after_sha256": "40b156810dd99f4d97db78569b5e5d64849547dbaeec2a650ce19ad5e998e6bf"
+    },
+    {
+      "path": "paper/main.tex",
+      "status": "modified",
+      "before_sha256": "06cd14cf5fea387a1dc8ef534a88ba959393cb43293c95b0cce27e9bda89c562",
+      "after_sha256": "181152e2e2f0026a1e02878de1bbf44b2bca7a12095fbd5c6d17d84196a9f2c2"
+    },
+    {
+      "path": "paper/record_build.py",
+      "status": "modified",
+      "before_sha256": "5cf22f1a72f5f5f2adbbb1d071b017d16a8544689096c0d88b1c4e63bf1506b9",
+      "after_sha256": "596fa04e6980a2a1a8110edc7f1a94ce6440566d82390de4facf37861de95a58"
+    },
+    {
+      "path": "paper/sections/experiments.tex",
+      "status": "modified",
+      "before_sha256": "7b44eaf95e5b00667652ed93105924e63d6fd34e8991dc32dbd9c5f01f446d76",
+      "after_sha256": "284c7ab9e3f0794e5c54286309cddd5bbeecb9bfb435f4d0e24904a114614f81"
+    },
+    {
+      "path": "paper/sections/methodology.tex",
+      "status": "modified",
+      "before_sha256": "72e0d2b26ccabbc75c7adfe3f1acef0d29de77babb417a54eeee98dad0a1eec7",
+      "after_sha256": "680059fc8544accbedc28dceeaa79b56a5a225b27d49000e2b50c019e1950040"
+    },
+    {
+      "path": "paper/sections/system_model.tex",
+      "status": "modified",
+      "before_sha256": "3b583951d9160e43e1e89b66ba61912c6e832a370286e16450e80618e2d90573",
+      "after_sha256": "0197f740eb4b99d1f5490d45a9c4c2f7a0116d20b678f32f4b49e280a2a499dc"
+    },
+    {
+      "path": "paper/supplement/build.sh",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "876d8e7058afd995d03352e920ce9be9eeed83f961f076854c177c825d4db265"
+    },
+    {
+      "path": "paper/supplement/supplement.tex",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "b06bfa8c94cc5d4aac732187a1312699e28f7afe304cef1083c5c6901beb6638"
+    },
+    {
+      "path": "paper/tables/data.tex",
+      "status": "modified",
+      "before_sha256": "e0e4a7fd6ff96cc0050d52ea20b41a4c779cde9d61ec6bc0bb3aca9358291752",
+      "after_sha256": "1068eb91cbc8f83d370ac79f9a31144ca29828061dfe336eaeb1724c2960e8b3"
+    },
+    {
+      "path": "paper/tables/execution.tex",
+      "status": "modified",
+      "before_sha256": "008c2578430619543bf1eb1a7fcddd291b7112ac89e76b82cb1fc486d9a69790",
+      "after_sha256": "f271a6de09012539513d276d0f59f8f301ee974c7dda8569285474ed8eb58704"
+    },
+    {
+      "path": "paper/tables/independent_meter.tex",
+      "status": "modified",
+      "before_sha256": "f0c66964c379226038d7dd73f49ab6f37b04778cb5b259b2a5549821164e78fb",
+      "after_sha256": "fdab9fceb81b590eadb893e93ba12d7948782cae9a52729d5ab9469a003027df"
+    },
+    {
+      "path": "paper/tables/market_summary_text.tex",
+      "status": "modified",
+      "before_sha256": "11f0b73bedf749401f8866247b54c2b05577788b5b7dceee2e6737e499ba7b8f",
+      "after_sha256": "57f1b4e1980af2430e076452259ff13fbabe3924eadbaa1bf31a4cff2dcfe29c"
+    },
+    {
+      "path": "paper/tables/network.tex",
+      "status": "modified",
+      "before_sha256": "8b0ef9fae6f64dddf1bfbb6f2da1b54405966fa29c17f5a662eba862da898390",
+      "after_sha256": "293d136b2d8452e1cf01d93aa5f77748453b8f18a72f3bbe0ca4c20a65f37b0f"
+    },
+    {
+      "path": "paper/tables/verification.tex",
+      "status": "modified",
+      "before_sha256": "36f1ee8893dcf02284e9ffdf1e486888fad7a4af4afa1caec2f1ee7fa51251ff",
+      "after_sha256": "9dce9f549f15f0417750cafc7abfad2062a8205b6417c61bd7b4297f32b4ee76"
+    },
+    {
+      "path": "requirements-r4.txt",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "1d2a9c5ff6e8459090a6f822cbe7981555e66930ffece0c41554a75698a91020"
+    },
+    {
+      "path": "run_revision.sh",
+      "status": "modified",
+      "before_sha256": "faf2eba2c18789ae13601bf1dc40fe5b24c06135210f24cdf6fea1bad65ace3a",
+      "after_sha256": "aae57c01fadec614bd46712af5fd607f8f163f664680dd73cb5d1ef4c2a9da71"
+    },
+    {
+      "path": "tests/test_contract_v2_signed_payment.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "5f04cdb2e4483a3d9d30b28372ae111e5efa413d52cedd2563d037b978456855"
+    }
+  ],
+  "binary_diagrams": [
+    "paper/figures/fig0_framework.pptx",
+    "paper/figures/fig_method_detail.pptx"
+  ],
+  "remote_pushed": false
+}

@@ -16,6 +16,10 @@ def verify_conic_cost_dual(model, loads, dual):
         v=z[start:start+size]
         if kind=='nonnegative':cone_error=max(cone_error,float(np.maximum(-v,0).max(initial=0.)))
         elif kind=='soc':cone_error=max(cone_error,float(max(0.,np.linalg.norm(v[1:])-v[0])))
+        elif kind=='psd':
+            from .ac_relaxation import smat_upper
+            cone_error=max(cone_error,max(0.,-float(np.linalg.eigvalsh(smat_upper(v))[0])))
+        elif kind!='zero':raise ValueError('Unknown dual cone')
     if cone_error>1e-12:raise ArithmeticError('Stored multiplier is outside a dual cone')
     b=model.rhs.copy();b[:len(model.load_rows)]=l.ravel()/model.base
     residual=model.objective+model.matrix.T@z

@@ -1,0 +1,14 @@
+\begin{table}[ht]\centering\small\caption{All equal-budget computational results. Objective bounds are USD; times are seconds.}\label{tab:scalecomplete}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{rlrrrrrr}\toprule Tasks & Formulation & Lower & Upper & Gap (\%) & Master & Oracle & Total\\\midrule
+8 & Explicit & 9.2388 & 10.1914 & 9.35 & 33.10 & 26.67 & 69.92\\
+8 & Separated & 9.2388 & 9.9822 & 7.45 & 27.31 & 32.33 & 70.65\\
+8 & Separated + hull & 9.2388 & 10.0528 & 8.10 & 27.45 & 34.63 & 73.39\\
+8 & Separated + chordal & 9.2388 & 10.0567 & 8.13 & 24.00 & 39.54 & 75.10\\
+32 & Explicit & 0.7438 & 3.8351 & 80.61 & 48.45 & 25.53 & 92.45\\
+32 & Separated & 0.7438 & 3.8045 & 80.45 & 47.58 & 25.11 & 91.61\\
+32 & Separated + hull & 0.7438 & 3.8078 & 80.47 & 47.33 & 29.32 & 93.87\\
+32 & Separated + chordal & 0.7438 & 3.8079 & 80.47 & 46.95 & 29.79 & 94.50\\
+64 & Explicit & 1.7415 & 5.2030 & 66.53 & 43.66 & 40.46 & 111.60\\
+64 & Separated & 1.7415 & 5.2011 & 66.52 & 41.08 & 42.70 & 111.53\\
+64 & Separated + hull & 1.7415 & 5.2021 & 66.52 & 44.19 & 34.39 & 104.78\\
+64 & Separated + chordal & 1.7415 & 5.2016 & 66.52 & 43.84 & 34.88 & 105.53\\\bottomrule\end{tabular}\end{table}

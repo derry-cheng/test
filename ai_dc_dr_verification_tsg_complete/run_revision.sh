@@ -1,42 +1,26 @@
 #!/usr/bin/env bash
-# Active reproducibility entrypoint. Numerical threads stay at one.
+# R5 entrypoint. Run experimental regeneration on a copy to preserve frozen records.
 set -euo pipefail
 cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 HIGHS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/code/src${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 HIGHS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/code/src:$PWD/vendor${PYTHONPATH:+:$PYTHONPATH}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/tsg-r5-matplotlib}"
 PYTHON="${PYTHON:-python3}"
-E=experiments/revision_20261209
-mkdir -p reports/revision_20261209
+"$PYTHON" code/scripts/restore_legacy_links.py
+E=experiments/revision_r5
 case "${1:-check}" in
- check)
-   "$PYTHON" -m pytest -q code/tests tests | tee reports/revision_20261209/tests_full.log
-   "$PYTHON" code/scripts/verify_current_delivery.py --require-complete-market
-   ;;
- audit)
-   "$PYTHON" "$E/audit_evidence.py" | tee reports/revision_20261209/evidence_audit.log
-   "$PYTHON" "$E/conic_audit.py" | tee reports/revision_20261209/conic_audit.log
-   "$PYTHON" "$E/reconcile_certified_costs.py"
-   "$PYTHON" "$E/audit_market_extension.py" | tee reports/revision_20261209/market_audit.log
-   "$PYTHON" "$E/task_binding_audit.py" --include-market | tee reports/revision_20261209/task_binding.log
-   "$PYTHON" "$E/paired_statistics.py"
-   "$0" paper
-   ;;
- recompute)
-   "$PYTHON" "$E/credit_calibration.py" | tee reports/revision_20261209/credit_calibration.log
-   "$PYTHON" "$E/measured_jobs.py" | tee reports/revision_20261209/measured_jobs.log
-   "$PYTHON" "$E/check_grouped_coverage.py" | tee reports/revision_20261209/coverage.log
-   "$0" audit
-   ;;
- market)
-   "$PYTHON" "$E/matched_market.py" --workers 2 | tee -a reports/revision_20261209/matched_market.log
-   "$PYTHON" "$E/close_market_witnesses.py" freeze
-   "$PYTHON" "$E/close_market_witnesses.py" score
-   "$0" audit
-   ;;
+ check) "$PYTHON" -m pytest tests code/tests -q; "$PYTHON" code/scripts/verify_r5.py;;
+ verify) "$PYTHON" code/scripts/verify_r5.py;;
+ meter) "$PYTHON" "$E/meter_envelopes.py"; "$PYTHON" "$E/meter_conditioned_credit.py";;
+ native) "$PYTHON" "$E/native_qos_control.py";;
+ prediction) "$PYTHON" "$E/functional_forecast.py";;
+ scale) "$PYTHON" "$E/cut_scaling.py" --variants aggregate_full,network_separated,hull_separated,chordal_separated --workers 2 --output-root definitive_scaling;;
  paper)
-   "$PYTHON" paper/generate_revision_assets.py --export-diagrams
-   PAPER_PYTHON="$PYTHON" bash paper/build.sh | tee reports/revision_20261209/paper_build.log
-   "$PYTHON" code/scripts/verify_current_delivery.py --require-complete-market
-   ;;
- *) printf '%s\n' 'Usage: ./run_revision.sh {check|audit|recompute|market|paper}' 'check: tests and frozen-package validation' 'audit: independent task, AC, dual and settlement re-evaluation' 'recompute: rolling calibration, complete-job metering, coverage, then audit' 'market: resume frozen matched DC controls with two single-thread workers' 'paper: rebuild figures and the manuscript from stored complete results'; exit 2;;
+  "$PYTHON" paper/generate_r5_assets.py
+  mkdir -p paper/figures/export_r5
+  libreoffice -env:UserInstallation=file:///tmp/lo_tsg_r5 --headless --convert-to pdf --outdir paper/figures/export_r5 paper/figures/fig0_framework.pptx paper/figures/fig_method_detail.pptx
+  cp paper/figures/export_r5/*.pdf paper/figures/
+  PAPER_PYTHON="$PYTHON" bash paper/build.sh
+  bash paper/supplement/build.sh;;
+ *) echo 'Usage: ./run_revision.sh {check|verify|meter|native|prediction|scale|paper}';exit 2;;
 esac

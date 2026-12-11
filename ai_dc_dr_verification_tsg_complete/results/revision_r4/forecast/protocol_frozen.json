@@ -1,0 +1,32 @@
+{
+  "source_sha256": "48e499e892ded2fc38d625f994f959fc05f50e61d440cf383b67933123426163",
+  "algorithm_sha256": "f4f78e69e9d26af04dd0406d20d28c8507e294782c13fd7d4d27c6deaf425e62",
+  "primary_days": [
+    56,
+    120
+  ],
+  "extension_days": [
+    121,
+    124
+  ],
+  "unseen_holdout": false,
+  "history_days": 28,
+  "mean_budget_mwh": 0.00012268791274705403,
+  "tail_budget_mwh": 0.00038419748051072514,
+  "selected_law": "RequestJoint14",
+  "methods": [
+    "MSE",
+    "Absolute",
+    "Fractional"
+  ],
+  "selection_validation": {
+    "RequestJoint14": 6.970972227317265e-09,
+    "RequestTrajectory14": 1.5064130760455248e-08,
+    "RequestTrajectory28": 1.7785321885375995e-08,
+    "RequestTrajectory28Leaf20": 1.3831025277624399e-08,
+    "RequestJoint14WithForecasts": 1.1235363758866544e-08,
+    "RequestTrajectory14WithForecasts": 1.0701638068213372e-08
+  },
+  "original_f1_definition": true,
+  "all_evaluation_dates_retained": true
+}

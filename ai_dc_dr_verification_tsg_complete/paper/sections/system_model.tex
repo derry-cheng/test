@@ -19,7 +19,7 @@ Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A device
  \end{aligned}
  \label{eq:energyboundary}
 \end{equation}
-The discretization in (\ref{eq:energyboundary}) preserves energy and every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$. Requested resources remain distinct from post-completion device counts. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The trace evaluation uses the GPU boundary and the device specification in \cite{nvidia2018v100}; complete-job metering evaluates GPU and node boundaries separately.
+The scalar $\bar w_j$ in (\ref{eq:energyboundary}) is an energy-preserving summary. A measured task-age profile $w_{jk}$ instead retains interval power, with $\Delta t\sum_k w_{jk}=E_j$. A partially occupied final interval is integrated over its actual occupation. Every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$. Requested resources remain distinct from post-completion device counts. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The trace evaluation uses the GPU boundary and the device specification in \cite{nvidia2018v100}; complete-job metering evaluates GPU and node boundaries separately.
 
 \subsection{Delivery, credit, and contract populations}
 For participating sites $\mathcal D_{\rm part}$, the signed response is
@@ -43,7 +43,7 @@ Here $F_h$ is excess credit and $U_h$ is omitted credit. Common-meter forecast c
 \end{equation}
 A pooled score sums the numerators and denominators. Both-zero events are counted separately; a one-sided zero has zero overlap. For $n$ losses, $\operatorname{Tail}_k(F)=k^{-1}\sum_{i=1}^k F_{(i)}$, where the order is descending and $k=\lceil(1-\gamma)n\rceil$. This is the empirical CVaR epigraph at effective confidence $1-k/n$ \cite{rockafellar2000cvar}.
 
-A pre-outcome commitment indicator $A_h$ records procurement. A settlement indicator $S_h\le A_h$ additionally requires realized workload completion, physical delivery, payable energy, and the electrical checks. Forecast days, planning scenarios, and committed offers retain distinct denominators. Unknown outcomes remain in the committed population with a conservative loss ceiling.
+A pre-outcome commitment indicator $A_h$ records procurement. A settlement indicator $S_h\le A_h$ additionally requires realized workload completion, certified physical delivery, sufficient safe payable energy, and the electrical checks. Payment qualification is independent of the sign of realized operating profit. The financial ledger retains all pre-outcome commitments, with unresolved outcomes reported separately from observed ones. Forecast days, planning scenarios, and committed offers retain distinct denominators. Unknown outcomes remain in the committed population with a conservative loss ceiling.
 
 \subsection{Chronological dispatch and electrical boundary}
 Let $l_t=l_t^{\rm native}+\mathbf M p_t$, with site-to-bus map $\mathbf M$. Generator map $\mathbf C$, power-transfer distribution factors $\mathbf H$, and native line ratings $\bar f$ define the direct-current (DC) approximation \cite{stott2009dc}. Horizon-wide preventive dispatch minimizes

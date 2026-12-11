@@ -1,11 +1,14 @@
 \begin{table}[!t]
-\centering\caption{Rolling forecasts on all 65 dates. Mean, tail, and omitted credit are kWh/day. Budgets constrain each fit; columns report subsequent evaluation.}\label{tab:verification}
+\centering\caption{Chronological forecast objectives on all 65 primary dates. Mean and tail excess are kWh/day; budgets constrain the fits.}\label{tab:verification}
 \footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Reference / objective & nRMSE & $F_1$ & Mean & Tail & Omitted\\\midrule
-Pooled / MSE & .1005 & .6241 & .1527 & .8312 & .4690\\
-Coherent / MSE & .1010 & .6221 & .1501 & .8219 & .4727\\
-Pooled / overlap & .0992 & .6212 & .1839 & 1.1092 & .4585\\
-Coherent / overlap & .1025 & .6105 & .1822 & 1.1092 & .4722\\\midrule
-Calibration budget & -- & -- & .1227 & .3842 & --\\
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Reference / objective & nRMSE & $F_1$ & Mean & Tail\\\midrule
+Pooled / MSE & 0.1005 & 0.6241 & 0.1527 & 0.8312\\
+Coherent / MSE & 0.1010 & 0.6221 & 0.1501 & 0.8219\\
+Pooled / absolute & 0.1046 & 0.6038 & 0.1961 & 1.2547\\
+Coherent / absolute & 0.1052 & 0.6027 & 0.1951 & 1.2550\\
+Pooled / overlap & 0.1017 & 0.6149 & 0.1976 & 1.2533\\
+Coherent / overlap & 0.1048 & 0.6043 & 0.1958 & 1.2533\\
+Posterior / overlap & 0.1183 & 0.5300 & 0.1594 & 1.0708\\
+\midrule Calibration budget & -- & -- & 0.1227 & 0.3842\\
 \bottomrule\end{tabular}\end{table}

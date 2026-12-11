@@ -1,0 +1,20 @@
+METER NODE 1 / 10 r10n30 13
+METER NODE 2 / 10 r10n31 68
+METER NODE 3 / 10 r10n32 6
+METER NODE 4 / 10 r15n4 60
+METER NODE 5 / 10 r15n5 20
+METER NODE 6 / 10 r26n29 45
+METER NODE 7 / 10 r26n3 38
+METER NODE 8 / 10 r35n2 24
+METER NODE 9 / 10 r35n3 28
+METER NODE 10 / 10 r35n4 4
+  domain      method  alpha   radius  finite  rank  calibration_dates  calibration_jobs  test_dates  test_jobs  pending_calibration_jobs first_test_date  covered_dates  date_coverage  covered_jobs  job_coverage  slot_coverage  lower_energy_wh  upper_energy_wh  measured_energy_wh
+    node  fixed_5pct    NaN 0.050000    True   NaN                 58               192          32         84                         2      2022-09-15              0       0.000000             1      0.011905       0.584267    200965.028847     2.221192e+05       213800.134981
+    node split_90pct   0.10 0.994363    True  54.0                 58               192          32         84                         2      2022-09-15             29       0.906250            81      0.964286       0.999181      1192.410437     4.218919e+05       213800.134981
+    node split_95pct   0.05 3.260214    True  57.0                 58               192          32         84                         2      2022-09-15             32       1.000000            84      1.000000       1.000000         0.000000     9.012147e+05       213800.134981
+     gpu  fixed_5pct    NaN 0.050000    True   NaN                 10                15           7         12                         1      2022-10-09              0       0.000000             1      0.083333       0.472789     30596.322645     3.381699e+04        31944.370691
+     gpu split_90pct   0.10 0.988798    True  10.0                 10                15           7         12                         1      2022-10-09              6       0.857143            11      0.916667       0.996599       360.787476     6.405252e+04        31944.370691
+     gpu split_95pct   0.05      inf   False  11.0                 10                15           7         12                         1      2022-10-09              7       1.000000            12      1.000000       1.000000         0.000000              inf        31944.370691
+gpu_node  fixed_5pct    NaN 0.050000    True   NaN                 10                15           7         12                         1      2022-10-09              0       0.000000             1      0.083333       0.404762     66920.065184     7.396428e+04        69077.680000
+gpu_node split_90pct   0.10 0.988764    True  10.0                 10                15           7         12                         1      2022-10-09              6       0.857143            11      0.916667       0.996599       791.485100     1.400929e+05        69077.680000
+gpu_node split_95pct   0.05      inf   False  11.0                 10                15           7         12                         1      2022-10-09              7       1.000000            12      1.000000       1.000000         0.000000              inf        69077.680000

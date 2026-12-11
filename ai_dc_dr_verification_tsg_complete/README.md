@@ -1,49 +1,33 @@
-# Verifiable demand-response contracts for spatially coupled data centers
+# Task-coupled, measurement-conditioned demand-response contracts
 
-## Active revision: 2026-12-09
+## Current revision: R5, December 9, 2026
 
-The active manuscript is `paper/main.pdf`; its exact sources, plots, tables and reference list are bound by `paper/build_manifest.json` and `paper/results_manifest.json`. The original IEEE two-column style and editable PowerPoint diagrams are retained. The December 1 paper is archived losslessly under `artifacts/archive/paper_20261201.tar.gz` and is no longer the active manuscript.
+The active ten-page IEEE manuscript is `paper/main.pdf`; mathematical derivations and complete supplementary controls are in `paper/supplement/supplement.pdf`. The Chinese revision and scientific acceptance report is `reports/revision_r5/revision_response_zh.md`.
 
-This release reconstructs the recovered R2 research sources at commit `37fedbb499c7d79fc86326c2c41a2b064549d008` and adds independent task/electrical/cost validation, physical event-meter credit bounds, dependent-date risk bounds, rolling convex calibration comparisons, complete-job metering reconstruction and strengthened matched DC-market controls. The primary saved optimization is revalidated, while the supplementary 390 DC comparisons and the new calibration/measurement/coverage calculations are executed in this revision. Historical and newly executed quantities are distinguished in the report.
+R5 adds meter-conditioned task-age support certificates, an observability condition, a source-equation QoS-CVaR control, chronological whole-profile envelope checks, and exact integer-formulation strengthening. New outputs include 525 measurement configurations / 4,725 support optimizations, 120 source-equation checks / 108 native-domain capacity programs, 138 additional rolling forecast fits, and 12 equal-budget actual-task programs. The full regression has 278 passing tests and three warnings.
 
-Scientific targets remain explicit: universal metric superiority, forecast overlap above 0.9, prospective forecast-budget compliance, and a measured facility-level counterfactual are not established. Real author names and affiliations must be supplied before submission. Computational integrity and a ten-page PDF do not establish journal acceptance.
+These outputs do not establish uniform metric dominance, raw forecast F1 above 0.9, prospective risk compliance, or synchronized facility-level envelope coverage. The measured 95% certified-energy fraction uses declared meter bands; the retained original forecast F1 is 0.624124. Read `reports/revision_r5/acceptance.json` for separate scientific acceptance states.
 
-## Reproduce
+## Reproduction
 
-Use Python 3.13 and the pinned numerical dependencies in `requirements-revision.txt`. Build tools require PDFLaTeX, BibTeX, Poppler and LibreOffice. The checked environment is recorded in `reports/revision_20261209/environment.txt`. Font dependencies are identified by name/hash only; no font files are distributed. The frozen optimization drivers retain their vendored PYPOWER 5.1.19, while the new independent checks use installed PYPOWER 5.1.21; exact import paths and versions are recorded in `reports/revision_20261209/runtime_imports.json`.
+Install the versions in `requirements-r5.txt` in an isolated environment. TeX and LibreOffice are separate build dependencies. Numerical libraries are constrained to one thread; the scale command uses two workers.
 
 ```bash
-python -m pip install -r requirements-revision.txt
 bash run_revision.sh check
-bash run_revision.sh audit
-bash run_revision.sh recompute
-bash run_revision.sh market
+bash run_revision.sh verify
+bash run_revision.sh meter
+bash run_revision.sh native
+bash run_revision.sh prediction
+bash run_revision.sh scale
 bash run_revision.sh paper
 ```
 
-`check` validates the saved release and executes the test suite. `audit` reconstructs full task paths, AC transitions, conic dual bounds and payments without regenerating original integer-search outcomes. `recompute` additionally repeats rolling convex calibration, identity-linked measurements and controlled risk coverage. `market` resumes all predeclared supplementary DC conditions, applies the registered planning-only common-incumbent closure, and scores every frozen decision. Existing conditions are reused only with their saved inputs and recorded source hashes. To conduct a new scientific protocol, use a new revision output directory rather than altering the frozen evaluation set.
+The optimizer-free `verify` command re-evaluates all new meter-support duals, complete cohort counts, native-control records and frozen scale-plan hashes. Re-run numerical experiments on a copy to preserve delivery evidence. The paper's tables and new chart are bound to their current result inputs.
 
-All numerical libraries use one thread; the supplementary optimization uses two processes. The tested execution environment has a 4 GiB memory limit. Earlier four-worker memory termination, its recovery and successful completed conditions are preserved in the experiment log; a completed condition is never removed for an unfavorable scientific outcome.
+## Delivery and inherited availability
 
-## Layout
+The delivery uses separate ZIP packages for the core project, public data, frozen task evidence and historical dependencies. Extract all packages into the same destination; each shares the root `tsg_revision_r5`. These are independent ZIP archives, not binary split volumes. Consult the delivery manifest for file sizes and SHA-256.
 
-| Directory | Role |
-|---|---|
-| `code/src/aicdr/revision/` | Scientific methods: physical credit, date-block risk, exact scheduling interfaces, chronological AC/DC and dual validation |
-| `code/scripts/` | Release and integrity checks |
-| `experiments/revision_20261209/` | Active experiment drivers; no model implementation is hidden in a report |
-| `results/revision_20261209/` | New fits, measured-job census, complete comparison panels, paired statistics and numerical certificates |
-| `results/revision_20261208_r2/contracts/` | Immutable recovered inputs, task plans and electrical witnesses used by the fresh audits |
-| `reports/revision_20261209/` | Fresh logs, environment, revision response, visual checks and release verification |
-| `paper/` | Active LaTeX manuscript, bibliography, bound tables, PDFs and editable diagrams |
-| `tests/` and `code/tests/` | Regression tests; 42 new December-9 cases are in `tests/test_revision_dec09.py` |
-| `data/` | Public measured-power shards, scheduler identity source and processed input provenance |
-| `artifacts/archive/` | Historical manuscript and superseded entrypoints; retained for traceability |
+All R5 input and output files used by its new experiments are included. The current session recovered the R4 lightweight delivery and retained source/task archives, not the former large R4 package. Of 766 inspected inherited dependencies, 706 are available and 60 are absent: 18 market-control task plans, 14 heavy conic arrays and 28 measured-network arrays. Their numerical summaries retain their R4 provenance. Exact unavailable paths are in `reports/revision_r5/inherited_evidence_availability.csv`; no replacement bytes or newly rerun R4 results are claimed. This R5 delivery was published to GitHub main on December 11, 2026. The publication scope and byte-verification record are in `reports/publication_r5_20261211/publication_scope.md`.
 
-## Evidence boundaries
-
-The core panel has 3,538 offered rows, 1,110 planning commitments and 671 settlements across its predeclared methods and conditions. It contains correlated method/regime exposures rather than that many independent source dates. The main small-cohort comparison uses 65 source dates and 130 paired date/regime conditions per method and service domain. The strengthened DC comparator contains 520 conditions across four domains; the original raw DC scores remain separately available.
-
-All core AC evidence is independently reconstructed: 45,290 path references represent 11,662 distinct full trajectories, including initial and terminal transitions. The 64,638 stored conic cost duals support independently recalculated conservative reference costs; these are lower bounds, not global nonconvex AC optima. Full job measurements cover 278 node jobs, with 28 GPU jobs as a subset. Job-level task replay and measured facility demand response remain different observation domains.
-
-The complete Chinese response and remaining scientific requirements are in `reports/revision_20261209/revision_response_zh.md`. Machine-readable release status is in `reports/revision_20261209/current_delivery_verification.json`.
+See `PROJECT_STRUCTURE.md` for the directory map and `DATA.md` for original dataset provenance. No font binaries are distributed.

@@ -1,9 +1,11 @@
 \begin{table}[!t]
-\centering\caption{Identity-linked complete-job metering. Relative errors are percentages; the one-sided undermeasurement tail is Wh/job. GPU nodes and devices refer to the same 28 jobs.}\label{tab:meter}
-\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Boundary&Jobs&Median&95th&Weighted&Tail$_{90}$\\\midrule
-All nodes & 278 & 1.35 & 23.34 & 6.33 & 949.09\\
-GPU nodes & 28 & 0.67 & 16.99 & 2.41 & 538.46\\
-GPU devices & 28 & 0.80 & 57.96 & 4.53 & 434.62\\
+\centering\caption{Certified fraction of measured participant relief (\%) under declared 5\% energy/meter bands. All 28 GPU jobs appear as single jobs and in seven four-job cohorts.}\label{tab:meter}
+\footnotesize\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Measurement rows & Single jobs & Mixed cohorts\\\midrule
+Energy only & 0.00 & 0.00\\
+Site / 15 min & 95.00 & 26.62\\
+Site / 30 min & 22.01 & 8.56\\
+Site / 60 min & 9.01 & 0.00\\
+\textbf{Site + task group} & \textbf{95.00} & \textbf{95.00}\\
 \bottomrule\end{tabular}\end{table}

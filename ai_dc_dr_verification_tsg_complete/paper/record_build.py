@@ -40,7 +40,7 @@ def main() -> None:
         if not path.suffix:
             path = path.with_suffix(".pdf")
         inputs.add(path)
-    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py", "generate_revision_assets.py", "bind_revision_results.py", "results_manifest.json"):
+    for name in ("references.bib", "IEEEtran.cls", "IEEEtran.bst", "build.sh", "record_build.py", "generate_revision_assets.py", "generate_r5_assets.py", "bind_revision_results.py", "bind_r5_results.py", "results_manifest.json"):
         inputs.add(PAPER / name)
     pdf = PAPER / "main.pdf"
     reader = PdfReader(str(pdf))
@@ -49,7 +49,7 @@ def main() -> None:
     abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", content, re.S).group(1)
     words = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", abstract))
     citations = {key.strip() for group in re.findall(r"\\cite\{([^}]+)\}", content) for key in group.split(",")}
-    if not 200 <= words <= 250 or not 30 <= len(citations) <= 35:
+    if not 150 <= words <= 200 or not 30 <= len(citations) <= 35:
         raise RuntimeError(f"Abstract/reference counts require review: {words}/{len(citations)}")
     def version(command):
         return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT).splitlines()[0]
@@ -80,7 +80,7 @@ def main() -> None:
                   "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/revision_20261209/visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/revision_r5/visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

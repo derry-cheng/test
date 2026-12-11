@@ -1,0 +1,11 @@
+FUNCTIONAL 10 /69 1.63 s
+FUNCTIONAL 20 /69 2.89 s
+FUNCTIONAL 30 /69 3.73 s
+FUNCTIONAL 40 /69 5.43 s
+FUNCTIONAL 50 /69 6.92 s
+FUNCTIONAL 60 /69 8.05 s
+                 domain        model  dates    nrmse       f1  mean_excess_kwh  tail_excess_kwh  mean_under_kwh
+                primary         Cone     65 0.101375 0.622200         0.158583         0.870340        0.468669
+                primary TemporalCone     65 0.104747 0.606985         0.167136         0.929092        0.483077
+retrospective_extension         Cone      4 0.858435 0.024499         0.009755         0.023155        4.462897
+retrospective_extension TemporalCone      4 0.858226 0.031312         0.017725         0.039782        4.446905
