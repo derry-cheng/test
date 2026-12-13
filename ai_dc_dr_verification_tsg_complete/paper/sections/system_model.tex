@@ -1,16 +1,16 @@
 \section{System Model and Contract Requirements}\label{sec:model}
 \subsection{Accepted tasks and reference operation}
-Data centers $d\in\mathcal D$ connect to specified network buses. The horizon $\mathcal W$ contains event intervals $\mathcal E$ and the complete recovery of accepted work; each interval lasts $\Delta t$ hours. At commitment time $t_c$, task $j\in\mathcal J$ has release $r_j$, deadline $d_j$, source site $s_j$, requested GPUs $a_j$, and eligible destinations $\mathcal D_j$. These declarations and the no-event scheduling rule $\pi$ are fixed before the response decision. Tasks already running retain their accepted start and site. A task is nonpreemptive: once started, it runs to completion at one site. Scheduler limits and closing obligations define the reservation \cite{slurm2026sacct,slurm2026config}
+Data centers $d\in\mathcal D$ connect to specified network buses. The scheduling horizon $\mathcal W$ contains the event intervals $\mathcal E$ and the complete recovery of accepted work; each interval lasts $\Delta t$ hours. At commitment time $t_c$, task $j\in\mathcal J$ has release $r_j$, deadline $d_j$, source site $s_j$, requested GPUs $a_j$, and eligible destinations $\mathcal D_j$. These declarations and the no-event scheduling rule $\pi$ are fixed before the response decision. Tasks already running retain their accepted start and site. A task is nonpreemptive: once started, it runs to completion at one site. Scheduler limits and closing obligations define the reservation \cite{slurm2026sacct,slurm2026config}
 \begin{equation}
  R_j^{\rm res}=\left\lceil\frac{L_j+\tau_j^{\rm close}}{3600\Delta t}\right\rceil,
  \qquad d_j=r_j+R_j^{\rm res}+q_j,
  \label{eq:reservation}
 \end{equation}
-where $L_j$ and $\tau_j^{\rm close}$ are seconds and $q_j$ is an authorized queue allowance in slots. A separately supplied deadline takes precedence over the construction in (\ref{eq:reservation}). The same reservation is used for no-event and response operation.
+where $L_j$ and $\tau_j^{\rm close}$ are seconds and $q_j$ is an authorized queue allowance in slots. A separately supplied deadline takes precedence over the construction in (\ref{eq:reservation}). The same reservation is used for reference and response operation.
 
-The commitment information $\mathcal I_{t_c}$ contains task declarations, available completed labels, measurements, network conditions, and prices. The estimator supplies $\widehat b$. Under scenario $\omega\in\Omega$, rule $\pi$ gives reference $b^{0,\omega}$ and schedule $z$ gives response demand $p^\omega(z)$ for the same tasks. The reference describes their counterfactual execution without an event. Realized outcomes enter scoring after the decision is fixed.
+The commitment information $\mathcal I_{t_c}$ contains task declarations, available completed labels, measurements, network conditions, and prices. The estimator supplies the submitted reference $\widehat b$. Under scenario $\omega\in\Omega$, rule $\pi$ gives reference $b^{0,\omega}$ and schedule $z$ gives response demand $p^\omega(z)$ for the same tasks. Realized outcomes enter scoring after commitment.
 
-Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A device bound $\bar p_{\rm GPU}$ gives
+Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A per-device power bound $\bar p_{\rm GPU}$ in MW gives
 \begin{equation}
  \begin{aligned}
  0&\le E_j\le a_j\bar p_{\rm GPU}T_j/3600,\\
@@ -19,18 +19,9 @@ Let $T_j$ be execution duration in seconds and $E_j$ GPU energy in MWh. A device
  \end{aligned}
  \label{eq:energyboundary}
 \end{equation}
-Equation~(\ref{eq:energyboundary}) gives an energy-preserving average. A task-age profile $w_{jk}$ retains interval power and partial-slot energy, with $\Delta t\sum_k w_{jk}=E_j$. Every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$; requested resources remain protected throughout the reservation. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The trace evaluation uses the GPU boundary and the device specification in \cite{nvidia2018v100}; complete-job metering evaluates GPU and node boundaries separately.
+Equation~(\ref{eq:energyboundary}) gives an energy-preserving average. A task-age profile $w_{jk}$ retains interval power and partial-slot energy, with $\Delta t\sum_k w_{jk}=E_j$. Every admitted scenario satisfies $R_j^\omega\le R_j^{\rm res}$; requested resources remain protected throughout the reservation. Central processing unit (CPU), storage, cooling, and auxiliary power enter a facility boundary through measured components or declared conversion envelopes. The GPU boundary uses the device specification in \cite{nvidia2018v100}. A node boundary additionally includes the measured non-GPU components.
 
-The reference model samples paired task duration and power from completed jobs with similar submission attributes, using extremely randomized trees \cite{geurts2006extratrees}. For active tasks, sampling conditions on survival beyond elapsed service and on observed power. Each draw obeys runtime and equipment limits. The scheduling map $\mathcal Q_\pi$ releases resources at sampled completion times and reconstructs a complete no-event queue before trajectory averaging.
-
-Candidate trajectories $v^{(\ell)}$ comprise unconditional and conditional-law means, event-energy strata, and a zero endpoint. The calibrated reference is
-\begin{equation}
- \widehat b=\sum_{\ell=0}^{L}\lambda_\ell v^{(\ell)},
- \qquad\lambda_\ell\ge0,\quad\mathbf1^\top\lambda=1.
- \label{eq:reference}
-\end{equation}
-Calibration minimizes mean-square error (MSE) subject to empirical mean and tail excess-credit budgets. For fixed calibration outcomes and event meters, the excess-credit loss is convex in $\lambda$, so positive-part and top-$k$ epigraphs give a convex quadratic program (QP). Completed-cohort label availability determines the update window. The calibrated reference in (\ref{eq:reference}) remains unchanged through planning and scoring. Absolute-error and direct-overlap controls use the same candidate set and risk budgets. Fractional programming \cite{dinkelbach1967fractional} solves the overlap objective used in the evaluation.
-
+Section~\ref{sec:method} constructs reference trajectories from previously completed tasks.
 
 \subsection{Service delivery and payment exposure}
 For participating sites $\mathcal D_{\rm part}$, the signed response counts both relief and increases during the event:
@@ -54,7 +45,21 @@ Here $F_h$ is excess credit and $U_h$ is omitted credit. Common-meter forecast c
 \end{equation}
 A pooled score sums the numerators and denominators. Both-zero events are counted separately; a one-sided zero has zero overlap. For $n$ losses, $\operatorname{Tail}_k(F)=k^{-1}\sum_{i=1}^k F_{(i)}$, where the order is descending and $k=\lceil(1-\gamma)n\rceil$. This is the empirical CVaR at effective confidence $1-k/n$ \cite{rockafellar2000cvar}.
 
-A pre-outcome commitment indicator $A_h$ records procurement. A settlement indicator $S_h\le A_h$ additionally requires realized workload completion, certified physical delivery, sufficient safe payable energy, and the electrical checks. Payment qualification is independent of realized profit. The ledger retains every commitment, including unresolved outcomes assigned a conservative loss ceiling. Forecast dates, planning scenarios, and committed offers retain distinct denominators.
+A pre-outcome commitment indicator $A_h$ records procurement. Settlement $S_h\le A_h$ requires completion, certified delivery, safe payable energy, and electrical acceptance. Profit is recorded for every observed commitment; unresolved outcomes receive conservative paid-loss ceilings. Forecast and contract-risk populations are source dates and admitted offers, respectively.
+
+Population-risk requirements account for dependence among opportunities on the same source date. With $M$ matched opportunities per date, predictable admission $A_{hr}$, and paid excess $0\le F^{\rm pay}_{hr}\le B$, define $X_h=M^{-1}\sum_r A_{hr}F^{\rm pay}_{hr}/B$ and $N_n=\sum_{h\le n,r}A_{hr}$. For a fixed negative grid $\Lambda$, time-uniform bounds use
+\begin{equation}
+ \mathcal B_\alpha(s)=\min_{\lambda\in\Lambda}
+ \frac{\log(|\Lambda|/\alpha)-\lambda s}{1-\exp(\lambda)},
+ \label{eq:anytime}
+\end{equation}
+\begin{equation}
+ \overline\mu_n=B\min\left\{1,
+ \frac{M\mathcal B_\alpha(\sum_{h\le n}X_h)}{N_n}\right\},
+ \qquad N_n>0.
+ \label{eq:meanbound}
+\end{equation}
+For $X_h\in[0,1]$, its conditional exponential moment is bounded by $\exp\{(e^\lambda-1)\mathbb E[X_h\mid\mathcal F_{h-1}]\}$. The associated supermartingale gives (\ref{eq:anytime}) and (\ref{eq:meanbound}) \cite{howard2021sequences}. Applying the same construction to bounded hinge losses gives a CVaR bound; a finite union covers declared policies, hinges, and all date prefixes. Unresolved commitments receive $B$. These statements concern the admitted conditional-distribution mixture along a predictable policy sequence. A confirmation period therefore requires both the admission rule and the policy family to be specified before its outcomes are observed.
 
 \subsection{Network operation and recovery requirements}
 Let $l_t=l_t^{\rm native}+\mathbf M p_t$, with site-to-bus map $\mathbf M$. Generator map $\mathbf C$, power-transfer distribution factors $\mathbf H$, and native line ratings $\bar f$ define the direct-current (DC) approximation \cite{stott2009dc}. Horizon-wide preventive dispatch minimizes
@@ -62,7 +67,7 @@ Let $l_t=l_t^{\rm native}+\mathbf M p_t$, with site-to-bus map $\mathbf M$. Gene
  V_{\mathcal W}(l)=\min_g\;\Delta t\sum_{t\in\mathcal W}\sum_i C_i(g_{it}),
  \label{eq:dispatch}
 \end{equation}
-Dispatch (\ref{eq:dispatch}) satisfies balance, generator, and connected-outage constraints:
+The dispatch in (\ref{eq:dispatch}) satisfies balance, generator, and connected-outage constraints:
 \begin{equation}
  \begin{aligned}
  \mathbf1^\top g_t&=\mathbf1^\top l_t,\quad \underline g\le g_t\le\bar g,\\
@@ -76,11 +81,11 @@ In (\ref{eq:security}), $L_{\ell\kappa}$ is a line-outage distribution factor \c
  \qquad t=0,\ldots,|\mathcal W|.
  \label{eq:ramps}
 \end{equation}
-The boundary rows in (\ref{eq:ramps}) give reference and event trajectories the same endpoint obligation.
+Equation~(\ref{eq:ramps}) gives both trajectories identical endpoint obligations.
 
-The AC model uses the nodal equations, native voltage and reactive limits, and apparent-power limits at both branch ends \cite{zimmerman2011matpower}. A fixed topology is retained for each reference--event comparison over the entire horizon. If $C^0_{\omega\kappa}$ and $C_{\omega\kappa}(z)$ denote complete-cycle generation costs, the operating margin subtracts waiting/transfer cost $C^{\rm res}(z)$ and energy payment $r^{\rm en}Q^{\rm con}$ from their difference. Demand movement therefore earns value only after destination demand, recovery, and execution cost have been included.
+The AC model uses the nodal equations, native voltage and reactive limits, and apparent-power limits at both branch ends \cite{zimmerman2011matpower}. A fixed topology is retained for each reference--event comparison over the entire horizon. If $C^0_{\omega\kappa}$ and $C_{\omega\kappa}(z)$ denote complete-cycle generation costs, the operating margin subtracts waiting/transfer cost $C^{\rm res}(z)$ and energy payment $r^{\rm en}Q^{\rm con}$ from their difference. This margin includes destination demand, recovery, and execution cost. It measures the generation-cost saving available to cover execution costs and the contracted energy payment. Payment is a transfer between contracting parties; the reported margin therefore describes procurement economics, with resource and preparation costs identified separately.
 
-For quadratic generator costs, the chronological DC model has the standard convex QP form
+For quadratic generator costs, the chronological DC model has the convex quadratic program (QP)
 \begin{equation}
  \min_g\ \tfrac12g^\top\mathbf Ag+c^\top g+c_0,
  \quad\mathbf Eg=e+\mathbf Fp,\quad\mathbf Gg\le h+\mathbf Kp,

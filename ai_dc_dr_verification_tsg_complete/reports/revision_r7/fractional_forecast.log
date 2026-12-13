@@ -1,0 +1,11 @@
+FUNCTIONAL 10 /69 0.94 s
+FUNCTIONAL 20 /69 1.78 s
+FUNCTIONAL 30 /69 2.57 s
+FUNCTIONAL 40 /69 3.9 s
+FUNCTIONAL 50 /69 4.82 s
+FUNCTIONAL 60 /69 5.61 s
+                 domain           model  dates    nrmse       f1  mean_excess_kwh  tail_excess_kwh  mean_under_kwh
+                primary     OverlapCone     65 0.101668 0.614911         0.197566         1.253325        0.460100
+                primary OverlapTemporal     65 0.106007 0.601928         0.224854         1.360982        0.464210
+retrospective_extension     OverlapCone      4 0.858599 0.028231         0.081800         0.311334        4.453188
+retrospective_extension OverlapTemporal      4 0.858051 0.035159         0.049268         0.163426        4.437316

@@ -1,0 +1,51 @@
+{
+  "validation": [
+    {
+      "model": "OverlapCone",
+      "knots": 1,
+      "mass": 1.0,
+      "sse": -0.439997759368469,
+      "validation_dates": 2
+    },
+    {
+      "model": "OverlapCone",
+      "knots": 1,
+      "mass": 2.0,
+      "sse": -0.439997758364955,
+      "validation_dates": 2
+    },
+    {
+      "model": "OverlapCone",
+      "knots": 1,
+      "mass": 4.0,
+      "sse": -0.4399977583574051,
+      "validation_dates": 2
+    },
+    {
+      "model": "OverlapTemporal",
+      "knots": 3,
+      "mass": 1.0,
+      "sse": -0.5424143263013823,
+      "validation_dates": 2
+    },
+    {
+      "model": "OverlapTemporal",
+      "knots": 3,
+      "mass": 2.0,
+      "sse": -0.5424143264668402,
+      "validation_dates": 2
+    },
+    {
+      "model": "OverlapTemporal",
+      "knots": 3,
+      "mass": 4.0,
+      "sse": -0.54241432627021,
+      "validation_dates": 2
+    }
+  ],
+  "selected": {
+    "OverlapCone": 1.0,
+    "OverlapTemporal": 2.0
+  },
+  "fit_before_evaluation_outcomes": true
+}

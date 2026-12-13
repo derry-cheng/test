@@ -1,0 +1,67 @@
+{
+  "revision": "R7",
+  "scope": "research, visualization and publication validation",
+  "main": {
+    "pages": 10,
+    "labels": 47,
+    "all_labels_referenced": true,
+    "all_references_resolved": true,
+    "duplicate_labels": [],
+    "figures": 5,
+    "tables": 5,
+    "citations": 35,
+    "figure_and_table_captions": 10,
+    "abstract_words": 234,
+    "body_font_pt": 10,
+    "sha256": "1e7f04fca05f99e539f56aa7d5126c12a4291878f09208b78ca2a8d5bd10afe8"
+  },
+  "supplement": {
+    "pages": 15,
+    "labels": 38,
+    "all_labels_referenced": true,
+    "all_references_resolved": true,
+    "duplicate_labels": [],
+    "figures": 0,
+    "tables": 8,
+    "citations": 0,
+    "figure_and_table_captions": 8,
+    "sha256": "b53f22f8b7690f6e32569a7155b0cc513cd70e0a2a671d11ab8e15dddb0c650a"
+  },
+  "diagrams": [
+    {
+      "path": "paper/figures/fig0_framework.pptx",
+      "sha256": "5fc6b509ea95d88cbc36af8acd16bacc5959ca1b2416f8417553c5d53faba564",
+      "native_editable_shapes": true,
+      "explicit_shadow_shapes": false
+    },
+    {
+      "path": "paper/figures/fig_method_detail.pptx",
+      "sha256": "f4841f7d52dcf009b50011f3b82f73e212a66a0e46238d54d6117d8c30310430",
+      "native_editable_shapes": true,
+      "explicit_shadow_shapes": false
+    }
+  ],
+  "syntax_checked_sources": [
+    "code/publication/audit_manuscript.py",
+    "code/publication/create_diagrams.py",
+    "code/publication/render_results.py",
+    "code/publication/render_results_r7.py",
+    "code/publication/update_tables.py",
+    "code/publication/update_tables_r7.py"
+  ],
+  "new_numerical_experiments": true,
+  "fresh_full_regression": true,
+  "source_manifests": [
+    {
+      "path": "paper/results_manifest.json",
+      "sha256": "d8d77a73fd871db2d8fc11e622eec007970784fc6082f6fbd21a3b8a73615e2e"
+    },
+    {
+      "path": "reports/revision_r7/result_figure_manifest.json",
+      "sha256": "78e40cbe9c09fa83a5112e5f9f0ef15eaf5fd64147bab9b453dbc8b70f2d0e0f"
+    }
+  ],
+  "manual_review": "reports/revision_r7/visual_review.md",
+  "scientific_status_source": "reports/revision_r7/acceptance.json",
+  "scientific_submission_ready": false
+}

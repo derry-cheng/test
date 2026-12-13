@@ -1,0 +1,40 @@
+{
+  "revision": "R8 editorial visualization",
+  "new_experiments": 0,
+  "source_files": [
+    {
+      "path": "reports/revision_r8/plot_data/forecast.csv",
+      "sha256": "9b75d24d143bef0d199909870751e3e451286d7a20fb31d4d8ece9a1b7720e30"
+    },
+    {
+      "path": "reports/revision_r8/plot_data/paired.csv",
+      "sha256": "6c43cda5942a81883db694d36ef342dbcf7b20229b57c880a250848af951ffbf"
+    },
+    {
+      "path": "reports/revision_r8/plot_data/joint.csv",
+      "sha256": "c981259646dcec6b09e3d6b97382efa32cb4b20416e5ce1aa6ff18af8e987d17"
+    },
+    {
+      "path": "reports/revision_r8/plot_data/joint_summary.csv",
+      "sha256": "17c9de2b0e0efa705b8068273be05ca1f3e917036c19ad79b790f4a935235d0a"
+    },
+    {
+      "path": "reports/revision_r8/plot_data/meter.csv",
+      "sha256": "8e73c1c1a4c2d739d2c181d86064c9350ff45d37196888746cdc1f704c44704a"
+    }
+  ],
+  "font": "Nimbus Roman / Times-compatible, inherited from manuscript",
+  "palette": {
+    "measurement": "#2E5F91",
+    "execution": "#118377",
+    "grid_value": "#A57016",
+    "comparison": "#68798B"
+  },
+  "figure_files": {
+    "fig_forecast_overlap.pdf": "c5e3a470a1d9d0188c1a20b2d9e6ac1554748bcaca5eda90bf3a67866402ebc6",
+    "fig_quote_frontier.pdf": "898aa4112a1024842f5404eb8b29e247cea5d0de1bb9824e5adb86874e00e980",
+    "fig_joint_certificate.pdf": "bcb275a645dcdfeab09aada6fc83fdaaf18026f576bf35f43af4763b67dad572",
+    "fig_meter_resolution.pdf": "366082a82ef769dc26262af608b982676cbed676467936b5de634a317ca3fe48"
+  },
+  "display_offsets": "Fixed horizontal offsets separate coincident condition and quotation markers only; CSVs retain original x values."
+}

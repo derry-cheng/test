@@ -16,7 +16,7 @@ class PersistentMaster:
     def _ok(status,operation):
         if status==highspy.HighsStatus.kError:raise RuntimeError('HiGHS '+operation+' failed')
 
-    def solve(self,objective,matrix,lower,upper,varlower,varupper,integer,*,time_limit,seed=None):
+    def solve(self,objective,matrix,lower,upper,varlower,varupper,integer,*,time_limit,seed=None,solution_limit=None):
         start=time.perf_counter();mat=sparse.csr_matrix(matrix,dtype=float);mat.sort_indices()
         obj=np.asarray(objective,float);lo=np.asarray(lower,float);hi=np.asarray(upper,float)
         vl=np.asarray(varlower,float);vu=np.asarray(varupper,float);integ=np.asarray(integer,np.uint8)
@@ -42,9 +42,11 @@ class PersistentMaster:
             self._ok(h.setSolution(len(finite),finite,warm[finite]),'setSolution')
         self.load_seconds+=time.perf_counter()-start
         self._ok(h.setOptionValue('time_limit',max(.001,float(time_limit))),'time_limit')
+        if solution_limit is not None and int(solution_limit)<1:raise ValueError('Positive improving-solution limit required')
+        self._ok(h.setOptionValue('mip_max_improving_sols',2147483647 if solution_limit is None else int(solution_limit)),'solution_limit')
         begin=time.perf_counter();self._ok(h.run(),'run');self.solve_seconds+=time.perf_counter()-begin;self.calls+=1
         status=h.getModelStatus();info=h.getInfo();solution=h.getSolution()
         x=np.asarray(solution.col_value,float) if info.primal_solution_status==highspy.SolutionStatus.kSolutionStatusFeasible else None
         if x is not None:self.solution=x.copy()
-        mapping={highspy.HighsModelStatus.kOptimal:0,highspy.HighsModelStatus.kTimeLimit:1,highspy.HighsModelStatus.kIterationLimit:1,highspy.HighsModelStatus.kInfeasible:2,highspy.HighsModelStatus.kUnbounded:3}
+        mapping={highspy.HighsModelStatus.kOptimal:0,highspy.HighsModelStatus.kTimeLimit:1,highspy.HighsModelStatus.kIterationLimit:1,highspy.HighsModelStatus.kSolutionLimit:1,highspy.HighsModelStatus.kInfeasible:2,highspy.HighsModelStatus.kUnbounded:3}
         return SimpleNamespace(status=mapping.get(status,4),x=x,fun=float(info.objective_function_value) if x is not None else None,mip_dual_bound=float(info.mip_dual_bound),message=h.modelStatusToString(status),mip_gap=float(info.mip_gap),mip_node_count=int(info.mip_node_count))

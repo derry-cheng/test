@@ -1,34 +1,28 @@
-# Task-coupled, measurement-conditioned demand-response contracts
+# Verifiable demand-response contracts for spatially coupled data centers
 
-## Current revision: R6 editorial and visual revision, December 11, 2026
+## Active manuscript: R8 editorial and visualization revision
 
-The active manuscript is `paper/main.pdf`: ten IEEE pages, a 195-word abstract, 34 references, five figures and five tables. The mathematical and reproducibility supplement is `paper/supplement/supplement.pdf`. The Chinese editorial response is `reports/revision_r6/revision_response_zh.md`; its audit and publication checklist are in the same directory.
+The current article is `paper/main.pdf` (10 IEEE pages, 10 pt body, 246-word abstract, 35 references, five figures and five tables). `paper/supplement/supplement.pdf` contains the mathematical and experimental supplement (15 pages). Editable native PowerPoint sources are in `paper/figures/`.
 
-R6 rewrites the article around the measurement-conditioned contract (MCC), aligns notation and contribution-to-evidence links, redraws two editable vector PowerPoint method figures, and redraws three result figures from frozen records. It retains all primary dates, measurement cohorts, comparison methods, uncertainty intervals, and original scientific results. No new numerical optimization or training experiment is claimed in R6. The 278-pass, three-warning regression remains the archived R5 result, not a fresh R6 run.
+This revision changes writing, notation, visual communication and publication organization. It performs **no new scientific experiment**, training or optimization. All 29,409 files in the frozen R7 scientific snapshot retain their SHA-256 values. R7's 285-test / five-warning regression is an inherited result, not a new R8 test run.
 
-The original scientific acceptance states remain in `reports/revision_r5/acceptance.json`. Uniform metric dominance, raw forecast F1 above 0.9, prospective risk certification, synchronized facility envelopes and tight large-instance gaps remain open. The 95% measurement-conditioned energy fraction and raw forecast F1 of 0.624124 retain distinct definitions.
-
-## Reproduction
-
-Install the versions in `requirements-r5.txt` in an isolated environment. TeX and LibreOffice are separate build dependencies. Numerical libraries are constrained to one thread; the scale command uses two workers.
+## Publication
 
 ```bash
-bash run_revision.sh check
-bash run_revision.sh verify
-bash run_revision.sh meter
-bash run_revision.sh native
-bash run_revision.sh prediction
-bash run_revision.sh scale
-bash run_revision.sh editorial # compile reviewed assets without experiments
-bash run_revision.sh paper     # also regenerate graphics from frozen records
+bash run_publication.sh build    # regenerate tables and compile the PDFs
+bash run_publication.sh figures  # redraw figures from frozen observations
+bash run_publication.sh all      # figures, PDF compilation and editorial audit
+bash run_publication.sh audit    # structure, cross-references, PPT and integrity checks
 ```
 
-The optimizer-free `verify` command re-evaluates all new meter-support duals, complete cohort counts, native-control records and frozen scale-plan hashes. Re-run numerical experiments on a copy to preserve delivery evidence. The paper's five tables and three numerical figures are bound to frozen inputs by the R6 manifests.
+Python publication dependencies are listed in `paper/requirements-publication.txt`. The system additionally requires TeX Live, BibTeX, Times-compatible URW fonts, and LibreOffice Impress. No font binaries are distributed.
 
-## Delivery and inherited availability
+## Research evidence
 
-The delivery uses separate ZIP packages for the core project, public data, frozen task evidence and historical dependencies. Extract all packages into the same destination; each shares the root `tsg_revision_r5`. These are independent ZIP archives, not binary split volumes. Consult the delivery manifest for file sizes and SHA-256.
+`run_revision.sh` retains the R7 experiment commands and their original data domains. Those commands were not run for R8. Full source data, frozen experiments and results remain in their respective directories. Each plot and table has a source manifest. The prior scientific acceptance record remains in `reports/revision_r7/acceptance.json`; editorial validation does not close the unresolved prospective-risk, facility-envelope or external-comparison questions.
 
-All R5 input and output files used by its new experiments are included. The current session recovered the R4 lightweight delivery and retained source/task archives, not the former large R4 package. Of 766 inspected inherited dependencies, 706 are available and 60 are absent: 18 market-control task plans, 14 heavy conic arrays and 28 measured-network arrays. Their numerical summaries retain their R4 provenance. Exact unavailable paths are in `reports/revision_r5/inherited_evidence_availability.csv`; no replacement bytes or newly rerun R4 results are claimed. The R5 delivery was published to main as `3bb6fa9f0069aa55beff01adeb834cadfce9d38e`; the R6 delta preserves its numerical evidence.
+## Organization and checks
 
-See `PROJECT_STRUCTURE.md` for the directory map and `DATA.md` for original dataset provenance. No font binaries are distributed.
+`PROJECT_STRUCTURE.md` describes the directory roles. `reports/revision_r8/revision_report_zh.md` maps the requested editorial changes to the implementation. `reports/revision_r8/editorial_audit.json` records page counts, references, figure/table checks and scientific integrity. `reports/revision_r8/visual_review.md` documents rendered-page inspection.
+
+Author names and affiliations require the authors' real information before submission. The anonymous author placeholder has not been replaced with invented identities. Historical scientific evidence is preserved; disposable caches and compiler intermediates are removed from the delivery.

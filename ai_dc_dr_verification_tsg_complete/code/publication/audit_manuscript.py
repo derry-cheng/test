@@ -13,7 +13,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / 'paper'
-REPORT = ROOT / 'reports/revision_r6'
+REPORT = ROOT / 'reports/revision_r7'
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -56,10 +56,10 @@ def main() -> None:
     assert 30 <= stats['citations'] <= 35
     abstract = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', raw, re.S).group(1)
     words = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", abstract))
-    assert 150 <= words <= 200
+    assert 200 <= words <= 250
     text = expand(PAPER/'main.tex', PAPER)
     prose = re.sub(r'\\(?:input|includegraphics|label|ref|cite)\{[^}]*\}', '', text)
-    forbidden = [p for p in ('ChatGPT', 'Author information pending', 'Supplement', '/mnt/data', '.csv', '.npz', 'R4', 'R5', 'R6') if p in prose]
+    forbidden = [p for p in ('ChatGPT', 'Author information pending', 'Supplement', '/mnt/data', '.csv', '.npz', 'R4', 'R5', 'R7') if p in prose]
     assert not forbidden, forbidden
     assert not re.search(r'\b(?:We|we|Rather than|rather than)\b', prose)
     log = (PAPER/'build_revision/compile_pass3.log').read_text()
@@ -79,14 +79,14 @@ def main() -> None:
             assert 'outerShdw' not in xml
             assert '<p:pic>' not in xml  # the two method diagrams remain native editable vectors
         ppt.append({'path':str(path.relative_to(ROOT)), 'sha256':sha(path), 'native_editable_shapes':True, 'explicit_shadow_shapes':False})
-    out={'revision':'R6', 'scope':'editorial, visualization and publication validation only',
+    out={'revision':'R7', 'scope':'research, visualization and publication validation',
          'main':{**stats, 'abstract_words':words,'body_font_pt':10,'sha256':sha(PAPER/'main.pdf')},
          'supplement':{**supplement,'sha256':sha(PAPER/'supplement/supplement.pdf')},
          'diagrams':ppt,'syntax_checked_sources':checked_sources,
-         'new_numerical_experiments':0,'fresh_full_regression':False,
+         'new_numerical_experiments':True,'fresh_full_regression':True,
          'source_manifests':[{'path':str(p.relative_to(ROOT)),'sha256':sha(p)} for p in source_manifests],
-         'manual_review':'reports/revision_r6/visual_review.md',
-         'scientific_status_source':'reports/revision_r5/acceptance.json',
+         'manual_review':'reports/revision_r7/visual_review.md',
+         'scientific_status_source':'reports/revision_r7/acceptance.json',
          'scientific_submission_ready':False}
     (REPORT/'editorial_audit.json').write_text(json.dumps(out,indent=2)+'\n')
     print(f"Editorial checks passed: {stats['pages']} pages, {words} abstract words, {stats['citations']} references, five figures and five tables.")

@@ -1,0 +1,25 @@
+{
+  "tasks": 8,
+  "date": 77,
+  "scenarios": 8,
+  "topologies": [
+    -1,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "radii": [
+    0.0,
+    0.01,
+    0.05,
+    0.1
+  ],
+  "source_sha256": "11f32af39e9206b3d5686fc8fd04a75d072322db25ec7032788e289061d168b9",
+  "plan_sha256": "30135120643569d30cfb2cb21d6d2829dcf40e81ef90c9187efdb02b574517c3",
+  "power_boundary": "same scalar task-power perturbation in reference, response, credit, cost and all transitions",
+  "operating_policy": "fixed non-slack P and generator voltage; causal AC slack and reactive recourse",
+  "no_realized_labels": true
+}

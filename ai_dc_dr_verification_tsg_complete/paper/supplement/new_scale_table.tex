@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\centering\caption{Matched 60-second searches. $L/U$: value bounds in USD; gap: $(U-L)/|U|$ (\%); time: all-in seconds. Bold marks time-sliced verified search.}\label{tab:r7allscale}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Tasks / search & $L$ & $U$ & Gap & Time\\\midrule
+8 / Separated & 9.239 & 9.982 & 7.4 & 72.2\\
+8 / Early return & 7.284 & 10.509 & 30.7 & 73.2\\
+8 / Early + hull & 8.525 & 10.767 & 20.8 & 73.3\\
+\textbf{8 / Time-sliced} & \textbf{9.239} & \textbf{9.982} & \textbf{7.4} & \textbf{76.6}\\
+\addlinespace[2pt]
+32 / Separated & 0.744 & 3.804 & 80.4 & 89.2\\
+32 / Early return & 1.620 & 3.602 & 55.0 & 88.5\\
+32 / Early + hull & 1.214 & 3.601 & 66.3 & 86.2\\
+\textbf{32 / Time-sliced} & \textbf{2.174} & \textbf{3.578} & \textbf{39.2} & \textbf{85.0}\\
+\addlinespace[2pt]
+64 / Separated & 1.741 & 5.201 & 66.5 & 99.2\\
+64 / Early return & 2.837 & 5.171 & 45.1 & 92.6\\
+64 / Early + hull & 1.741 & 5.171 & 66.3 & 94.6\\
+\textbf{64 / Time-sliced} & \textbf{3.473} & \textbf{5.178} & \textbf{32.9} & \textbf{91.1}\\
+\bottomrule\end{tabular}
+\end{table}

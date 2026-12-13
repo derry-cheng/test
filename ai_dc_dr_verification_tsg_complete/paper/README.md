@@ -1,11 +1,9 @@
-# Active manuscript and supplement
+# R8 manuscript
 
-`main.tex` is the only active main-manuscript entrypoint. The R6 editorial build is ten IEEE double-column pages with a 195-word abstract, 34 references, five figures and five tables. The supplement is in `supplement/` and retains complete derivations and additional controls.
+Build from the project root with `bash run_publication.sh build`; rebuild all figures with `bash run_publication.sh all`.
 
-From the project root, run `bash run_revision.sh editorial` to bind the frozen numerical tables and compile both PDFs without regenerating graphics. Run `bash run_revision.sh paper` to rebuild the editable PPT diagrams, redraw the three result plots from frozen records, export the diagrams with LibreOffice, and compile both PDFs. Neither command launches research experiments.
+The main paper uses the retained IEEEtran 10pt template and is exactly ten pages. The abstract contains 246 lexical words under the publication audit's counting rule. There are 35 cited references, five main figures and five main tables. All labeled equations, figures and tables are cited in the text. Main-text claims and numerical comparisons retain the R7 scientific evidence.
 
-Current publication helpers live under `code/publication/`: `update_tables.py`, `create_diagrams.py`, `render_results.py`, and `audit_manuscript.py`. The older generators are retained solely for historical reproducibility and are not called by the current build. The two authoritative editable diagrams are `figures/fig0_framework.pptx` and `figures/fig_method_detail.pptx`. Their PDF exports are the copies included in the paper.
+The two method figures are native editable PPTX files. All result plots use frozen observations and the original date-block confidence intervals. The full forecast-comparison figure is in the supplement, while all eleven forecast controls remain in the main table. The complete twelve-run search comparison is in both the main paper and the detailed supplement. The duplicate historical scaling table is removed from the supplement; the full original panel remains once with its additional timing columns.
 
-`build_manifest.json` binds source and graphic hashes to the PDF. `results_manifest.json` and `reports/revision_r6/result_figure_manifest.json` identify every frozen numerical input. The final audit checks an exact ten-page main manuscript, abstract/reference counts, every equation/figure/table cross-reference, embedded fonts, and native editable diagram shapes. Build caches may be removed safely; scientific results must be retained.
-
-Author names, affiliations, and final submission disclosures require author confirmation. `reports/revision_r6/submission_checklist.md` records the applicable official requirements and remaining scientific acceptance states.
+The author placeholder requires genuine names and affiliations before submission.

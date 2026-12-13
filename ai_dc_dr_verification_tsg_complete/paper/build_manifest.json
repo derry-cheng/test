@@ -1,27 +1,35 @@
 {
-  "revision": "R6 editorial and visual revision; no new numerical experiments",
-  "built_utc": "2026-12-11T03:25:45.477343+00:00",
+  "revision": "R7 research revision with independently replayed numerical evidence",
+  "built_utc": "2026-12-12T16:12:55.128493+00:00",
   "pdf": {
     "path": "paper/main.pdf",
-    "sha256": "b84ea81afeb0e7b36034a13c41a99f10ff36b88d5c2cf2c9e4dd2606df3440f8",
+    "sha256": "1e7f04fca05f99e539f56aa7d5126c12a4291878f09208b78ca2a8d5bd10afe8",
     "pages": 10
   },
   "inputs": [
     {
       "path": "code/publication/audit_manuscript.py",
-      "sha256": "d68737f1e0ac270336c20f71759e7e2eb302913b0f63c96751098719632edf09"
+      "sha256": "fb2d2ef2500bf4682d30ee82f6364685e7b04072b4fd591108eef7a6e15f8a4d"
     },
     {
       "path": "code/publication/create_diagrams.py",
-      "sha256": "5e6693b610b31ac36cb65c87586e99e2e6194ef5f7098dbae0139987835dd549"
+      "sha256": "e2f7532da3fc6b37e6eda1417714b58547b832e1b7fbcf9d77ad95ff7d0fe1c4"
     },
     {
       "path": "code/publication/render_results.py",
       "sha256": "83de9446977afd5d9dd3e219735bd6831b59306a1c10ae5855083efa08c3dce5"
     },
     {
+      "path": "code/publication/render_results_r7.py",
+      "sha256": "dac8c86bbf3605cedbe4d1ce3ac84ad5c86d4426537344436e88020404a7148f"
+    },
+    {
       "path": "code/publication/update_tables.py",
       "sha256": "8a9b372435282d261cac4045a8807d53b2f9c14b545bb105806167b3531b5589"
+    },
+    {
+      "path": "code/publication/update_tables_r7.py",
+      "sha256": "c601f01faae4fa8f76b0625a1e921a6db07d5594517872f545ced8f36a258146"
     },
     {
       "path": "paper/IEEEtran.bst",
@@ -37,47 +45,47 @@
     },
     {
       "path": "paper/build.sh",
-      "sha256": "13b28b3d795ca24ae5192f4573158b57753e2a6e9670747d468efcb0e8cfff07"
+      "sha256": "0813f184805808c5bc2966e3a225f3c5b42f670912cf2a1893fb996b54194ae5"
     },
     {
       "path": "paper/figures/fig0_framework.pdf",
-      "sha256": "05a72110cce41861202f516c6f8ca7eb15605c4af8a6d83ba4bbe8497d7da251"
+      "sha256": "b67869ba81ce1aad40587e3aaea367895e74142fad64887909466ca1d8f9c4e1"
     },
     {
       "path": "paper/figures/fig0_framework.pptx",
-      "sha256": "5b76ed6c7f262edf16c45665fd4fe7eeea9c33455b6244e5218e3d91eb01eb34"
+      "sha256": "5fc6b509ea95d88cbc36af8acd16bacc5959ca1b2416f8417553c5d53faba564"
     },
     {
       "path": "paper/figures/fig_forecast_overlap.pdf",
-      "sha256": "afa56bae5678f0248348a80ccd0ce8b07c8f2c4e8d479fe33a931b46b7038e01"
+      "sha256": "8f1888155bec999d1fc91635933a4ed2220c45309c5de016a04fa58d9c63c223"
     },
     {
       "path": "paper/figures/fig_meter_resolution.pdf",
-      "sha256": "94425eff8596db36bcd49ce9aae938f011663a4a697acb30f44ff4e716afa43a"
+      "sha256": "d9e59a1d9c35b7b244b4b69fa533b7a44916943dc7a8b05d01593dbbcbc79eda"
     },
     {
       "path": "paper/figures/fig_method_detail.pdf",
-      "sha256": "769ccee12a0dff4021d3f936d1146063ed79df0d05bd7031da126f34fb21ad31"
+      "sha256": "cbf06f1b44720cc798a61cbb420e5ba3dcd103d0fa94558d0b93b9f2a793c5dd"
     },
     {
       "path": "paper/figures/fig_method_detail.pptx",
-      "sha256": "2dda52f42addaaa7a3b36ca37d8b42d3378d6ed72eb871a224e764bb29c1ce8a"
+      "sha256": "f4841f7d52dcf009b50011f3b82f73e212a66a0e46238d54d6117d8c30310430"
     },
     {
       "path": "paper/figures/fig_quote_frontier.pdf",
-      "sha256": "479eafa143a723cdc0684a4e7fc30eef63d25ed0732251c3ed9afdcebf7ab13c"
+      "sha256": "5a1a7d88698c0746f2456e44e90dd0d75dcd61c53cfe0ce96d06e47d95e2a62c"
     },
     {
       "path": "paper/main.tex",
-      "sha256": "6fb817f802beaea00fc6e2c30302e15883ee4818e327cf61cf9e1b8e10473400"
+      "sha256": "773690cdec27a6b0afa464765e46c6b612e99d5a50e94fa45b3bbeea59e84a1c"
     },
     {
       "path": "paper/record_build.py",
-      "sha256": "c98c2c92785c6b50f8816c4d26fd164ebdf97324c3a35d3697c6dd951ae8f69e"
+      "sha256": "f2259fac6e07fef9e3b3ae67cdc5391ef6b93ec1027c0fb6772b719c2afbce03"
     },
     {
       "path": "paper/references.bib",
-      "sha256": "10d25f675f92e85920fc1fad2151d532d6471445d7aae2cee357e3e202be3d95"
+      "sha256": "c60a9ea7d56574800c123e2ce94b7cef4289928132eb1d11b93e7df8b72f4c8f"
     },
     {
       "path": "paper/results_macros.tex",
@@ -85,23 +93,23 @@
     },
     {
       "path": "paper/results_manifest.json",
-      "sha256": "12f76e5c6dc2036aaa76a56dea74aa9c9cfa6175527b563676b5ce10cefc0593"
+      "sha256": "d8d77a73fd871db2d8fc11e622eec007970784fc6082f6fbd21a3b8a73615e2e"
     },
     {
       "path": "paper/sections/experiments.tex",
-      "sha256": "d77ecfcc1d7e25ec4d30e67e3f22158e01b15490d7a994731753bc106a38cc3c"
+      "sha256": "7e323841a07c2338a9ad3da783775e326151e889ef2062c6b88569b4fdcaf163"
     },
     {
       "path": "paper/sections/methodology.tex",
-      "sha256": "5d02a0a44a77187f3b282f362aaf25a6a85c83417c7079f1c70fd2834eb9e8b2"
+      "sha256": "2938595f7027f541a7014225a61ae14a31c88adb2d2711eb312838fc1f870f37"
     },
     {
       "path": "paper/sections/system_model.tex",
-      "sha256": "a5cfcde5901807ef749887c707a3cddec88a4dcb5af8907e94e6f0a2ee4860de"
+      "sha256": "4d111eb45faa50f95d639ce5635f00782383a2008d328ae59c3ebfd7726484c7"
     },
     {
       "path": "paper/tables/data.tex",
-      "sha256": "832cea6e0cd89e4166e16cf67f6ec52483ed9ac2473eff5cb9571f2d3101a6d5"
+      "sha256": "ed43c67f19947352b093c74bed3f21e7f8da3c4512d734c65999dd2f5a8d34c6"
     },
     {
       "path": "paper/tables/execution.tex",
@@ -109,7 +117,7 @@
     },
     {
       "path": "paper/tables/independent_meter.tex",
-      "sha256": "3f04c2d25b03d7ddc9fe13a05b7a5eeb9d44f33083cbb73be331d941b4ed6c44"
+      "sha256": "13befd176f76316d4dd655143984bd625fbd1580a8ab476212309a7b067e20c7"
     },
     {
       "path": "paper/tables/market_summary_text.tex",
@@ -117,11 +125,11 @@
     },
     {
       "path": "paper/tables/network.tex",
-      "sha256": "449f806678cd0ce54d5922b28aaa45fd51609b4f1e4d44d5efaf9bc90b115ab4"
+      "sha256": "c8d53854220dbf32f1c289e91a681f0c814710215e84d96b2fb92528fcf8fe79"
     },
     {
       "path": "paper/tables/verification.tex",
-      "sha256": "798fb3de5b45b062a125e1a0be38bdc78e124f37b41b0954f25b6750acbb22c5"
+      "sha256": "77020f15e2580a2c8b457077b9d7c6563a0a3e62e6656322a8f28fed2c540cae"
     }
   ],
   "toolchain": {
@@ -133,43 +141,42 @@
   },
   "fonts": {
     "all_embedded": true,
-    "font_count": 35,
+    "font_count": 34,
     "type_warnings": "",
     "font_names": [
-      "EAIPFS+NimbusRomNo9L-Regu",
+      "BUWSND+NimbusRomNo9L-Regu",
       "QVCFWU+NimbusRomNo9L-MediItal",
-      "RAVEOF+NimbusRomNo9L-Medi",
+      "GHSTNV+NimbusRomNo9L-Medi",
       "RKBQPR+NimbusRomNo9L-ReguItal",
-      "BSSQZS+CMMI10",
-      "TEGXHR+CMSY10",
-      "KALGNN+CMR10",
-      "LOKKVY+CMMI7",
-      "HMFFSQ+CMR7",
-      "GHSGZM+CMEX10",
-      "WIVEEO+CMMI5",
-      "FOHEPW+CMBX10",
-      "GDMDFX+CMSY7",
+      "ROIAOC+CMMI10",
+      "YHLGFU+CMSY10",
+      "XIGRCE+CMR10",
+      "DHUSQL+CMMI7",
+      "ZRWKAG+CMR7",
+      "ZBETET+CMEX10",
+      "OSXISF+CMMI5",
+      "VDSUMR+CMSY7",
       "SVXITH+CMR5",
+      "FOHEPW+CMBX10",
+      "UAZZYU+CMMI8",
+      "DRSFHC+CMSY5",
       "MBADKU+MSBM10",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
       "BAAAAA+NimbusRoman-Bold",
       "CAAAAA+NimbusRoman-Regular",
+      "DAAAAA+Tinos-Bold",
       "NZAZAI+CMSS10",
-      "OOCFMX+CMBX7",
-      "YOPMQU+CMSY5",
       "PYBLVP+CMMI9",
       "WIRDCL+CMR6",
-      "VTMYWT+CMMI8",
-      "EAIPFS+NimbusRomNo9L-Regu",
+      "BUWSND+NimbusRomNo9L-Regu",
       "RKBQPR+NimbusRomNo9L-ReguItal",
-      "RAVEOF+NimbusRomNo9L-Medi",
-      "EAIPFS+NimbusRomNo9L-Regu",
-      "RAVEOF+NimbusRomNo9L-Medi",
+      "GHSTNV+NimbusRomNo9L-Medi",
+      "BUWSND+NimbusRomNo9L-Regu",
+      "YHLGFU+CMSY10",
       "ZGRWKB+CMR8",
       "PDJFLL+CMSY8",
-      "EAIPFS+NimbusRomNo9L-Regu",
-      "RAVEOF+NimbusRomNo9L-Medi",
+      "BUWSND+NimbusRomNo9L-Regu",
       "PQWBFZ+CMSY6"
     ],
     "external_font_dependencies": [
@@ -200,7 +207,7 @@
       }
     ]
   },
-  "abstract_words": 195,
-  "unique_citations": 34,
-  "visual_review": "See reports/revision_r6/visual_review.md for the separate rendered-page inspection."
+  "abstract_words": 234,
+  "unique_citations": 35,
+  "visual_review": "See reports/revision_r7/visual_review.md for the separate rendered-page inspection."
 }

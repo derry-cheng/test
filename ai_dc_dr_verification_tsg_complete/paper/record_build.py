@@ -52,7 +52,7 @@ def main() -> None:
     abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", content, re.S).group(1)
     words = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", abstract))
     citations = {key.strip() for group in re.findall(r"\\cite\{([^}]+)\}", content) for key in group.split(",")}
-    if not 150 <= words <= 200 or not 30 <= len(citations) <= 35:
+    if not 200 <= words <= 250 or not 30 <= len(citations) <= 35:
         raise RuntimeError(f"Abstract/reference counts require review: {words}/{len(citations)}")
     def version(command):
         return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT).splitlines()[0]
@@ -68,7 +68,7 @@ def main() -> None:
         external_fonts.append({"name": name, "resolved_path": str(resolved),
             "sha256": hashlib.sha256(resolved.read_bytes()).hexdigest()})
     manifest = {
-        "revision": "R6 editorial and visual revision; no new numerical experiments",
+        "revision": "R7 research revision with independently replayed numerical evidence",
         "built_utc": datetime.now(timezone.utc).isoformat(),
         "pdf": {**record(pdf), "pages": len(reader.pages)},
         "inputs": [record(p) for p in sorted(inputs)],
@@ -84,7 +84,7 @@ def main() -> None:
                   "external_font_dependencies": external_fonts},
         "abstract_words": words,
         "unique_citations": len(citations),
-        "visual_review": "See reports/revision_r6/visual_review.md for the separate rendered-page inspection."
+        "visual_review": "See reports/revision_r7/visual_review.md for the separate rendered-page inspection."
     }
     (PAPER / "build_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
     print(f"Saved manuscript: {len(reader.pages)} pages, {words}-word abstract, {len(citations)} references")

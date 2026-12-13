@@ -1,10 +1,13 @@
 \begin{table}[!t]
-\centering\caption{Power-profile reconstruction and grid value for all 28 GPU jobs. Error and undermeasurement are energy-weighted interval percentages; savings sum complete-cycle conservative generation values.}\label{tab:meter}
+\centering\caption{Measurement cost over all seven mixed cohorts. Band: equipment-full-scale error (\%); tolerance: equipment-bounded event-energy ambiguity (\%). Relief is relative to measured participant energy (\%).}\label{tab:meter}
 \small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Power profile & Error & Under & Saving (USD)\\\midrule
-\textbf{Measured task-age} & \textbf{--} & \textbf{--} & \textbf{1,703.76}\\
-Equal-energy flat & 8.26 & 4.13 & 1,653.86\\
-Last-hour estimate & 9.79 & 5.48 & 1,623.54\\
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Band & Tolerance & Selected & Site & \textbf{MCC} & All\\\midrule
+0.5 & 2.5 & \textbf{28/56} & 58.4 & \textbf{98.1} & 98.6\\
+0.5 & 5 & \textbf{16/56} & 58.4 & \textbf{96.9} & 98.6\\
+0.5 & 10 & \textbf{16/56} & 58.4 & \textbf{96.9} & 98.6\\
+1 & 2.5 & \textbf{38/56} & 55.8 & \textbf{97.2} & 97.2\\
+1 & 5 & \textbf{28/56} & 55.8 & \textbf{96.4} & 97.2\\
+1 & 10 & \textbf{16/56} & 55.8 & \textbf{94.2} & 97.2\\
 \bottomrule\end{tabular}
 \end{table}

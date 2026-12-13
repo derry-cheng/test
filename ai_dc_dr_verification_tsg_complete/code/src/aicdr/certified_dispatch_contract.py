@@ -127,7 +127,8 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
                            maximize_margin=False, minimum_margin=0., incumbent_witness=None,
                            master_backend="scipy", credit_certificate=None,
                            cost_cut_mode="aggregate", master_slice_seconds=None,
-                           network_formulation="explicit",credit_hull=False):
+                           network_formulation="explicit",credit_hull=False,
+                           master_solution_limit=None,exclude_verified_assignments=False):
     """Return certified incumbent/upper bound and the complete frozen witness.
 
     Every iteration solves a mixed-integer linear outer approximation.
@@ -135,6 +136,10 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     A timeout retains its bound and is never promoted to an optimal result.
     """
     start_clock = time.monotonic()
+    if master_solution_limit is not None and master_backend != "persistent":
+        raise ValueError("An improving-solution limit requires the persistent backend")
+    if exclude_verified_assignments and not getattr(oracle,"exact_policy_value_cuts",False):
+        raise ValueError("Enumeration requires a declared fixed policy with value intervals")
     if master_backend not in ('scipy','persistent'):
         raise ValueError('Unknown master backend')
     if cost_cut_mode not in ("aggregate", "topology_interval"):
@@ -355,6 +360,9 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         if not getattr(oracle,'exact_policy_value_cuts',False):return
         selected=tuple(sorted(int(v) for v in selected))
         if any(not v.get('ac_policy_feasible',False) for v in values):
+            # A numerical non-return has no finite value interval. In verified
+            # enumeration retain this assignment and its master upper bound.
+            if exclude_verified_assignments:return
             if selected not in policy_nogoods:
                 row=sparse.lil_matrix((1,nv));row[0,list(selected)]=1.
                 cut_rows.append(row.tocsc());cut_rhs.append(float(program.n_jobs-1));policy_nogoods.add(selected)
@@ -380,6 +388,23 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
     incumbent_value = -np.inf
     best = None
     upper_bound = np.inf
+    unseen_upper = np.inf
+    visited_upper = -np.inf
+    enumerated_assignments=set()
+    def retire_verified(selected, values, resource, service, payable):
+        """Keep a certified value interval before removing one finite assignment."""
+        nonlocal visited_upper
+        if not exclude_verified_assignments or not all(v.get("ac_policy_feasible",False) and v.get("policy_value_lower") is not None for v in values):
+            return
+        key=tuple(sorted(int(i) for i in selected))
+        if key in enumerated_assignments:return
+        gross_upper=min(r["upper"]-v["policy_value_lower"]-resource for r,v in zip(reference,values))
+        value_upper=gross_upper-price*fixed_quantity if maximize_margin else min(service,payable,(gross_upper-minimum_margin)/price)
+        if service >= (fixed_quantity or 0.)-2e-7 and payable >= (fixed_quantity or 0.)-2e-7:
+            visited_upper=max(visited_upper,float(value_upper))
+        row=sparse.lil_matrix((1,nv));row[0,list(key)]=1.
+        cut_rows.append(row.tocsc());cut_rhs.append(float(program.n_jobs-1))
+        enumerated_assignments.add(key)
     history=[]
     last_status=4
     seed_accepted=False
@@ -441,6 +466,8 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
                 elif fixed_quantity is None:vlo[quote]=max(vlo[quote],seed_q-1e-8)
                 for ss,v in enumerate(values):add_cut(ss,profiles[ss],v)
                 add_policy_value_cuts(selected,values)
+                retire_verified(selected,values,resource,service,payable)
+                if exclude_verified_assignments:seed_master=None
         seed_validation_seconds=time.monotonic()-seed_started
     for iteration in range(max_iterations):
         remaining = time_limit-(time.monotonic()-start_clock)
@@ -452,7 +479,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         master_start=time.monotonic()
         master_limit=remaining if master_slice_seconds is None else min(remaining,float(master_slice_seconds))
         if persistent is not None:
-            answer=persistent.solve(objective,matrix,lo,hi,vlo,vhi,integer,time_limit=master_limit,seed=seed_master if iteration==0 else None)
+            answer=persistent.solve(objective,matrix,lo,hi,vlo,vhi,integer,time_limit=master_limit,seed=seed_master if iteration==0 else None,solution_limit=master_solution_limit)
         else:
             with warnings.catch_warnings():
                 warnings.filterwarnings('ignore',message='Unrecognized options detected.*')
@@ -462,7 +489,9 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         master_seconds+=time.monotonic()-master_start
         last_status=int(answer.status)
         dual=getattr(answer,'mip_dual_bound',None)
-        if dual is not None and np.isfinite(dual):upper_bound=min(upper_bound,-float(dual))
+        if dual is not None and np.isfinite(dual):unseen_upper=min(unseen_upper,-float(dual))
+        if last_status==2:unseen_upper=-np.inf
+        upper_bound=max(unseen_upper,visited_upper) if exclude_verified_assignments else unseen_upper
         if answer.x is None:
             history.append(dict(iteration=iteration+1,status=last_status,incumbent=False))
             break
@@ -525,7 +554,10 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
                 maximum_master_residual=residual,
                 maximum_qp_gap=max(v['max_qp_gap'] for v in values),
                 maximum_network_residual=max(v['max_network_residual'] for v in values))
+        retire_verified(selected,values,resource,service,payable)
+        if exclude_verified_assignments:upper_bound=max(unseen_upper,visited_upper)
         history.append(dict(iteration=iteration+1,status=last_status,master_objective=float(-answer.fun),
+            master_nodes=int(getattr(answer,'mip_node_count',0)),enumerated_assignments=len(enumerated_assignments),
             lower=None if not np.isfinite(incumbent_value) else float(incumbent_value),
             upper=None if not np.isfinite(upper_bound) else float(upper_bound),
             rows=matrix.shape[0],columns=nv,master_residual=residual))
@@ -534,7 +566,7 @@ def solve_redispatch_quote(program, oracle, *, price=10., time_limit=30.,
         for s,value in enumerate(values):add_cut(s,profiles[s],value)
         add_policy_value_cuts(selected,values)
     gap=None if best is None or not np.isfinite(upper_bound) else max(0.,float(upper_bound-incumbent_value))
-    info=dict(network_formulation=network_formulation,credit_hull_enabled=bool(credit_hull),credit_hull_rows=hull_rows,feasibility_cuts=feasibility_cuts,phase_one_calls=0 if separator is None else separator.calls,phase_one_seconds=0. if separator is None else separator.seconds,cost_cut_mode=cost_cut_mode,partition_variables=partition_size,partition_cuts=partition_cut_count,master_slice_seconds=master_slice_seconds,feasible=best is not None,quantity_mwh=None if best is None else best['quantity_mwh'],
+    info=dict(master_solution_limit=master_solution_limit,enumerated_assignments=len(enumerated_assignments),visited_upper=None if not np.isfinite(visited_upper) else float(visited_upper),unseen_upper=None if not np.isfinite(unseen_upper) else float(unseen_upper),network_formulation=network_formulation,credit_hull_enabled=bool(credit_hull),credit_hull_rows=hull_rows,feasibility_cuts=feasibility_cuts,phase_one_calls=0 if separator is None else separator.calls,phase_one_seconds=0. if separator is None else separator.seconds,cost_cut_mode=cost_cut_mode,partition_variables=partition_size,partition_cuts=partition_cut_count,master_slice_seconds=master_slice_seconds,feasible=best is not None,quantity_mwh=None if best is None else best['quantity_mwh'],
         objective_lower=None if best is None else float(incumbent_value),
         objective_upper=None if not np.isfinite(upper_bound) else float(upper_bound),
         absolute_gap=gap,optimal=gap is not None and gap<=absolute_gap+relative_gap*max(1.,abs(upper_bound)),

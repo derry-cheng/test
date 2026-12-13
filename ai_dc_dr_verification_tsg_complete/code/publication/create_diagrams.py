@@ -1,4 +1,4 @@
-"""Editable vector diagrams using the retained R5 serif/blue/teal/amber design system.
+"""Editable vector diagrams using the retained serif/blue/teal/amber design system.
 
 No numerical experiments are run. The PPTX sources are the authoritative diagram
 objects; LibreOffice exports those same objects to the included vector PDFs.
@@ -97,9 +97,9 @@ def presentation(w,h):
 def framework():
  p,sl=presentation(12.5,4.65)
  text(sl,.13,.03,12.2,.38,'MCC  |  Accepted tasks, fixed reference, and declared grid conditions',18.5,INK,True)
- panels=[(.12,BLUE,PALE['blue'],'Measurement-conditioned\ncredit', [('clock','Shared task-age power','Reference and response maps'),('meter','Physical information','Equipment, energy, meter limits'),('balance','Safe response limits','Cell credit and net event energy')]),
- (4.30,TEAL,PALE['teal'],'Executable\ncontract', [('task','Destination--start decision','One uninterrupted block per task'),('move','Execution constraints','Resources, transfer, and deadlines'),('check','Frozen contract','Tasks, reference, and quantity')]),
- (8.48,AMBER,PALE['amber'],'Complete-cycle\ngrid value', [('grid','Chronological operation','Event, destination, and recovery'),('power','AC costs and controls','Reference lower / response upper'),('check','Value certificate','Ramps, endpoints, and net margin')])]
+ panels=[(.12,BLUE,PALE['blue'],'Contract-directed\nmetering', [('clock','Shared task-age power','Reference and response maps'),('meter','Exact meter design','Contract ambiguity and cost'),('balance','Safe response limits','Cell credit and net event energy')]),
+ (4.30,TEAL,PALE['teal'],'Exact executable\ncontract', [('task','Destination--start decision','One uninterrupted block per task'),('move','Verified assignment search','Dual bounds and exact exclusions'),('check','Accepted commitment','Tasks, reference, and quantity')]),
+ (8.48,AMBER,PALE['amber'],'Shared-task AC\nvalue', [('grid','Continuous power envelope','Reference, response, and recovery'),('power','Quadratic state enclosure','Voltage, flow, and ramp limits'),('check','Common-task cost margin','Reference lower / response upper')])]
  for x,col,bg,title,rows in panels:
   shape(sl,x,.50,3.90,2.96,bg,col)
   icon(sl,x+.16,.65,'document' if col==BLUE else 'server' if col==TEAL else 'grid',col,.48)
@@ -135,38 +135,37 @@ def framework():
  p.save(OUT/'fig0_framework.pptx')
 
 def detail():
- p,sl=presentation(6.2,4.60)
- text(sl,.10,.02,6.0,.35,'How measurements resolve credited work',18.5,BLUE,True)
- shape(sl,.12,.49,5.96,.68,PALE['blue'],BLUE)
- icon(sl,.28,.62,'server',BLUE,.40)
- text(sl,.86,.53,5.03,.29,'Shared accepted task-age power',17,INK,True)
- text(sl,.86,.83,5.03,.25,'Migrated task group  +  unchanged tasks',15.5,GREY)
- line(sl,1.60,1.18,1.60,1.40,BLUE,1.3,True)
- line(sl,4.62,1.18,4.62,1.40,BLUE,1.3,True)
- for x,col,ttl,sub in [(.12,BLUE,'Site measurements','Aggregate task power'),(3.20,TEAL,'Task-group meter','Migrated component')]:
-  shape(sl,x,1.43,2.88,.79,'FFFFFF',col)
-  icon(sl,x+.14,1.62,'meter',col,.39)
-  text(sl,x+.66,1.48,2.12,.35,ttl,16.1,col,True)
-  text(sl,x+.66,1.88,2.12,.23,sub,14.6,GREY)
- line(sl,1.60,2.23,1.60,2.50,BLUE,1.3,True)
- line(sl,4.62,2.23,4.62,2.50,TEAL,1.3,True)
- shape(sl,.48,2.52,5.24,.81,PALE['blue'],BLUE)
- icon(sl,.67,2.72,'set',BLUE,.39)
- text(sl,1.23,2.57,4.28,.31,'One measurement-conditioned task set',16.7,INK,True)
- text(sl,1.23,2.93,4.28,.25,'Equipment limits, energy records, and meters',14.3,GREY)
- line(sl,1.60,3.34,1.60,3.59,BLUE,1.3,True)
- line(sl,4.62,3.34,4.62,3.59,BLUE,1.3,True)
- for x,col,ttl,sub,ico in [(.12,BLUE,'Safe cell credit','Minimum local relief','check'),(3.20,AMBER,'Signed delivery','Minimum net event energy','balance')]:
-  shape(sl,x,3.62,2.88,.68,'FFFFFF',col)
-  icon(sl,x+.14,3.79,ico,col,.36)
-  text(sl,x+.65,3.67,2.12,.26,ttl,16.8,col,True)
-  text(sl,x+.65,3.99,2.12,.22,sub,14.0,GREY)
- text(sl,.15,4.37,5.9,.17,'Same task assignment and measurement boundary',13.9,GREY,False,PP_ALIGN.CENTER)
- remove_effects(sl)
- p.save(OUT/'fig_method_detail.pptx')
+ p,sl=presentation(6.2,4.65)
+ text(sl,.10,.02,6.0,.32,'Measurements identify the contracted response',18.0,BLUE,True)
+ shape(sl,.12,.44,5.96,.57,PALE['blue'],BLUE)
+ icon(sl,.28,.54,'server',BLUE,.37)
+ text(sl,.86,.48,5.02,.27,'Shared task-age power  w',17.4,INK,True)
+ text(sl,.86,.77,5.02,.20,'Equipment box and accepted task identities',14.3,GREY)
+ for xx in [1.58,4.63]:line(sl,xx,1.02,xx,1.22,BLUE,1.25,True)
+ for x,col,ttl,sub in [(.12,BLUE,'Reference  A⁰w','No-event task assignment'),(3.20,TEAL,'Response  Aᶻw','Migrated + unchanged work')]:
+  shape(sl,x,1.25,2.88,.62,'FFFFFF',col)
+  icon(sl,x+.13,1.40,'task' if col==BLUE else 'move',col,.34)
+  text(sl,x+.61,1.29,2.17,.25,ttl,16.3,col,True)
+  text(sl,x+.61,1.61,2.17,.20,sub,13.9,GREY)
+ for xx in [1.58,4.63]:line(sl,xx,1.88,xx,2.06,BLUE,1.25,True)
+ shape(sl,.46,2.09,5.28,.50,PALE['blue'],BLUE)
+ text(sl,.65,2.13,4.92,.36,'Credited difference  D w = (A⁰ − Aᶻ)w',17.1,BLUE,True,PP_ALIGN.CENTER)
+ for xx in [1.58,4.63]:line(sl,xx,2.60,xx,2.79,BLUE,1.25,True)
+ for x,col,ttl,sub in [(.12,BLUE,'Existing site rows','Mixed task measurements'),(3.20,TEAL,'Candidate group rows','Separate migrated work')]:
+  shape(sl,x,2.82,2.88,.64,'FFFFFF',col)
+  icon(sl,x+.12,2.98,'meter',col,.34)
+  text(sl,x+.59,2.85,2.21,.26,ttl,16.0,col,True)
+  text(sl,x+.59,3.17,2.21,.23,sub,12.9,GREY)
+ for xx in [1.58,4.63]:line(sl,xx,3.47,xx,3.66,BLUE,1.25,True)
+ shape(sl,.12,3.69,5.96,.66,PALE['blue'],BLUE)
+ icon(sl,.28,3.85,'balance',BLUE,.36)
+ text(sl,.86,3.73,4.98,.27,'Minimum cost subject to response-diameter limits',15.4,INK,True)
+ text(sl,.86,4.06,4.98,.21,'Closed readings → conditioned task set → safe payment',14.2,GREY)
+ text(sl,.15,4.44,5.9,.17,'Design uses geometry and error limits; settlement uses readings',13.3,GREY,False,PP_ALIGN.CENTER)
+ remove_effects(sl);p.save(OUT/'fig_method_detail.pptx')
 
 def main():
  OUT.mkdir(exist_ok=True);framework();detail()
- (ROOT/'reports/revision_r6/diagram_text_geometry.json').write_text(json.dumps(boxes,indent=2)+'\n')
+ (ROOT/'reports/revision_r7/diagram_text_geometry.json').write_text(json.dumps(boxes,indent=2)+'\n')
  print('Saved two editable PPTX diagrams; export these exact sources to PDF.')
 if __name__=='__main__':main()

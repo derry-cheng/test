@@ -1,5 +1,5 @@
 \begin{table}[!t]
-\centering\caption{Chronological forecasts on all 65 dates. Mean and tail excess are kWh/day. Bold marks the retained pooled-MSE reference.}\label{tab:verification}
+\centering\caption{Credit prediction on all 65 primary dates. Mean and tail excess are in kWh/day. Bold identifies the pooled-MSE reference used in procurement.}\label{tab:verification}
 \small\setlength{\tabcolsep}{2.8pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Reference / objective & nRMSE & $F_1$ & Mean & Tail\\\midrule
@@ -12,6 +12,8 @@ Joint / overlap & 0.1048 & 0.6043 & 0.1958 & 1.2533\\
 Posterior / overlap & 0.1183 & 0.5300 & 0.1594 & 1.0708\\
 Nonnegative cone & 0.1014 & 0.6222 & 0.1586 & 0.8703\\
 Temporal cone & 0.1047 & 0.6070 & 0.1671 & 0.9291\\
+Fractional cone & 0.1017 & 0.6149 & 0.1976 & 1.2533\\
+Fractional temporal cone & 0.1060 & 0.6019 & 0.2249 & 1.3610\\
 \midrule Fit budget & -- & -- & 0.1227 & 0.3842\\
 \bottomrule\end{tabular}
 \end{table}

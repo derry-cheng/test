@@ -1,5 +1,5 @@
 \begin{table}[!t]
-\centering\caption{Evaluation populations and declared physical boundaries.}\label{tab:data}
+\centering\caption{Evaluation populations and physical boundaries.}\label{tab:data}
 \small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}p{.37\columnwidth}p{.58\columnwidth}@{}}\toprule
 Domain & Population or setting\\\midrule
@@ -8,10 +8,11 @@ Primary comparison & 65 dates; 130 offers per domain\\
 Contract domains & Transfer/prepositioned; aggregate/local\\
 Quotes (benchmark MWh) & 0.01, 0.05, 0.10, 0.25, 0.50, 1.00\\
 Task-power radii & 0, 5, 10, 25\% (declared)\\
-Task scales & Targets 8/32/64; actual counts retained\\
+Independent tasks & 8/32/64 in matched search\\
 Electrical system & 9 buses; intact and 6 connected outages\\
 Time resolution & 15 min; shared initial/terminal states\\
 Complete-job measurements & 278 node jobs, including 28 GPU jobs\\
-Measured-power replay & 28 GPU jobs; 3 power representations\\
+Continuous AC domain & 1 plan; 168 conditional checks\\
+Measurement design & 7 cohorts; 42 exact designs\\
 \bottomrule\end{tabular}
 \end{table}

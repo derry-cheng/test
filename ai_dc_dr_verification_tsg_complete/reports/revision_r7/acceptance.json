@@ -1,0 +1,141 @@
+{
+  "revision": "R7",
+  "base_commit": "88213ce3e731254854ebc9d8249f6b68996f76b7",
+  "local_delivery": true,
+  "github_pushed": false,
+  "research_experiments": {
+    "exact_meter_designs": 42,
+    "continuous_domain_conditions": 168,
+    "reference_response_trajectories": 336,
+    "ac_slot_enclosures": 38640,
+    "reference_duals": 385,
+    "integer_solves": 12,
+    "rolling_forecast_fits": 138,
+    "fresh_measured_replays": 84
+  },
+  "tests": {
+    "passed": 285,
+    "warnings": 5,
+    "fresh": true
+  },
+  "publication": {
+    "main_pages": 10,
+    "supplement_pages": 15,
+    "abstract_words": 234,
+    "references": 35,
+    "main_figures": 5,
+    "main_tables": 5,
+    "editable_pptx": 2,
+    "font_pt": 10
+  },
+  "C1": {
+    "status": "substantially_strengthened_partial",
+    "completed": [
+      "minimum-cost observation design theorem and exact witness separation",
+      "42 optimal configurations with replayable dual witnesses",
+      "common-task cost-dependence ablation"
+    ],
+    "remaining": [
+      "matched recent external benchmark on the same indivisible-task and measurement domain"
+    ]
+  },
+  "C2": {
+    "status": "common_box_closed_on_declared_benchmark_field_partial",
+    "completed": [
+      "reference and response continuous AC enclosures on the same task-power box",
+      "all native engineering constraints, common end states and ramps independently checked",
+      "coupled affine cost and payment certificates at radii 1/5/10 percent"
+    ],
+    "remaining": [
+      "independently validated facility component and meter-error envelopes",
+      "destination hardware invariance or measured conversion envelopes",
+      "wider end-to-end continuous-box instance family"
+    ]
+  },
+  "C3": {
+    "status": "additional_controls_complete_risk_goal_open",
+    "completed": [
+      "138 new exact fractional calibration fits",
+      "original risk budgets and original F1 retained",
+      "all controls and known-date status retained"
+    ],
+    "raw_forecast_f1": 0.624124,
+    "meter_recovery_is_forecast_f1": false,
+    "remaining": [
+      "raw forecast F1 above 0.9 not achieved",
+      "nontrivial prospective admitted-population risk certification",
+      "independent previously untouched evaluation dates"
+    ]
+  },
+  "C4": {
+    "status": "accounting_and_partial_identification_completed_outcomes_open",
+    "completed": [
+      "all original commitments and unknown counts retained",
+      "spatial minus fixed settlement count completion bounds [2,20]",
+      "incremental input-copy break-even analysis",
+      "missing economic outcomes bounded separately from observed-only bootstrap"
+    ],
+    "remaining": [
+      "ten spatial and eight fixed primary locational commitments remain unresolved",
+      "full portfolio economic dominance not established"
+    ]
+  },
+  "C5": {
+    "status": "solver_and_replay_improved_partial",
+    "completed": [
+      "12 real equal-budget integer solves with valid visited/unseen bounds",
+      "32 and 64 task feasible values improve by 192 and 99 percent",
+      "all 28 measured jobs freshly replayed under three profiles",
+      "exact at-run solver source restored by hash",
+      "285 fresh tests and optimizer-free certificates"
+    ],
+    "remaining": [
+      "32 and 64 task gaps remain about 39.2 and 32.9 percent",
+      "64-task input outside separate accuracy-admission domain",
+      "18 inherited market plans and 14 heavy conic arrays unavailable",
+      "28 historical measured-array byte identities unavailable although new functional evidence is provided"
+    ]
+  },
+  "M1": {
+    "status": "format_pass_author_pending",
+    "remaining": [
+      "authenticated author names, affiliations and required declarations"
+    ]
+  },
+  "M2": {
+    "status": "completed",
+    "completed": [
+      "calibration moved from physical model into method",
+      "three contribution-specific method modules with full proofs in supplement"
+    ]
+  },
+  "M3": {
+    "status": "completed",
+    "completed": [
+      "raw versus benchmark energy and monetary scales stated",
+      "80000/target scheduling scale and 10000 measured replay scale stated"
+    ]
+  },
+  "M4": {
+    "status": "completed",
+    "completed": [
+      "two editable PPT diagrams preserve original style and show A0/Az/D",
+      "paired quotation intervals",
+      "exact observation design plot",
+      "all 25 PDF pages rendered and reviewed"
+    ]
+  },
+  "M5": {
+    "status": "completed",
+    "completed": [
+      "supplement syntax repairs",
+      "paragraph-level scientific narrative rewrite",
+      "code/experiments/results/reports/paper separated",
+      "cache cleanup and manifest-based delivery"
+    ]
+  },
+  "scientific_submission_ready": false,
+  "uniform_all_metric_dominance": false,
+  "author_identity_confirmed": false,
+  "progress_semantics": "Completion percentages concern the current executed revision-and-delivery workflow, not acceptance probability or resolution of every scientific target."
+}

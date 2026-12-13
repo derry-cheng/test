@@ -1,0 +1,98 @@
+{
+  "scope": "Lossless column/condition views for publication; original research files unchanged",
+  "sources": [
+    {
+      "source": "reports/revision_r7/forecast_plot_values.csv",
+      "source_sha256": "e6ac38d957e120c645354be4723a280d8081190454c089fe14a01adc64e4d401",
+      "source_rows": 11,
+      "publication_view": "reports/revision_r8/plot_data/forecast.csv",
+      "rows": 11,
+      "sha256": "9b75d24d143bef0d199909870751e3e451286d7a20fb31d4d8ece9a1b7720e30",
+      "columns": [
+        "method",
+        "label",
+        "f1",
+        "lower95",
+        "upper95"
+      ]
+    },
+    {
+      "source": "results/revision_r4/statistics/paired_intervals.csv",
+      "source_sha256": "7fb88eb0bf0c61413b6677d0dafe32a17745526b56519e66185f2c14ebd04ee8",
+      "source_rows": 384,
+      "publication_view": "reports/revision_r8/plot_data/paired.csv",
+      "rows": 12,
+      "sha256": "6c43cda5942a81883db694d36ef342dbcf7b20229b57c880a250848af951ffbf",
+      "columns": [
+        "data_domain",
+        "service_scope",
+        "quote_mwh",
+        "method",
+        "control",
+        "metric",
+        "difference",
+        "lower95",
+        "upper95",
+        "dates",
+        "paired_conditions",
+        "seed",
+        "block_days",
+        "bootstrap_samples",
+        "unknown_economics_imputed"
+      ]
+    },
+    {
+      "source": "results/revision_r7/robust_reserve/results.csv",
+      "source_sha256": "769862acfe3a53ecdef66e1eae1fb9a247f73d11c3fa5d7c18ab891b5de67e8c",
+      "source_rows": 168,
+      "publication_view": "reports/revision_r8/plot_data/joint.csv",
+      "rows": 168,
+      "sha256": "c981259646dcec6b09e3d6b97382efa32cb4b20416e5ce1aa6ff18af8e987d17",
+      "columns": [
+        "radius",
+        "scenario",
+        "topology",
+        "certified_margin_usd"
+      ]
+    },
+    {
+      "source": "results/revision_r7/robust_reserve/summary.csv",
+      "source_sha256": "d5e77de3d345e423d67d49c357d684ec4b4168b6608620cb91c2e6001c65c59e",
+      "source_rows": 3,
+      "publication_view": "reports/revision_r8/plot_data/joint_summary.csv",
+      "rows": 3,
+      "sha256": "17c9de2b0e0efa705b8068273be05ca1f3e917036c19ad79b790f4a935235d0a",
+      "columns": [
+        "radius",
+        "conditions",
+        "continuous_ac",
+        "minimum_margin_usd",
+        "minimum_credit_mwh",
+        "minimum_payable_mwh",
+        "minimum_ramp_margin_mw",
+        "maximum_contraction",
+        "joint_quote_certified"
+      ]
+    },
+    {
+      "source": "results/revision_r7/meter_design/summary.csv",
+      "source_sha256": "be64967cf4948af61d7de673d79f9eb438ae6296ab062c3a19ad46e67d2ab89d",
+      "source_rows": 6,
+      "publication_view": "reports/revision_r8/plot_data/meter.csv",
+      "rows": 6,
+      "sha256": "8e73c1c1a4c2d739d2c181d86064c9350ff45d37196888746cdc1f704c44704a",
+      "columns": [
+        "noise_full_scale",
+        "ambiguity_fraction",
+        "cohorts",
+        "selected",
+        "available",
+        "all_optimal",
+        "max_dual_gap",
+        "site_only_fraction",
+        "designed_fraction",
+        "all_group_samples_fraction"
+      ]
+    }
+  ]
+}

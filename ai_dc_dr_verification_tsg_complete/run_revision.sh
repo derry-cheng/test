@@ -1,37 +1,28 @@
 #!/usr/bin/env bash
-# R6 editorial entrypoint; R5 numerical protocols are retained. Run experimental regeneration on a copy to preserve frozen records.
+# Retained R7 research protocols and the R8 publication-only entrypoint.
 set -euo pipefail
 cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 HIGHS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/code/src:$PWD/vendor${PYTHONPATH:+:$PYTHONPATH}"
-export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/tsg-r6-matplotlib}"
+export PYTHONPATH="$PWD/code/src:$PWD/vendor:$PWD/experiments/revision_r5:$PWD/experiments/revision_r4${PYTHONPATH:+:$PYTHONPATH}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/tsg-r7-matplotlib}"
 PYTHON="${PYTHON:-python3}"
-if [[ "${1:-check}" != "paper" && "${1:-check}" != "editorial" ]]; then
+E=experiments/revision_r7
+case "${1:-verify}" in
+ check)
   "$PYTHON" code/scripts/restore_legacy_links.py
-fi
-E=experiments/revision_r5
-case "${1:-check}" in
- check) "$PYTHON" -m pytest tests code/tests -q; "$PYTHON" code/scripts/verify_r5.py;;
- verify) "$PYTHON" code/scripts/verify_r5.py;;
- meter) "$PYTHON" "$E/meter_envelopes.py"; "$PYTHON" "$E/meter_conditioned_credit.py";;
- native) "$PYTHON" "$E/native_qos_control.py";;
- prediction) "$PYTHON" "$E/functional_forecast.py";;
- scale) "$PYTHON" "$E/cut_scaling.py" --variants aggregate_full,network_separated,hull_separated,chordal_separated --workers 2 --output-root definitive_scaling;;
- paper)
-  "$PYTHON" code/publication/create_diagrams.py
-  "$PYTHON" code/publication/render_results.py
-  mkdir -p paper/build_revision/diagram_export
-  lo_profile="$(mktemp -d)"
-  trap 'rm -rf "$lo_profile"' EXIT
-  libreoffice "-env:UserInstallation=file://$lo_profile" --headless --convert-to pdf --outdir paper/build_revision/diagram_export paper/figures/fig0_framework.pptx paper/figures/fig_method_detail.pptx
-  cp paper/build_revision/diagram_export/fig0_framework.pdf paper/figures/
-  cp paper/build_revision/diagram_export/fig_method_detail.pdf paper/figures/
-  PAPER_PYTHON="$PYTHON" bash paper/build.sh
-  PAPER_PYTHON="$PYTHON" bash paper/supplement/build.sh
-  "$PYTHON" code/publication/audit_manuscript.py;;
- editorial)
-  PAPER_PYTHON="$PYTHON" bash paper/build.sh
-  PAPER_PYTHON="$PYTHON" bash paper/supplement/build.sh
-  "$PYTHON" code/publication/audit_manuscript.py;;
- *) echo 'Usage: ./run_revision.sh {check|verify|meter|native|prediction|scale|paper|editorial}';exit 2;;
+  "$PYTHON" -m pytest tests code/tests -q
+  "$PYTHON" code/scripts/verify_r7.py;;
+ verify) "$PYTHON" code/scripts/verify_r7.py;;
+ meter) "$PYTHON" "$E/meter_design.py";;
+ joint) "$PYTHON" "$E/robust_reserve.py"; "$PYTHON" "$E/verify_joint.py";;
+ prediction) "$PYTHON" "$E/fractional_forecast.py";;
+ accounting) "$PYTHON" "$E/commitment_accounting.py";;
+ scale)
+  "$PYTHON" "$E/cut_scaling.py" --variants network_separated,enumerated,enumerated_hull --workers 2 --output-root scaling
+  "$PYTHON" "$E/cut_scaling.py" --variants enumerated_slice --workers 1 --output-root scaling_slice;;
+ measured) "$PYTHON" "$E/measured_replay.py" electrical;;
+ legacy-verify) "$PYTHON" code/scripts/restore_legacy_links.py; "$PYTHON" code/scripts/verify_r5.py;;
+ paper) bash run_publication.sh all;;
+ editorial) bash run_publication.sh build;;
+ *) echo 'Usage: ./run_revision.sh {verify|check|meter|joint|prediction|accounting|scale|measured|legacy-verify|paper|editorial}';exit 2;;
 esac
